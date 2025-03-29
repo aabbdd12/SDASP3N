@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DASP Manuals - Documentation</title>
+  <link href="https://fonts.googleapis.com/css?family=Open+Sans:400,600&display=swap" rel="stylesheet">
+  <style>
+    /* Reset and Base Styles */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Open Sans', sans-serif; line-height: 1.6; background: #f4f4f4; color: #333; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+    .container { width: 90%; max-width: 1100px; margin: 0 auto; padding: 0 15px; }
+
+    /* Header & Navigation */
+    header { background: #007BFF; color: #fff; padding: 1rem 0; }
+    nav { display: flex; justify-content: space-between; align-items: center; }
+    .logo h1 { font-size: 1.8rem; }
+    nav ul { display: flex; flex-wrap: wrap; }
+    nav ul li { margin-left: 1.5rem; }
+    nav ul li a { font-weight: 600; transition: color 0.3s ease; }
+    nav ul li a:hover { color: #e0e0e0; }
+
+    /* Hero Section */
+   /* Hero Section */
+   .hero {
+      background: linear-gradient(rgba(0,123,255,0.5), rgba(0,123,255,0.5)),
+                  url('https://via.placeholder.com/1200x300') no-repeat center center/cover;
+      height: 150px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+    .hero h1 {
+      font-size: 2.8rem;
+      margin-bottom: 0.5rem;
+      color: #fff;
+    }
+    .hero p {
+      font-size: 1.2rem;
+    }
+
+    /* Main Content */
+    section { background: #fff; padding: 2rem 0; margin-bottom: 1rem; }
+    section h1 { font-size: 2rem; color: #007BFF; margin-bottom: 1rem; }
+    section h2 { 
+      margin-bottom: 0.5rem; 
+      color: #007BFF; 
+      font-size: 1.2rem; 
+      border-bottom: 2px solid #007BFF; 
+      display: inline-block; 
+      padding-bottom: 0.3rem; 
+    }
+    section p { margin-bottom: 1rem; font-size: 1rem; }
+    .manual-item { margin-bottom: 1.5rem; }
+    .manual-item a { color: #007BFF; text-decoration: underline; }
+    .manual-item a:hover { color: #0056b3; }
+
+    /* Footer */
+    footer { background: #007BFF; color: #fff; text-align: center; padding: 1rem 0; }
+    
+    @media (max-width: 768px) {
+      nav ul li { margin-left: 1rem; }
+      .hero { height: 200px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header & Navigation -->
+</head>
+<body>
+  <!-- Header & Navigation -->
+  <header>
+    <div class="container">
+      <nav>
+        <div class="logo"><h1>DASP</h1></div>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About DASP</a></li>
+          <li><a href="manuals.html">DASP Manuals</a></li>
+          <li><a href="modules.html">DASP Modules</a></li>
+          <li><a href="examples.html">Examples</a></li>
+          <li><a href="faqs.html">FAQs</a></li>
+          <li><a href="install.html">Install DASP</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <h1>DASP Manuals</h1>
+      <p>User manuals and analytical documentation for the DASP package</p>
+    </div>
+  </section>
+  
+  <!-- Manuals Content -->
+  <section class="container">
+    <h1>DASP Manuals</h1>
+    
+    <div class="manual-item">
+      <h2>User manual of <i>DASP</i> version 3.0</h2>
+      <p>
+        Araar, Abdelkrim, Jean-Yves Duclos (2021) &quot;
+        <a href="dasp3/manual/DASP_MANUAL_V301.pdf" target="_blank">
+          User Manual for Stata Package <i>DASP: Version 3.0</i>
+        </a>&quot;, PEP, World Bank, UNDP and Universit<span lang="fr-ca">é Laval</span>.
+      </p>
+    </div>
+    
+    <div class="manual-item">
+      <h2>User manual of <i>DASP</i> version 2.3</h2>
+      <p>
+        Araar, Abdelkrim, Jean-Yves Duclos (2013) &quot;
+        <a href="modules/DASP_V2.3/DASP_MANUAL_V2.3.pdf" target="_blank">
+          User Manual for Stata Package <i>DASP: Version 2.3</i>
+        </a>&quot;, PEP, World Bank, UNDP and Universit<span lang="fr-ca">é Laval</span>.
+      </p>
+    </div>
+    
+    <div class="manual-item">
+      <h2>User manual of <i>DASP</i> version 2.2</h2>
+      <p>
+        Araar, Abdelkrim, Jean-Yves Duclos (2012) &quot;
+        <a href="modules/DASP_V2.2/DASP_MANUAL_V2.2.pdf" target="_blank">
+          User Manual for Stata Package <i>DASP: Version 2.2</i>
+        </a>&quot;, PEP, World Bank, UNDP and Universit<span lang="fr-ca">é Laval</span>.
+      </p>
+    </div>
+    
+    <div class="manual-item">
+      <h2>User manual of <i>DASP</i> version 2.1</h2>
+      <p>
+        Araar, Abdelkrim, Jean-Yves Duclos (2009) &quot;
+        <a href="modules/DASP_V2.1/DASP_MANUAL_V2.1.pdf" target="_blank">
+          User Manual for Stata Package <i>DASP: Version 2.1</i>
+        </a>&quot;, PEP, World Bank, UNDP and Universit<span lang="fr-ca">é Laval</span>.
+      </p>
+    </div>
+    
+    <div class="manual-item">
+      <h2>User manual of <i>DASP</i> version 1.4</h2>
+      <p>
+        Araar, Abdelkrim, Jean-Yves Duclos (2007) &quot;
+        <a href="modules/DASP_V1.4/DASP_MANUAL_V1.4.pdf" target="_blank">
+          User Manual for Stata Package <i>DASP: Version 1.4</i>
+        </a>&quot;, PEP, World Bank and Universit<span lang="fr-ca">é Laval</span>.
+      </p>
+    </div>
+    
+    <div class="manual-item">
+      <h2>Recommended and Freely Available Analytical Manual</h2>
+      <p>
+        Duclos, Jean-Yves and Abdelkrim Araar (2006): 
+        <a href="https://idrc-crdi.ca/en/book/poverty-and-equity-measurement-policy-and-estimation-dad" target="_blank">
+          Poverty and Equity Measurement, Policy, and Estimation with DAD
+        </a>, Berlin and Ottawa: Springer and IDRC.
+      </p>
+    </div>
+    
+  </section>
+  
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>&copy; 2006-2026 DASP</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Examples - DASP Examples</title>
+  <link href="https://fonts.googleapis.com/css?family=Open+Sans:400,600&display=swap" rel="stylesheet">
+  <style>
+    /* Reset and Base Styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Open Sans', sans-serif;
+      line-height: 1.6;
+      background: #f4f4f4;
+      color: #333;
+    }
+    a {
+      text-decoration: none;
+    }
+    ul {
+      list-style: none;
+    }
+    
+    /* Container for consistent width */
+    .container {
+      width: 90%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 15px;
+    }
+    
+    /* Header & Navigation */
+    header {
+      background: #007BFF;
+      color: #fff;
+    }
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0;
+    }
+    .logo h1 {
+      font-size: 1.8rem;
+    }
+    nav ul {
+      display: flex;
+      flex-wrap: wrap;
+    }
+    nav ul li {
+      margin-left: 1.5rem;
+    }
+    nav ul li a {
+      font-weight: 600;
+      transition: color 0.3s ease;
+      color: #fff; /* Force white menu links */
+    }
+    nav ul li a:hover {
+      color: #e0e0e0;
+    }
+    
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(rgba(0,123,255,0.5), rgba(0,123,255,0.5)),
+                  url('https://via.placeholder.com/1200x300') no-repeat center center/cover;
+      height: 150px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+    .hero h1 {
+      font-size: 2.8rem;
+      margin-bottom: 0.5rem;
+    }
+    .hero p {
+      font-size: 1.2rem;
+    }
+    
+    /* Two-Column Layout */
+    .main-container {
+      display: flex;
+      width: 90%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 15px;
+    }
+    /* Left Column: Examples Menu */
+    .toc-container {
+      flex: 0 0 28%;
+      background: #fff;
+      padding: 1.5rem;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      margin-right: 1rem;
+      min-height: 500px;
+    }
+    .toc-container h2 {
+      color: #007BFF;
+      font-size: 1.6rem;
+      margin-bottom: 1rem;
+      border-bottom: 2px solid #007BFF;
+      padding-bottom: 0.3rem;
+    }
+    .toc-container ul li {
+      padding: 0.5rem;
+      margin-bottom: 0.5rem;
+      cursor: pointer;
+      border-radius: 4px;
+      transition: background 0.3s;
+    }
+    .toc-container ul li:hover,
+    .toc-container ul li.active {
+      background: #e0f0ff;
+    }
+    
+    /* Right Column: Content */
+    .content-container {
+      flex: 1 1 70%;
+      background: #fff;
+      padding: 1.5rem;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      min-height: 500px;
+    }
+    .example-content {
+      display: none;
+    }
+    .example-content.active {
+      display: block;
+    }
+    .example-content h2 {
+      color: #007BFF;
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+      border-bottom: 2px solid #007BFF;
+      padding-bottom: 0.3rem;
+    }
+    .example-content h3 {
+      color: #007BFF;
+      font-size: 1.4rem;
+      margin-top: 1.5rem;
+    }
+    .example-content p {
+      margin-bottom: 1rem;
+    }
+    .example-content code {
+      background: #f0f0f0;
+      padding: 0.2rem 0.4rem;
+    }
+    .example-content ol {
+      margin-left: 1.5rem;
+      margin-bottom: 1rem;
+    }
+    .example-content li {
+      margin-bottom: 0.5rem;
+    }
+    /* Responsive Images */
+    .content-container img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      margin: 1rem 0;
+    }
+    
+    /* Footer */
+    footer {
+      background: #007BFF;
+      color: #fff;
+      text-align: center;
+      padding: 1rem 0;
+      margin-top: 2rem;
+    }
+    
+    @media (max-width: 768px) {
+      .main-container {
+        flex-direction: column;
+      }
+      .toc-container,
+      .content-container {
+        margin: 0 0 1rem 0;
+      }
+      .hero {
+        height: 150px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header & Navigation (wrapped in a container for consistent width) -->
+</head>
+<body>
+  <!-- Header & Navigation -->
+  <header>
+    <div class="container">
+      <nav>
+        <div class="logo"><h1>DASP</h1></div>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About DASP</a></li>
+          <li><a href="manuals.html">DASP Manuals</a></li>
+          <li><a href="modules.html">DASP Modules</a></li>
+          <li><a href="examples.html">Examples</a></li>
+          <li><a href="faqs.html">FAQs</a></li>
+          <li><a href="install.html">Install DASP</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <h1>Examples</h1>
+      <p>Select an example from the menu on the left</p>
+    </div>
+  </section>
+  
+  <!-- Two-Column Layout -->
+  <div class="main-container">
+    <!-- Left Column: Examples Menu -->
+    <div class="toc-container">
+      <h2>Examples Menu</h2>
+      <ul>
+        <li data-target="example1" class="active">Example 1: FGT Poverty Estimation</li>
+        <li data-target="example2">Example 2: FGT Poverty Curves</li>
+      </ul>
+    </div>
+    
+    <!-- Right Column: Example Content -->
+    <div class="content-container">
+      <!-- Example 1 Content (unchanged) -->
+      <div id="example1" class="example-content active">
+        <h2>Estimation of FGT Poverty Indices</h2>
+        <p><strong>Question:</strong> How poor was Burkina Faso in 1994?</p>
+        <ol>
+          <li>
+            <p>
+              Open the <strong><em><a href="modules/DASP_V2.1/data/bkf94.dta">bkf94.dta</a></em></strong> file and label variables and values using the do file 
+              <a href="modules/DASP_V2.1/do_files/lab_bkf94.do"><em>lab_bkf94.do</em></a>. Type the <code>describe</code> command and then <code>label list</code> to list labels.
+            </p>
+          </li>
+          <li>
+            <p>
+              Set the sampling design and then save the file (use variables <em>strata, psu,</em> and <em>weight</em>).
+            </p>
+          </li>
+          <li>
+            <p>
+              Estimate the headcount index using variables of interest <em>expcc</em> and <em>expeq</em>:
+            </p>
+            <ol type="a">
+              <li>
+                <p>
+                  Set <strong>Size</strong> to household size to estimate poverty over the population of individuals.
+                </p>
+              </li>
+              <li>
+                <p>
+                  Use the so‑called 1994 official poverty line of 41,099 Francs CFA per year.
+                </p>
+              </li>
+            </ol>
+          </li>
+          <li>
+            <p>
+              Estimate the headcount index using the same procedure as above except that the poverty line is now set to 60% of the median.
+            </p>
+          </li>
+          <li>
+            <p>
+              Using the official poverty line, how does the headcount index for male‑ and female‑headed households compare?
+            </p>
+          </li>
+          <li>
+            <p>
+              Can you draw a 99% confidence interval around the previous comparison? Also, set the number of decimals to 4.
+            </p>
+          </li>
+        </ol>
+        <h3>Answers &amp; Commands</h3>
+        <p>
+          <strong>Q.1:</strong> If <a href="modules/DASP_V2.1/data/bkf94.dta"><em>bkf94.dta</em></a> is saved in the directory <code>c:/data</code>, type the following command to open it:
+        </p>
+        <p><code>use "C:\data\bkf94.dta", clear</code></p>
+        <p>Typing the command describe, we obtain:</p>
+        <p><em>Dialog box screenshot:</em></p>
+        <img src="images/ex1/img34.gif" width="627" >
+        <p>
+        <p>
+           If <a href="modules/DASP_V2.1/do_files/lab_bkf94.do"><em>lab_bkf94.do</em></a> is saved in the directory <code>c:/do_files</code>, type the following command to label variables and values:
+        </p>
+        <p><code>do "C:\do_files\lab_bkf94.do"</code></p>
+        <p>
+          <strong>Q.2:</strong> Set the sampling design by typing:
+        </p>
+        <p><code>svyset psu [pweight=weight], strata(strata) vce(linearized) singleunit(missing)</code></p>
+        <p> Typing svydes, we obtain:</p>
+        <img src="images/ex1/img37.gif" width="627" >
+        <p>
+        <p>
+          <strong>Q.3:</strong> Type <code>bd ipov</code> to open the dialog box for poverty indices and choose variables and parameters as indicated. Then click on <strong>Submit</strong>.
+        </p>
+
+        <img src="images/ex1/img3A.jpg" alt="Dialog box for ipov">
+           <p>After SUBMIT, the following results should then be displayed:</p>
+        <img src="images/ex1/ex1im3.jpg" alt="Dialog box for bd ipov">
+        <p>
+
+          <p>
+            <strong>Q.4:</strong> Select Relative for the poverty line and set the other parameters as above.
+          </p>
+          <img src="images/ex1/img3C.jpg" alt="Dialog box for ipov">
+          <p>After SUBMIT, the following results should then be displayed:</p>
+       <img src="images/ex1/image003.png" alt="Dialog box for bd ipov">
+
+          <strong>Q.5:</strong> Set the group variable to <em>sex</em>.
+        </p>
+        <img src="images/ex1/img3D.jpg" alt="Setting group variable to sex">
+        <p>
+          <p>Clicking on Submit, the following should appear:</p>
+        </p>
+        <img src="images/ex1/image007.png">
+        <p>
+
+          <strong>Q.6:</strong> Using the Confidence Interval panel, set the confidence level to 99% and the number of decimals to 4 in the Results panel.
+        </p>
+        <img src="images/ex1/image009.png" alt="Results with 99% confidence interval">
+      </div>
+      
+      <!-- Example 2 Content: FGT Poverty Curves with Detailed Answers -->
+      <div id="example2" class="example-content">
+        <h2>Estimation of FGT Poverty Curves</h2>
+        <p><strong>Question:</strong> How sensitive to the choice of a poverty line is the rural–urban difference in poverty?</p>
+        <ol>
+          <li>
+            <p>Open the <strong>bkf94I.dta</strong> file.</p>
+          </li>
+          <li>
+            <p>Open the FGT curves dialog box.</p>
+          </li>
+          <li>
+            <p>Draw FGT curves for variables of interest <em>exppc</em> and <em>expeq</em> with:</p>
+            <ol type="a">
+              <li><p>Parameter <code>α = 0</code>.</p></li>
+              <li><p>Poverty line between 0 and 100,000 Franc CFA.</p></li>
+              <li><p>Size variable set to <em>size</em>.</p></li>
+              <li><p>Subtitle of the figure set to “Burkina 1994”.</p></li>
+            </ol>
+          </li>
+          <li>
+            <p>Draw the 95% confidence interval FGT curves for urban and rural residents with:</p>
+            <ol type="a">
+              <li><p>Variable of interest set to <em>expcap</em>.</p></li>
+              <li><p>Parameter <code>α = 0</code>.</p></li>
+              <li><p>Poverty line between 0 and 100,000 Franc CFA.</p></li>
+              <li><p>Size variable set to <em>size</em>.</p></li>
+            </ol>
+          </li>
+          <li>
+            <p>Draw the difference between these two curves and:</p>
+            <ol type="a">
+              <li><p>Save the graph in <code>*.gph</code> format (for Stata) and in <code>*.wmf</code> format (for Word).</p></li>
+              <li><p>List the coordinates of the graph.</p></li>
+            </ol>
+          </li>
+          <li>
+            <p>Redo the last graph with parameter <code>α = 1</code>.</p>
+          </li>
+        </ol>
+        <h3>Answers &amp; Detailed Commands</h3>
+        <p><strong>Q.1:</strong> Open the file by typing:</p>
+        <p><code>sysuse bkf94I.dta, clear</code></p>
+        <p><strong>Q.2:</strong> Open the dialog box by typing:</p>
+        <p><code>db cfgt</code></p>
+        <p><strong>Q.3:</strong> Choose variables and parameters as indicated in the dialog box. (To change the subtitle, select the Title panel and write the subtitle.)</p>
+        <p><em>Screenshot of the dialog box:</em></p>
+        <img src="images/clip_image006.jpg" alt="FGT Curves Dialog Box" width="627">
+        <p>To change the subtitle, select the Title panel and write the subtitle.</p>
+        <img src="images/clip_image008.jpg" alt="FGT Curves Dialog Box" width="627">
+        <p><strong>Q.4:</strong> After clicking <em>Submit</em>, the following graph appears:</p>
+        <img src="images/clip_image010.png" alt="Graph: FGT Curves" width="627">
+        <p><strong>Q.5:</strong> For the difference graph, perform the following steps:</p>
+        <ul style="list-style-type: square;">
+          <li>Choose the option <em>Difference – With the first curve</em>.</li>
+          <li>Indicate that the group variable is <em>zone</em>.</li>
+          <li>Select the Results panel and choose the option <em>List</em> in the Coordinates quadrant.</li>
+          <li>In the Graph quadrant, select the directory to save the graph in <code>.gph</code> format and to export the graph in <code>.wmf</code> format.</li>
+        </ul>
+        <p>Then, after clicking <em>Submit</em> again, the following graph is displayed:</p>
+        <img src="images/clip_image012.jpg" alt="Dialog Box Details" width="627">
+        <img src="images/clip_image014.png" alt="FGT curve with 95% CI" width="627">
+        <p>After clicking <em>Submit</em>, the following appears:</p>
+        <img src="images/clip_image020.png" alt="Detailed Graph for Q6" width="627">
+        <p><strong>Q.6:</strong> For <code>α = 1</code>:</p>
+        <img src="images/clip_image022.png" alt="Graph with α = 1" width="627">
+      </div>
+    </div>
+  </div>
+  
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>&copy; 2006-2026 DASP</p>
+    </div>
+  </footer>
+  
+  <!-- JavaScript for Dynamic Content Switching -->
+  <script>
+    const tocItems = document.querySelectorAll('.toc-container ul li');
+    const exampleContents = document.querySelectorAll('.example-content');
+    
+    tocItems.forEach(item => {
+      item.addEventListener('click', function() {
+        tocItems.forEach(i => i.classList.remove('active'));
+        this.classList.add('active');
+        
+        const targetId = this.getAttribute('data-target');
+        exampleContents.forEach(content => {
+          content.classList.remove('active');
+        });
+        document.getElementById(targetId).classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>

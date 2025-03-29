@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DASP Modules – Thematic Overview</title>
+  <link href="https://fonts.googleapis.com/css?family=Open+Sans:400,600&display=swap" rel="stylesheet">
+  <style>
+    /* Base Reset and Typography */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Open Sans', sans-serif; line-height: 1.6; background: #f4f4f4; color: #333; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+    
+    /* Container for consistent width */
+    .container {
+      width: 90%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 15px;
+    }
+    
+    /* Header */
+    header { background: #007BFF; color: #fff; }
+    nav { display: flex; justify-content: space-between; align-items: center; padding: 1rem 0; }
+    .logo h1 { font-size: 1.8rem; }
+    nav ul { display: flex; flex-wrap: wrap; }
+    nav ul li { margin-left: 1.5rem; }
+    nav ul li a { font-weight: 600; transition: color 0.3s ease; color: #fff; }
+    nav ul li a:hover { color: #e0e0e0; }
+    
+    /* Hero Section */
+    .hero { 
+      background: linear-gradient(rgba(0,123,255,0.5), rgba(0,123,255,0.5)),
+                  url('https://via.placeholder.com/1200x400') no-repeat center center/cover;
+      height: 150px; 
+      display: flex; 
+      align-items: center; 
+      justify-content: center; 
+      color: #fff; 
+      text-align: center; 
+      margin-bottom: 1rem;
+    }
+    .hero h1 { font-size: 2.5rem; margin-bottom: 0.5rem; }
+    .hero p { font-size: 1.1rem; }
+    
+    /* Two-Column Layout */
+    .main-container {
+      display: flex;
+      width: 90%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 15px;
+    }
+    /* Left: Table of Contents */
+    .toc-container {
+      flex: 0 0 28%;
+      background: #fff;
+      padding: 1.5rem;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      margin-right: 1rem;
+      min-height: 400px;
+    }
+    .toc-container h2 {
+      color: #007BFF;
+      font-size: 1.6rem;
+      margin-bottom: 1rem;
+      border-bottom: 2px solid #007BFF;
+      padding-bottom: 0.3rem;
+    }
+    .toc-container ul li {
+      padding: 0.5rem;
+      margin-bottom: 0.5rem;
+      cursor: pointer;
+      border-radius: 4px;
+      transition: background 0.3s;
+    }
+    .toc-container ul li:hover, .toc-container ul li.active {
+      background: #e0f0ff;
+    }
+    
+    /* Right: Content Panel */
+    .content-container {
+      flex: 1 1 70%;
+      background: #fff;
+      padding: 1.5rem;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      min-height: 400px;
+    }
+    .module-content { display: none; }
+    .module-content.active { display: block; }
+    .module-content h2 {
+      color: #007BFF;
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+      border-bottom: 2px solid #007BFF;
+      display: inline-block;
+      padding-bottom: 0.3rem;
+    }
+    .module-content ul li { margin-bottom: 0.8rem; font-size: 1rem; }
+    
+    /* Footer */
+    footer { background: #007BFF; color: #fff; text-align: center; padding: 1rem 0; margin-top: 2rem; }
+    
+    @media (max-width: 768px) {
+      .main-container { flex-direction: column; }
+      .toc-container, .content-container { margin: 0 0 1rem 0; }
+      .hero { height: 150px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header & Navigation (with container for consistent width) -->
+  <header>
+    <div class="container">
+      <nav>
+        <div class="logo"><h1>DASP</h1></div>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About DASP</a></li>
+          <li><a href="manuals.html">DASP Manuals</a></li>
+          <li><a href="modules.html">DASP Modules</a></li>
+          <li><a href="examples.html">Examples</a></li>
+          <li><a href="faqs.html">FAQs</a></li>
+          <li><a href="install.html">Install DASP</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <h1>DASP Modules – Thematic Overview</h1>
+      <p>Select a thematic section from the left</p>
+    </div>
+  </section>
+  
+  <!-- Main Two-Column Content -->
+  <div class="main-container">
+    <!-- Left: Table of Contents -->
+    <div class="toc-container">
+      <h2>Modules Menu</h2>
+      <ul>
+        <li data-target="content-poverty-indices" class="active">Poverty Indices</li>
+        <li data-target="content-multidimensional-poverty">Multidimensional Poverty Indices</li>
+        <li data-target="content-poverty-targeting">Poverty &amp; Targeting Policies</li>
+        <li data-target="content-marginal-poverty">Marginal Poverty Impacts &amp; Elasticities</li>
+        <li data-target="content-inequality-indices">Inequality Indices</li>
+        <li data-target="content-multidimensional-inequality">Multidimensional Inequality Indices</li>
+        <li data-target="content-polarisation-indices">Polarisation Indices</li>
+        <li data-target="content-decompositions">Decompositions</li>
+        <li data-target="content-progressivity">Progressivity of Taxes &amp; Benefits</li>
+        <li data-target="content-poverty-dominance">Poverty Dominance</li>
+        <li data-target="content-propoor">Propoor Indices &amp; Curves</li>
+        <li data-target="content-benefit-incidence">Benefit Incidence Analysis</li>
+        <li data-target="content-distributive-tools">Distributive Tools</li>
+      </ul>
+    </div>
+    
+    <!-- Right: Content Panel -->
+    <div class="content-container">
+      <!-- Poverty Indices -->
+      <div id="content-poverty-indices" class="module-content active">
+        <h2>Poverty Indices</h2>
+        <ul>
+          <li><strong>ipov</strong>: Poverty indices</li>
+          <li><strong>dipov</strong>: Difference between poverty indices</li>
+          <li><strong>cfgt</strong>: FGT curves</li>
+          <li><strong>dicfgt</strong>: Difference between FGT curves with confidence interval</li>
+          <li><strong>cpoverty</strong>: Poverty curves</li>
+        </ul>
+      </div>
+      <!-- Multidimensional Poverty Indices -->
+      <div id="content-multidimensional-poverty" class="module-content">
+        <h2>Multidimensional Poverty Indices</h2>
+        <ul>
+          <li><strong>imdpov</strong>: Multidimensional poverty indices</li>
+          <li><strong>imoda</strong>: Multiple Overlapping Deprivation Analysis (MODA) indices</li>
+        </ul>
+      </div>
+      <!-- Poverty & Targeting Policies -->
+      <div id="content-poverty-targeting" class="module-content">
+        <h2>Poverty &amp; Targeting Policies</h2>
+        <ul>
+          <li><strong>itargetg</strong>: Poverty and targeting by population groups</li>
+          <li><strong>ogtpr</strong>: Poverty and targeting by population groups with a fixed budget</li>
+          <li><strong>itargetg2d</strong>: Bi-dimensional poverty and targeting by population groups</li>
+          <li><strong>itargetc</strong>: Poverty and targeting by income components</li>
+        </ul>
+      </div>
+      <!-- Marginal Poverty Impacts & Elasticities -->
+      <div id="content-marginal-poverty" class="module-content">
+        <h2>Marginal Poverty Impacts &amp; Elasticities</h2>
+        <ul>
+          <li><strong>efgtgr</strong>: FGT elasticity with respect to average income growth</li>
+          <li><strong>efgtgro</strong>: FGT elasticities with different approaches to average income growth</li>
+          <li><strong>efgtineq</strong>: FGT elasticity with respect to Gini inequality</li>
+          <li><strong>efgtine</strong>: Alternative approach for FGT elasticity with respect to Gini inequality</li>
+          <li><strong>efgtg</strong>: FGT elasticities with respect to within/between group components of inequality</li>
+          <li><strong>efgtc</strong>: FGT elasticities with respect to within/between income components of inequality</li>
+        </ul>
+      </div>
+      <!-- Inequality Indices -->
+      <div id="content-inequality-indices" class="module-content">
+        <h2>Inequality Indices</h2>
+        <ul>
+          <li><strong>ineq</strong>: Inequality indices</li>
+          <li><strong>dineq</strong>: Difference between inequality indices</li>
+          <li><strong>clorenz</strong>: Lorenz and concentration curves</li>
+          <li><strong>diclorenz</strong>: Differences between Lorenz/concentration curves with confidence interval</li>
+        </ul>
+      </div>
+      <!-- Multidimensional Inequality Indices -->
+      <div id="content-multidimensional-inequality" class="module-content">
+        <h2>Multidimensional Inequality Indices</h2>
+        <ul>
+          <li><strong>imdi</strong>: The Araar (2009) multidimensional inequality index</li>
+        </ul>
+      </div>
+      <!-- Polarisation Indices -->
+      <div id="content-polarisation-indices" class="module-content">
+        <h2>Polarisation Indices</h2>
+        <ul>
+          <li><strong>ipola</strong>: Polarisation indices</li>
+          <li><strong>dipola</strong>: Difference between polarisation indices</li>
+        </ul>
+      </div>
+      <!-- Decompositions of Distributive Indices -->
+      <div id="content-decompositions" class="module-content">
+        <h2>Decompositions of Distributive Indices</h2>
+        <ul>
+          <li><strong>dfgtg</strong>: FGT Poverty – decomposition by population subgroups</li>
+          <li><strong>dfgts</strong>: FGT Poverty – decomposition by income components using the Shapley value</li>
+          <li><strong>dmdafg</strong>: Alkire and Foster (2011) MD index – decomposition by population subgroups</li>
+          <li><strong>dmdafs</strong>: Alkire and Foster (2011) MD index – decomposition by dimensions using the Shapley value</li>
+          <li><strong>dfgtgr</strong>: Decomposition of the variation in FGT indices into growth and redistribution components</li>
+          <li><strong>dfgtg2d</strong>: Sectoral decomposition of change in FGT poverty by poverty and population groups</li>
+          <li><strong>dtcpov</strong>: Decomposition of FGT poverty by transient and chronic poverty components</li>
+          <li><strong>diginis</strong>: Decomposition of inequality by income sources</li>
+          <li><strong>rbdineq</strong>: Regression-based decomposition of inequality by income sources</li>
+          <li><strong>diginig</strong>: Gini index decomposition by population subgroups</li>
+          <li><strong>dentropyg</strong>: Generalised entropy indices decomposition by population subgroups</li>
+          <li><strong>dpolag</strong>: Decomposition of the DER index by population groups</li>
+          <li><strong>dpolas</strong>: Decomposition of the DER index by income sources</li>
+        </ul>
+      </div>
+      <!-- Progressivity of Taxes & Benefits -->
+      <div id="content-progressivity" class="module-content">
+        <h2>Progressivity of Taxes &amp; Benefits</h2>
+        <ul>
+          <li><strong>iprog</strong>: Progressivity indices</li>
+          <li><strong>cprog</strong>: Checking the progressivity of taxes or transfers</li>
+          <li><strong>cprogtb</strong>: Checking the progressivity of transfer vs tax</li>
+        </ul>
+      </div>
+      <!-- Poverty Dominance -->
+      <div id="content-poverty-dominance" class="module-content">
+        <h2>Poverty Dominance</h2>
+        <ul>
+          <li><strong>dompov</strong>: Poverty dominance</li>
+          <li><strong>domineq</strong>: Inequality dominance</li>
+          <li><strong>cdomc</strong>: Consumption dominance curves</li>
+          <li><strong>cdomc2d</strong>: Difference/Ratio between consumption dominance curves</li>
+          <li><strong>dombdpov</strong>: DASP and bi-dimensional poverty dominance</li>
+        </ul>
+      </div>
+      <!-- Propoor Indices & Curves -->
+      <div id="content-propoor" class="module-content">
+        <h2>Propoor Indices &amp; Curves</h2>
+        <ul>
+          <li><strong>ipropoor</strong>: Pro-poor indices</li>
+          <li><strong>gicur</strong>: Growth incidence curve</li>
+          <li><strong>cpropoorp</strong>: Primal pro-poor curves</li>
+          <li><strong>cpropoord</strong>: Dual pro-poor curves</li>
+        </ul>
+      </div>
+      <!-- Benefit Incidence Analysis -->
+      <div id="content-benefit-incidence" class="module-content">
+        <h2>Benefit Incidence Analysis</h2>
+        <ul>
+          <li><strong>bian</strong>: Benefit incidence analysis</li>
+          <li><strong>imbi</strong>: Marginal benefit incidence analysis</li>
+          <li><strong>ungroup</strong>: Disaggregating grouped data</li>
+        </ul>
+      </div>
+      <!-- Distributive Tools -->
+      <div id="content-distributive-tools" class="module-content">
+        <h2>Distributive Tools</h2>
+        <ul>
+          <li><strong>c_quantile</strong>: Quantile curves</li>
+          <li><strong>quinsh</strong>: Income share and cumulative income share by group quantiles</li>
+          <li><strong>cdensity</strong>: Density curves</li>
+          <li><strong>cnpe</strong>: Nonparametric regression curves</li>
+          <li><strong>sjdensity</strong>: Joint density functions</li>
+          <li><strong>sjdistrub</strong>: Joint distribution functions</li>
+          <li><strong>datest</strong>: Hypothesis testing</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>&copy; 2006-2026 DASP</p>
+    </div>
+  </footer>
+  
+  <!-- JavaScript for Dynamic Content Switching -->
+  <script>
+    const tocItems = document.querySelectorAll('.toc-container ul li');
+    const moduleContents = document.querySelectorAll('.module-content');
+    
+    function updateContent(targetId) {
+      moduleContents.forEach(content => {
+        content.classList.remove('active');
+      });
+      document.getElementById(targetId).classList.add('active');
+    }
+    
+    tocItems.forEach(item => {
+      item.addEventListener('click', function() {
+        tocItems.forEach(i => i.classList.remove('active'));
+        this.classList.add('active');
+        updateContent(this.getAttribute('data-target'));
+      });
+    });
+  </script>
+</body>
+</html>

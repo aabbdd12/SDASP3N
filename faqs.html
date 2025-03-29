@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FAQs - DASP Stata Package</title>
+  <link href="https://fonts.googleapis.com/css?family=Open+Sans:400,600&display=swap" rel="stylesheet">
+  <style>
+    /* Reset and Base Styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Open Sans', sans-serif;
+      background: #f4f4f4;
+      color: #333;
+      line-height: 1.6;
+    }
+    a {
+      text-decoration: none;
+      color: #007BFF;
+    }
+    ul {
+      list-style: none;
+    }
+    
+    /* Container for consistent width */
+    .container {
+      width: 90%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 15px;
+    }
+    
+    /* Header & Navigation */
+    header {
+      background: #007BFF;
+      color: #fff;
+      padding: 1rem 0;
+    }
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo h1 {
+      font-size: 1.8rem;
+    }
+    nav ul {
+      display: flex;
+      flex-wrap: wrap;
+    }
+    nav ul li {
+      margin-left: 1.5rem;
+    }
+    nav ul li a {
+      font-weight: 600;
+      transition: color 0.3s ease;
+      color: #fff; /* White links */
+    }
+    nav ul li a:hover {
+      color: #e0e0e0;
+    }
+    
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(rgba(0,123,255,0.5), rgba(0,123,255,0.5)),
+                  url('https://via.placeholder.com/1200x300') no-repeat center center/cover;
+      height: 150px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+    .hero h1 {
+      font-size: 2.8rem;
+      margin-bottom: 0.5rem;
+    }
+    .hero p {
+      font-size: 1.2rem;
+    }
+    
+    /* Main Content */
+    .main-content {
+      background: #fff;
+      padding: 2rem;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      margin-bottom: 1rem;
+    }
+    .main-content h1 {
+      color: #007BFF;
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+    .main-content h2 {
+      color: #007BFF;
+      font-size: 1.6rem;
+      margin: 1.5rem 0 0.5rem;
+      border-bottom: 2px solid #007BFF;
+      display: inline-block;
+      padding-bottom: 0.3rem;
+    }
+    .main-content h3 {
+      color: #007BFF;
+      font-size: 1.4rem;
+      margin-top: 1.5rem;
+    }
+    .main-content p {
+      margin-bottom: 1rem;
+      font-size: 14px;
+    }
+    .main-content pre {
+      background: #f0f0f0;
+      padding: 0.5rem;
+      overflow: auto;
+      font-size: 13px;
+    }
+    .main-content code {
+      background: #f0f0f0;
+      padding: 0.2rem 0.4rem;
+    }
+    .main-content table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 1rem;
+    }
+    .main-content th, .main-content td {
+      border: 1px solid #007BFF;
+      padding: 0.5rem;
+      text-align: left;
+      font-size: 10pt;
+    }
+    
+    /* Footer */
+    footer {
+      background: #007BFF;
+      color: #fff;
+      text-align: center;
+      padding: 1rem 0;
+      margin-top: 2rem;
+    }
+    
+    @media (max-width: 768px) {
+      .hero {
+        height: 150px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header & Navigation -->
+</head>
+<body>
+  <!-- Header & Navigation -->
+  <header>
+    <div class="container">
+      <nav>
+        <div class="logo"><h1>DASP</h1></div>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About DASP</a></li>
+          <li><a href="manuals.html">DASP Manuals</a></li>
+          <li><a href="modules.html">DASP Modules</a></li>
+          <li><a href="examples.html">Examples</a></li>
+          <li><a href="faqs.html">FAQs</a></li>
+          <li><a href="install.html">Install DASP</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <h1>FAQs</h1>
+      <p>Your questions answered about DASP and Stata</p>
+    </div>
+  </section>
+  
+  <!-- Main Content -->
+  <div class="container">
+    <div class="main-content">
+      <h1>FAQs</h1>
+      
+      <h2>What Stata version is required?</h2>
+      <p>
+        <i>DASP</i> 3.0 requires STATA version 15.0 or higher.<br>
+        <i>DASP</i> 2.3 requires STATA version 10.0 or higher.
+      </p>
+      
+      <h2>How to install or update DASP</h2>
+      <p>
+        In general, the <code>*.ado</code> files are saved in the following main directories:
+      </p>
+      <table>
+        <tr>
+          <th>Priority</th>
+          <th>Directory</th>
+          <th>Sources</th>
+        </tr>
+        <tr>
+          <td>1</td>
+          <td>UPDATES:</td>
+          <td>Official updates of STATA <code>*.ado</code> files</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>BASE:</td>
+          <td><code>*.ado</code> files that come with the installed STATA software</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td>SITE:</td>
+          <td><code>*.ado</code> files downloaded from the net</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td>PLUS:</td>
+          <td>..</td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td>PERSONAL:</td>
+          <td>Personal <code>*.ado</code> files</td>
+        </tr>
+      </table>
+      
+      <h2>Method 1: Installing <i>DASP</i> modules in PLUS directory (recommended)</h2>
+      <ol type="a">
+        <li>
+          After downloading the DASP package and unzipping it, copy the folder <strong>dasp</strong> in the directory <code>c:/temp</code>.
+        </li>
+        <li>
+          Make sure that you have the following files:
+          <ul style="list-style-type: square;">
+            <li><em>c:/temp/dasp3/dasp1.pkg</em></li>
+            <li><em>c:/temp/dasp3/dasp2.pkg</em></li>
+            <li><em>c:/temp/dasp3/dasp3.pkg</em></li>
+            <li><em>c:/temp/dasp3/dasp4.pkg</em></li>
+            <li><em>c:/temp/dasp3/dasp5.pkg</em></li>
+            <li><em>c:/temp/dasp3/dasp6.pkg</em></li>
+          </ul>
+        </li>
+        <li>
+          In the Stata command window, type the following syntax:
+          <p><code>net from <strong>c:/temp/dasp3</strong>,</code></p>
+          <p style="text-align: left; margin-top: 1rem;">
+            <img src="images/img5D.gif" width="627;">
+          </p>
+          <p>Then, type the following commands:</p>
+          <p><code>net install dasp_1.pkg, force</code></p>
+          <p><code>net install dasp_2.pkg, force</code></p>
+          <p><code>net install dasp_3.pkg, force</code></p>
+          <p><code>net install dasp_4.pkg, force</code></p>
+          <p><code>net install dasp_5.pkg, force</code></p>
+          <p><code>net get dasp_6.pkg, force</code></p>
+          <p>Finally, type:</p>
+          <p><code>adddmenu _daspmenu</code></p>
+        </li>
+      </ol>
+      
+     
+    </div>
+  </div>
+  
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>DASP © 2006-2026</p>
+    </div>
+  </footer>
+</body>
+</html>

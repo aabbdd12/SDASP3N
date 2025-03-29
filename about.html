@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About DASP</title>
+  <link href="https://fonts.googleapis.com/css?family=Open+Sans:400,600&display=swap" rel="stylesheet">
+  <style>
+    /* Reset and Base Styles */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Open Sans', sans-serif; line-height: 1.6; background: #f4f4f4; color: #333; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+    .container { width: 90%; max-width: 1100px; margin: 0 auto; padding: 0 13px; }
+
+    /* Header & Navigation */
+    header { background: #007BFF; color: #fff; padding: 1rem 0; }
+    nav { display: flex; justify-content: space-between; align-items: center; }
+    .logo h1 { font-size: 1.8rem; }
+    nav ul { display: flex; flex-wrap: wrap; }
+    nav ul li { margin-left: 1.5rem; }
+    nav ul li a { font-weight: 600; transition: color 0.3s ease; }
+    nav ul li a:hover { color: #e0e0e0; }
+
+    /* Hero Section */
+    .hero { 
+      background: linear-gradient(rgba(0,123,255,0.5), rgba(0,123,255,0.5)),
+                  url('https://via.placeholder.com/1200x400') no-repeat center center/cover;
+      height: 150px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+    .hero h1 { font-size: 2.8rem; margin-bottom: 0.5rem; }
+    .hero p { font-size: 1.2rem; }
+
+    /* Main Content Sections */
+    section { background: #fff; padding: 2rem 0; margin-bottom: 1rem; }
+    section h2 { 
+      margin-bottom: 1rem; 
+      color: #007BFF; 
+      font-size: 1.8rem; 
+      border-bottom: 2px solid #007BFF; 
+      display: inline-block; 
+      padding-bottom: 0.3rem; 
+    }
+    section p { margin-bottom: 1rem; font-size: 1rem; }
+    .citation { font-style: italic; }
+    .features ul li { margin-bottom: 0.8rem; line-height: 1.5; }
+    
+    /* Footer */
+    footer { background: #007BFF; color: #fff; text-align: center; padding: 1rem 0; }
+    
+    @media (max-width: 768px) {
+      nav ul li { margin-left: 1rem; }
+      .hero { height: 250px; }
+    }
+  </style>
+</head>
+<body>
+</head>
+<body>
+  <!-- Header & Navigation -->
+  <header>
+    <div class="container">
+      <nav>
+        <div class="logo"><h1>DASP</h1></div>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About DASP</a></li>
+          <li><a href="manuals.html">DASP Manuals</a></li>
+          <li><a href="modules.html">DASP Modules</a></li>
+          <li><a href="examples.html">Examples</a></li>
+          <li><a href="faqs.html">FAQs</a></li>
+          <li><a href="install.html">Install DASP</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <h1>About DASP</h1>
+      <p>Learn why DASP and Stata are ideal for distributive analysis</p>
+    </div>
+  </section>
+
+  <!-- Content Section -->
+  <section class="container">
+    <h2>Why use the Stata software?</h2>
+    <p>
+      The Stata software has become in the last 20 years a very popular tool to transform and process data.
+      It comes with a large number of basic data management modules that are efficient for working 
+      with large datasets.
+      The flexibility of Stata also enables programmers to provide specialized <code>.ado</code> 
+      routines to add to the power of the software.
+    </p>
+    
+    <h2>How can DASP be helpful?</h2>
+    <p>
+      DASP (Distributive Analysis Stata Package) can be used to perform distributive analysis.
+    </p>
+    
+    <h2>What is already available in Stata for distributive analysis?</h2>
+    <p>
+      Some Stata <code>.ado</code> files already exist for the computation of some specific distributive 
+      indices or for plotting some distributive curves.
+      The available modules often have, however, the following disadvantages:
+    </p>
+    <ul>
+      <li> - They do not have an unified syntax;</li>
+      <li> - In some cases, basic options such as those for weighting data, are not available;</li>
+      <li> - Standard errors are not provided or do not take into account survey design effects.</li>
+    </ul>
+    
+    <h2>In which way does DASP differ from these available modules?</h2>
+    <p>
+      DASP's modules are designed to:
+    </p>
+    <ul>
+      <li> - Estimate most of the popular indices and curves in the field of distributive analysis;</li>
+      <li> - Support the use of more than one database;</li>
+      <li> - Perform the most popular decomposition procedures;</li>
+      <li> - Unify the syntax and the provision of parameters;</li>
+      <li> - Provide systematically standard errors that take into account survey design effects.</li>
+    </ul>
+    
+    <h2>Another Software: DAD</h2>
+    <p>
+      <strong>DAD: Distributive Analysis / Analyse Distributive</strong> <a href="https://www.pep-net.org/research-resources/dad" style="color:blue;">...Consult DAD</a> 
+      <ul>
+        <li> - Is freely distributed;</li>
+        <li> - Does not require purchasing any commercial software;</li>
+        <li> - Is very user friendly;</li>
+        <li> - Provides a broad coverage of distributive analysis;</li>
+        <li> - Is limited to 30 variables;</li>
+        <li> - Is not designed to provide basic data processing tools;</li>
+        <li> - Does not support the use of data with missing values.</li>
+      </ul>
+    </p>
+
+  
+
+  </section>
+  
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>&copy; 2006-2026 DASP</p>
+    </div>
+  </footer>
+</body>
+</html>
