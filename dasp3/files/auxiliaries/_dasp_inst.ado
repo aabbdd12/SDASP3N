@@ -5,7 +5,7 @@ capture program drop _dasp_inst
 program define _dasp_inst
 
 set more off
-net from http://dasp-two.vercel.app/dasp3
+net from https://ndasp3.vercel.app/dasp3
 net install dasp_p1, force
 net install dasp_p2, force
 net install dasp_p3, force
