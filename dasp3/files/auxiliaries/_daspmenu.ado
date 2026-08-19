@@ -148,7 +148,10 @@ window menu append item "Decomposition" /*
 window menu append separator "Decomposition"         
 window menu append item "Decomposition" /* 
         */   "Regression-based decomposition of inequality"       "db rbdineq"  
-        
+window menu append separator "Decomposition" 
+
+      window menu append item "Decomposition" /* 
+        */   "Progressivity: Decomposition by Tax Sources"       "db dprogress"  
 window menu append separator "Decomposition" 
         
 
@@ -188,8 +191,6 @@ window menu append item "Distributive tools" "Difference between proportions" "d
 window menu append separator "Distributive tools"
 
 window menu append item "Distributive tools" "Hypothesis testing" "db datest"
-
-
 
 
 
