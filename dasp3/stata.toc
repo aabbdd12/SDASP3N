@@ -1,4 +1,4 @@
-* Februrary2022 - v3.04
+* Februrary2024 - v3.04
   DASP 3.0         : Distributive Analysis Stata Package
                        
 d ===================================================
