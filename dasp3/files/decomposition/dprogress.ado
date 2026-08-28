@@ -13,8 +13,6 @@ cap program drop dprogress2;
 program define dprogress2, rclass ;    
 version 9.2;         
 syntax varlist (min=3 max=3) [, HSize(varname) HWeight(varname)  HGroup(varname)  GNumber(int -1) TYPE(string) ];
-version 9.2;         
-syntax varlist (min=3 max=3) [, HSize(varname) HWeight(varname)  HGroup(varname)  GNumber(int -1) TYPE(string) ];
 preserve;
 tokenize `varlist';
 tempvar  hs sw fw ;
@@ -128,7 +126,7 @@ qui count;
                 qui replace `theta`j''=`theta`j''*(2.0/`suma')  ;
 				tempvar fxvar`j';
                 qui gen `fxvar`j''=sum(`fw'*``j'');
-                 local fx`j' = `fxvar'[`=_N']/`suma';
+                 local fx`j' = `fxvar`j''[`=_N']/`suma';
 				
 
 			   };
