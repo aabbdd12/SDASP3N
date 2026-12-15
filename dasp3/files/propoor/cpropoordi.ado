@@ -411,7 +411,7 @@ matrix gra=
 
 if ("`conf'"!="ts") local lvl=(100-`level')/100;
 if ("`conf'"=="ts") local lvl = (1-(100-`level')/200);
-local zzz=invnorm(`lvl');
+local zzz=abs(invnorm(`lvl'));
 cap matrix drop _var;
 matrix _var=gra'*mat*gra;
 local std_m2_m1 = el(_var,1,1)^0.5;
@@ -665,7 +665,7 @@ local dif=`est2'/`est1'-`mu2'/`mu1';
 
 if ("`conf'"!="ts") local lvl=(100-`level')/100;
 if ("`conf'"=="ts") local lvl = (1-(100-`level')/200);
-local zzz=-invnorm(`lvl');
+local zzz=abs(invnorm(`lvl'));
 
 local lb   = `dif' - `zzz'*`std_dif';
 local ub   = `dif' + `zzz'*`std_dif';

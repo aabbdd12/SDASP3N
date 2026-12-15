@@ -127,22 +127,22 @@ di in smcl in gr "{hline 9}{hline 69}";
         local p3 : di %6.4f `pr';
 
         
-        _ttest center2 " H0: est. <  `test'"  /*
+        _ttest center2 " H0: est. <= `test'"  /*
         */             " H0: est. == `test'" /*
-        */             " H0: est. >  `test'";
+        */             " H0: est. >= `test'";
        
        	_ttest center2 "     Against       "  /*
         */             "     Against       " /*
         */             "     Against       ";
        		
-        _ttest center2 " H1: est. >= `test'"  /*
+        _ttest center2 " H1: est. >  `test'"  /*
         */             " H1: est. != `test'" /*
-        */             " H1: est. <= `test'";
+        */             " H1: est. <  `test'";
 
        di;
-        _ttest center2 "Pr(T < t) = @`p1'@"   /*
+        _ttest center2 "Pr(T > t) = @`p1'@"   /*
         */             "Pr(|T| > |t|) = @`p2'@" /*
-        */             "Pr(T > t) = @`p3'@";
+        */             "Pr(T < t) = @`p3'@";
 		
 		 forvalues i=1/3{;
 		 if (`slevel'/100 < `p`i'') {;
@@ -183,7 +183,7 @@ local cilc = 59;
 
  local beg = 9 - length(`"Estimates"');
                  local zval = `est'/`ste';
-                 local pval = normal(`zval');
+                 local pval = 2*(1-normal(abs(`zval')));
                  local ub = `est'+invnormal(`lvl')*`ste';
                  local lb = `est'-invnormal(`lvl')*`ste';
 
@@ -259,22 +259,22 @@ if ("`test'" ~= "") {;
         local p2 : di %6.4f `p';
         local p3 : di %6.4f `pr';
 
-        _ttest center2 " H0: est. <  `test'"  /*
+        _ttest center2 " H0: est. <= `test'"  /*
         */             " H0: est. == `test'" /*
-        */             " H0: est. >  `test'";
+        */             " H0: est. >= `test'";
 
 		_ttest center2 "     Against       "  /*
         */             "     Against       " /*
         */             "     Against       ";
 		
-        _ttest center2 " H1: est. >= `test'"  /*
+        _ttest center2 " H1: est. >  `test'"  /*
         */             " H1: est. != `test'" /*
-        */             " H1: est. <= `test'";
+        */             " H1: est. <  `test'";
 
        di;
-        _ttest center2 "Pr(Z < z) = @`p1'@"   /*
+        _ttest center2 "Pr(Z > z) = @`p1'@"   /*
         */             "Pr(|Z| > |z|) = @`p2'@" /*
-        */             "Pr(Z > z) = @`p3'@";
+        */             "Pr(Z < z) = @`p3'@";
 		
 		 forvalues i=1/3{;
 		 if (`slevel'/100 < `p`i'') {;

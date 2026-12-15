@@ -133,7 +133,7 @@ pl1(`pline1') pl2(`pline2')   ;
 matrix __ms[1,1] =  r(est1);
 matrix __ms[1,2] =  r(ste1);
 matrix __ms[1,3] =  r(est2);
-matrix __ms[1,4] =  r(ste3);
+matrix __ms[1,4] =  r(ste2);
 matrix __ms[1,5] =  r(dif);
 matrix __ms[1,6] =  r(sdif);
 };
@@ -145,14 +145,16 @@ matrix __ms = J(`zz',6,0);
 local pos = 1 ;
 foreach x of local vgr {;
 preserve;
-qui keep  if `hgroup' == `x' ;
+foreach vz in `ths1' `ths2' `fw1' `fw2' {;
+qui replace `vz' = 0 if `hgroup' != `x';
+};
 diwatts2dn `1' `2' ,  fweight1(`fw1') fweight2(`fw2') 
 hs1(`ths1') hs2(`ths2') 
 pl1(`pline1') pl2(`pline2')  ;
 matrix __ms[`pos',1] =  r(est1);
 matrix __ms[`pos',2] =  r(ste1);
 matrix __ms[`pos',3] =  r(est2);
-matrix __ms[`pos',4] =  r(ste3);
+matrix __ms[`pos',4] =  r(ste2);
 matrix __ms[`pos',5] =  r(dif);
 matrix __ms[`pos',6] =  r(sdif);             
 local pos = `pos' + 1;

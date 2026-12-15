@@ -92,13 +92,13 @@ if ( "`r(settings)'"==", clear") qui svyset _n, vce(linearized);
 
 if ("`hgroup'"~="") {
 forvalues i=1/`nhgroups' {
-mbasicgini `varlist' ,  hsize(`_ths')  hgroup(`hgroup_`i'')  xrnames(`xrnames') rank(`rank') type(`type')
+mbasicgini `varlist' ,  hsize(`_ths')  hweight(`hweight') hgroup(`hgroup_`i'')  xrnames(`xrnames') rank(`rank') type(`type')
 matrix _ms_`i' = e(mmss)'
 local tmatna `tmatna' _ms_`i'
 }
 }
 
-mbasicgini `varlist' ,  hsize(`_ths')    xrnames(`xrnames') rank(`rank')  type(`type')
+mbasicgini `varlist' ,  hsize(`_ths')  hweight(`hweight')  xrnames(`xrnames') rank(`rank')  type(`type')
 #delimit cr
 matrix _ms_pop = e(mmss)'
 local tmatna `tmatna' _ms_pop

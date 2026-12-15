@@ -22,7 +22,8 @@ args fw x xval;
 qui su `x' [aw=`fw'], detail;           
 local tmp = (`r(p75)'-`r(p25)')/1.34;                          
 local tmp = (`tmp'<`r(sd)')*`tmp'+(`tmp'>=`r(sd)')*`r(sd)' ;    
-local h   = 0.9*`tmp'*_N^(-1.0/5.0);                            
+qui count if `fw'>0 & `fw'<.;
+local h   = 0.9*`tmp'*r(N)^(-1.0/5.0);                            
 tempvar s1 s2;                                                  
 gen `s1' = sum( `fw' *exp(-0.5* ( ((`xval'-`x')/`h')^2  )  ));  
 gen `s2' = sum( `fw' );
@@ -39,7 +40,8 @@ args fw x y xval;
 qui su `x' [aw=`fw'], detail;
 local tmp = (`r(p75)'-`r(p25)')/1.34 ;   
 local tmp = (`tmp'<`r(sd)')*`tmp'+(`tmp'>=`r(sd)')*`r(sd)';
-local h   = 0.9*`tmp'*_N^(-1.0/5.0);
+qui count if `fw'>0 & `fw'<.;
+local h   = 0.9*`tmp'*r(N)^(-1.0/5.0);
 tempvar s1 s2; 
 gen `s1' = sum( `fw'*exp(-0.5* ( ((`xval'-`x')/`h')^2  )  )    *`y');
 gen `s2' = sum( `fw'*exp(-0.5* ( ((`xval'-`x')/`h')^2  )  ));
@@ -134,7 +136,7 @@ local pprim1 = `al'*`r(fgt)';
 
 
 if ("`opl1'"=="quantile") {;
-qui quant `fweight1' `1' `perc1'; 
+qui ifgt_qua `fweight1' `1' `perc1'; 
 local pl1=`prop1'*`r(qnt)';
 local qnt1= `r(qnt)';
 if (`al'==0){;
@@ -209,7 +211,7 @@ local pprim2 = `al'*`r(fgt)';
 
 
 if ("`opl2'"=="quantile") {;
-qui quant `fweight2' `2' `perc2'; 
+qui ifgt_qua `fweight2' `2' `perc2'; 
 local pl2=`prop2'*`r(qnt)';
 local qnt2= `r(qnt)';
 if (`al'==0){;
@@ -254,7 +256,7 @@ local ste2 = el(_vv,1,1)^0.5;
 if  ("`opl2'"~="") {;
 cap drop `hsy2';
 if ("`opl2'"=="mean")     qui gen `hsy2' = `prop2'*`hs2'*`2';
-if ("`opl2'"=="quantile") qui gen `hsy2'= -`hs2'* `prop2' *((`qnt2'>`2')-`perc2')/`fqp2'  + `hs1'*`pl2';
+if ("`opl2'"=="quantile") qui gen `hsy2'= -`hs2'* `prop2' *((`qnt2'>`2')-`perc2')/`fqp2'  + `hs2'*`pl2';
 qui svy: mean `num2' `snum2' `hsy2' `hs2';
 if ("`type'"!="nor" | `al'==0 ) qui nlcom (eq2:   _b[`num2']/_b[`hs2']+_b[`snum2']/_b[`hs2']),  iterate(10000);
 if ("`type'"=="nor" & `al'!=0)  qui nlcom (eq2:  (_b[`num2']/_b[`hs2']+_b[`snum2']/_b[`hs2'])/(_b[`hsy2']/_b[`hs2'])^`al'),  iterate(10000);
@@ -266,6 +268,12 @@ local ste2 = el(_vv,1,1)^0.5;
 
 
 
+if ("`index'"=="ede" & `al'>0) {;
+local ste1 = (1/`al')*(`est1'^(1/`al'-1))*`ste1';
+local ste2 = (1/`al')*(`est2'^(1/`al'-1))*`ste2';
+local est1 = `est1'^(1/`al');
+local est2 = `est2'^(1/`al');
+};
 local dif=`est2'-`est1';
 
 local equa1="";
@@ -275,7 +283,7 @@ local smean1 = "`num1' `hs1' ";
 };
 if (`"`opl1'"'!="") {;
 if ("`type'"!="nor" | `al'==0)  local equa1 = "(_b[`num1']/_b[`hs1']+_b[`snum1']/_b[`hs1'] )";
-if ("`type'"=="nor" & `al'!=0)  local equa1 = "(_b[`num1']/_b[`hs1'])/((_b[`hsy1']/_b[`hs1'])^`al')";
+if ("`type'"=="nor" & `al'!=0)  local equa1 = "(_b[`num1']/_b[`hs1']+_b[`snum1']/_b[`hs1'])/((_b[`hsy1']/_b[`hs1'])^`al')";
 local smean1 = "`num1' `snum1' `hsy1' `hs1' ";
 };
 
@@ -287,12 +295,16 @@ local smean2 = "`num2' `hs2' ";
 
 if (`"`opl2'"'!="") {;
 if ("`type'"!="nor" | `al'==0)  local equa2 = "(_b[`num2']/_b[`hs2']+_b[`snum2']/_b[`hs2'] )";
-if ("`type'"=="nor" & `al'!=0)  local equa2 = "(_b[`num2']/_b[`hs2'])/((_b[`hsy2']/_b[`hs2'])^`al')";
+if ("`type'"=="nor" & `al'!=0)  local equa2 = "(_b[`num2']/_b[`hs2']+_b[`snum2']/_b[`hs2'])/((_b[`hsy2']/_b[`hs2'])^`al')";
 local smean2 = "`num2' `snum2' `hsy2' `hs2' ";
 };
 
 qui svy: mean  `smean1' `smean2';
 
+if ("`index'"=="ede" & `al'>0) {;
+local equa1 = "(`equa1')^(1/`al')";
+local equa2 = "(`equa2')^(1/`al')";
+};
 qui nlcom (`equa2'-`equa1'),  iterate(10000);
 cap drop matrix _vv;
 matrix _vv=r(V);
@@ -360,12 +372,12 @@ hs1(`ths1') hs2(`ths2')
 pl1(`pline1') pl2(`pline2') 
 opl1(`opl1') prop1(`prop1') perc1(`perc1')
 opl2(`opl2') prop2(`prop2') perc2(`perc2')
-al(`alpha') type(`type')  ;
+al(`alpha') type(`type') index(`index') ;
 
 matrix __ms[1,1] =  r(est1);
 matrix __ms[1,2] =  r(ste1);
 matrix __ms[1,3] =  r(est2);
-matrix __ms[1,4] =  r(ste3);
+matrix __ms[1,4] =  r(ste2);
 matrix __ms[1,5] =  r(dif);
 matrix __ms[1,6] =  r(sdif);
 };
@@ -377,17 +389,23 @@ matrix __ms = J(`zz',6,0);
 local pos = 1 ;
 foreach x of local vgr {;
 preserve;
-qui keep  if `hgroup' == `x' ;
+foreach vz in `ths1' `ths2' `fw1' `fw2' {;
+qui replace `vz' = 0 if `hgroup' != `x';
+};
+foreach vy in `1' `2' {;
+qui sum `vy', meanonly;
+qui replace `vy' = r(max) if `hgroup' != `x';
+};
 difgt2dn `1' `2' ,  fweight1(`fw1') fweight2(`fw2') 
 hs1(`ths1') hs2(`ths2') 
 pl1(`pline1') pl2(`pline2') 
 opl1(`opl1') prop1(`prop1') perc1(`perc1')
 opl2(`opl2') prop2(`prop2') perc2(`perc2')
-al(`alpha') type(`type')  ;
+al(`alpha') type(`type') index(`index') ;
 matrix __ms[`pos',1] =  r(est1);
 matrix __ms[`pos',2] =  r(ste1);
 matrix __ms[`pos',3] =  r(est2);
-matrix __ms[`pos',4] =  r(ste3);
+matrix __ms[`pos',4] =  r(ste2);
 matrix __ms[`pos',5] =  r(dif);
 matrix __ms[`pos',6] =  r(sdif);             
 local pos = `pos' + 1;

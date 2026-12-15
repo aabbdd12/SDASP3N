@@ -171,7 +171,7 @@ matrix __ms = __aa_1\__aa_2;
 if (`i'== 2) {;
 local v = 1;
  foreach x of local mygr { ;
- qui svy:mean `vec_a_1' `vec_b_1' `vec_a_2' `vec_b_2' if (`hgroup'==`x'); 
+ qui svy, subpop(if `hgroup'==`x'): mean `vec_a_1' `vec_b_1' `vec_a_2' `vec_b_2'; 
 	qui nlcom (_b[`vec_a_2']/_b[`vec_b_2']) - (_b[`vec_a_1']/_b[`vec_b_1'])  ;
 	matrix `aa'[1,`v'] = el(r(b), 1 , 1);
     matrix `aa'[2,`v'] = el(r(V), 1 , 1)^0.5;

@@ -152,7 +152,7 @@ if ("`hgroup'"~="") {
 forvalues i=1/`nhgroups' {
 	
 if ("`index'" == "fgt" | "`index'" == "ede" )  {	
-mbasicfgt2 `namelist' ,  hsize1(`_ths1') hsize2(`_ths2')  hgroup(`hgroup_`i'')  xrnames(`xrnames') pline1(`pline1') pline2(`pline2')  ///
+mbasicfgt2 `namelist' ,  index(`index')  hsize1(`_ths1') hsize2(`_ths2')  hgroup(`hgroup_`i'')  xrnames(`xrnames') pline1(`pline1') pline2(`pline2')  ///
 opl1(`opl1') prop1(`prop1') perc1(`perc1')  opl2(`opl2') prop2(`prop2') perc2(`perc2') al(`alpha') type(`type')  
 }
 if ("`index'" == "watts")  {	
@@ -160,7 +160,7 @@ mbasicwatts2 `namelist' ,  hsize1(`_ths1') hsize2(`_ths2')  hgroup(`hgroup_`i'')
 }
 
 if ("`index'" == "sst")  {	
-mbasicsst2 `namelist' ,  hsize1(`_ths1') hsize2(`_ths2') hweight1(`hweight1') hweight2(`hweight2')  hgroup(`hgroup_`i'')  xrnames(`xrnames') pline1(`pline1') pline2(`pline2') 
+mbasicsst2 `namelist' ,  hsize1(`_ths1') hsize2(`_ths2')  hgroup(`hgroup_`i'')  xrnames(`xrnames') pline1(`pline1') pline2(`pline2') 
 }
 
 
@@ -171,7 +171,7 @@ local tmatna `tmatna' _ms_`i'
 }
 
 if ("`index'" == "fgt" | "`index'" == "ede" )  {	
-mbasicfgt2 `namelist' ,  hsize1(`_ths1') hsize2(`_ths2')  xrnames(`xrnames') pline1(`pline1') pline2(`pline2')  ///
+mbasicfgt2 `namelist' ,  index(`index')  hsize1(`_ths1') hsize2(`_ths2')  xrnames(`xrnames') pline1(`pline1') pline2(`pline2')  ///
 opl1(`opl1') prop1(`prop1') perc1(`perc1')  opl2(`opl2') prop2(`prop2') perc2(`perc2') al(`alpha') type(`type')  
 }
 if ("`index'" == "watts")  {	
@@ -179,7 +179,7 @@ mbasicwatts2 `namelist' ,  hsize1(`_ths1') hsize2(`_ths2')   xrnames(`xrnames') 
 }
 
 if ("`index'" == "sst")  {	
-mbasicsst2 `namelist' ,  hsize1(`_ths1') hsize2(`_ths2')  hweight1(`hweight1') hweight2(`hweight2')   xrnames(`xrnames') pline1(`pline1') pline2(`pline2') 
+mbasicsst2 `namelist' ,  hsize1(`_ths1') hsize2(`_ths2')   xrnames(`xrnames') pline1(`pline1') pline2(`pline2') 
 }
 
 	
@@ -294,7 +294,7 @@ if ("`hgroup'"~="")      {
 forvalues i=1/`nhgroups' {
 	
 if ("`index'" == "fgt" | "`index'" == "ede" )   {	
-mbasicfgt ``dd'' ,  hsize(`_ths`dd'')   hgroup(`hgroup_`i'')  pline(`pline`dd'') xrnames(`xrnames')  type(`type') opl(`opl`dd'') prop(`prop`dd'')  perc(`perc`dd'') 
+mbasicfgt ``dd'' ,  hsize(`_ths`dd'')  al(`alpha') index(`index')  hgroup(`hgroup_`i'')  pline(`pline`dd'') xrnames(`xrnames')  type(`type') opl(`opl`dd'') prop(`prop`dd'')  perc(`perc`dd'') 
 }
 if ("`index'" == "watts")  {	
 mbasicwatts ``dd'' ,  hsize(`_ths`dd'')  hgroup(`hgroup_`i'')   pline(`pline`dd'') xrnames(`xrnames') 
@@ -310,7 +310,7 @@ matrix _ms_`dd'_`i' = _ms_`dd'_`i'[.,1..2]
 }
 
 if ("`index'" == "fgt" | "`index'" == "ede" )   {		
-mbasicfgt ``dd'' ,  hsize(`_ths`dd'')    pline(`pline`dd'') xrnames(`xrnames')   type(`type') opl(`opl`dd'') prop(`prop`dd'')  perc(`perc`dd'') 
+mbasicfgt ``dd'' ,  hsize(`_ths`dd'')  al(`alpha') index(`index')   pline(`pline`dd'') xrnames(`xrnames')   type(`type') opl(`opl`dd'') prop(`prop`dd'')  perc(`perc`dd'') 
 }
 if ("`index'" == "watts")  {	
 mbasicwatts ``dd'' ,  hsize(`_ths`dd'')     pline(`pline`dd'') xrnames(`xrnames') 
@@ -341,7 +341,7 @@ if ("`index'" == "fgt" | "`index'" == "ede" )   {
 	
 	
 	
-mbasicfgt ``dd'' ,  hsize(`_ths`dd'')    pline(`pline`dd'') xrnames(`xrnames')  type(`type')  opl(`opl`dd'') prop(`prop`dd'')  perc(`perc`dd'')
+mbasicfgt ``dd'' ,  hsize(`_ths`dd'')  al(`alpha') index(`index')   pline(`pline`dd'') xrnames(`xrnames')  type(`type')  opl(`opl`dd'') prop(`prop`dd'')  perc(`perc`dd'')
 }
 if ("`index'" == "watts")  {	
 mbasicwatts ``dd'' ,  hsize(`_ths`dd'')     pline(`pline`dd'') xrnames(`xrnames') 

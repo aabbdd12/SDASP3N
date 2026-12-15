@@ -44,10 +44,10 @@ if ( `epsilon' != 1.0)   qui nlcom  1 - _b[`vec_d'] ^(1/(1-`epsilon'))*_b[`vec_e
 if ( `epsilon' == 1.0 )  qui nlcom  1- exp(_b[`vec_d']/_b[`vec_e'])*(_b[`vec_e']/_b[`vec_f'])                        , iterate(50000);
 matrix __ms[1,3] =  el(r(b),1,1);
 matrix __ms[1,4] =  el(r(V),1,1)^0.5;
-if ( `epsilon' != 1.0)   qui nlcom  1 - _b[`vec_a'] ^(1/(1-`epsilon'))*_b[`vec_b']^(1+(1/(`epsilon'-1)))/_b[`vec_c'] 
--  (1 - _b[`vec_d'] ^(1/(1-`epsilon'))*_b[`vec_e']^(1+(1/(`epsilon'-1)))/_b[`vec_f'] ) , iterate(50000);
-if ( `epsilon' == 1.0 )  qui nlcom  1- exp(_b[`vec_a']/_b[`vec_b'])*(_b[`vec_b']/_b[`vec_c'])      
- -  ( 1- exp(_b[`vec_d']/_b[`vec_e'])*(_b[`vec_e']/_b[`vec_f'])  ), iterate(50000);
+if ( `epsilon' != 1.0)   qui nlcom  1 - _b[`vec_d'] ^(1/(1-`epsilon'))*_b[`vec_e']^(1+(1/(`epsilon'-1)))/_b[`vec_f'] 
+-  (1 - _b[`vec_a'] ^(1/(1-`epsilon'))*_b[`vec_b']^(1+(1/(`epsilon'-1)))/_b[`vec_c'] ) , iterate(50000);
+if ( `epsilon' == 1.0 )  qui nlcom  1- exp(_b[`vec_d']/_b[`vec_e'])*(_b[`vec_e']/_b[`vec_f'])      
+ -  ( 1- exp(_b[`vec_a']/_b[`vec_b'])*(_b[`vec_b']/_b[`vec_c'])  ), iterate(50000);
 matrix __ms[1,5] =  el(r(b),1,1);
 matrix __ms[1,6] =  el(r(V),1,1)^0.5;
 
@@ -61,7 +61,9 @@ matrix __ms = J(`zz',6,0);
 local pos = 1 ;
 foreach x of local vgr {;
 preserve;
-qui keep  if `hgroup' == `x' ;
+foreach vz in `vec_a' `vec_b' `vec_c' `vec_d' `vec_e' `vec_f' {;
+qui replace `vz' = 0 if `hgroup' != `x';
+};
 qui svy: mean `vec_a' `vec_b' `vec_c'  `vec_d' `vec_e' `vec_f' ;
 if ( `epsilon' != 1.0)   qui nlcom  1 - _b[`vec_a'] ^(1/(1-`epsilon'))*_b[`vec_b']^(1+(1/(`epsilon'-1)))/_b[`vec_c'] , iterate(5000);
 if ( `epsilon' == 1.0 )  qui nlcom  1- exp(_b[`vec_a']/_b[`vec_b'])*(_b[`vec_b']/_b[`vec_c'])                        , iterate(5000);

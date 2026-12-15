@@ -370,7 +370,7 @@ local sphik=0;
 ifg `tot', hw(_w) pl(`pline') al(`alpha') type(`type');
 global p_y=`r(est)';
 local al1=`alpha'-1;
-ifg `tot', hw(_w) pl(`pline') al(`al1');
+ifg `tot', hw(_w) pl(`pline') al(`al1') type(`type');
 global p_y_1=`r(est)';
 
 agini `tot',  hw(_w);

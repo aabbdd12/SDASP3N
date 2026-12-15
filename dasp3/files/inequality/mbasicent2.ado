@@ -56,12 +56,12 @@ if ( `theta' ==  1)                  qui nlcom   (_b[`vec_d']/_b[`vec_f']) - log
 matrix __ms[1,3] =  el(r(b),1,1);
 matrix __ms[1,4] =  el(r(V),1,1)^0.5;
 
-if ( `theta' !=  0  & `theta' != 1 )  qui nlcom   ( 1/(`theta'*(`theta'-1) ) )*((_b[`vec_a']/_b[`vec_b'])/((_b[`vec_c']/_b[`vec_b'])^`theta') - 1) 
-- (( 1/(`theta'*(`theta'-1) ) )*((_b[`vec_d']/_b[`vec_e'])/((_b[`vec_f']/_b[`vec_e'])^`theta') - 1)) , iterate(50000);
-if ( `theta' ==  0)                  qui nlcom   log(_b[`vec_c']/_b[`vec_b'])-_b[`vec_a']/_b[`vec_b']  
--  (log(_b[`vec_f']/_b[`vec_e'])-_b[`vec_d']/_b[`vec_e']), iterate(50000);
-if ( `theta' ==  1)                  qui nlcom   (_b[`vec_a']/_b[`vec_c']) - log(_b[`vec_c']/_b[`vec_b']) 
-- ((_b[`vec_d']/_b[`vec_f']) - log(_b[`vec_f']/_b[`vec_e'])), iterate(50000);
+if ( `theta' !=  0  & `theta' != 1 )  qui nlcom   ( 1/(`theta'*(`theta'-1) ) )*((_b[`vec_d']/_b[`vec_e'])/((_b[`vec_f']/_b[`vec_e'])^`theta') - 1) 
+- (( 1/(`theta'*(`theta'-1) ) )*((_b[`vec_a']/_b[`vec_b'])/((_b[`vec_c']/_b[`vec_b'])^`theta') - 1)) , iterate(50000);
+if ( `theta' ==  0)                  qui nlcom   log(_b[`vec_f']/_b[`vec_e'])-_b[`vec_d']/_b[`vec_e']  
+-  (log(_b[`vec_c']/_b[`vec_b'])-_b[`vec_a']/_b[`vec_b']), iterate(50000);
+if ( `theta' ==  1)                  qui nlcom   (_b[`vec_d']/_b[`vec_f']) - log(_b[`vec_f']/_b[`vec_e']) 
+- ((_b[`vec_a']/_b[`vec_c']) - log(_b[`vec_c']/_b[`vec_b'])), iterate(50000);
 matrix __ms[1,5] =  el(r(b),1,1);
 matrix __ms[1,6] =  el(r(V),1,1)^0.5;
 
@@ -77,7 +77,9 @@ matrix __ms = J(`zz',6,0);
 local pos = 1 ;
 foreach x of local vgr {;
 preserve;
-qui keep  if `hgroup' == `x' ;
+foreach vz in `vec_a' `vec_b' `vec_c' `vec_d' `vec_e' `vec_f' {;
+qui replace `vz' = 0 if `hgroup' != `x';
+};
 qui svy: mean `vec_a' `vec_b' `vec_c'  `vec_d' `vec_e' `vec_f' ;
 if ( `theta' !=  0 & `theta' != 1 )  qui nlcom   ( 1/(`theta'*(`theta'-1) ) )*((_b[`vec_a']/_b[`vec_b'])/((_b[`vec_c']/_b[`vec_b'])^`theta') - 1) , iterate(50000);
 if ( `theta' ==  0)                  qui nlcom   log(_b[`vec_c']/_b[`vec_b'])-_b[`vec_a']/_b[`vec_b'] , iterate(50000);
