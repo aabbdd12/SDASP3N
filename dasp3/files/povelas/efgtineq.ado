@@ -93,6 +93,16 @@ local fx = `fx' + `_cum'[_N];
          
             local fx=`fx'/`sumat';
             gen `vec_ag' =  `hst'*((1.0)*`ca'+(`inc'-`fx')+`theta'-(1.0)*(`xi'));
+/* the average income of the group, given to the other persons, is an estimate too: its influence on the concentration coefficient (DASP 3.10) */
+if ("`hgroup'"~="") {;
+tempvar rkm;
+qui gen double `rkm' = `fw'*(2*`smwt'-`fwt')/`smwt'[_N];
+qui sum `rkm';
+local rk = `r(sum)';
+qui sum `fw';
+local rk = `rk'/`r(sum)'-1;
+qui replace `vec_ag' = `vec_ag' - 2*`hs'*(`1'-`mug')*`rk';
+};
  
 
 cap drop `ca'; 
@@ -261,6 +271,7 @@ syntax varlist(min=1)[, HSize(varname) HGroup(varname)
 ALpha(real 0) PLine(real 0) 
 CONF(string)
 LEVEL(real 95) DEC(int 6)];
+_dasp_chkel, pline(`pline') alpha(`alpha');
 /* the observations with a missing value are left out, with a warning; the command then runs on the others */
 qui _dasp_left `varlist' `hsize' `hgroup', count;
 if (r(N) > 0) {;
@@ -429,8 +440,11 @@ if ("`hgroup'"!="") {;
 };
 
 
+if ("`hgroup'"!="") {;
+di as text "{col 5}Row of a group: the total Gini index increases by 1%, because of a larger spread";
+di as text "{col 5}of the incomes in this group only.";
+};
 cap ereturn clear;
-
 local est="(";
 local std="(";
 forvalues i=1/$indica{;

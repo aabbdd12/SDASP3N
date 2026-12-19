@@ -21,10 +21,10 @@ qui keep in 1/`ng';
 tempvar rank;
 qui egen float `rank' = rank(`1');
 qui sort `rank' , stable;  
-qui gen  resu = "";
+qui gen  _dg_resu = "";
 global resas="";
 forvalues i=1/`ng' {;
-qui replace resu = resu+string(`3'[`i'])+"<-" in `i';
+qui replace _dg_resu = _dg_resu+string(`3'[`i'])+"<-" in `i';
 local i1=`i'+1;
 forvalues j=`i1'/`ng' {;
 
@@ -42,10 +42,10 @@ local ste2 = (`2'[`i']^2 + `2'[`j']^2)^0.5;
                 local pl = normal(abs(`z'));
                 local pr =  1 - `pl';
                 };
-if (`pr' < `slev') qui replace resu = resu[`i']+":"+string(`3'[`j']) in `i';
+if (`pr' < `slev') qui replace _dg_resu = _dg_resu[`i']+":"+string(`3'[`j']) in `i';
 
 };
-local tmp = resu[`i'];
+local tmp = _dg_resu[`i'];
 global resas  $resas `tmp' ;
 };
 

@@ -48,17 +48,17 @@ if ("`rank'"=="")        _dasp_gsort `1';
 if ("`rank'"~="")        _dasp_gsort `rank';
 cap drop if `1' >=.; 
 cap drop if `fw'>=.;
-gen vr = sum(`fw')^`rho'; gen p = vr  - vr[_n-1];
-replace p = vr[1] in 1; 
-replace p = p / vr[_N];
+gen _dg_vr = sum(`fw')^`rho'; gen _dg_p = _dg_vr  - _dg_vr[_n-1];
+replace _dg_p = _dg_vr[1] in 1; 
+replace _dg_p = _dg_p / _dg_vr[_N];
 
 qui sum `1' [aw=`fwg']; 
 local mug = `r(mean)';
 qui sum `1' [aw=`fw']; 
 local mu = `r(mean)';
 
-gen   xi = sum((`mug'-`1')*p*(`hgroup'==`ngroup'));  
-local xi = xi[_N];
+gen   _dg_xi = sum((`mug'-`1')*_dg_p*(`hgroup'==`ngroup'));  
+local xi = _dg_xi[_N];
 
 local pscong = (`xi'/`mu');
 
@@ -90,9 +90,9 @@ if ("`rank'"=="")        _dasp_gsort `1';
 if ("`rank'"~="")        _dasp_gsort `rank';
 cap drop if `1' >=.; 
 cap drop if `fw'>=.;
-gen vr = sum(`fw')^`rho'; gen p = vr  - vr[_n-1];
-replace p = vr[1] in 1; replace p = p / vr[_N];
-gen  xi = sum(p*`1');  local xi = xi[_N];
+gen _dg_vr = sum(`fw')^`rho'; gen _dg_p = _dg_vr  - _dg_vr[_n-1];
+replace _dg_p = _dg_vr[1] in 1; replace _dg_p = _dg_p / _dg_vr[_N];
+gen  _dg_xi = sum(_dg_p*`1');  local xi = _dg_xi[_N];
 sum `1' [aw=`fw']; local mu = `r(mean)';
 local gini = 1 - `xi'/`mu';
 restore; 
@@ -117,9 +117,9 @@ if ("`rank'"=="")        _dasp_gsort `1';
 //if ("`rank'"~="")        _dasp_gsort `rank';
 cap drop if `1' >=.; 
 cap drop if `fw'>=.;
-gen vr = sum(`fw')^`rho'; gen p = vr  - vr[_n-1];
-replace p = vr[1] in 1; replace p = p / vr[_N];
-gen  xi = sum(p*(`2'-`1'));  local xi = xi[_N];
+gen _dg_vr = sum(`fw')^`rho'; gen _dg_p = _dg_vr  - _dg_vr[_n-1];
+replace _dg_p = _dg_vr[1] in 1; replace _dg_p = _dg_p / _dg_vr[_N];
+gen  _dg_xi = sum(_dg_p*(`2'-`1'));  local xi = _dg_xi[_N];
 sum `1' [aw=`fw']; local mu = `r(mean)';
 local totwimp = `xi'/`mu';
 restore; 
@@ -191,6 +191,11 @@ capture program drop efgtg;
 program define efgtg, rclass;
 version 9.0;
 syntax varlist(min=1 max=1)[, HSize(varname)  HGroup(varname) RHO(real 2) ALpha(real 0) PLine(real 0) prc(real 1) type(string) dist(string) INDex(string) STE(string) dec(int 6) CI(real 5)];
+if ("`hgroup'"=="") {;
+di as err "option hgroup() is required: the variable of the groups";
+exit 198;
+};
+_dasp_chkel, pline(`pline') alpha(`alpha');
 /* the observations with a missing value are left out, with a warning; the command then runs on the others */
 qui _dasp_left `varlist' `hsize' `hgroup', count;
 if (r(N) > 0) {;
@@ -216,10 +221,13 @@ cap ereturn clear;
 
 capture {;
 local lvgroup:value label `hgroup';
+if ("`lvgroup'"!="") {;
 uselabel `lvgroup' , clear;
 qui count;
 forvalues i=1/`r(N)' {;
-local grlab`i' = label[`i'];
+local tem=value[`i'];
+local grlab`tem' = label[`i'];
+};
 };
 };
 restore;
@@ -299,16 +307,16 @@ local CB2=0;
 local CB3=0;
 local cons2=0;
 
-qui gen Group="";
-qui gen EST=0;
-qui gen EST2=0;
-qui gen EST3=0;
-qui gen EST4=0;
+qui gen _dg_Group="";
+qui gen _dg_EST=0;
+qui gen _dg_EST2=0;
+qui gen _dg_EST3=0;
+qui gen _dg_EST4=0;
 
-qui gen COMP="";
-qui gen IMPC =0;
-qui replace COMP = "TOTAL"      in 1;
-qui replace IMPC = `timp'/$p_y  in 1;
+qui gen _dg_COMP="";
+qui gen _dg_IMPC =0;
+qui replace _dg_COMP = "TOTAL"      in 1;
+qui replace _dg_IMPC = `timp'/$p_y  in 1;
 global timp=`timp';
 local swipov=0;
 
@@ -386,21 +394,21 @@ local cons2=`cons2'+`timp4';
 
 local pscong=`pscong'*`prc';
 
-qui replace EST       = `psh'           in    `k';
-qui replace EST2      = (`psh'*`timp')  in    `k';
-qui replace EST3      = `pscong'        in    `k';
-qui replace EST4      = ((`psh'*`timp')/$p_y)/(`pscong'/$I_y)   in    `k';
+qui replace _dg_EST       = `psh'           in    `k';
+qui replace _dg_EST2      = (`psh'*`timp')  in    `k';
+qui replace _dg_EST3      = `pscong'        in    `k';
+qui replace _dg_EST4      = ((`psh'*`timp')/$p_y)/(`pscong'/$I_y)   in    `k';
 local swpov= `swpov' +`psh'*`timp';
 
 
 if (`kk'==1){;
-return scalar th = EST4[`k'];
+return scalar th = _dg_EST4[`k'];
 return scalar sm = `sim_elas' ;
 };
 
-if ( "`grlab`k''" == "") local grlab`k' = "Group_`kk'";
-qui replace Group = "`k': `grlab`k''" in `k';
-local ll=max(`ll',length("`k': `grlab`k''"));
+if ( "`grlab`kk''" == "") local grlab`kk' = "Group_`kk'";
+qui replace _dg_Group = "`kk': `grlab`kk''" in `k';
+local ll=max(`ll',length("`kk': `grlab`kk''"));
 };
 
 
@@ -410,8 +418,8 @@ local ll=max(`ll',10);
 
 
 
-qui replace COMP = "Within"      in 2;
-qui replace IMPC = `CW'/$p_y     in 2;
+qui replace _dg_COMP = "Within"      in 2;
+qui replace _dg_IMPC = `CW'/$p_y     in 2;
 
 
 if (`alpha'==0){;
@@ -433,12 +441,12 @@ qui agini _y_mug , rho(`rho') hw(_w) rank(`1');
 local cons1=`r(gini)';
 
 local consbgin=(`cons1'+`cons2');
-qui replace COMP = "Between_AP1" in 3;
-qui replace COMP = "Between_AP2" in 4;
-qui replace COMP = "Between_AP3" in 5;
-qui replace IMPC = `CB'/$p_y       in 3;
-qui replace IMPC = `CB2'/$p_y      in 4;
-qui replace IMPC = (`CB3'/$p_y)/(`consbgin'/$I_y)      in 5;
+qui replace _dg_COMP = "Between_AP1" in 3;
+qui replace _dg_COMP = "Between_AP2" in 4;
+qui replace _dg_COMP = "Between_AP3" in 5;
+qui replace _dg_IMPC = `CB'/$p_y       in 3;
+qui replace _dg_IMPC = `CB2'/$p_y      in 4;
+qui replace _dg_IMPC = (`CB3'/$p_y)/(`consbgin'/$I_y)      in 5;
 
 qui totwimp `1' _y_mug _y_phi , rho(`rho') hw(_w);
 local totwi=`r(totwimp)'*`prc';
@@ -456,18 +464,18 @@ local l=$indica+3;
 
 local consbgin=`consbgin'*`prc';
 
-qui replace EST       = .   in    `j';
-qui replace EST2      =  `swpov'                           in    `j';
-qui replace EST3      = `totwi'                            in    `j';
-qui replace EST4      = (`swpov'/$p_y)/((`totwi')/$I_y)   in    `j';
+qui replace _dg_EST       = .   in    `j';
+qui replace _dg_EST2      =  `swpov'                           in    `j';
+qui replace _dg_EST3      = `totwi'                            in    `j';
+qui replace _dg_EST4      = (`swpov'/$p_y)/((`totwi')/$I_y)   in    `j';
 
 return scalar is2 = `swpov' ;
 return scalar el2 = (`swpov'/$p_y)/((`totwi')/$I_y) ;
 
-qui replace EST       = .           in    `k';
-qui replace EST2      = (`CB3')     in    `k';
-qui replace EST3      = `consbgin'    in    `k';
-qui replace EST4      = (`CB3'/$p_y)/((`consbgin')/$I_y)   in    `k';
+qui replace _dg_EST       = .           in    `k';
+qui replace _dg_EST2      = (`CB3')     in    `k';
+qui replace _dg_EST3      = `consbgin'    in    `k';
+qui replace _dg_EST4      = (`CB3'/$p_y)/((`consbgin')/$I_y)   in    `k';
 
 
 return scalar is3 = `CB3';
@@ -486,13 +494,13 @@ local simgam=`simp3'/`tbgini';
 
 
 return scalar sm2= `simgam' ;
-return scalar tm2= EST4[`k'];
+return scalar tm2= _dg_EST4[`k'];
 
 
-qui replace EST       = 1.0                     in    `l';
-qui replace EST2      = $timp                   in    `l';
-qui replace EST3      = $I_y*`prc'            in    `l';
-qui replace EST4      = ($timp/$p_y)/`prc'    in    `l';
+qui replace _dg_EST       = 1.0                     in    `l';
+qui replace _dg_EST2      = $timp                   in    `l';
+qui replace _dg_EST3      = $I_y*`prc'            in    `l';
+qui replace _dg_EST4      = ($timp/$p_y)/`prc'    in    `l';
 
 
 return scalar is1= $timp;
@@ -527,7 +535,7 @@ tempname table;
 	.`table'.strcolor . . yellow yellow yellow  ;
 	.`table'.numcolor yellow yellow .  .  . ;
 	.`table'.numfmt %16.0g  %16.`dec'f  %16.`dec'f  %16.`dec'f  %16.`dec'f;
-	 di _n as text "{col 3}Marginal Impact & Elasticities By Groups";
+	 di _n as text "{col 3}Marginal impacts and elasticities of poverty with respect to within/between" _n "{col 3}group inequality";
 	.`table'.sep, top;
 	.`table'.titles "Group  " "Population "     "Marginal       "  "Marginal      " "Elasticity  " ;
 	.`table'.titles "       " "Share      "     "impact on ineq."  "impact on pov." "            ";
@@ -535,26 +543,30 @@ tempname table;
 	local nalt = "ddd";
 	forvalues i=1/$indica{;
             .`table'.numcolor white yellow yellow yellow yellow ;
-		.`table'.row Group[`i'] EST[`i']  EST3[`i']  EST2[`i']  EST4[`i'];
+		.`table'.row _dg_Group[`i'] _dg_EST[`i']  _dg_EST3[`i']  _dg_EST2[`i']  _dg_EST4[`i'];
           
 	};
   .`table'.sep,mid;
-  .`table'.row "Within" EST[`j']  EST3[`j']  EST2[`j']  EST4[`j'];
+  .`table'.row "Within" _dg_EST[`j']  _dg_EST3[`j']  _dg_EST2[`j']  _dg_EST4[`j'];
   .`table'.sep,mid;
-  .`table'.row "Between" EST[`k']  EST3[`k']  EST2[`k']  EST4[`k'];
+  .`table'.row "Between" _dg_EST[`k']  _dg_EST3[`k']  _dg_EST2[`k']  _dg_EST4[`k'];
   .`table'.sep,mid;
-  .`table'.row "Population"   EST[`l']  EST3[`l']  EST2[`l']  EST4[`l'];
+  .`table'.row "Population"   _dg_EST[`l']  _dg_EST3[`l']  _dg_EST2[`l']  _dg_EST4[`l'];
   .`table'.sep,bot;
 
 };
-return scalar  tot = IMP[1];
+tempname RS;
+mkmat _dg_EST _dg_EST3 _dg_EST2 _dg_EST4 in 1/`l', matrix(`RS');
+matrix colnames `RS' = share inequality poverty elasticity;
+return matrix est = `RS';
+return scalar  tot = _dg_IMPC[1];
 return scalar stot = `simp'/$p_y;
 return scalar sb2  = `simp2'/$p_y;
 return scalar sb3  = `simp3'/$p_y;
-return scalar wit  = IMP[2];
-return scalar bet  = IMP[3];
-return scalar bet2 = IMP[4];
-return scalar bet3 = IMP[5];
+return scalar wit  = _dg_IMPC[2];
+return scalar bet  = _dg_IMPC[3];
+return scalar bet2 = _dg_IMPC[4];
+return scalar bet3 = _dg_IMPC[5];
 
 
 restore;

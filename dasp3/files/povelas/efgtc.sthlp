@@ -14,12 +14,12 @@ The module {cmd:efgtc} estimates FGT poverty elasticities with respect to total 
 {p 8 10}{cmd:efgtc}  {it:varlist}  {cmd:,} [ 
 {cmd:HSize(}{it:varname}{cmd:)} {cmd:TOT(}{it:varname}{cmd:)} {cmd:PLine(}{it:real}{cmd:)}  
 {cmd:ALpha(}{it:real}{cmd:)} 
-{cmd:PRC(}{it:real}{cmd:)} {cmd:INDex(}{it:string}{cmd:)} ]
+{cmd:PRC(}{it:real}{cmd:)} {cmd:APPR(}{it:string}{cmd:)} {cmd:DEC(}{it:int}{cmd:)} ]
  
 
 {p}where {p_end}
 {p 8 8} {cmd:varlist} The list of income components. {p_end}
-{p 8 8} {cmd:TOT}     The total income. {p_end}
+{p 8 8} {cmd:TOT}     The total income (required). The components should add up to this total. {p_end}
 
 {title:Version} 15.0 and higher.
 
@@ -36,7 +36,7 @@ by default.
 
 {p 0 4} {cmdab:alpha}        To set the FGT parameter (alpha). By default, alpha=0.   {p_end}
 
-{p 0 4} {cmdab:pline}        To set the poverty line. {p_end}
+{p 0 4} {cmdab:pline}        To set the poverty line. This option is required. {p_end}
 
 {p 0 4} {cmdab:appr}         By default, the income components are not truncated. To use the truncated approach, choose the option appr(trn). See reference [1]. {p_end}
 
@@ -44,13 +44,17 @@ by default.
 
 {p 0 4} {cmdab:dec}          To set the number of decimals used in the display of results. {p_end}
 
+{title:Saved results}
+
+{p 4 4 2} r(est): a matrix with one row for each component, then Within and Between; the columns are the income share, the impact on inequality, the impact on poverty and the elasticity. {p_end}
+
 {title:Reference(s)}
 {p 4 4 2} Araar Abdelkrim and Jean-Yves Duclos (2007). {browse "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1023643":Poverty and Inequality Components: a Micro Framework}, W.P. 35-07 CIRPEE, Universite Laval. {p_end}
 
 
 {title:Examples}
 sysuse Nigeria_2004I, replace
-efgtc source1 source2 source3, tot(income) hsize(hhsize) alpha(0) pline(10000) prc(1)
+efgtc source1-source6, tot(income) hsize(hhsize) alpha(0) pline(10000) prc(1)
 
 {title:Authors}
 Abdelkrim Araar

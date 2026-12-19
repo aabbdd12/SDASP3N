@@ -9,8 +9,7 @@ help for {hi:efgtine }{right:Dialog box:  {bf:{dialog efgtine}}}
 {p 8 8} The module {cmd:efgtine} estimates the FGT semi-elasticity and elasticity with respect to inequality.  The user can select among the following approaches to perform the estimation: {p_end}
 {p 4 8}{inp:[1] Analytical;}{p_end}
 {p 4 8}{inp:[2] Simulated -counterfactual-;}{p_end}
-{p 4 8}{inp:[3] Parametrized (Log normal distribution of incomes);}{p_end}
-{p 4 8}{inp:[4] Numerical (Kernel density estimation).}{p_end}
+{p 4 8}{inp:[3] Numerical (Kernel density estimation).}{p_end}
 
 {p 4 8} For more details, consult the following reference: {p_end}
 
@@ -54,13 +53,15 @@ by default.
 
 {p 0 4} {cmdab:hsize}        Household size. For example, to compute poverty at the individual level, one will want to weight household-level observations by household size (in addition to sampling weights, best set in survey design). {p_end}
 
-{p 0 4} {cmdab:hgroup}       Variable that captures the socio-demographic group to be used in the decomposition. For example, for an urban-rural decomposition of poverty, this variable could equal 1 for rural households and 2 for urban ones. The associated varlist should contain only one variable. {p_end}
+{p 0 4} {cmdab:hgroup}       Variable that captures the socio-demographic group to be used in the decomposition. For example, for an urban-rural decomposition of poverty, this variable could equal 1 for rural households and 2 for urban ones. The associated varlist should contain only one variable. With est(elas), when the Gini index increases by 1% in one group only, the change of total poverty, in %, is the population share of the group x its estimate. With est(smelas), the row of a group is the change of its own poverty index. {p_end}
 
 {p 0 4} {cmdab:alpha}         To set the FGT parameter (alpha). By default, alpha=0.   {p_end}
 
-{p 0 4} {cmdab:pline}        To set the poverty line. {p_end}
+{p 0 4} {cmdab:pline}        To set the poverty line. This option is required. {p_end}
 
-{p 0 4} {cmdab:perc}          Percentage of change in the Gini inequality (by default 1%). {p_end}
+{p 0 4} {cmdab:est}          elas (by default) for the elasticity: the change of poverty in %, for 1% of change. smelas for the semi-elasticity: the change of the poverty index, for a change of perc(). {p_end}
+
+{p 0 4} {cmdab:perc}          Percentage of change in the Gini inequality, with est(smelas) (by default 1%). {p_end}
 
 {p 0 4} {cmdab:dec}          To set the number of decimals used in the display of results. {p_end}
 
@@ -68,9 +69,8 @@ by default.
 
 {p 4 8}{inp:(analytic) Analytical;}{p_end}
 {p 4 8}{inp:(simulated) Simulated -counterfactual-;}{p_end}
-{p 4 8}{inp:(lnmodel) Parametrized (Log normal distribution of incomes);}{p_end}
 {p 4 8}{inp:(numeric) Numerical (Kernel density estimation);}{p_end}
-{p 4 8}{inp:(all) To estimate for each of the four approaches.}{p_end}
+{p 4 8}{inp:(all) To estimate for each of the three approaches.}{p_end}
 
 {p 0 4} {cmdab:min}    To indicate the minimum of the range of change (in percentage). {p_end}
  
@@ -86,6 +86,10 @@ by default.
 
 {p 0 4} {cmdab:egra}    To export the graph in an EPS or WMF format, indicate the name of the graph file using this option. {p_end}
 
+
+{title:Saved results}
+
+{p 4 4 2} r(est): a matrix with the estimates, one column for each approach. {p_end}
 
 {title:Reference(s)}
 

@@ -103,6 +103,7 @@ syntax varlist(min=1)[, HSize(varname) HGroup(varname)
 ALpha(real 0) PLine(real 0) 
 CONF(string)
 LEVEL(real 95) DEC(int 6)];
+_dasp_chkel, pline(`pline') alpha(`alpha');
 /* the observations with a missing value are left out, with a warning; the command then runs on the others */
 qui _dasp_left `varlist' `hsize' `hgroup', count;
 if (r(N) > 0) {;
@@ -232,13 +233,13 @@ tempname table;
 	.`table'.strcolor . . yellow . .  ;
 	.`table'.numcolor yellow yellow . yellow yellow  ;
 	.`table'.numfmt %16.0g  %16.`dec'f  %16.`dec'f %16.`dec'f %16.`dec'f;
-	                      if ("`hgroup'"=="") di _n as text in white "{col 5}Elasticity of total poverty with respect to average income growth.";
-if ("`hgroup'"!="") di _n as text in white "{col 5}Elasticity of the poverty of each group with respect to the growth of its average income." _n "{col 5}Last line: the elasticity of total poverty with respect to the growth of the average income.";
+	                      di _n as text in white "{col 5}Elasticity of total poverty with respect to average income growth.";
        if ("`hsize'"!="")   di as text     "{col 5}Household size  :  `hsize'";
        if ("`hweight'"!="") di as text     "{col 5}Sampling weight :  `hweight'";
        if ("`hgroup'"!="")  di as text     "{col 5}Group variable  :  `hgroup'";
        
         di  as text "{col 5}Parameter alpha : "  %5.2f `alpha'       ;
+        di  as text "{col 5}Poverty line    : "  %12.2f `pline'       ;
       .`table'.sep, top;
 	.`table'.titles "`component'  " "Estimate" "STE "	"  LB  " "  UB  "  ;
 	
@@ -256,8 +257,11 @@ if ("`hgroup'"!="") {;
 };
 
 
+if ("`hgroup'"!="") {;
+di as text "{col 5}Incomes grow by 1% in one group only:";
+di as text "{col 5}the change of total poverty, in %, is the population share of the group x its estimate.";
+};
 cap ereturn clear;
-
 local est="(";
 local std="(";
 forvalues i=1/$indica{;

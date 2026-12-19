@@ -92,7 +92,7 @@ BEGIN
      COMBOBOX  cb_est      +150    @     260      .,                 ///
               dropdownlist                                          ///
               contents(cb_est)  values(cb_est_val) option(est)  ///
-            default(elasticity) onselchangelist(cond_change)
+            default(elas) onselchangelist(cond_change)
 
 			
    

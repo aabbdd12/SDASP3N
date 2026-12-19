@@ -12,7 +12,7 @@ The module {cmd:efgtineq} estimates FGT elasticities with respect to Gini inequa
 
 {p 8 10}{cmd:efgtineq}  {it:varlist}  {cmd:,} [ 
 {cmd:HSize(}{it:varname}{cmd:)} {cmd:HGroup(}{it:varname}{cmd:)} {cmd:PLine(}{it:real}{cmd:)}  
-{cmd:ALpha(}{it:real}{cmd:)}  ]
+{cmd:ALpha(}{it:real}{cmd:)} {cmd:CONF(}{it:string}{cmd:)} {cmd:LEVEL(}{it:real}{cmd:)} {cmd:DEC(}{it:int}{cmd:)} ]
  
 
 {p}where {p_end}
@@ -32,13 +32,21 @@ by default.
 
 {p 0 4} {cmdab:hsize}        Household size. For example, to compute poverty at the individual level, one will want to weight household-level observations by household size (in addition to sampling weights, best set in survey design). {p_end}
 
-{p 0 4} {cmdab:hgroup}       Variable that captures the socio-demographic group to be used in the decomposition. For example, for an urban-rural decomposition of poverty, this variable could equal 1 for rural households and 2 for urban ones. The associated varlist should contain only one variable. {p_end}
+{p 0 4} {cmdab:hgroup}       Variable that captures the socio-demographic group to be used in the decomposition. For example, for an urban-rural decomposition of poverty, this variable could equal 1 for rural households and 2 for urban ones. The associated varlist should contain only one variable. The row of a group is the elasticity of total poverty with respect to the total Gini index, when the spread of the incomes changes in this group only. {p_end}
 
 {p 0 4} {cmdab:alpha}         To set the FGT parameter (alpha). By default, alpha=0.   {p_end}
 
-{p 0 4} {cmdab:pline}        To set the poverty line. {p_end}
+{p 0 4} {cmdab:pline}        To set the poverty line. This option is required. {p_end}
+
+{p 0 4} {cmdab:conf}         The confidence interval: ts (two-sided, by default), lb (lower bound) or ub (upper bound). {p_end}
+
+{p 0 4} {cmdab:level}        The confidence level, in %. By default, 95. {p_end}
 
 {p 0 4} {cmdab:dec}          To set the number of decimals used in the display of results. {p_end}
+
+{title:Saved results}
+
+{p 4 4 2} e(est) and e(std): the estimates and their standard errors, one row for each variable or group. {p_end}
 
 {title:Reference(s)}
 

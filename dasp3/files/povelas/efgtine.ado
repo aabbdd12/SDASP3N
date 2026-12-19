@@ -111,6 +111,7 @@ DGRA(int 1)
 SGRA(string) 
 EGRA(string) *
 ];
+_dasp_chkel, pline(`pline') alpha(`alpha');
 /* the observations with a missing value are left out, with a warning; the command then runs on the others */
 qui _dasp_left `varlist' `hsize' `hgroup', count;
 if (r(N) > 0) {;
@@ -134,6 +135,18 @@ _get_gropts , graphopts(`options') ; local options `"`s(graphopts)'"';
 
 if ("`appr'" =="")          local appr ="analytic";
 if ("`est'" =="")          local est ="elas";
+if (!inlist("`appr'","analytic","simulated","numeric","all")) {;
+di as err "option appr() incorrectly specified: analytic, simulated, numeric or all";
+exit 198;
+};
+if (!inlist("`est'","elas","smelas")) {;
+di as err "option est() incorrectly specified: elas or smelas";
+exit 198;
+};
+if ("`appr'"=="all" & "`max'"!="" & ("`hgroup'"!="" | `: word count `varlist''>1)) {;
+di as err "appr(all) draws the curves of one variable for the whole population: choose one approach";
+exit 198;
+};
 if ("`est'" =="elas")      local perc = 1;
 
 
@@ -281,12 +294,14 @@ tempname table;
         .`table'.strcolor . . ;
         .`table'.numcolor yellow yellow  ;
         .`table'.numfmt %16.0g  %16.`dec'f  ;
-                              di _n as text in white "{col 5}Elasticity of total poverty with respect to inequality.";
+                              if ("`est'"=="elas") di _n as text in white "{col 5}Elasticity of total poverty with respect to inequality.";
+if ("`est'"=="smelas") di _n as text in white "{col 5}Semi-elasticity: the change of the poverty index when the Gini index increases by `perc'%.";
        if ("`hsize'"!="")   di as text     "{col 5}Household size  :  `hsize'";
        if ("`hweight'"!="") di as text     "{col 5}Sampling weight :  `hweight'";
        if ("`hgroup'"!="")  di as text     "{col 5}Group variable  :  `hgroup'";
        
         di  as text "{col 5}Parameter alpha : "  %5.2f `alpha'       ;
+        di  as text "{col 5}Poverty line    : "  %12.2f `pline'       ;
       .`table'.sep, top;
         .`table'.titles "`component'  " "Estimate"   ;
         
@@ -313,12 +328,14 @@ tempname table;
         .`table'.strcolor . . . . ;
         .`table'.numcolor yellow yellow yellow yellow   ;
         .`table'.numfmt %16.0g  %16.`dec'f %16.`dec'f  %16.`dec'f    ;
-                            di _n as text in white "{col 5}Elasticity of total poverty with respect to inequality.";
+                            if ("`est'"=="elas") di _n as text in white "{col 5}Elasticity of total poverty with respect to inequality.";
+if ("`est'"=="smelas") di _n as text in white "{col 5}Semi-elasticity: the change of the poverty index when the Gini index increases by `perc'%.";
        if ("`hsize'"!="")   di as text     "{col 5}Household size  :  `hsize'";
        if ("`hweight'"!="") di as text     "{col 5}Sampling weight :  `hweight'";
        if ("`hgroup'"!="")  di as text     "{col 5}Group variable  :  `hgroup'";
        
         di  as text "{col 5}Parameter alpha : "  %5.2f `alpha'       ;
+        di  as text "{col 5}Poverty line    : "  %12.2f `pline'       ;
       .`table'.sep, top;
         .`table'.titles "`component'  " "Estimate  "  "Estimate  "    "Estimate  "   ;
 		.`table'.titles "`component'  " "Analytical"  "Simulated "    "Numerical " ;
@@ -342,8 +359,25 @@ if ("`hgroup'"!="") {;
 
 
 
+if ("`hgroup'"!="" & "`est'"=="elas") {;
+di as text "{col 5}The Gini index of one group only increases by 1% (its average income does not change):";
+di as text "{col 5}the change of total poverty, in %, is the population share of the group x its estimate.";
+};
+if ("`hgroup'"!="" & "`est'"=="smelas") {;
+di as text "{col 5}Row of a group: the change of the poverty index of this group.";
+};
 cap ereturn clear;
-
+tempname ES;
+local last = $indica + ("`hgroup'"!="");
+if ("`appr'"!="all") {;
+mkmat `Estimate' in 1/`last', matrix(`ES');
+matrix colnames `ES' = `appr';
+};
+if ("`appr'"=="all") {;
+mkmat `Estimate1' `Estimate2' `Estimate3' in 1/`last', matrix(`ES');
+matrix colnames `ES' = analytic simulated numeric;
+};
+return matrix est = `ES';
 };
 
 if ("`dgr'"	== "yes"){;
@@ -364,6 +398,10 @@ if ($indica>1) local tits="s";
 
 local ftitle = "Semi-Elasticity of poverty FGT with respect to Gini Inequality";
                    local ytitle = "Semi-Elasticity";
+if ("`est'"=="elas") {;
+local ftitle = "The relative change of the FGT index with respect to inequality";
+local ytitle = "Relative change";
+};
 
 
 

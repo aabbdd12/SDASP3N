@@ -14,7 +14,7 @@ The module {cmd:efgtg} estimates FGT elasticities with respect to total inequali
 {p 8 10}{cmd:efgtg}  {it:varlist}  {cmd:,} [ 
 {cmd:HSize(}{it:varname}{cmd:)} {cmd:HGroup(}{it:varname}{cmd:)} {cmd:PLine(}{it:real}{cmd:)}  
 {cmd:ALpha(}{it:real}{cmd:)} 
-{cmd:PRC(}{it:real}{cmd:)} {cmd:INDex(}{it:string}{cmd:)} ]
+{cmd:PRC(}{it:real}{cmd:)} {cmd:RHO(}{it:real}{cmd:)} {cmd:DEC(}{it:int}{cmd:)} ]
  
 
 {p}where {p_end}
@@ -34,15 +34,21 @@ by default.
 
 {p 0 4} {cmdab:hsize}        Household size. For example, to compute poverty at the individual level, one will want to weight household-level observations by household size (in addition to sampling weights, best set in survey design). {p_end}
 
-{p 0 4} {cmdab:hgroup}       Variable that captures the socio-demographic group to be used in the decomposition. For example, for an urban-rural decomposition of poverty, this variable could equal 1 for rural households and 2 for urban ones. The associated varlist should contain only one variable. {p_end}
+{p 0 4} {cmdab:hgroup}       Variable that captures the socio-demographic group to be used in the decomposition. For example, for an urban-rural decomposition of poverty, this variable could equal 1 for rural households and 2 for urban ones. This option is required. {p_end}
 
 {p 0 4} {cmdab:alpha}         To set the FGT parameter (alpha). By default, alpha=0.   {p_end}
 
-{p 0 4} {cmdab:pline}        To set the poverty line. {p_end}
+{p 0 4} {cmdab:pline}        To set the poverty line. This option is required. {p_end}
+
+{p 0 4} {cmdab:rho}          The parameter of inequality aversion of the S-Gini index. By default, rho=2: the Gini index. {p_end}
 
 {p 0 4} {cmdab:prc}          Percentage of change in total inequality (by default 1%). {p_end}
 
 {p 0 4} {cmdab:dec}          To set the number of decimals used in the display of results. {p_end}
+
+{title:Saved results}
+
+{p 4 4 2} r(est): a matrix with one row for each group, then Within, Between and Population; the columns are the population share, the impact on inequality, the impact on poverty and the elasticity. {p_end}
 
 {title:Reference(s)}
 

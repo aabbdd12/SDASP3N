@@ -287,12 +287,12 @@ cap drop  `POPS' `RELCR' `ABSCR' Total;
 cap gen _component="";
 cap gen `POLG'    =0;
 cap gen `RATG'      =0;
-cap gen V_g      =0;
+cap gen _dg_V_g      =0;
 cap gen `POPS'=0;
 cap gen `INCS'=0;
-cap gen Inc_k    =0;
-cap gen ef_k     =0;
-cap gen contr    =0;
+cap gen _dg_Inc_k    =0;
+cap gen _dg_ef_k     =0;
+cap gen _dg_contr    =0;
 cap gen `RELCR'=0;
 cap gen `ABSCR'=0;
 
@@ -303,11 +303,11 @@ cap gen `RELC'=0;
 cap gen `ABSC'=0;
 qui gen `Variable'="";
 
-cap gen D_Cont   = 0;
-cap gen S_Cont   = 0;
-cap gen RATIO_DS = 0;
+cap gen _dg_D_Cont   = 0;
+cap gen _dg_S_Cont   = 0;
+cap gen _dg_RATIO_DS = 0;
 
-cap gen adit = 0;
+cap gen _dg_adit = 0;
 local t1=0;
 local t2=0;
 local t3=0;
@@ -328,7 +328,7 @@ local gg=gn1[`k'];
  pola `1',  hw(`hweight') hs(`hsize') hgroup(`hgroup') gn(`gg') alpha(`alpha') fast(`fast') option(`option') dname("`grlab`k''" );
 qui replace `POLG' = `r(der)' in `k';
 qui replace `RATG'   = `r(rg)'  in `k' ;
-qui replace V_g   = `r(vg)'  in `k';
+qui replace _dg_V_g   = `r(vg)'  in `k';
 local t1=`t1'+`POLG'[`k'];
 qui replace _muk=`r(mu)'              if (`hgroup'==gn1[`k']) ;
 local ttem=(`r(spop)'/`tot')^`alpha';
@@ -337,8 +337,8 @@ qui replace _phik=`ttem'               if (`hgroup'==gn1[`k']);
 qui replace `POPS' =`r(spop)'                      in `k';
 qui replace `INCS' = `POPS'[`k']*`r(mu)'/$mu    in `k';
 
-qui replace Inc_k = `r(mu)'   in `k';
-qui replace ef_k =  `r(vg)'   in `k';
+qui replace _dg_Inc_k = `r(mu)'   in `k';
+qui replace _dg_ef_k =  `r(vg)'   in `k';
 
 local t2=`t2'+`POPS'[`k'];
 local t3=`t3'+`INCS'[`k'];
@@ -351,10 +351,10 @@ local t5=`t5'+`RELC'[`k'];
 tempvar fwg;
 gen `fwg' = `fw'*(`hgroup'==`gg');
 qui sum _dp [aw=`fwg'];
-qui replace D_Cont =  `r(mean)'/(2*$mu^(1-`alpha'))*`POPS'[`k']   in `k';
+qui replace _dg_D_Cont =  `r(mean)'/(2*$mu^(1-`alpha'))*`POPS'[`k']   in `k';
 qui sum _sp [aw=`fwg'];
-qui replace S_Cont =  `r(mean)'/(2*$mu^(1-`alpha'))*`POPS'[`k']   in `k';
-qui replace RATIO_DS =  D_Cont[`k']/S_Cont[`k']   in `k' ;
+qui replace _dg_S_Cont =  `r(mean)'/(2*$mu^(1-`alpha'))*`POPS'[`k']   in `k';
+qui replace _dg_RATIO_DS =  _dg_D_Cont[`k']/_dg_S_Cont[`k']   in `k' ;
 
 };
 local ll=`ll'+10;
@@ -363,16 +363,16 @@ local pbar=0;
 forvalues k = 1/$indica {;
 local tmp=0;
 forvalues v = 1/$indica {;
-local tmp=`tmp'+`POPS'[`v']*abs(Inc_k[`k']/$mu - Inc_k[`v']/$mu);
+local tmp=`tmp'+`POPS'[`v']*abs(_dg_Inc_k[`k']/$mu - _dg_Inc_k[`v']/$mu);
 };
 local pbar  = `pbar'   + (`POPS'[`k'])^(1+`alpha')*`tmp';
 };
 local pbar=`pbar'/2.0;
 
 
-qui replace adit = `pbar'     in 1;
-qui replace adit = `TD'       in 2;
-qui replace adit = `TS'       in 3;
+qui replace _dg_adit = `pbar'     in 1;
+qui replace _dg_adit = `TD'       in 2;
+qui replace _dg_adit = `TS'       in 3;
 
 
 
@@ -383,15 +383,16 @@ qui replace  `INCS'   =`t3' in `nobsa';
 qui replace  `ABSC'   =`t4' in `nobsa';
 qui replace  `RELC'   =`t5' in `nobsa';
 
-qui replace D_Cont   =   `TD'  in `nobsa';
-qui replace S_Cont   =   `TS'  in `nobsa';
-qui replace RATIO_DS =   `TD'/`TS'       in  `nobsa';
+qui replace _dg_D_Cont   =   `TD'  in `nobsa';
+qui replace _dg_S_Cont   =   `TS'  in `nobsa';
+qui replace _dg_RATIO_DS =   `TD'/`TS'       in  `nobsa';
 
 local nobsa = $indica+1;
 qui count;
 if(`r(N)' < $indica) qui set obs `nobsa';
 
-cap gen Component   ="";
+cap drop Component;
+qui gen Component   ="";
 cap gen `ABS_CR'   =0;
 cap gen `REL_CR'   =0;
 qui replace Component = "A: Intra-group" in 1;
@@ -482,12 +483,12 @@ tempname table;
 	forvalues i=1/`nobsa_1'{;
         
              .`table'.numcolor white yellow yellow yellow yellow yellow ;
-		 .`table'.row `Variable'[`i'] `ABSC'[`i']  `RELC'[`i'] D_Cont[`i'] S_Cont[`i'] RATIO_DS[`i'];	        
+		 .`table'.row `Variable'[`i'] `ABSC'[`i']  `RELC'[`i'] _dg_D_Cont[`i'] _dg_S_Cont[`i'] _dg_RATIO_DS[`i'];	        
              };
  .`table'.sep, mid;
 	
              .`table'.numcolor white yellow yellow yellow yellow yellow ;
-		 .`table'.row "Total" `ABSC'[`nobsa']  `RELC'[`nobsa'] D_Cont[`nobsa'] S_Cont[`nobsa'] RATIO_DS[`nobsa'];	        
+		 .`table'.row "Total" `ABSC'[`nobsa']  `RELC'[`nobsa'] _dg_D_Cont[`nobsa'] _dg_S_Cont[`nobsa'] _dg_RATIO_DS[`nobsa'];	        
              .`table'.sep,bot;
 
 drop __fker;

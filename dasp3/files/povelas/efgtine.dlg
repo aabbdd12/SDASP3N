@@ -91,7 +91,7 @@ BEGIN
      COMBOBOX  cb_est      +150    @     260      .,                 ///
               dropdownlist                                          ///
               contents(cb_est)  values(cb_est_val) option(est)  ///
-            default(elasticity) onselchangelist(cond_change)
+            default(elas) onselchangelist(cond_change)
 
 			
    
@@ -155,7 +155,6 @@ LIST cb_appr
 BEGIN
   Analytical
   Simulated
-  Parametrized (Log normal)
   Numerical (Kernel density) 
   Show results for all approaches
 END
@@ -164,7 +163,6 @@ LIST cb_appr_val
 BEGIN
  analytic
  simulated
- lnmodel
  numeric
  all
 END

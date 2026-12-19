@@ -22,9 +22,9 @@ qui count;
 qui {;
 cap drop if `inc'>=. | `fw'>=.;
 _dasp_gsort `inc';
-gen vr = sum(`fw')^2; gen p = vr  - vr[_n-1];
-replace p = vr[1] in 1; replace p = p / vr[_N];
-gen  xi = sum(p*`inc');  local xi = xi[_N];
+gen _dg_vr = sum(`fw')^2; gen _dg_p = _dg_vr  - _dg_vr[_n-1];
+replace _dg_p = _dg_vr[1] in 1; replace _dg_p = _dg_p / _dg_vr[_N];
+gen  _dg_xi = sum(_dg_p*`inc');  local xi = _dg_xi[_N];
 sum `inc' [aw=`fw']; local mu = `r(mean)';
 local gini = 1 - (`xi'/`mu');
 };
@@ -120,10 +120,10 @@ svmat float _xx
 cap matrix drop _xx
 rename _xx1 _perc
 rename _xx2 _qp
-cap drop ngr
-gen ngr = 0
+cap drop _dg_ngr
+gen _dg_ngr = 0
 forvalues i=1/`ng'{
-qui replace ngr = `i' in `i'
+qui replace _dg_ngr = `i' in `i'
 local qp`i' = _qp[`i']
 } 
 
@@ -187,11 +187,11 @@ local olderr=.
 forvalues s=1/`nitr'{
 
 
-cap drop a1
-gen a1 = 0
+cap drop _dg_a1
+gen _dg_a1 = 0
 local ng1=`ng'-1
 forvalues i=1/`ng1'{
-qui replace a1 = (_phi[`i']*_mug[`i']+_phi[`i'+1]*_mug[`i'+1])/(_phi[`i']+_phi[`i'+1]) in `i'
+qui replace _dg_a1 = (_phi[`i']*_mug[`i']+_phi[`i'+1]*_mug[`i'+1])/(_phi[`i']+_phi[`i'+1]) in `i'
 }
 
 cap drop _fgr
@@ -200,7 +200,7 @@ gen  _fgr= 1
 local tgr = 1
 qui count
 forvalues j=1/`r(N)' {
-if (`1'[`j']>a1[`tgr']) local tgr=`tgr'+1
+if (`1'[`j']>_dg_a1[`tgr']) local tgr=`tgr'+1
 qui replace _fgr = min(`tgr',`ng') in `j'
 }
 
@@ -248,8 +248,8 @@ qui gen _lb=0
 qui gen _ub=0
 forvalues i=1/`ng'{
 local j = `i' - 1
-cap local _lb`i' = a1[`j']
-local     _ub`i' = a1[`i']  
+cap local _lb`i' = _dg_a1[`j']
+local     _ub`i' = _dg_a1[`i']  
 local _lb1    = `mina'
 local _ub`ng' = `maxa'
 } 
@@ -266,6 +266,8 @@ local corr = (`est1'-`est2')
 local error= `corr'/`est1'*100
 
 collapse (mean) `mu_g' `mu_ga' (sum)`phi' , by(_fgr)
+
+cap drop L_Bound U_Bound Average Prop Group
 
 gen L_Bound=0
 gen U_Bound=0

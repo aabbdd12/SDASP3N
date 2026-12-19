@@ -42,9 +42,9 @@ if ("`rank'"=="")        _dasp_gsort `1';
 if ("`rank'"~="")        _dasp_gsort `rank';
 cap drop if `1' >=.; 
 cap drop if `fw'>=.;
-gen vr = sum(`fw')^2; gen p = vr  - vr[_n-1];
-replace p = vr[1] in 1; replace p = p / vr[_N];
-gen  xi = sum(p*`1');  local xi = xi[_N];
+gen _dg_vr = sum(`fw')^2; gen _dg_p = _dg_vr  - _dg_vr[_n-1];
+replace _dg_p = _dg_vr[1] in 1; replace _dg_p = _dg_p / _dg_vr[_N];
+gen  _dg_xi = sum(_dg_p*`1');  local xi = _dg_xi[_N];
 sum `1' [aw=`fw']; local mu = `r(mean)';
 local gini = 1 - `xi'/`mu';
 restore; 
@@ -183,6 +183,15 @@ capture program drop efgtc;
 program define efgtc, rclass;
 version 9.0;
 syntax varlist(min=1)[, TOT(varname) HSize(varname)  HGroup(varname) ALpha(real 0) PLine(real 0) prc(real 1) type(string) dist(string) INDex(string) STE(string) dec(int 6) CI(real 5)  APPR(string)];
+if ("`tot'"=="") {;
+di as err "option tot() is required: the variable of the total income";
+exit 198;
+};
+if (!inlist("`appr'","","ntr","trn")) {;
+di as err "option appr() incorrectly specified: ntr or trn";
+exit 198;
+};
+_dasp_chkel, pline(`pline') alpha(`alpha');
 /* the observations with a missing value are left out, with a warning; the command then runs on the others */
 qui _dasp_left `varlist' `hsize' `tot' `hgroup', count;
 if (r(N) > 0) {;
@@ -215,11 +224,16 @@ qui gen  _w = _ths  ;
 if ( "`hweight'"!="") qui replace _w=_ths*`hweight';
 qui sum `tot' [aw=_w];
 local mu=`r(mean)';
-qui gen Source="";
-qui gen EST=0;
-qui gen EST2=0;
-qui gen EST3=0;
-qui gen EST4=0;
+local sumk = 0;
+foreach v of local varlist {;
+qui sum `v' [aw=_w];
+local sumk = `sumk' + `r(mean)'/`mu'*100;
+};
+qui gen _dg_Source="";
+qui gen _dg_EST=0;
+qui gen _dg_EST2=0;
+qui gen _dg_EST3=0;
+qui gen _dg_EST4=0;
 
 
 
@@ -245,8 +259,8 @@ forvalues i=1/$indica {;
 qui sum ``i'' [aw=_w];
 local muk=`r(mean)';
 
-qui replace Source ="`i': ``i''" in `i';
-qui replace EST    =`muk'/`mu'   in `i';
+qui replace _dg_Source ="`i': ``i''" in `i';
+qui replace _dg_EST    =`muk'/`mu'   in `i';
 
 cap drop _sk;
 gen _sk =`tot'+`prc'*(``i''-`muk');
@@ -284,7 +298,7 @@ local simp =`p_sk'-`p_y';
 iccd ``i'' , hw(_w) pl(`pline') al(`alpha') type(`type') income(`tot');
 local cons=`cons'+`r(icd)';
 ifgk `tot' ``i'' , hw(_w) pl(`pline') al(`alpha') type(`type');
-local timp=`r(est)'*`prc';
+local timp=`alpha'*`r(est)'*`prc';
 
 
 };
@@ -294,10 +308,10 @@ agini ``i'' , hw(_w) rank(`tot');
 
 local conssc=`conssc'+`r(gini)'/$indica;
 
-local impi=EST[`i']*`r(gini)'*`prc';
-qui replace EST2    =`timp'                             in `i';
-qui replace EST3    =`impi'                             in `i';
-qui replace EST4    =(`timp'/$p_y)/(`impi'/$I_y)        in `i';
+local impi=_dg_EST[`i']*`r(gini)'*`prc';
+qui replace _dg_EST2    =`timp'                             in `i';
+qui replace _dg_EST3    =`impi'                             in `i';
+qui replace _dg_EST4    =(`timp'/$p_y)/(`impi'/$I_y)        in `i';
 
 
 
@@ -322,10 +336,10 @@ local timtot=`alpha'*(`p_y'+`p_y_1'*(`mu'-`pline')/`pline')*`prc';
 };
 
 
-qui replace EST       = .     in    `j';
-qui replace EST2      = `timtot'    in    `j';
-qui replace EST3      = $I_y*`prc'  in    `j';
-qui replace EST4      = (`timtot'/$p_y)/(`prc')     in    `j'; 
+qui replace _dg_EST       = .     in    `j';
+qui replace _dg_EST2      = `timtot'    in    `j';
+qui replace _dg_EST3      = $I_y*`prc'  in    `j';
+qui replace _dg_EST4      = (`timtot'/$p_y)/(`prc')     in    `j'; 
 
 
 
@@ -352,10 +366,10 @@ local thimp= ($I_y-`conssc')*`prc';
 
 
 
-qui replace EST       = .           in    `k';
-qui replace EST2      = `BS'        in    `k';
-qui replace EST3      =   `thimp'            in    `k';
-qui replace EST4      =(`BS'/$p_y)/((`thimp')/$I_y)          in    `k';
+qui replace _dg_EST       = .           in    `k';
+qui replace _dg_EST2      = `BS'        in    `k';
+qui replace _dg_EST3      =   `thimp'            in    `k';
+qui replace _dg_EST4      =(`BS'/$p_y)/((`thimp')/$I_y)          in    `k';
 
 };
 
@@ -402,8 +416,8 @@ qui sum ``i'' [aw=_w];
 local muk=`r(mean)';
 cap drop _wk;
 gen _wk=(``i''>0)*_w;
-qui replace Source ="`i': ``i''" in `i';
-qui replace EST    =`muk'/`mu'   in `i';
+qui replace _dg_Source ="`i': ``i''" in `i';
+qui replace _dg_EST    =`muk'/`mu'   in `i';
 
 qui sum ``i'' [aw=_wk];
 local mk=`r(mean)';
@@ -473,7 +487,7 @@ agini ``i'' ,  hw(_w) rank(`tot');
 local conssc = `conssc' + `phik' *  `r(gini)' / `sphik' ;
 
 
-qui replace EST2    =  `timp'   in `i';
+qui replace _dg_EST2    =  `timp'   in `i';
 cap drop _phip;
 qui gen _phip=(``i''>0);
 agini ``i'' , hw(_w) rank(`tot');
@@ -487,9 +501,9 @@ agini _sk , hw(_w);
 local simki=`r(gini)'-$I_y;
  
 
-qui replace EST3    =  `timki'   in `i';
+qui replace _dg_EST3    =  `timki'   in `i';
 
-qui replace EST4    =  (`timp'/$p_y)/(`timki'/$I_y)   in `i';
+qui replace _dg_EST4    =  (`timp'/$p_y)/(`timki'/$I_y)   in `i';
 
 
 if (`i'==1) {;
@@ -518,10 +532,10 @@ local simbi=`i_sk'-$I_y;
 local thimp= ($I_y-`picrk')*`prc';
 
 
-qui replace EST       = .     in          `j';
-qui replace EST2      = `spwtimp'    in           `j';
-qui replace EST3      = `thimp'  in  `j';
-qui replace EST4      = (`spwtimp'/$p_y)/(`thimp'/$I_y)        in          `j'; 
+qui replace _dg_EST       = .     in          `j';
+qui replace _dg_EST2      = `spwtimp'    in           `j';
+qui replace _dg_EST3      = `thimp'  in  `j';
+qui replace _dg_EST4      = (`spwtimp'/$p_y)/(`thimp'/$I_y)        in          `j'; 
 
 
 qui replace _btots=_btots;
@@ -555,10 +569,10 @@ local thimp= ($I_y-`conssc')*`prc';
 
 
 
-qui replace EST       =  .                                   in    `k';
-qui replace EST2      = `BS'                                 in    `k';
-qui replace EST3      =  `thimp'                             in    `k';
-qui replace EST4      =  (`BS'/$p_y)/(`thimp'/$I_y)          in    `k';
+qui replace _dg_EST       =  .                                   in    `k';
+qui replace _dg_EST2      = `BS'                                 in    `k';
+qui replace _dg_EST3      =  `thimp'                             in    `k';
+qui replace _dg_EST4      =  (`BS'/$p_y)/(`thimp'/$I_y)          in    `k';
 
 
 local simbelas=(`simbp'/$p_y)/(`simbi'/$I_y);
@@ -603,14 +617,22 @@ tempname table;
 	local nalt = "ddd";
 	forvalues i=1/$indica{;
             .`table'.numcolor white yellow yellow yellow yellow  ; 
-		.`table'.row Source[`i'] EST[`i']  EST3[`i']  EST2[`i']  EST4[`i'];
+		.`table'.row _dg_Source[`i'] _dg_EST[`i']  _dg_EST3[`i']  _dg_EST2[`i']  _dg_EST4[`i'];
 	};
   .`table'.sep,mid;
-  .`table'.row "Within " EST[`j']  EST3[`j']  EST2[`j']  EST4[`j'];
+  .`table'.row "Within " _dg_EST[`j']  _dg_EST3[`j']  _dg_EST2[`j']  _dg_EST4[`j'];
   .`table'.sep,mid;
-  .`table'.row "Between" EST[`k']  EST3[`k']  EST2[`k']  EST4[`k'];
+  .`table'.row "Between" _dg_EST[`k']  _dg_EST3[`k']  _dg_EST2[`k']  _dg_EST4[`k'];
   .`table'.sep,bot;
 };
+if (abs(`sumk'-100) > 0.1) {;
+di as text "{col 3}Note: the components add up to " %5.1f `sumk' " % of `tot'. The rows Within and Between suppose" _n "{col 3}that they add up to the total.";
+};
+local k=$indica+2;
+tempname RS;
+mkmat _dg_EST _dg_EST3 _dg_EST2 _dg_EST4 in 1/`k', matrix(`RS');
+matrix colnames `RS' = share inequality poverty elasticity;
+return matrix est = `RS';
 
 
 restore;

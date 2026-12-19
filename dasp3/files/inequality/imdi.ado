@@ -26,9 +26,9 @@ if ("`rank'"=="") _dasp_gsort `1';
 if ("`rank'"!="") _dasp_gsort `rank';
 cap drop if `1' >=.; 
 cap drop if `fw'>=.;
-qui gen vr = sum(`fw')^`rho'; gen p = vr  - vr[_n-1];
-replace p = vr[1] in 1; replace p = p / vr[_N];
-gen  xi = sum(p*`1');  local xi = xi[_N];
+qui gen _dg_vr = sum(`fw')^`rho'; gen _dg_p = _dg_vr  - _dg_vr[_n-1];
+replace _dg_p = _dg_vr[1] in 1; replace _dg_p = _dg_p / _dg_vr[_N];
+gen  _dg_xi = sum(_dg_p*`1');  local xi = _dg_xi[_N];
 sum `1' [aw=`fw']; local mu = `r(mean)';
 local est = 1 - `xi'/`mu';
 if ("`type'"=="abs") local est = `mu' - `xi';
@@ -169,8 +169,8 @@ qui gen `Variable'="";
 qui gen `Estimate'=0;
 qui gen `STD'=0;
 
-cap drop nvar_i;
-qui gen nvar_i="";
+cap drop _dg_nvar_i;
+qui gen _dg_nvar_i="";
 forvalues i=1/$ndim {;
 local tmp="``i''";
 qui gen c_`tmp'=0;
@@ -196,7 +196,7 @@ local tind="MDI";
 
 qui replace `Variable' = "MDI_Population" in `k';
 
-qui replace nvar_i = "MDI_Population" in `k';
+qui replace _dg_nvar_i = "MDI_Population" in `k';
 
 imdi2 `varlist' , fweight(`_fw')  tot(__total)   
 lam1(`lam1')  lam2(`lam2')
@@ -224,7 +224,7 @@ local kk = gn1[`k'];
 local label`k'  : label (`hgroup') `kk';
 if "`label`k''"=="" local label`k'="Group: `kk'";
 qui replace `Variable' = "`k': `label`k''" in `k';
-qui replace nvar_i = "`k': `label`k''" in `k';
+qui replace _dg_nvar_i = "`k': `label`k''" in `k';
 imdi2 `varlist' , fweight(`_fw') tot(__total)  
 lam1(`lam1')  lam2(`lam2')
 lam3(`lam3')  lam4(`lam4')
@@ -266,7 +266,7 @@ lam11(`lam11') lam12(`lam12')
 ishare(`ishare')
  type(`type');
 qui replace `Variable' = "Population" in `kk';
-qui replace nvar_i =  "Population" in `kk';
+qui replace _dg_nvar_i =  "Population" in `kk';
 qui replace `Estimate' = `r(est)' in `kk';
 forvalues i=1/$ndim {;
 local tmp="``i''";
@@ -319,8 +319,8 @@ forvalues i=0/`ntab' {;
 local b= `i'*5+1;
 local e= min(`b'+4,$ndim);
 local indica2 = $indica1-1;
-if ("`hgroup'"!="") tabdisp  nvar_i in 1/$indica1, cellvar(c_``b''-c_``e'') concise format(%18.2f) left total;
-if ("`hgroup'"=="") tabdisp  nvar_i in 1/`indica2', cellvar(c_``b''-c_``e'') concise format(%18.2f);
+if ("`hgroup'"!="") tabdisp  _dg_nvar_i in 1/$indica1, cellvar(c_``b''-c_``e'') concise format(%18.2f) left total;
+if ("`hgroup'"=="") tabdisp  _dg_nvar_i in 1/`indica2', cellvar(c_``b''-c_``e'') concise format(%18.2f);
 };
 
 cap ereturn clear;
