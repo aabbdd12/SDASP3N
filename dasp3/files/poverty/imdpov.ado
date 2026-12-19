@@ -539,7 +539,7 @@ _nargs    `myvarl';
 
 tempvar _mis;
 qui gen byte `_mis' = 0;
-foreach var of varlist `myvarl' `hsize' {;
+foreach var of varlist `myvarl' `hsize' `hgroup' {;
 qui replace `_mis' = 1 if missing(`var');
 };
 qui count if `_mis';

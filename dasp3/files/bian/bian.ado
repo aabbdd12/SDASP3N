@@ -53,6 +53,15 @@ frq5(varname) sz5(varname) in5(varname) din5(varname) lbs5(string)
 frq6(varname) sz6(varname) in6(varname) din6(varname) lbs6(string)
 NBSEC(int 1)
 ];
+/* the observations with a missing value are left out, with a warning; the command then runs on the others */
+qui _dasp_left `varlist' `frq1' `sz1' `in1' `din1' `frq2' `sz2' `in2' `din2' `frq3' `sz3' `in3' `din3' `frq4' `sz4' `in4' `din4' `frq5' `sz5' `in5' `din5' `frq6' `sz6' `in6' `din6' `hgroup', count;
+if (r(N) > 0 & `bgen'!=1) {;
+preserve;
+_dasp_left `varlist' `frq1' `sz1' `in1' `din1' `frq2' `sz2' `in2' `din2' `frq3' `sz3' `in3' `din3' `frq4' `sz4' `in4' `din4' `frq5' `sz5' `in5' `din5' `frq6' `sz6' `in6' `din6' `hgroup';
+bian `0';
+return add;
+exit;
+};
 
 
 

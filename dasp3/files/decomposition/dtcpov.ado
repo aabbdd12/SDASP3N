@@ -764,6 +764,15 @@ capture program drop dtcpov ;
 program define dtcpov, rclass;
 version 9.2;
 syntax varlist(min=1) [,  HSize(varname) PLine(real -1) ALpha(real -1) APPRoach(string) CBIas(string) NRep (int 100) Cens(string) DEC(int 3)] ;
+/* the observations with a missing value are left out, with a warning; the command then runs on the others */
+qui _dasp_left `varlist' `hsize', count;
+if (r(N) > 0) {;
+preserve;
+_dasp_left `varlist' `hsize';
+dtcpov `0';
+return add;
+exit;
+};
 preserve;
 
 

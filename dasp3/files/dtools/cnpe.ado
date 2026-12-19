@@ -17,6 +17,15 @@ RTYPE(string)
 XVAL(string)
 CONF(string) LEVEL(real 95)  DCI(string) 
 LRES(int 0)  SRES(string) VGEN(string) DGRA(int 1) SGRA(string) EGRA(string) *];
+/* the observations with a missing value are left out, with a warning; the command then runs on the others */
+qui _dasp_left `varlist' `hsize' `xvar' `hweight' `hgroup', count;
+if (r(N) > 0 & `"`vgen'"'!="yes") {;
+preserve;
+_dasp_left `varlist' `hsize' `xvar' `hweight' `hgroup';
+cnpe `0';
+return add;
+exit;
+};
 if ("`hgroup'"!="") _dasp_hgnum `hgroup';
 
 

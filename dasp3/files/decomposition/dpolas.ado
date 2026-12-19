@@ -129,6 +129,14 @@ capture program drop dpolas;
 program define dpolas, eclass;
 version 9.2;
 syntax varlist(min=1)[, HSize(varname)  HGroup(varname)  APPR(string)  DEC(int 6) DSTE(int 1) ALpha(real 0.5) OPtion(int 1) FAst(int 0) ];
+/* the observations with a missing value are left out, with a warning; the command then runs on the others */
+qui _dasp_left `varlist' `hsize' `hgroup', count;
+if (r(N) > 0) {;
+preserve;
+_dasp_left `varlist' `hsize' `hgroup';
+dpolas `0';
+exit;
+};
 if ("`hgroup'"!="") _dasp_hgnum `hgroup';
 preserve;
 local ll=0;

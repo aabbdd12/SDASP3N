@@ -371,7 +371,7 @@ if ("`hgroup'"!="") _dasp_hgnum `hgroup';
 /* The two distributions are copied in two frames, dropped at the end of the command (an error too). */
 tempname _dasp_f1 _dasp_f2;
 tempfile _dasp_m1 _dasp_m2;
-_dasp_files `_dasp_f1' `_dasp_f2' `"`_dasp_m1'"' `"`_dasp_m2'"' `"`file1'"' `"`file2'"';
+_dasp_files `_dasp_f1' `_dasp_f2' `"`_dasp_m1'"' `"`_dasp_m2'"' `"`file1'"' `"`file2'"' "`: word 1 of `namelist'' `hsize1' `hgroup'" "`: word 2 of `namelist'' `hsize2' `hgroup'";
 
 
 

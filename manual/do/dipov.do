@@ -1,4 +1,4 @@
-* DASP 3.10, user manual, section 10.2: dipov
+* DASP 3.10, user manual, section 3.2: dipov
 * The difference between two distributions
 *
 * Run the lines in their order, one block after the other.

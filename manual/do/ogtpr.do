@@ -1,4 +1,4 @@
-* DASP 3.10, user manual, section 11.2: ogtpr
+* DASP 3.10, user manual, section 4.2: ogtpr
 * Sharing a fixed budget between groups
 *
 * Run the lines in their order, one block after the other.

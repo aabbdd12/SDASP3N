@@ -360,6 +360,15 @@ syntax varlist (min=1 max=1) [,
 HGroup(varname) HSize(varname)  STE(string) dec(int 4)
 LEVEL(real 95) DSTE(int 1) TYPE(string)
 XFIL(string) XSHE(string) XLAN(string) XTIT(string) MODREP(string)];
+/* the observations with a missing value are left out, with a warning; the command then runs on the others */
+qui _dasp_left `varlist' `hsize' `hgroup', count;
+if (r(N) > 0) {;
+preserve;
+_dasp_left `varlist' `hsize' `hgroup';
+diginig `0';
+return add;
+exit;
+};
 if ("`hgroup'"!="") _dasp_hgnum `hgroup';
 
 #delim cr;

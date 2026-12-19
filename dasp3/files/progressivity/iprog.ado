@@ -140,6 +140,14 @@ capture program drop iprog;
 program define iprog, eclass;
 version 9.2;
 syntax  varlist(min=1) [, GINC(string) HSize(string) gobs(varname) TYPE(string) INDEX(string)  LEVEL(real 95) CONF(string) TEST(string) DEC(int 6)];
+/* the observations with a missing value are left out, with a warning; the command then runs on the others */
+qui _dasp_left `varlist' `hsize' `ginc' `gobs', count;
+if (r(N) > 0) {;
+preserve;
+_dasp_left `varlist' `hsize' `ginc' `gobs';
+iprog `0';
+exit;
+};
 if ("`index'"=="") local index = "ka" ;
 if ("`type'" =="") local type =  "t" ;
 

@@ -80,6 +80,15 @@ XFIL(string) XSHE(string)  XLAN(string) XTIT(string) MODREP(string)
  STE(string) dec(int 3) 
 LEVEL(real 95) DSTE(int 1)
 ];
+/* the observations with a missing value are left out, with a warning; the command then runs on the others */
+qui _dasp_left `varlist' `hsize' `hgroup' `pline', count;
+if (r(N) > 0) {;
+preserve;
+_dasp_left `varlist' `hsize' `hgroup' `pline';
+dfgtg `0';
+return add;
+exit;
+};
 if ("`hgroup'"!="") _dasp_hgnum `hgroup';
 if ("`type'"=="") local type="nor";
 if ("`hgroup'"!="") {;

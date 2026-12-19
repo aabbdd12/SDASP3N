@@ -1,4 +1,4 @@
-* DASP 3.10, user manual, section 11.4: itargetc
+* DASP 3.10, user manual, section 4.4: itargetc
 * Targeting a source of income
 *
 * Run the lines in their order, one block after the other.

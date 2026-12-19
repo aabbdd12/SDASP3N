@@ -289,6 +289,15 @@ XFIL(string) XSHE(string) XLAN(string) XTIT1(string) XTIT2(string) XTIT3(string)
 CONF(string)
 LEVEL(real 95) DSTE(int 1)
 ];
+/* the observations with a missing value are left out, with a warning; the command then runs on the others */
+qui _dasp_left `varlist' `hsize' `hgroup', count;
+if (r(N) > 0) {;
+preserve;
+_dasp_left `varlist' `hsize' `hgroup';
+dmdafg `0';
+return add;
+exit;
+};
 if ("`hgroup'"!="") _dasp_hgnum `hgroup';
 
 

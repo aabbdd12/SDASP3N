@@ -285,6 +285,7 @@ local pos = 1;
 tempvar _mis;
 qui gen byte `_mis' = missing(`1', `2', `3');
 if ("`hsize'"!="") qui replace `_mis' = 1 if missing(`hsize');
+if ("`hgroup'"!="") qui replace `_mis' = 1 if missing(`hgroup');
 qui count if `_mis';
 local _nmis = r(N);
 local _s1 = cond(`_nmis'>1, "s", "");

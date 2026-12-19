@@ -136,7 +136,7 @@ di as text "{hline 78}"
 di as text " Poverty line          :" _col(30) as result %12.2f `pline'
 di as text " # of periods          :" _col(30) as result %12.0f `T'
 di as text " # of observations     :" _col(30) as result %12.0f `nobs'
-if `nmiss' > 0 di as text " (`nmiss' observations left out: a value is missing)"
+if `nmiss' > 0 di as text " Warning : " `nmiss' " observation" cond(`nmiss' == 1, "", "s") " with missing values left out"
 if "`wvar'" != "" di as text " Sampling weight       :" _col(30) as result %12s "`wvar'"
 if "`hsize'" != "" di as text " Household size        :" _col(30) as result %12s "`hsize'"
 

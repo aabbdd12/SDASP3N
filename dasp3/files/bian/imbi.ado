@@ -20,6 +20,7 @@ MIN(real 0)
 MAX(real 1)
 
 drr(int 1) ];
+_dasp_left `varlist' `welfare' `hregion';
 
 
 qui tab `hregion';

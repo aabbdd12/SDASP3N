@@ -97,6 +97,14 @@ lam11(real 0.5) lam12(real 0.5)
 lambda(real 0.5) ishare(string)
 TYPE(string) HGroup(varname)  
 DEC(int 6)];
+/* the observations with a missing value are left out, with a warning; the command then runs on the others */
+qui _dasp_left `varlist' `hsize' `hgroup', count;
+if (r(N) > 0) {;
+preserve;
+_dasp_left `varlist' `hsize' `hgroup';
+imdi `0';
+exit;
+};
 if ("`hgroup'"!="") _dasp_hgnum `hgroup';
 
 

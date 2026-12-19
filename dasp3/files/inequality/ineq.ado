@@ -7,6 +7,14 @@ EPSIlon(real 0.5) THETA(real 1)  p1(real 0.1) p2(real 0.2) p3(real 0.8) p4(real 
 HGroup(varlist)  GNumber(int -1) CI(real 5)  CONF(string) LEVEL(real 95)  DEC(int -1) dec1(int 4)  dec2(int 4)  TYPE(string) INISAVE(string)
 XFIL(string) XSHE(string)  XLAN(string) XTIT(string) MODREP(string)
 ];
+/* the observations with a missing value are left out, with a warning; the command then runs on the others */
+qui _dasp_left `varlist' `hsize' `hweight' `rank' `hgroup', count;
+if (r(N) > 0) {;
+preserve;
+_dasp_left `varlist' `hsize' `hweight' `rank' `hgroup';
+ineq `0';
+exit;
+};
 if ("`hgroup'"!="") _dasp_hgnum `hgroup'; local _typed `"`0'"'; if (`dec'>=0) local 0 `"`0' dec1(`dec') dec2(`dec')"';
 
  if "`index'" == ""  local index = "gini" ;

@@ -66,6 +66,14 @@ version 9.2;
 syntax varlist(min=1)[, HSize(varname)   CONF(string)
 LEVEL(real 95) DEC(int 6)  
 ];
+/* the observations with a missing value are left out, with a warning; the command then runs on the others */
+qui _dasp_left `varlist' `hsize', count;
+if (r(N) > 0) {;
+preserve;
+_dasp_left `varlist' `hsize';
+iprop `0';
+exit;
+};
 
 
 if ("`conf'"=="")          local conf="ts";

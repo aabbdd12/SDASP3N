@@ -64,6 +64,8 @@ foreach dv in `r(wvar)' `r(strata1)' `r(su1)' `r(fpc1)' {
     capture confirm variable `dv'
     if !_rc markout `touse' `dv'
 }
+qui count if !`touse'
+local nmiss = r(N)
 qui count if `touse' & `dep' <= 0
 local nneg = r(N)
 qui replace `touse' = 0 if `dep' <= 0
@@ -276,6 +278,7 @@ if `vemp' {
     local ebs = strtrim(string(`ebw', "%9.4f"))
     di as text " Bandwidth of the shock:" _col(26) as result %28s "`ebs'"
 }
+if `nmiss' > 0 di as text " Warning : " `nmiss' " observation" cond(`nmiss' == 1, "", "s") " with missing values left out"
 if `nneg' > 0 di as text " (`nneg' observations with welfare <= 0 are left out: the model uses its logarithm)"
 if `nneg2' > 0 di as text " (`nneg2' observations with a predicted variance <= 0: no vulnerability for them)"
 

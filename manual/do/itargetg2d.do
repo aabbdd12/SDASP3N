@@ -1,4 +1,4 @@
-* DASP 3.10, user manual, section 11.3: itargetg2d
+* DASP 3.10, user manual, section 4.3: itargetg2d
 * Targeting with two dimensions
 *
 * Run the lines in their order, one block after the other.

@@ -94,6 +94,15 @@ program define cdensity, rclass;
 version 9.2;
 syntax varlist(min=1)[, HSize(varname) HGroup(varname) TYPE(string) BAND(real 0) border(int 1) bcor(string)
   LRES(int 0) SRES(string) XVAL(real 10000) POPB(int 1) MIN(string) MAX(string) DGRA(int 1) SGRA(string) EGRA(string) DEC(int 12) *];
+/* the observations with a missing value are left out, with a warning; the command then runs on the others */
+qui _dasp_left `varlist' `hsize' `hgroup', count;
+if (r(N) > 0) {;
+preserve;
+_dasp_left `varlist' `hsize' `hgroup';
+cdensity `0';
+return add;
+exit;
+};
 if ("`hgroup'"!="") _dasp_hgnum `hgroup';
 if ("`dif'"=="no") local dif="";
 

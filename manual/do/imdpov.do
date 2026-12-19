@@ -1,4 +1,4 @@
-* DASP 3.10, user manual, section 10.3: imdpov
+* DASP 3.10, user manual, section 3.3: imdpov
 * Poverty in several dimensions
 *
 * Run the lines in their order, one block after the other.

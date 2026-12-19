@@ -12,7 +12,16 @@
 capture program drop quinsh;
 program define quinsh, rclass sortpreserve;
 version 9.0;
-syntax varlist(min=1)[,  hsize(varname) PARtition(int 4) DEC(int 6) DGRaph(int 0) type(string) vname(string)]; 
+syntax varlist(min=1)[,  hsize(varname) PARtition(int 4) DEC(int 6) DGRaph(int 0) type(string) vname(string)];
+/* the observations with a missing value are left out, with a warning; the command then runs on the others */
+qui _dasp_left `varlist' `hsize', count;
+if (r(N) > 0) {;
+preserve;
+_dasp_left `varlist' `hsize';
+quinsh `0';
+return add;
+exit;
+}; 
 tokenize `varlist';
 qui sort `1', stable;
 local hweight=""; 

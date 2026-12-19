@@ -114,6 +114,15 @@ DGRA(int 1)
 SGRA(string) 
 EGRA(string) *
 ];
+/* the observations with a missing value are left out, with a warning; the command then runs on the others */
+qui _dasp_left `varlist' `hsize' `hgroup', count;
+if (r(N) > 0) {;
+preserve;
+_dasp_left `varlist' `hsize' `hgroup';
+efgtgro `0';
+return add;
+exit;
+};
 if ("`pline'" != "") {;
 capture confirm number `pline';
 if (_rc) {;

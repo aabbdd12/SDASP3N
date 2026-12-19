@@ -1,4 +1,4 @@
-* DASP 3.10, user manual, section 11.1: itargetg
+* DASP 3.10, user manual, section 4.1: itargetg
 * Targeting population groups
 *
 * Run the lines in their order, one block after the other.

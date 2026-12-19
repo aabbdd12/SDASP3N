@@ -150,6 +150,14 @@ scale(string)
 DEC(int 6) 
 METHOD(string)
 ];
+/* the observations with a missing value are left out, with a warning; the command then runs on the others */
+qui _dasp_left `varlist' `hsize' `hgroup', count;
+if (r(N) > 0) {;
+preserve;
+_dasp_left `varlist' `hsize' `hgroup';
+dsineqs `0';
+exit;
+};
 if ("`hgroup'"!="") _dasp_hgnum `hgroup';
 
 timer clear 1;

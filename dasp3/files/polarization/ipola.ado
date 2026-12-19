@@ -10,6 +10,14 @@ BAND(string) INISAVE(string) *
 ALpha(real 0.5) FAST(int 0) /* 1 et 4 */
 NG(int 4) Beta(real 1) NITR(int 16) PRCS(real 0.000001)  GNumber(int 1) /* 3: add alpha */
 ];
+/* the observations with a missing value are left out, with a warning; the command then runs on the others */
+qui _dasp_left `varlist' `hsize' `hgroup', count;
+if (r(N) > 0) {;
+preserve;
+_dasp_left `varlist' `hsize' `hgroup';
+ipola `0';
+exit;
+};
 if ("`hgroup'"!="") _dasp_hgnum `hgroup';
 
 

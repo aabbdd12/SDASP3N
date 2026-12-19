@@ -97,6 +97,14 @@ W1(real 1)   W2(real 1)  W3(real 1)  W4(real 1)  W5(real 1)  W6(real 1) W7(real 
 DCUT(real 0.5) 
 XFIL(string) XSHE(string) XLAN(string) XTIT1(string) XTIT2(string) XTIT3(string) XTIT4(string) MODREP(string)
 ];
+/* the observations with a missing value are left out, with a warning; the command then runs on the others */
+qui _dasp_left `varlist' `hsize', count;
+if (r(N) > 0) {;
+preserve;
+_dasp_left `varlist' `hsize';
+dmdafs `0';
+exit;
+};
 
 local dste = 0;
 timer clear 1;

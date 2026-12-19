@@ -23,6 +23,15 @@ syntax varlist(min=1)[, HSize(varname) HGroup(varname) NGroup(int 1)
   SGEMF(string) SGRA(string) CUT(string)
   WIRE WIREframe MESH TGR(int 1) DGRA(int 1) DEC(int 6) INDEP(int 0)
    *];
+/* the observations with a missing value are left out, with a warning; the command then runs on the others */
+qui _dasp_left `varlist' `hsize' `hgroup', count;
+if (r(N) > 0) {;
+preserve;
+_dasp_left `varlist' `hsize' `hgroup';
+sjdistrub `0';
+return add;
+exit;
+};
 if ("`hgroup'"!="") _dasp_hgnum `hgroup';
 
 preserve;

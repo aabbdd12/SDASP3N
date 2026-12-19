@@ -64,6 +64,7 @@ local hweight "`r(wvar)'"
 preserve
 marksample touse
 if "`hsize'" != "" markout `touse' `hsize'
+if "`hgroup'" != "" markout `touse' `hgroup'
 if "`hweight'" != "" markout `touse' `hweight'
 qui count if `touse'
 if r(N) < 3 error 2001
@@ -114,6 +115,10 @@ if "`hsize'" != "" di as txt "{col 5}Household size      :  `hsize'"
 if "`hweight'" != "" di as txt "{col 5}Sampling weight     :  `hweight'"
 if "`hgroup'" != "" di as txt "{col 5}Group variable      :  `hgroup'"
 di as txt "{col 5}Observations        :  `nobs'"
+marksample _all, novarlist
+qui count if `_all' & !`touse'
+local nmiss = r(N)
+if `nmiss' > 0 di as text "{col 5}Warning             : " `nmiss' " observation" cond(`nmiss' == 1, "", "s") " with missing values left out"
 di as txt "{col 5}Parameters          :  epsilon = " %-5.2f `epsilon' "  rho = " %-5.2f `rho'
 di as txt "{col 5}Expected net income :  " cond(`degree' == 0, "local mean", "local polynomial of degree `degree'") ///
    ", bandwidth = " %7.5f `R'[16, `p'] " x mean of X"

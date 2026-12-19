@@ -1,4 +1,4 @@
-* DASP 3.10, user manual, section 10.4: imoda
+* DASP 3.10, user manual, section 3.4: imoda
 * Overlapping deprivations
 *
 * Run the lines in their order, one block after the other.

@@ -511,6 +511,14 @@ syntax varlist(min=1 max=1)[, HSize(varname) HGroup(varname) THETA(real 0)
  STE(string) dec(int 6) LEVEL(real 95) DSTE(int 1)
 XFIL(string) XSHE(string) XLAN(string) XTIT(string) MODREP(string)
 ];
+/* the observations with a missing value are left out, with a warning; the command then runs on the others */
+qui _dasp_left `varlist' `hsize' `hgroup', count;
+if (r(N) > 0) {;
+preserve;
+_dasp_left `varlist' `hsize' `hgroup';
+dentropyg `0';
+exit;
+};
 if ("`hgroup'"!="") _dasp_hgnum `hgroup';
 if ("`hgroup'"!="") {;
 preserve;

@@ -11,7 +11,7 @@
 capture program drop _dasp_files
 program define _dasp_files
 version 9.2
-args frame1 frame2 copy1 copy2 file1 file2
+args frame1 frame2 copy1 copy2 file1 file2 vars1 vars2
 local fr = (c(stata_version) >= 16)
 forvalues j = 1/2 {
 	local k`j' "file"
@@ -28,6 +28,25 @@ forvalues j = 1/2 {
 if ("`k1'" == "memory" & "`k2'" == "memory") {
 	c_local file1 ""
 	c_local file2 ""
+	if (`"`vars1'`vars2'"' == "") exit
+	if (c(k) == 0) exit
+	qui _dasp_left `vars1' `vars2', count
+	if (r(N) == 0) exit
+	* missing values: the command works on a copy without these observations, the same one twice
+	if (`fr') {
+		frame copy `c(frame)' `frame1'
+		frame `frame1': _dasp_left `vars1' `vars2'
+		c_local file1 "`frame1'"
+		c_local file2 "`frame1'"
+	}
+	else {
+		preserve
+		_dasp_left `vars1' `vars2'
+		quietly save `"`copy1'"', replace
+		restore
+		c_local file1 `"`copy1'"'
+		c_local file2 `"`copy1'"'
+	}
 	exit
 }
 if (("`k1'" == "memory" | "`k2'" == "memory") & c(k) == 0) {
@@ -53,10 +72,30 @@ forvalues j = 1/2 {
 			frame `frame`j'': quietly use `"`file`j''"'
 		}
 		c_local file`j' "`frame`j''"
+		if (`same') frame `frame`j'': _dasp_left `vars1' `vars2'
+		else frame `frame`j'': _dasp_left `vars`j'', dist(`j')
 	}
 	else if ("`k`j''" == "memory") {
 		_dasp_files_keep `"`copy`j''"'
 		c_local file`j' `"`copy`j''"'
+		local file`j' `"`copy`j''"'
+	}
+	if (!`fr' & `"`vars1'`vars2'"' != "") {
+		* Stata 15: a copy without the observations with missing values, when there are some
+		preserve
+		if (`same') local v "`vars1' `vars2'"
+		else local v "`vars`j''"
+		local d = cond(`same', "", "`j'")
+		quietly use `"`file`j''"', clear
+		qui _dasp_left `v', count
+		if (r(N) > 0) {
+			_dasp_left `v', dist(`d')
+			quietly save `"`copy`j''"', replace
+			local file`j' `"`copy`j''"'
+			if (`same') local file2 `"`copy1'"'
+			c_local file`j' `"`copy`j''"'
+		}
+		restore
 	}
 }
 end

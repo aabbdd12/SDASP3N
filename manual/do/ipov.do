@@ -1,4 +1,4 @@
-* DASP 3.10, user manual, section 10.1: ipov
+* DASP 3.10, user manual, section 3.1: ipov
 * Poverty in one distribution
 *
 * Run the lines in their order, one block after the other.

@@ -240,6 +240,15 @@ DEC(int 6)
 DSTE(int 1)
 LRES(int 0) SRES(string) DCI(string) LEVEL(real 95)
 CONF(string) DIF(string) MIN(string) MAX(string) DGRA(int 1) SGRA(string) EGRA(string) *];
+/* the observations with a missing value are left out, with a warning; the command then runs on the others */
+qui _dasp_left `varlist' `hsize' `inc' `hgroup', count;
+if (r(N) > 0) {;
+preserve;
+_dasp_left `varlist' `hsize' `inc' `hgroup';
+cdomc `0';
+return add;
+exit;
+};
 if ("`hgroup'"!="") _dasp_hgnum `hgroup';
 
 _get_gropts , graphopts(`options') ;
