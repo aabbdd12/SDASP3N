@@ -44,7 +44,7 @@ local ste = el(_vv,1,1)^0.5;
 
 
 
-return scalar pl   = `pl';
+capture confirm variable `pl'; if (_rc==0) {; tempvar _wl; qui gen double `_wl' = `fweight'; qui sum `pl' [aw=`_wl'], meanonly; local pl = r(mean); }; return scalar pl   = `pl';
 return scalar est  = `est';
 return scalar ste  = `ste';
 

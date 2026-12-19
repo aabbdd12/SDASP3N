@@ -94,7 +94,7 @@ if (`alpha'==0) qui replace `ga' = (`pline'>`hy');
 if (`alpha'~=0) qui replace `ga' = ((`pline'-`hy'))^`alpha' if (`pline'>`hy');
 qui sum `ga' [aweight= `fw'];
 local fgt = r(mean);
-if ("`type'" == "nor") local fgt = `fgt' /(`pline'^`alpha');
+if ("`type'" == "nor") {; capture confirm variable `pline'; if (_rc) local fgt = `fgt' /(`pline'^`alpha'); else {; qui replace `ga' = `ga'/(`pline'^`alpha') if (`pline'>`hy'); qui sum `ga' [aweight= `fw']; local fgt = r(mean); }; };
 return scalar fgt = `fgt';
 end;
 

@@ -18,7 +18,13 @@ help for {hi:ipov }{right:Dialog box:  {bf:{dialog ipov}}}
 {cmd:INDex(}{it:string}{cmd:)} 
 {cmd:LEVEL(}{it:real}{cmd:)}
 {cmd:CONF(}{it:string}{cmd:)} 
+{cmd:REL(}{it:string}{cmd:)} 
 {cmd:DEC(}{it:integer}{cmd:)} 
+{cmd:dec1(}{it:integer}{cmd:)} 
+{cmd:dec2(}{it:integer}{cmd:)} 
+{cmd:XFIL(}{it:string}{cmd:)} 
+{cmd:XSHE(}{it:string}{cmd:)} 
+{cmd:MODREP(}{it:string}{cmd:)} 
 {cmd:INISAVE(}{it:string}{cmd:)} 
 ]
  
@@ -53,13 +59,15 @@ by default. With {cmd:ipov}, the following poverty indices and their standard er
 
 {p 0 4} {cmdab:alpha}    To set the FGT parameter (alpha). By default, alpha=0.   {p_end}
 
-{p 0 4} {cmdab:pline}    To set the poverty line (value or varname). {p_end}
+{p 0 4} {cmdab:pline}    To set the poverty line: a value, or a variable when the line is not the same for everyone (one line for each region, for example). With a variable, each gap is divided by the line of its own household, and the column P.Line shows the mean line of the group. {p_end}
 
 {p 0 4} {cmdab:level}   To set the confidence level of the confidence interval to be produced. {p_end}
 
 {p 0 4} {cmdab:conf}     To set the type of confidence interval desired: "ts" for two-sided, "lb" for lower-bounded and "ub" for upper-bounded.{p_end}
 
-{p 0 4} {cmdab:dec}    To set the number of decimals used in the display of results. {p_end}
+{p 0 4} {cmdab:dec}    To set the number of decimals used in the display of results (4 by default); dec1() is for the estimates and their confidence intervals, dec2() for the standard errors. {p_end}
+
+{p 0 4} {cmdab:xfil}    To save the table in this Excel file (*.xlsx); xshe() gives the name of the sheet (Table 01 by default), and modrep(modify) adds a sheet to an existing file, when modrep(replace), the default, writes a new file. {p_end}
 
 {p 0 4} {cmdab:inisave} To save the information of the dialog box in this file. In another session, open the dialog box and use its button Load to find the information again. {p_end}
 
@@ -68,11 +76,10 @@ by default. With {cmd:ipov}, the following poverty indices and their standard er
 {p 3 4} {cmdab:fgt:  }  The FGT poverty index. {p_end} 
 {p 3 4} {cmdab:ede:  }  The equally-distributed-equivalent (EDE) index. {p_end} 
 {p 3 4} {cmdab:watts:}  The Watts poverty index. {p_end} 
-{p 3 4} {cmdab:sst:  }  The Sen-Shorrocks-Thon index  index. {p_end} 
+{p 3 4} {cmdab:sst:  }  The Sen-Shorrocks-Thon index. {p_end} 
 
 
-{title:Specific index options:}
-{p 0 4} {cmdab:FGT indices} {p_end}
+{title:Options of the indices fgt and ede:}
 {p 2 4} {cmdab:opl}     To set the poverty line as a proportion of the mean "mean", the median "median" or the quantile "quantile". {p_end}
 
 {p 2 4} {cmdab:prop}    To set the value to be used as the proportion of the mean or quantile. {p_end}
@@ -80,6 +87,8 @@ by default. With {cmd:ipov}, the following poverty indices and their standard er
 {p 2 4} {cmdab:perc}    To set the percentile to be used if the option "quantile" is selected in option "opl". {p_end}
 
 {p 2 4} {cmdab:type}   To estimate non-normalised FGT (not normalised by the poverty line), select the option "not".  {p_end}
+
+{p 2 4} {cmdab:rel}    With opl() and hgroup(): rel(popul), the default, uses the line of the whole population for every group; rel(group) uses for each group a share of its own mean or quantile. {p_end}
 
 
 

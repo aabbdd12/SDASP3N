@@ -27,7 +27,7 @@ qui gen  `num2'=0;
 
 
 
-sort `1', stable;
+capture confirm variable `pl1'; if (_rc) sort `1', stable; else {; tempvar _rl; qui gen double `_rl' = `1'/`pl1'; sort `_rl', stable; };
 tempvar cg1;
 gen double     `cg1' = 0;
 qui replace    `cg1' = (1 - `1'/`pl1') if `pl1'>`1';
@@ -87,7 +87,7 @@ cap drop matrix _vv;
 matrix _vv=e(V);
 local std1 = el(_vv,1,1)^0.5;
 
-sort `2', stable;
+capture confirm variable `pl2'; if (_rc) sort `2', stable; else {; tempvar _rl; qui gen double `_rl' = `2'/`pl2'; sort `_rl', stable; };
 tempvar cg2;
 gen double     `cg2' = 0;
 qui replace    `cg2' = (1 - `2'/`pl2') if `pl2'>`2';

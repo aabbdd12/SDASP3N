@@ -6,17 +6,17 @@ syntax  namelist(min=2 max=2) [, FILE1(string) FILE2(string) HSize1(string) HSiz
 ALpha(real 0)  COND1(string) COND2(string) HGroup(string)
 PLINE1(string) OPL1(string) PROP1(real 50) PERC1(real 0.4)
 PLINE2(string) OPL2(string) PROP2(real 50) PERC2(real 0.4)
-type(string) LEVEL(real 95) CONF(string) DEC(int 6) BOOT(string) NREP(string) TEST(string)
+type(string) LEVEL(real 95) CONF(string) DEC(int -1) BOOT(string) NREP(string) TEST(string)
 INISAVE(string) index(string)
 XFIL(string) XSHE(string)  XLAN(string) XTIT(string) MODREP(string)
 dec1(int 4)
 dec2(int 4)
 ];
-if ("`hgroup'"!="") _dasp_hgnum `hgroup';
+if ("`hgroup'"!="") _dasp_hgnum `hgroup'; local _typed `"`0'"'; if (`dec'>=0) local 0 `"`0' dec1(`dec') dec2(`dec')"';
 
 
  if ("`inisave'" ~="") {;
-  qui asdbsave_di_dasp `0' diabox(dipov);
+  qui asdbsave_di_dasp `_typed' diabox(dipov);
   };
   
 local indlist fgt ede watts sst ;

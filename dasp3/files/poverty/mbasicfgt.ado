@@ -93,7 +93,7 @@ if (`alpha'==0) qui replace `ga' = (`pline'>`hy');
 if (`alpha'~=0) qui replace `ga' = ((`pline'-`hy'))^`alpha' if (`pline'>`hy');
 qui sum `ga' [aweight= `fw'];
 local fgt = r(mean);
-if ("`type'" == "nor" & `alpha' !=0) local fgt = `fgt' /(`pline'^`alpha');
+if ("`type'" == "nor" & `alpha' !=0) {; capture confirm variable `pline'; if (_rc) local fgt = `fgt' /(`pline'^`alpha'); else {; qui replace `ga' = `ga'/(`pline'^`alpha') if (`pline'>`hy'); qui sum `ga' [aweight= `fw']; local fgt = r(mean); }; };
 return scalar fgt = `fgt';
 end;
 
@@ -204,7 +204,7 @@ local est = `est'^(1/`al');
 };
 
 
-return scalar pl   = `pln';
+capture confirm variable `pln'; if (_rc==0) {; tempvar _wl; qui gen double `_wl' = `fweight'; if (`gnumber'!=-1) qui replace `_wl' = `_wl'*(`hgroup'==`gnumber'); qui sum `pln' [aw=`_wl'], meanonly; local pln = r(mean); }; return scalar pl   = `pln';
 return scalar est  = `est';
 return scalar ste  = `ste';
 end;

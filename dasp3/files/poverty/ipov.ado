@@ -4,13 +4,13 @@ program define ipov, eclass;
 version 9.2;
 syntax varlist(min=1)[, HSize(varname) HGroup(varlist) ALpha(real 0) PLine(string) 
 OPL(string) PROP(real 50) PERC(real 0.4) REL(string) type(string) INDex(string) CONF(string) LEVEL(real 95)  INISAVE(string)
- DEC1(int 6)  DEC2(int 6)  XFIL(string) XSHE(string)  XLAN(string) XTIT(string) MODREP(string)
+ DEC(int -1) dec1(int 4)  dec2(int 4)  XFIL(string) XSHE(string)  XLAN(string) XTIT(string) MODREP(string)
 ];
-if ("`hgroup'"!="") _dasp_hgnum `hgroup';
+if ("`hgroup'"!="") _dasp_hgnum `hgroup'; local _typed `"`0'"'; if (`dec'>=0) local 0 `"`0' dec1(`dec') dec2(`dec')"';
 
- if "`index'" == ""  local index = "fgt" ;
+ if "`index'" == ""  local index = "fgt" ; if !inlist("`index'", "fgt", "ede", "watts", "sst") {; di as err "index(`index') is not an index of ipov: write fgt, ede, watts or sst."; exit 198; }; if ("`pline'"=="" & "`opl'"=="") {; di as err "give the poverty line: pline(a value or a variable), or opl(mean), opl(median) or opl(quantile)."; exit 198; }; if !inlist("`opl'", "", "mean", "median", "quantile") {; di as err "opl(`opl'): write mean, median or quantile."; exit 198; }; if ("`opl'"!="" & inlist("`index'", "watts", "sst")) {; di as err "opl() is for the indices fgt and ede; with index(`index'), give the poverty line with pline()."; exit 198; }; if (`alpha'<0) {; di as err "alpha() cannot be negative."; exit 198; }; if (`alpha'==0 & "`index'"=="ede") {; di as err "with index(ede), alpha() must be greater than 0."; exit 198; }; if ("`index'"=="watts") {; tokenize `varlist'; qui count if `1'<=0; if (r(N)>0) di as txt "note: " r(N) " observation(s) with `1' of zero or less left out (no logarithm)."; }; 
  if ("`inisave'" ~="") {;
-  qui asdbsave_dasp `0' diabox(ipov);
+  qui asdbsave_dasp `_typed' diabox(ipov);
   };
  
  

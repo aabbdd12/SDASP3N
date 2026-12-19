@@ -4,10 +4,10 @@ program define ineq, eclass;
 version 9.2;
 syntax varlist (min=1) [, HSize(varname) HWeight(varname) RANK(varname) 
 EPSIlon(real 0.5) THETA(real 1)  p1(real 0.1) p2(real 0.2) p3(real 0.8) p4(real 0.9) index(string) 
-HGroup(varlist)  GNumber(int -1) CI(real 5)  CONF(string) LEVEL(real 95)  DEC1(int 6)  DEC2(int 6)  TYPE(string) INISAVE(string)
+HGroup(varlist)  GNumber(int -1) CI(real 5)  CONF(string) LEVEL(real 95)  DEC(int -1) dec1(int 4)  dec2(int 4)  TYPE(string) INISAVE(string)
 XFIL(string) XSHE(string)  XLAN(string) XTIT(string) MODREP(string)
 ];
-if ("`hgroup'"!="") _dasp_hgnum `hgroup';
+if ("`hgroup'"!="") _dasp_hgnum `hgroup'; local _typed `"`0'"'; if (`dec'>=0) local 0 `"`0' dec1(`dec') dec2(`dec')"';
 
  if "`index'" == ""  local index = "gini" ;
  if !inlist("`index'", "gini", "agini", "conc", "aconc", "atk", "entropy", "covar", "qr", "sr") {;
@@ -15,7 +15,7 @@ if ("`hgroup'"!="") _dasp_hgnum `hgroup';
   exit 198;
  };
  if ("`inisave'" ~="") {;
-  qui asdbsave_dasp `0' diabox(ineq);
+  qui asdbsave_dasp `_typed' diabox(ineq);
   };
  
  

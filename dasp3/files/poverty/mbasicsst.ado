@@ -27,7 +27,7 @@ tokenize `varlist';
 if ("`hsize'"!="")   qui drop if `hsize'>=.;
 if ("`hweight'"!="") qui drop if `hweight'>=.;
 
-sort `1', stable;
+capture confirm variable `pl'; if (_rc) sort `1', stable; else {; tempvar _rl; qui gen double `_rl' = `1'/`pl'; sort `_rl', stable; };
 tempvar cg;
 gen double `cg' = 0;
 qui replace    `cg' = (1 - `1'/`pl') if `pl'>`1';
@@ -95,7 +95,7 @@ local ste = el(_vv,1,1)^0.5;
 
 
 
-return scalar pl   = `pl';
+capture confirm variable `pl'; if (_rc==0) {; tempvar _wl; qui gen double `_wl' = `fw'; qui sum `pl' [aw=`_wl'], meanonly; local pl = r(mean); }; return scalar pl   = `pl';
 return scalar est  = `est';
 return scalar ste  = `ste';
 
