@@ -154,7 +154,7 @@ if ("`type'" == "prop" ) {;
 
 
 qui replace    `numi'     = -`alpha'*`hs'* (  ((`pline1'-`1')/`pline1')^`al1'*((`pline2'-`2')/`pline2')^`alpha' -  ((`pline1'-`1')/`pline1')^`alpha'*((`pline2'-`2')/`pline2')^`alpha' ) if (`pline1'>`1') & (`pline2'>`2'); 
-qui replace    `cnumi'    = -`alpha'*`hs'* (  ((`pline2'-`2')/`pline2')^`al1'*((`pline1'-`1')/`pline2')^`alpha' -  ((`pline2'-`2')/`pline2')^`alpha'*((`pline1'-`1')/`pline1')^`alpha' ) if (`pline1'>`1') & (`pline2'>`2'); 
+qui replace    `cnumi'    = -`alpha'*`hs'* (  ((`pline2'-`2')/`pline2')^`al1'*((`pline1'-`1')/`pline1')^`alpha' -  ((`pline2'-`2')/`pline2')^`alpha'*((`pline1'-`1')/`pline1')^`alpha' ) if (`pline1'>`1') & (`pline2'>`2'); 
 qui replace    `numi0'    = `alpha'*`hs'*(  ((`pline1'-`1')/`pline1')^`alpha' -  ((`pline1'-`1')/`pline1')^`al1') if (`pline1'>`1') ;
 
 
@@ -173,7 +173,7 @@ qui su `1' [aw=`fw'], detail;
 local tmp = (`r(p75)'-`r(p25)')/1.34;                          
 local tmp = (`tmp'<`r(sd)')*`tmp'+(`tmp'>=`r(sd)')*`r(sd)' ;    
 local h   = 0.9*`tmp'*_N^(-1.0/5.0);  
-qui replace `numi' =  -`hs' *exp(-0.5* ( ((`pline1'-`1')/`h')^2  )   )/( `h'* sqrt(2*c(pi))) * (`pline2' <`2');  
+qui replace `numi' =  -`hs' *exp(-0.5* ( ((`pline1'-`1')/`h')^2  )   )/( `h'* sqrt(2*c(pi))) * (`2' < `pline2');  
 qui replace `numi0' =  -`hs' *exp(-0.5* ( ((`pline1'-`1')/`h')^2  )  )/( `h'* sqrt(2*c(pi))) ;  
 if ("`type'" == "prop") qui replace `numi'  = `numi'*`pline1';
 if ("`type'" == "prop") qui replace `numi0' = `numi0'*`pline1';
@@ -182,7 +182,7 @@ qui su `2' [aw=`fw'], detail;
 local tmp = (`r(p75)'-`r(p25)')/1.34;                          
 local tmp = (`tmp'<`r(sd)')*`tmp'+(`tmp'>=`r(sd)')*`r(sd)' ;    
 local h   = 0.9*`tmp'*_N^(-1.0/5.0);  
-qui replace `cnumi' =  -`hs' *exp(-0.5* ( ((`pline2'-`2')/`h')^2  )   )/( `h'* sqrt(2*c(pi))) * (`pline1' <`1');  
+qui replace `cnumi' =  -`hs' *exp(-0.5* ( ((`pline2'-`2')/`h')^2  )   )/( `h'* sqrt(2*c(pi))) * (`1' < `pline1');  
 if ("`type'" == "prop") qui replace `cnumi'  = `cnumi'*`pline2';
 };
 
@@ -253,7 +253,7 @@ local simpp0 = el(_vv,1,1)^0.5*`ampl';
 return scalar simpp0  = `simpp0';
 
 qui svy: mean `numi0' `num1' `hsr' `hs'; 
-qui nlcom (_b[`numi0']*_b[`num1'])/(_b[`hsr']*_b[`hs']), iterate(50000);
+qui _dasp_prod, num(`numi0' `num1') den(`hsr' `hs');
 cap matrix drop _aa;
 matrix _aa=r(b);
 local impp01 = el(_aa,1,1)*`ampl';
@@ -312,7 +312,7 @@ local simpp0 = el(_vv,1,1)^0.5*`ampl';
 return scalar simpp0  = `simpp0';
 
 qui svy: mean `numi0' `num1' `hsr' `hs'; 
-qui nlcom (_b[`numi0']*_b[`num1'])/(_b[`hsr']*_b[`hs']), iterate(50000);
+qui _dasp_prod, num(`numi0' `num1') den(`hsr' `hs');
 cap matrix drop _aa;
 matrix _aa=r(b);
 local impp01 = el(_aa,1,1)*`ampl';
@@ -378,7 +378,7 @@ return scalar simpp0  = `simpp0';
 
 
 qui svy: mean `numi0' `num1' `hs'; 
-qui nlcom (_b[`numi0']*_b[`num1'])/(_b[`hs']^2), iterate(50000);
+qui _dasp_prod, num(`numi0' `num1') den(`hs' `hs');
 cap matrix drop _aa;
 matrix _aa=r(b);
 local impp01 = el(_aa,1,1)*`ampl';
@@ -391,7 +391,7 @@ return scalar simpp01  = `simpp01';
 
 
 qui svy: mean `numi'  `hs' `hsr'; 
-qui nlcom (_b[`numi']*_b[`hsr'])/(_b[`hs']^2), iterate(50000);
+qui _dasp_prod, num(`numi' `hsr') den(`hs' `hs');
 cap matrix drop _aa;
 matrix _aa=r(b);
 local impg = el(_aa,1,1)*`ampl';
@@ -440,7 +440,7 @@ return scalar simpp0  = `simpp0';
 
 
 qui svy: mean `numi0' `num1' `hsy' `hs'; 
-qui nlcom (_b[`numi0']*_b[`num1'])/(_b[`hsy']*_b[`hs']), iterate(50000);
+qui _dasp_prod, num(`numi0' `num1') den(`hsy' `hs');
 cap matrix drop _aa;
 matrix _aa=r(b);
 local impp01 = el(_aa,1,1)*`ampl';
@@ -453,7 +453,7 @@ return scalar simpp01  = `simpp01';
 
 
 qui svy: mean `numi'  `hs' `hsr' `hsy'; 
-qui nlcom (_b[`numi']*_b[`hsr'])/(_b[`hs']*_b[`hsy']), iterate(50000);
+qui _dasp_prod, num(`numi' `hsr') den(`hs' `hsy');
 cap matrix drop _aa;
 matrix _aa=r(b);
 local impg = el(_aa,1,1)*`ampl';
@@ -706,7 +706,7 @@ local i1=`i'+1;
 forvalues j=`i1'/$indica {;
 if ("`cnor'"=="no"){;
 qui svy: mean  _s_numi0_`i' _s_hsr_`i' _s_numi0_`j' _s_hsr_`j'; 
-qui nlcom (_b[_s_numi0_`i']/_b[_s_hsr_`i']) - (_b[_s_numi0_`j']/_b[_s_hsr_`j'])  , iterate(50000);
+qui _dasp_prod, num(_s_numi0_`i') den(_s_hsr_`i') num2(_s_numi0_`j') den2(_s_hsr_`j');
 cap matrix drop _vv;
 matrix _vv=r(V);
 local simpp0 = el(_vv,1,1)^0.5*`ampl';
@@ -716,7 +716,7 @@ if ("`cnor'"=="yes"){;
 if ("`type'"~="prop"){;
 
 qui svy: mean  _s_numi0_`i' _s_hs_`i' _s_numi0_`j' _s_hs_`j'; 
-qui nlcom (_b[_s_numi0_`i']/_b[_s_hs_`i']) - (_b[_s_numi0_`j']/_b[_s_hs_`j'])  , iterate(50000);
+qui _dasp_prod, num(_s_numi0_`i') den(_s_hs_`i') num2(_s_numi0_`j') den2(_s_hs_`j');
 matrix _vv=r(V);
 local simpp0 = el(_vv,1,1)^0.5*`ampl';
 return scalar simpp0  = `simpp0';
@@ -725,7 +725,7 @@ cap matrix drop _aa;
 
 if ("`type'"=="prop"){;
 qui svy: mean  _s_numi0_`i' _s_hsy_`i' _s_numi0_`j' _s_hsy_`j';
-qui nlcom (_b[_s_numi0_`i']/_b[_s_hsy_`i']) - (_b[_s_numi0_`j']/_b[_s_hsy_`j'])  , iterate(50000);
+qui _dasp_prod, num(_s_numi0_`i') den(_s_hsy_`i') num2(_s_numi0_`j') den2(_s_hsy_`j');
 cap matrix drop _aa;
 matrix _aa=r(b);
 local impp0 = el(_aa,1,1)*`ampl';
@@ -770,7 +770,7 @@ forvalues j=`i1'/$indica {;
 
 if ("`cnor'"=="no"){;
 qui svy: mean  _s_numi0_`i' _s_num1_`i' _s_hs_`i' _s_hsr_`i'   _s_numi0_`j' _s_num1_`j' _s_hs_`j' _s_hsr_`j'; 
-qui nlcom (_b[_s_numi0_`i']*_b[_s_num1_`i'])/(_b[_s_hsr_`i']*_b[_s_hs_`i']) - (_b[_s_numi0_`j']*_b[_s_num1_`j'])/(_b[_s_hsr_`j']*_b[_s_hs_`j']), iterate(50000);
+qui _dasp_prod, num(_s_numi0_`i' _s_num1_`i') den(_s_hsr_`i' _s_hs_`i') num2(_s_numi0_`j' _s_num1_`j') den2(_s_hsr_`j' _s_hs_`j');
 cap matrix drop _vv;
 matrix _vv=r(V);
 local simpp01 = el(_vv,1,1)^0.5*`ampl';
@@ -781,7 +781,7 @@ return scalar simpp01  = `simpp01';
 if ("`cnor'"=="yes"){;
 if ("`type'"~="prop"){;
 qui svy: mean  _s_numi0_`i' _s_num1_`i' _s_hs_`i' _s_numi0_`j' _s_num1_`j' _s_hs_`j'; 
-qui nlcom (_b[_s_numi0_`i']*_b[_s_num1_`i']/_b[_s_hs_`i']^2) - (_b[_s_numi0_`j']*_b[_s_num1_`j']/_b[_s_hs_`j']^2) , iterate(50000);
+qui _dasp_prod, num(_s_numi0_`i' _s_num1_`i') den(_s_hs_`i' _s_hs_`i') num2(_s_numi0_`j' _s_num1_`j') den2(_s_hs_`j' _s_hs_`j');
 cap matrix drop _vv;
 matrix _vv=r(V);
 local simpp01 = el(_vv,1,1)^0.5*`ampl';
@@ -790,7 +790,7 @@ return scalar simpp01  = `simpp01';
 
 if ("`type'"=="prop"){;
 qui svy: mean  _s_numi0_`i' _s_num1_`i' _s_hs_`i' _s_hsy_`i'   _s_numi0_`j' _s_num1_`j' _s_hs_`j' _s_hsy_`j'; 
-qui nlcom (_b[_s_numi0_`i']*_b[_s_num1_`i'])/(_b[_s_hsy_`i']*_b[_s_hs_`i']) - (_b[_s_numi0_`j']*_b[_s_num1_`j'])/(_b[_s_hsy_`j']*_b[_s_hs_`j']), iterate(50000);
+qui _dasp_prod, num(_s_numi0_`i' _s_num1_`i') den(_s_hsy_`i' _s_hs_`i') num2(_s_numi0_`j' _s_num1_`j') den2(_s_hsy_`j' _s_hs_`j');
 cap matrix drop _vv;
 matrix _vv=r(V);
 local simpp01 = el(_vv,1,1)^0.5*`ampl';
@@ -838,7 +838,7 @@ if ("`cnor'"=="no"){;
 
 qui svy: mean  _s_numi_`i' _s_hsr_`i' _s_numi_`j' _s_hsr_`j'; 
 
-qui nlcom ( _b[_s_numi_`i']/_b[_s_hsr_`i'] - _b[_s_numi_`j']/_b[_s_hsr_`j'] ), iterate(50000);
+qui _dasp_prod, num(_s_numi_`i') den(_s_hsr_`i') num2(_s_numi_`j') den2(_s_hsr_`j');
 cap matrix drop _aa;
 matrix _aa=r(b);
 local impp = el(_aa,1,1)*`ampl';
@@ -853,7 +853,7 @@ return scalar simpp  = `simpp';
 if ("`cnor'"=="yes"){;
 if ("`type'"~="prop"){;
 qui svy: mean  _s_numi_`i' _s_hs_`i' _s_numi_`j' _s_hs_`j'; 
-qui nlcom (_b[_s_numi_`i']/_b[_s_hs_`i']) - (_b[_s_numi_`j']/_b[_s_hs_`j'])  , iterate(50000);
+qui _dasp_prod, num(_s_numi_`i') den(_s_hs_`i') num2(_s_numi_`j') den2(_s_hs_`j');
 cap matrix drop _aa;
 matrix _aa=r(b);
 local impp = el(_aa,1,1)*`ampl' ;
@@ -868,7 +868,7 @@ if ("`type'"=="prop"){;
 
 qui svy: mean  _s_numi_`i' _s_hsy_`i' _s_numi_`j' _s_hsy_`j'; 
 
-qui nlcom (_b[_s_numi_`i']/_b[_s_hsy_`i']) - (_b[_s_numi_`j']/_b[_s_hsy_`j'])  , iterate(50000);
+qui _dasp_prod, num(_s_numi_`i') den(_s_hsy_`i') num2(_s_numi_`j') den2(_s_hsy_`j');
 cap matrix drop _aa;
 matrix _aa=r(b);
 local impp = el(_aa,1,1)*`ampl';
@@ -923,7 +923,7 @@ if ("`cnor'"=="no"){;
 qui svy: mean  _s_ccnumi_`i' _s_hsr_`i' _s_ccnumi_`j' _s_hsr_`j'; 
 
 
-qui nlcom (_b[_s_ccnumi_`i']/_b[_s_hsr_`i']) - (_b[_s_ccnumi_`j']/_b[_s_hsr_`j'])  , iterate(50000);
+qui _dasp_prod, num(_s_ccnumi_`i') den(_s_hsr_`i') num2(_s_ccnumi_`j') den2(_s_hsr_`j');
 cap matrix drop _vv;
 matrix _vv=r(V);
 local simppc = el(_vv,1,1)^0.5*`ampl';
@@ -934,7 +934,7 @@ return scalar simppc  = `simppc';
 if ("`cnor'"=="yes"){;
 if ("`type'"~="prop"){;
 qui svy: mean  _s_ccnumi_`i' _s_hs_`i' _s_ccnumi_`j' _s_hs_`j'; 
-qui nlcom (_b[_s_ccnumi_`i']/_b[_s_hs_`i']) - (_b[_s_ccnumi_`j']/_b[_s_hs_`j'])  , iterate(50000);
+qui _dasp_prod, num(_s_ccnumi_`i') den(_s_hs_`i') num2(_s_ccnumi_`j') den2(_s_hs_`j');
 cap matrix drop _vv ;
 matrix _vv=r(V) ;
 local simppc = el(_vv,1,1)^0.5*`ampl';
@@ -943,7 +943,7 @@ return scalar simppc  = `simppc';
 
 if ("`type'"=="prop"){;
 qui svy: mean  _s_ccnumi_`i' _s_hsy_`i' _s_ccnumi_`j' _s_hsy_`j'; 
-qui nlcom (_b[_s_ccnumi_`i']/_b[_s_hsy_`i']) - (_b[_s_ccnumi_`j']/_b[_s_hsy_`j'])  , iterate(50000);
+qui _dasp_prod, num(_s_ccnumi_`i') den(_s_hsy_`i') num2(_s_ccnumi_`j') den2(_s_hsy_`j');
 cap matrix drop _vv;
 matrix _vv=r(V);
 local simppc = el(_vv,1,1)^0.5*`ampl';

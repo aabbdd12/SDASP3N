@@ -15,11 +15,14 @@ help for {hi:itargetg }{right:Dialog box:  {bf:{dialog itargetg}}}
 {cmd:PLINE(}{it:real}{cmd:)} 
 {cmd:MIN(}{it:real}{cmd:)} 
 {cmd:MAX(}{it:real}{cmd:)}  
-{cmd:TYPE(}{it:string}{cmd:)}
+{cmd:CONSTAM(}{it:real}{cmd:)}
+{cmd:PROP(}{it:real}{cmd:)}
 {cmd:CNOR(}{it:string}{cmd:)}
 {cmd:DEC(}{it:int}{cmd:)}
 {cmd:DCI(}{it:string}{cmd:)}
-{cmd:LEVEL(}{it:string}{cmd:)}
+{cmd:LEVEL(}{it:real}{cmd:)}
+{cmd:CONF(}{it:string}{cmd:)}
+{cmd:DIF(}{it:string}{cmd:)}
 {cmd:LRES(}{it:int}{cmd:)} 
 {cmd:SRES(}{it:string}{cmd:)} 
 {cmd:DGRA(}{it:string}{cmd:)} 
@@ -69,6 +72,8 @@ by default. {p_end}
 {p 0 4} {cmdab:constam}   To indicate the constant amount of lump-sum targeting. {p_end}
 
 {p 0 4} {cmdab:prop}    To indicate the proportion of the proportional scheme of targeting. {p_end}
+
+{p 0 4} {cmdab:cnor}    Select the option "yes" to divide the impact by the cost of the transfer, per head of the population. By default, cnor(no). {p_end}
 
 {p 0 4} {cmdab:dci}    To draw the confidence interval of curves, select the option "yes". {p_end}
 

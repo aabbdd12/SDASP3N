@@ -153,7 +153,7 @@ return scalar simpp  = `simpp';
 
 
 qui svy: mean `numi'  `hs' `hsr'; 
-qui nlcom (_b[`numi']*_b[`hsr'])/(_b[`hs']^2), iterate(50000);
+qui _dasp_prod, num(`numi' `hsr') den(`hs' `hs');
 cap matrix drop _aa;
 matrix _aa=r(b);
 local impg = el(_aa,1,1)*`ampl';
@@ -180,7 +180,7 @@ return scalar simpp  = `simpp';
 
 
 qui svy: mean `numi'  `hs' `hsr' `hsy'; 
-qui nlcom (_b[`numi']*_b[`hsr'])/(_b[`hs']*_b[`hsy']), iterate(50000);
+qui _dasp_prod, num(`numi' `hsr') den(`hs' `hsy');
 cap matrix drop _aa;
 matrix _aa=r(b);
 local impg = el(_aa,1,1)*`ampl';
@@ -295,6 +295,19 @@ if ("`type'"=="")      local type="lump";
 if ("`cnor'"=="")      local cnor="no";
 if ("`dci'"=="" )      local dci ="no";
 if ("`conf'"=="")      local conf="ts";
+if (!inlist("`type'", "lump", "prop")) {;
+dis as error "type(`type') is not a scheme of targeting: type(lump) or type(prop)";
+exit 198;
+};
+if (!inlist("`cnor'", "yes", "no")) {;
+dis as error "cnor(`cnor'): yes or no";
+exit 198;
+};
+local _opt = lower(`"`0'"');
+if ("`max'"=="" & !regexm(`"`_opt'"', "[ ,)]pline *[(]")) {;
+dis as error "give the poverty line: pline(...), or a range of lines: min(...) max(...)";
+exit 198;
+};
                        local ampl = `constam';
 if ("`type'"=="prop")  local ampl = `prop'/100;  
 
@@ -737,7 +750,7 @@ ylabel(, labsize(small))
 plotregion(margin(zero))
 graphregion(margin(medlarge))
 legend(size(medsmall))
-/*`options'*/
+`options'
 ;
 };
 

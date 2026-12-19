@@ -161,7 +161,7 @@ return scalar simpp  = `simpp';
 
 
 qui svy: mean `numi'  `hs' `hsr'; 
-qui nlcom (_b[`numi']*_b[`hsr'])/(_b[`hs']^2), iterate(50000);
+qui _dasp_prod, num(`numi' `hsr') den(`hs' `hs');
 cap drop matrix _aa;
 matrix _aa=r(b);
 local impg = el(_aa,1,1);
@@ -187,7 +187,7 @@ return scalar simpp  = `simpp';
 
 
 qui svy: mean `numi'  `hs' `hsr' `hsy'; 
-qui nlcom (_b[`numi']*_b[`hsr'])/(_b[`hs']*_b[`hsy']), iterate(50000);
+qui _dasp_prod, num(`numi' `hsr') den(`hs' `hsy');
 cap drop matrix _aa;
 matrix _aa=r(b);
 local impg = el(_aa,1,1);
