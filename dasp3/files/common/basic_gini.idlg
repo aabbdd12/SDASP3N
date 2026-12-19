@@ -99,7 +99,7 @@
   
    /* EDIT     en_y_d1      120    @     240      .,                 ///  */
   COMBOBOX  en_rank_d2 	600    @     280 	.,	///
-	dropdown contents(levels)    option(rank2) 
+	dropdown contents(levels2)    option(rank2) 
            
   
   VARNAME  vn_rank_d2      600    @     280      .,                 ///

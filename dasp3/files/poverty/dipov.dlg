@@ -151,8 +151,8 @@ INCLUDE dbsalo
      VARLIST   vn_gr     340     @     240      .,                 ///
       option(hgroup)
 	  
-	 EDIT      ed_gr     340     @     240      .,                 ///
-      option(hgroup) default("")
+	 COMBOBOX  ed_gr     340     @     240      .,                 ///
+      dropdown append contents(levels_gr) option(hgroup)
            
  
 END
@@ -536,8 +536,6 @@ if   main.fi_d1.isdefault()  {
                                call main.en_y_d1.hide
                                call main.en_hhs_d1.hide
 							   call main.en_pl1.hide
-                                call main.vn_gr.show
-								call main.ed_gr.hide
                                
                               }
 							  
@@ -551,11 +549,31 @@ if  !main.fi_d1.isdefault()  {
                                call main.en_y_d1.show
                                call main.en_hhs_d1.show
 							   call main.en_pl1.show
-							   call main.vn_gr.hide
-								call main.ed_gr.show
 
                               }
 							  
+if main.fi_d1.isdefault() & main.fi_d2.isdefault() {
+	call main.vn_gr.show
+	call main.ed_gr.hide
+}
+if !main.fi_d1.isdefault() | !main.fi_d2.isdefault() {
+	call main.vn_gr.hide
+	call main.ed_gr.show
+}
+if !main.fi_d1.isdefault() & main.file_d1 & isLoading1 & isLoading2 {
+	put "GetLevels_DB " main.file_d1 " , ndb(dipov) gro(ed_gr)"
+	if main.fi_d2.isdefault() {
+		put " memory"
+	}
+	if !main.fi_d2.isdefault() & main.file_d2 {
+		put " other(" main.file_d2 ")"
+	}
+	stata hidden
+}
+if main.fi_d1.isdefault() & !main.fi_d2.isdefault() & main.file_d2 & isLoading1 & isLoading2 {
+	put "GetLevels_DB " main.file_d2 " , ndb(dipov) gro(ed_gr) memory"
+	stata hidden
+}
 END
 
 PROGRAM data_change2
@@ -586,6 +604,28 @@ if  !main.fi_d2.isdefault()  {
                               call main.en_hhs_d2.show
 							  call main.en_pl2.show
                               }         
+if main.fi_d1.isdefault() & main.fi_d2.isdefault() {
+	call main.vn_gr.show
+	call main.ed_gr.hide
+}
+if !main.fi_d1.isdefault() | !main.fi_d2.isdefault() {
+	call main.vn_gr.hide
+	call main.ed_gr.show
+}
+if !main.fi_d1.isdefault() & main.file_d1 & isLoading1 & isLoading2 {
+	put "GetLevels_DB " main.file_d1 " , ndb(dipov) gro(ed_gr)"
+	if main.fi_d2.isdefault() {
+		put " memory"
+	}
+	if !main.fi_d2.isdefault() & main.file_d2 {
+		put " other(" main.file_d2 ")"
+	}
+	stata hidden
+}
+if main.fi_d1.isdefault() & !main.fi_d2.isdefault() & main.file_d2 & isLoading1 & isLoading2 {
+	put "GetLevels_DB " main.file_d2 " , ndb(dipov) gro(ed_gr) memory"
+	stata hidden
+}
 END
 
 
@@ -636,6 +676,11 @@ BEGIN
 	// this list will be populated by d1_work.ado
 END
 
+LIST levels_gr
+BEGIN
+	// the variables of the two distributions, given by GetLevels_DB.ado
+END
+
 LIST levels2
 BEGIN
 	// intentionally empty
@@ -647,7 +692,13 @@ END
 PROGRAM getLevels
 BEGIN
 	if main.file_d1 & isLoading1 {
-		put "GetLevels_DB " main.file_d1 " , mia(en_y_d1  en_hhs_d1 en_pl1) ndb(dipov)"
+		put "GetLevels_DB " main.file_d1 " , mia(en_y_d1  en_hhs_d1 en_pl1) ndb(dipov) gro(ed_gr)"
+		if main.fi_d2.isdefault() {
+			put " memory"
+		}
+		if !main.fi_d2.isdefault() & main.file_d2 {
+			put " other(" main.file_d2 ")"
+		}
 		stata hidden
 	}
 END
@@ -655,7 +706,13 @@ END
 PROGRAM getLevels2
 BEGIN
 	if main.file_d2 & isLoading2 {
-		put "GetLevels_DB " main.file_d2 " , mia(en_y_d2  en_hhs_d2 en_pl2) ndb(dipov)"
+		put "GetLevels_DB " main.file_d2 " , mia(en_y_d2  en_hhs_d2 en_pl2) ndb(dipov) gro(ed_gr)"
+		if main.fi_d1.isdefault() {
+			put " memory"
+		}
+		if !main.fi_d1.isdefault() & main.file_d1 {
+			put " other(" main.file_d1 ")"
+		}
 		stata hidden
 	}
 END

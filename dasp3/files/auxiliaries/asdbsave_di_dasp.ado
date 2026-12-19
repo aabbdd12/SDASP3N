@@ -41,16 +41,17 @@ local mylist secp pr;
    if ("`inisave'"~="")  file write myfile `".`diabox'_dlg.main.dbsamex.setvalue "`inisave'""' _n; 
    
 file write myfile `".`diabox'_dlg.main.cb_index.setvalue   `index'  "'  _n;
-/* Common */ 	
-file write myfile `".`diabox'_dlg.main.vn_gr.setvalue  `hgroup' "' _n;
-file write myfile `".`diabox'_dlg.main.ed_gr.setvalue  `hgroup' "' _n;
+local _og1 "memory"; if "`file2'"~="" local _og1 "other(`file2')"; local _og2 "memory"; if "`file1'"~="" local _og2 "other(`file1')";
+/* Common */
+file write myfile `".`diabox'_dlg.main.vn_gr.setvalue  "`hgroup'" "' _n;
+file write myfile `".`diabox'_dlg.main.ed_gr.setvalue  "`hgroup'" "' _n;
 if "`file1'"~="" {;	
 file write myfile `".`diabox'_dlg.main.fi_d1.setvalue 2 "' _n;
 file write myfile `".`diabox'_dlg.isLoading1.setfalse "'   _n;
 file write myfile `".`diabox'_dlg.main.file_d1.setvalue "`file1'""' _n; 
 file write myfile `".`diabox'_dlg.isLoading1.setfalse  "' _n; 
-if ("`diabox'" == "dipov")  file write myfile `" GetLevels_DB  `file1' , mia(en_y_d1  en_hhs_d1 en_pl1) ndb(`diabox') "' _n;
-if ("`diabox'" == "dineq")  file write myfile `" GetLevels_DB  `file1' , mia(en_y_d1  en_hhs_d1 en_rank_d1) ndb(`diabox') "' _n;
+if ("`diabox'" == "dipov")  file write myfile `" GetLevels_DB  `file1' , mia(en_y_d1  en_hhs_d1 en_pl1) ndb(`diabox') gro(ed_gr) `_og1' "' _n;
+if ("`diabox'" == "dineq")  file write myfile `" GetLevels_DB  `file1' , mia(en_y_d1  en_hhs_d1 en_rank_d1) ndb(`diabox') gro(ed_gr) `_og1' "' _n;
 };
 
 if "`file1'"=="" file write myfile `".`diabox'_dlg.main.vn_y_d1.setvalue   `1'  "'  _n;
@@ -62,18 +63,19 @@ if "`file1'"~="" file write myfile `".`diabox'_dlg.main.en_hhs_d1.setvalue  `hsi
 if "`cond1'"~="" file write myfile `".`diabox'_dlg.main.chk_cd1.seton "' _n;
 file write myfile `".`diabox'_dlg.main.ed_d1c1.setvalue "`cond1'""' _n;  
 
-if "`file1'"==""  file write myfile `".`diabox'_dlg.main.vn_gr.setvalue  `hgroup' "' _n;
-if "`file1'"~=""  file write myfile `".`diabox'_dlg.main.ed_gr.setvalue  `hgroup' "' _n;
+if "`file1'"==""  file write myfile `".`diabox'_dlg.main.vn_gr.setvalue  "`hgroup'" "' _n;
+if "`file1'"~=""  file write myfile `".`diabox'_dlg.main.ed_gr.setvalue  "`hgroup'" "' _n;
 
 if "`file2'"~="" {;	
 file write myfile `".`diabox'_dlg.main.fi_d2.setvalue 2 "' _n;
 file write myfile `".`diabox'_dlg.isLoading2.setfalse "'   _n;
 file write myfile `".`diabox'_dlg.main.file_d2.setvalue "`file2'""' _n; 
 file write myfile `".`diabox'_dlg.isLoading2.setfalse  "' _n; 
-if ("`diabox'" == "dipov")  file write myfile `" GetLevels_DB  `file2' , mia(en_y_d2  en_hhs_d2 en_pl2) ndb(`diabox') "' _n;
-if ("`diabox'" == "dineq")  file write myfile `" GetLevels_DB  `file2' , mia(en_y_d2  en_hhs_d2 en_rank_d2) ndb(`diabox') "' _n;
+if ("`diabox'" == "dipov")  file write myfile `" GetLevels_DB  `file2' , mia(en_y_d2  en_hhs_d2 en_pl2) ndb(`diabox') gro(ed_gr) `_og2' "' _n;
+if ("`diabox'" == "dineq")  file write myfile `" GetLevels_DB  `file2' , mia(en_y_d2  en_hhs_d2 en_rank_d2) ndb(`diabox') gro(ed_gr) `_og2' "' _n;
 };
 
+file write myfile `".`diabox'_dlg.main.ed_gr.setvalue  "`hgroup'" "' _n;
 if "`file2'"=="" file write myfile `".`diabox'_dlg.main.vn_y_d2.setvalue   `2' "'  _n;
 if "`file2'"~="" file write myfile `".`diabox'_dlg.main.en_y_d2.setvalue   `2' "' _n; 
 	
@@ -213,6 +215,8 @@ if "`xshe'" ~= ""  file write myfile `".`diabox'_dlg.resop.ed_she.setvalue `xshe
 if "`xtit'" ~= ""  file write myfile `".`diabox'_dlg.resop.ed_tit.setvalue `xtit'  "'  _n;  
 if "`modrep'" ~= ""  file write myfile `".`diabox'_dlg.resop.cb_modrep.setvalue `modrep'  "'  _n;  
 
+file write myfile `".`diabox'_dlg.isLoading1.settrue "' _n;
+file write myfile `".`diabox'_dlg.isLoading2.settrue "' _n;
 file close myfile;
 
 

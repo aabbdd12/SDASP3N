@@ -34,9 +34,9 @@ local mylist secp pr;
 /* Common */ 	
 tokenize `varlist' ;
 
-file write myfile `".`diabox'_dlg.main.vn_y.setvalue   `varlist'  "'  _n;
+file write myfile `".`diabox'_dlg.main.vn_y.setvalue   "`varlist'"  "'  _n;
 file write myfile `".`diabox'_dlg.main.vn_hs.setvalue  `hsize' "' _n;
-file write myfile `".`diabox'_dlg.main.vn_gr.setvalue  `hgroup' "' _n;
+file write myfile `".`diabox'_dlg.main.vn_gr.setvalue  "`hgroup'" "' _n;
 	
 
 if ("`diabox'" == "ipov") {;
