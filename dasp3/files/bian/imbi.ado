@@ -137,7 +137,7 @@ disp in green "{hline 70}";
 
 dis "Marginal Benefit Incidence"; 
 dis  "Estimated with the Ajwad & Wodon approach";
-tabdis Group in 1/5, cellvar(alpha beta marginBen) concise format(%16.6f) cellwidth(16);
+_dasp_tab vars alpha beta marginBen, names(Group) first("Group") rows(5) fmt(%16.6f) titles("alpha" "beta" "Marginal benefit");
 
 
 

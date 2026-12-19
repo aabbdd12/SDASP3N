@@ -1,4 +1,4 @@
-﻿{smcl}
+{smcl}
 {* August 2021}{...}
 {hline}
 {hi:DASP 3.10 : Distributive Analysis Stata Package}{right:{bf:PEP}}

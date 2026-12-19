@@ -260,7 +260,7 @@ tempvar Variable EST STE LL UL ;
 
 qui gen `Variable'="";
 qui gen `EST'=0;
-qui gen `STE'=0;
+qui gen double `STE'=0;
 qui gen `LL'=0;
 qui gen `UL'=0;
 local ll=16;
@@ -331,38 +331,38 @@ local dec = 6;
                     local comp = "Variable(s)";
 if ("`hgroup'"!="") local comp = "Groups(s)";
       tempname table;
-    .`table'  = ._tab.new, col(5)  separator(0) lmargin(0);
-    .`table'.width  `ll'|16 16 20 20 ;
-	.`table'.strcolor . . . . .  ;
-	.`table'.numcolor yellow yellow yellow  yellow  yellow  ;
-	.`table'.numfmt %16.0g  %16.`dec'f %16.`dec'f %16.`dec'f %16.`dec'f ;
+    _dasp_tab new, col(5) group(`hgroup') level(`level');
+    _dasp_tab width  `ll'|16 16 20 20 ;
+	_dasp_tab strcolor . . . . .  ;
+	_dasp_tab numcolor yellow yellow yellow  yellow  yellow  ;
+	_dasp_tab numfmt %16.0g  %16.`dec'f %16.`dec'f %16.`dec'f %16.`dec'f ;
   
        if ("`hsize'"!="")   di as text     "{col 4}Household size     :  `hsize'"  ;
        if ("`hweight'"!="") di as text     "{col 4}Sampling weight    :  `hweight'";
        if ("`hgroup'"!="")  di as text     "{col 4}Group variable     :  `hgroup'" ;
   						  		
-	.`table'.sep, top;
-	.`table'.titles "`comp' " "Estimated value"   "  STE  "  "Lower Band of CI" "Upper Band of CI";
+	_dasp_tab sep, top;
+	_dasp_tab titles "`comp' " "Estimated value"   "  STE  "  "Lower Band of CI" "Upper Band of CI";
 
-	.`table'.sep, mid;
+	_dasp_tab sep, mid;
 	local nalt = "ddd";
 	forvalues i=1/$indica{;
-             .`table'.numcolor white yellow  yellow  yellow  yellow  ;
-		  if ("`conf'"=="ts")   .`table'.row `Variable'[`i'] `EST'[`i']  `STE'[`i']  `LL'[`i']  `UL'[`i'] ; 
-		  if ("`conf'"=="lb")   .`table'.row `Variable'[`i'] `EST'[`i']  `STE'[`i']  `LL'[`i']  "Infinity" ; 
-		  if ("`conf'"=="ub")   .`table'.row `Variable'[`i'] `EST'[`i']  `STE'[`i']  "Infinity"  `UL'[`i'] ; 
+             _dasp_tab numcolor white yellow  yellow  yellow  yellow  ;
+		  if ("`conf'"=="ts")   _dasp_tab row `Variable'[`i'] `EST'[`i']  `STE'[`i']  `LL'[`i']  `UL'[`i'] ; 
+		  if ("`conf'"=="lb")   _dasp_tab row `Variable'[`i'] `EST'[`i']  `STE'[`i']  `LL'[`i']  "Infinity" ; 
+		  if ("`conf'"=="ub")   _dasp_tab row `Variable'[`i'] `EST'[`i']  `STE'[`i']  "Infinity"  `UL'[`i'] ; 
              };
   if ("`hgroup'"=="") {;			 
-  .`table'.sep,bot;
+  _dasp_tab sep,bot;
   };
   if ("`hgroup'"!="") {;
-  .`table'.sep, mid;
+  _dasp_tab sep, mid;
     local i = $indica+1;
-  .`table'.numcolor white yellow  yellow  yellow  yellow   ;
-		  if ("`conf'"=="ts")   .`table'.row `Variable'[`i'] `EST'[`i']  `STE'[`i']  `LL'[`i']  `UL'[`i'] ; 
-		  if ("`conf'"=="lb")   .`table'.row `Variable'[`i'] `EST'[`i']  `STE'[`i']  `LL'[`i']  "Infinity" ; 
-		  if ("`conf'"=="ub")   .`table'.row `Variable'[`i'] `EST'[`i']  `STE'[`i']  "Infinity"  `UL'[`i'] ; 
-  .`table'.sep,bot;
+  _dasp_tab numcolor white yellow  yellow  yellow  yellow   ;
+		  if ("`conf'"=="ts")   _dasp_tab row `Variable'[`i'] `EST'[`i']  `STE'[`i']  `LL'[`i']  `UL'[`i'] ; 
+		  if ("`conf'"=="lb")   _dasp_tab row `Variable'[`i'] `EST'[`i']  `STE'[`i']  `LL'[`i']  "Infinity" ; 
+		  if ("`conf'"=="ub")   _dasp_tab row `Variable'[`i'] `EST'[`i']  `STE'[`i']  "Infinity"  `UL'[`i'] ; 
+  _dasp_tab sep,bot;
   };
 
 

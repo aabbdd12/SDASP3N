@@ -293,10 +293,10 @@ preserve;
 local ci=100-`level';
 tempvar Variable Estimate STE LB UB PL;
 qui gen `Variable'="";
-qui gen `Estimate'=0;
-qui gen `STE'=0;
-qui gen `LB'=0;
-qui gen `UB'=0;
+qui gen double `Estimate'=0;
+qui gen double `STE'=0;
+qui gen double `LB'=0;
+qui gen double `UB'=0;
 qui gen `PL'=0;
 
 tempvar _ths _fw;
@@ -381,33 +381,33 @@ if ("`hgroup'"!="") local  1kk=`kk'-1;
 
 
 tempname table;
-	.`table'  = ._tab.new, col(6)  separator(0) lmargin(0);
-	.`table'.width  `ll'|16 16 16 16 16 ;
-	.`table'.strcolor . . yellow . . . ;
-	.`table'.numcolor yellow yellow . yellow yellow white ;
-	.`table'.numfmt %16.0g  %16.`dec'f  %16.`dec'f %16.`dec'f %16.`dec'f %16.2f;
+	_dasp_tab new, col(6) group(`hgroup') level(`level');
+	_dasp_tab width  `ll'|16 16 16 16 16 ;
+	_dasp_tab strcolor . . yellow . . . ;
+	_dasp_tab numcolor yellow yellow . yellow yellow white ;
+	_dasp_tab numfmt %16.0g  %16.`dec'f  %16.`dec'f %16.`dec'f %16.`dec'f %16.2f;
 	                      di _n as text in white "{col 5}Poverty index   :  `nor'`ind'FGT index";
        if ("`hsize'"!="")   di as text     "{col 5}Household size  :  `hsize'";
        if ("`hweight'"!="") di as text     "{col 5}Sampling weight :  `hweight'";
        if ("`hgroup'"!="")  di as text     "{col 5}Group variable  :  `hgroup'";
        
         di  as text "{col 5}Parameter alpha : "  %5.2f `alpha'       ;
-      .`table'.sep, top;
-	.`table'.titles "`component'  " "Estimate" "STE "	"  LB  " "  UB  " "Pov. line" ;
+      _dasp_tab sep, top;
+	_dasp_tab titles "`component'  " "Estimate" "STE "	"  LB  " "  UB  " "Pov. line" ;
 	
-	.`table'.sep, mid;
+	_dasp_tab sep, mid;
 	local nalt = "ddd";
 	forvalues i=1/`1kk'{;
-           	if   `varpl'==0	.`table'.row `Variable'[`i'] `Estimate'[`i'] `STE'[`i'] `LB'[`i'] `UB'[`i'] `PL'[`i']; 
-		    if   `varpl'==1	.`table'.row `Variable'[`i'] `Estimate'[`i'] `STE'[`i'] `LB'[`i'] `UB'[`i'] "`pline'"; 
+           	if   `varpl'==0	_dasp_tab row `Variable'[`i'] `Estimate'[`i'] `STE'[`i'] `LB'[`i'] `UB'[`i'] `PL'[`i']; 
+		    if   `varpl'==1	_dasp_tab row `Variable'[`i'] `Estimate'[`i'] `STE'[`i'] `LB'[`i'] `UB'[`i'] "`pline'"; 
 	};
- if ("`hgroup'"=="")  .`table'.sep,bot;
+ if ("`hgroup'"=="")  _dasp_tab sep,bot;
 if ("`hgroup'"!="") {;
-  .`table'.sep, mid;
-  .`table'.numcolor white green   green  green green white ;
- if   `varpl'==0	  .`table'.row `Variable'[`kk'] `Estimate'[`kk']  `STE'[`kk'] `LB'[`kk'] `UB'[`kk'] `PL'[`kk']; 
- if   `varpl'==1	  .`table'.row `Variable'[`kk'] `Estimate'[`kk']  `STE'[`kk'] `LB'[`kk'] `UB'[`kk'] "`pline'";
-  .`table'.sep,bot;
+  _dasp_tab sep, mid;
+  _dasp_tab numcolor white green   green  green green white ;
+ if   `varpl'==0	  _dasp_tab row `Variable'[`kk'] `Estimate'[`kk']  `STE'[`kk'] `LB'[`kk'] `UB'[`kk'] `PL'[`kk']; 
+ if   `varpl'==1	  _dasp_tab row `Variable'[`kk'] `Estimate'[`kk']  `STE'[`kk'] `LB'[`kk'] `UB'[`kk'] "`pline'";
+  _dasp_tab sep,bot;
  * return scalar est = `Estimate'[`kk'] ;
 };
 

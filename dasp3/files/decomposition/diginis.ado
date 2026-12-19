@@ -15,6 +15,10 @@ exit;
 };
 if ("`hgroup'"!="") _dasp_hgnum `hgroup';
 
+if (!inlist("`appr'", "", "rao", "lay", "ara", "sha")) {;
+dis as error "appr(`appr') is not an approach: write rao, lay, ara or sha";
+exit 198;
+};
 if ("`appr'"~="sha") {;
 	diginisr `0';
 };

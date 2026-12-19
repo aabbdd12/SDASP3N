@@ -316,36 +316,36 @@ local ll=max(`ll',length("`label`k''"));
 local comp = "Variable(s)";
 if ("`hgroup'"!="") local comp = "Groups(s)";
       tempname table;
-	.`table'  = ._tab.new, col(2);
-	.`table'.width |`ll'|20 |;
-	.`table'.strcolor . .   ;
-	.`table'.numcolor yellow yellow  ;
-	.`table'.numfmt %16.0g  %20.`dec'f  ;
+	_dasp_tab new, col(2) group(`hgroup') level(`level');
+	_dasp_tab width |`ll'|20 |;
+	_dasp_tab strcolor . .   ;
+	_dasp_tab numcolor yellow yellow  ;
+	_dasp_tab numfmt %16.0g  %20.`dec'f  ;
   
        if ("`hsize'"!="")   di as text     "{col 4}Household size     :  `hsize'"  ;
        if ("`hweight'"!="") di as text     "{col 4}Sampling weight    :  `hweight'";
        if ("`hgroup'"!="")  di as text     "{col 4}Group variable     :  `hgroup'" ;
   						  		
-	.`table'.sep, top;
-	.`table'.titles "`comp' " "Estimated value"    ;
+	_dasp_tab sep, top;
+	_dasp_tab titles "`comp' " "Estimated value"    ;
 
-	.`table'.sep, mid;
+	_dasp_tab sep, mid;
 	local nalt = "ddd";
 	forvalues i=1/$indica{;
-             .`table'.numcolor white yellow   ;
-		     .`table'.row `Variable'[`i'] `EST'[`i']  ; 	        
+             _dasp_tab numcolor white yellow   ;
+		     _dasp_tab row `Variable'[`i'] `EST'[`i']  ; 	        
              };
   if ("`hgroup'"=="") {;			 
-  .`table'.sep,bot;
+  _dasp_tab sep,bot;
   };
   if ("`hgroup'"!="") {;
   /*
-  .`table'.sep, mid;
+  _dasp_tab sep, mid;
     local i = $indica+1;
-  .`table'.numcolor white yellow   ;
-  .`table'.row `Variable'[`i'] `EST'[`i']  ; 
+  _dasp_tab numcolor white yellow   ;
+  _dasp_tab row `Variable'[`i'] `EST'[`i']  ; 
   */
-  .`table'.sep,bot;
+  _dasp_tab sep,bot;
   };
   
   };

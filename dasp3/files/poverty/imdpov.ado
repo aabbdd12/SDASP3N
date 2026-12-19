@@ -566,10 +566,10 @@ tokenize `myvarl';
 local ci=100-`level';
 tempvar Variable Estimate STE LB UB PL;
 qui gen `Variable'="";
-qui gen `Estimate'=0;
-qui gen `STE'=0;
-qui gen `LB'=0;
-qui gen `UB'=0;
+qui gen double `Estimate'=0;
+qui gen double `STE'=0;
+qui gen double `LB'=0;
+qui gen double `UB'=0;
 qui gen `PL'=0;
 
 tempvar _ths _fw;
@@ -802,14 +802,14 @@ if (`index'==8)    local sindex="Alkire and Foster (2011)                       
 
 if `index'!=8 {;
   tempname table;
-	.`table'  = ._tab.new, col(5)  separator(0) lmargin(0);
+	_dasp_tab new, col(5) group(`hgroup') level(`level');
 
-	.`table'.width  `ll' | 16 16 16 16 ;
+	_dasp_tab width  `ll' | 16 16 16 16 ;
 
-	.`table'.strcolor . . yellow . .  ;
+	_dasp_tab strcolor . . yellow . .  ;
 
-	.`table'.numcolor yellow yellow . yellow yellow  ;
-	.`table'.numfmt %16.0g  %16.`dec'f  %16.`dec'f %16.`dec'f %16.`dec'f ;
+	_dasp_tab numcolor yellow yellow . yellow yellow  ;
+	_dasp_tab numfmt %16.0g  %16.`dec'f  %16.`dec'f %16.`dec'f %16.`dec'f ;
 	                      di _n as text in white "{col 5}M.D. Poverty index :  `sindex'";
 	   if (`index'==8)    di as text     "{col 5}Dimensional cutoff :  `dcut'";
        if ("`hsize'"!="")   di as text     "{col 5}Household size     :  `hsize'";
@@ -817,21 +817,21 @@ if `index'!=8 {;
        if ("`hgroup'"!="")  di as text     "{col 5}Group variable     :  `hgroup'";
        if (`_nmis'>0)       di as text     "{col 5}{err:Warning}            :  `_nmis' observation`_s1' with missing values left out";
        if (`_nzer'>0)       di as text     "{col 5}{err:Warning}            :  `_nzer' observation`_s2' with a value of 0 or less left out";
-      .`table'.sep, top;
-	.`table'.titles "`component'  " "Estimate" "STE "	"  LB  " "  UB  " ;
+      _dasp_tab sep, top;
+	_dasp_tab titles "`component'  " "Estimate" "STE "	"  LB  " "  UB  " ;
 	
-	.`table'.sep, mid;
+	_dasp_tab sep, mid;
 	local nalt = "ddd";
       if ("`hgroup'"~=""){;
 
 		forvalues k=1/$indicag {; 
-						.`table'.row `Variable'[`k'] `Estimate'[`k'] `STE'[`k'] `LB'[`k'] `UB'[`k'] ; 
+						_dasp_tab row `Variable'[`k'] `Estimate'[`k'] `STE'[`k'] `LB'[`k'] `UB'[`k'] ; 
 						};
-                         .`table'.sep,mid;
+                         _dasp_tab sep,mid;
 				};
-     .`table'.row `Variable'[$indicag+1] `Estimate'[$indicag+1] `STE'[$indicag+1] `LB'[$indicag+1] `UB'[$indicag+1] ; 
+     _dasp_tab row `Variable'[$indicag+1] `Estimate'[$indicag+1] `STE'[$indicag+1] `LB'[$indicag+1] `UB'[$indicag+1] ; 
 
-   .`table'.sep,bot;    
+   _dasp_tab sep,bot;    
 };
 
 if (`index'==8) {;
@@ -839,41 +839,41 @@ if (`index'==8) {;
 local kk1 = `k2'+1;
 local kk2 = `k2'+2;
 tempname table;
-	.`table'  = ._tab.new, col(6);
-	.`table'.width |`ll'|16 16 16 16 16|;
-	.`table'.strcolor . . yellow . . . ;
-	.`table'.numcolor yellow yellow . yellow yellow yellow ;
-	.`table'.numfmt %16.0g  %16.`dec'f  %16.`dec'f %16.`dec'f %16.`dec'f %16.`dec'f;
+	_dasp_tab new, col(6) group(`hgroup') level(`level');
+	_dasp_tab width |`ll'|16 16 16 16 16|;
+	_dasp_tab strcolor . . yellow . . . ;
+	_dasp_tab numcolor yellow yellow . yellow yellow yellow ;
+	_dasp_tab numfmt %16.0g  %16.`dec'f  %16.`dec'f %16.`dec'f %16.`dec'f %16.`dec'f;
 	di _n as text "{col 4} Alkire and Foster (2011) MDP indices";
        if ("`hsize'"!="")   di as text     "{col 5}Household size  :  `hsize'";
        if ("`hweight'"!="") di as text     "{col 5}Sampling weight :  `hweight'";
        if ("`hgroup'"!="")  di as text     "{col 5}Group variable  :  `hgroup'";
        if (`_nmis'>0)       di as text     "{col 5}{err:Warning}         :  `_nmis' observation`_s1' with missing values left out";
      
-	.`table'.sep, top;
-	.`table'.titles "Group  " "Pop. share"  " H0 "  " M0 " " M1 " " M2 " ;
+	_dasp_tab sep, top;
+	_dasp_tab titles "Group  " "Pop. share"  " H0 "  " M0 " " M1 " " M2 " ;
 
-	.`table'.sep, mid;
+	_dasp_tab sep, mid;
 	local nalt = "ddd";
 	forvalues i=1/`k2'{;
         
-             if (`i'/2!=round(`i'/2)) .`table'.numcolor white yellow yellow yellow yellow yellow ;
-             if !(`i'/2!=round(`i'/2)) .`table'.numcolor white green   green  green green green ;
-		  if (`dste'==1 | (`i'/2!=round(`i'/2))) .`table'.row `Variable'[`i'] `EST1'[`i']  `EST2'[`i'] `EST3'[`i'] `EST4'[`i'] `EST5'[`i'];
+             if (`i'/2!=round(`i'/2)) _dasp_tab numcolor white yellow yellow yellow yellow yellow ;
+             if !(`i'/2!=round(`i'/2)) _dasp_tab numcolor white green   green  green green green ;
+		  if (`dste'==1 | (`i'/2!=round(`i'/2))) _dasp_tab row `Variable'[`i'] `EST1'[`i']  `EST2'[`i'] `EST3'[`i'] `EST4'[`i'] `EST5'[`i'];
               	        
                 };
 
 if ("`hgroup'"~=""){;
-  .`table'.sep, mid;
-.`table'.numcolor white yellow yellow yellow yellow yellow  ;
-.`table'.row `Variable'[`kk1'] `EST1'[`kk1']  `EST2'[`kk1'] `EST3'[`kk1'] `EST4'[`kk1'] `EST5'[`kk1'];
+  _dasp_tab sep, mid;
+_dasp_tab numcolor white yellow yellow yellow yellow yellow  ;
+_dasp_tab row `Variable'[`kk1'] `EST1'[`kk1']  `EST2'[`kk1'] `EST3'[`kk1'] `EST4'[`kk1'] `EST5'[`kk1'];
 if (`dste'==1){;
-.`table'.numcolor white green   green  green green green;
-.`table'.row `Variable'[`kk2'] `EST1'[`kk2']  `EST2'[`kk2'] `EST3'[`kk2'] `EST4'[`kk2'] `EST5'[`kk2'];
+_dasp_tab numcolor white green   green  green green green;
+_dasp_tab row `Variable'[`kk2'] `EST1'[`kk2']  `EST2'[`kk2'] `EST3'[`kk2'] `EST4'[`kk2'] `EST5'[`kk2'];
 };
 
 };
-.`table'.sep,bot;
+_dasp_tab sep,bot;
 
 };
 
@@ -884,53 +884,53 @@ if (`index'==8 & "`hgroup'"~="" ) {;
 local kk1 = `k2'+1;
 local kk2 = `k2'+2;
 tempname table;
-	.`table'  = ._tab.new, col(5);
-	.`table'.width |`ll'|16 16 16 16|;
-	.`table'.strcolor . . yellow .  . ;
-	.`table'.numcolor yellow yellow . yellow yellow ;
-	.`table'.numfmt %16.0g  %16.`dec'f  %16.`dec'f %16.`dec'f %16.`dec'f ;
+	_dasp_tab new, col(5) group(`hgroup') level(`level');
+	_dasp_tab width |`ll'|16 16 16 16|;
+	_dasp_tab strcolor . . yellow .  . ;
+	_dasp_tab numcolor yellow yellow . yellow yellow ;
+	_dasp_tab numfmt %16.0g  %16.`dec'f  %16.`dec'f %16.`dec'f %16.`dec'f ;
 	di _n as text "{col 4} The relative contribution to the Alkire and Foster (2011) MDP indices";
      
-	.`table'.sep, top;
-	.`table'.titles "Group  "  " H0 "  " M0 " " M1 " " M2 " ;
+	_dasp_tab sep, top;
+	_dasp_tab titles "Group  "  " H0 "  " M0 " " M1 " " M2 " ;
 
-	.`table'.sep, mid;
+	_dasp_tab sep, mid;
 	local nalt = "ddd";
 	forvalues i=1/`k2'{;
         
-             if (`i'/2!=round(`i'/2)) .`table'.numcolor white yellow  yellow yellow yellow ;
-             if !(`i'/2!=round(`i'/2)) .`table'.numcolor white green     green green green ;
-		  if (`dste'==1 | (`i'/2!=round(`i'/2))) .`table'.row `Variable'[`i']   `CEST2'[`i'] `CEST3'[`i'] `CEST4'[`i'] `CEST5'[`i'];
+             if (`i'/2!=round(`i'/2)) _dasp_tab numcolor white yellow  yellow yellow yellow ;
+             if !(`i'/2!=round(`i'/2)) _dasp_tab numcolor white green     green green green ;
+		  if (`dste'==1 | (`i'/2!=round(`i'/2))) _dasp_tab row `Variable'[`i']   `CEST2'[`i'] `CEST3'[`i'] `CEST4'[`i'] `CEST5'[`i'];
               	        
                 };
-.`table'.sep,bot;
+_dasp_tab sep,bot;
 
 };
 
 
 if (`index'==8) {;
 tempname table;
-	.`table'  = ._tab.new, col(4);
-	.`table'.width |`ll'|16 16 16|;
-	.`table'.strcolor .  yellow .  . ;
-	.`table'.numcolor  yellow . yellow yellow ;
-	.`table'.numfmt %16.0g   %16.2f %16.2f %16.2f ;
+	_dasp_tab new, col(4) group(`hgroup') level(`level');
+	_dasp_tab width |`ll'|16 16 16|;
+	_dasp_tab strcolor .  yellow .  . ;
+	_dasp_tab numcolor  yellow . yellow yellow ;
+	_dasp_tab numfmt %16.0g   %16.2f %16.2f %16.2f ;
 	di _n as text "{col 4} The relative contribution of dimensions to the Alkire and Foster (2011) ";
 	di    as text "{col 4} MDP indices estimated at population level (results in %).";
      
-	.`table'.sep, top;
-	.`table'.titles "Dimensions  "  " M0 " " M1 " " M2 " ;
+	_dasp_tab sep, top;
+	_dasp_tab titles "Dimensions  "  " M0 " " M1 " " M2 " ;
 
-	.`table'.sep, mid;
+	_dasp_tab sep, mid;
 	local nalt = "ddd";
 	forvalues i=1/`f'{;
         
-             if (`i'/2!=round(`i'/2))  .`table'.numcolor white   yellow yellow yellow ;
-             if !(`i'/2!=round(`i'/2)) .`table'.numcolor white     green green green ;
-		  if (`dste'==1 | (`i'/2!=round(`i'/2))) .`table'.row `Component'[`i']   `CONT0'[`i'] `CONT1'[`i'] `CONT2'[`i'];
+             if (`i'/2!=round(`i'/2))  _dasp_tab numcolor white   yellow yellow yellow ;
+             if !(`i'/2!=round(`i'/2)) _dasp_tab numcolor white     green green green ;
+		  if (`dste'==1 | (`i'/2!=round(`i'/2))) _dasp_tab row `Component'[`i']   `CONT0'[`i'] `CONT1'[`i'] `CONT2'[`i'];
               	        
                 };
-.`table'.sep,bot;
+_dasp_tab sep,bot;
 
 };
 

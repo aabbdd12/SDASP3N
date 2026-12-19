@@ -13,6 +13,7 @@ help for {hi:dmdafg }{right:Dialog box:  {bf:{dialog dmdafg}}}
 {cmd:w1(}{it:real}{cmd:)}-{cmd:w6(}{it:real}{cmd:)}
 {cmd:DCUT(}{it:real}{cmd:)}
 {cmd:dec(}{it:int}{cmd:)}
+{cmd:DSTE(}{it:int}{cmd:)}
 {cmd:pl1(}{it:real}{cmd:)}-{cmd:pl6(}{it:real}{cmd:)}
 {cmd:LEVEL(}{it:real}{cmd:)}
 {cmd:CONF(}{it:string}{cmd:)} 
@@ -52,6 +53,8 @@ by default.
 {p 2 4} {cmdab:conf}     To set the type of confidence interval desired: "ts" for two-sided, "lb" for lower-bounded and "ub" for upper-bounded.{p_end}
 
 {p 2 4} {cmdab:dec}      To set the number of decimals used in the display of results. {p_end}
+
+{p 2 4} {cmdab:dste}    To display the standard errors, between parentheses under the estimates: dste(1), by default. With dste(0), they are not displayed. {p_end}
 
 {p 2 8} {cmd:xfil}   To indicate the name of the Excel file that will be used to save the results. {p_end}
 

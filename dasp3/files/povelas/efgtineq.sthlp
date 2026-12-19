@@ -12,7 +12,7 @@ The module {cmd:efgtineq} estimates FGT elasticities with respect to Gini inequa
 
 {p 8 10}{cmd:efgtineq}  {it:varlist}  {cmd:,} [ 
 {cmd:HSize(}{it:varname}{cmd:)} {cmd:HGroup(}{it:varname}{cmd:)} {cmd:PLine(}{it:real}{cmd:)}  
-{cmd:ALpha(}{it:real}{cmd:)} {cmd:CONF(}{it:string}{cmd:)} {cmd:LEVEL(}{it:real}{cmd:)} {cmd:DEC(}{it:int}{cmd:)} ]
+{cmd:ALpha(}{it:real}{cmd:)} {cmd:CONF(}{it:string}{cmd:)} {cmd:LEVEL(}{it:real}{cmd:)} {cmd:INEQ(}{it:string}{cmd:)} {cmd:DEC(}{it:int}{cmd:)} ]
  
 
 {p}where {p_end}
@@ -32,7 +32,9 @@ by default.
 
 {p 0 4} {cmdab:hsize}        Household size. For example, to compute poverty at the individual level, one will want to weight household-level observations by household size (in addition to sampling weights, best set in survey design). {p_end}
 
-{p 0 4} {cmdab:hgroup}       Variable that captures the socio-demographic group to be used in the decomposition. For example, for an urban-rural decomposition of poverty, this variable could equal 1 for rural households and 2 for urban ones. The associated varlist should contain only one variable. The row of a group is the elasticity of total poverty with respect to the total Gini index, when the spread of the incomes changes in this group only. {p_end}
+{p 0 4} {cmdab:hgroup}       Variable that captures the socio-demographic group to be used in the decomposition. For example, for an urban-rural decomposition of poverty, this variable could equal 1 for rural households and 2 for urban ones. The associated varlist should contain only one variable. The row of a group is the elasticity of total poverty when the spread of the incomes changes in this group only: see ineq(). {p_end}
+
+{p 0 4} {cmdab:ineq}         With hgroup(), the increase of 1% of inequality of the row of a group. By default, ineq(pop): the Gini index of the population increases by 1%, and all this increase comes from the group. The estimate is the change of total poverty, in %. With ineq(group), the Gini index of the group increases by 1%. The change of total poverty, in %, is the population share of the group x the estimate, as in {help efgtine}. {p_end}
 
 {p 0 4} {cmdab:alpha}         To set the FGT parameter (alpha). By default, alpha=0.   {p_end}
 

@@ -236,16 +236,16 @@ timer off 1;
 qui timer list 1;
 local ptime = `r(t1)';
 tempname table;
-	.`table'  = ._tab.new, col(5);
-	.`table'.width |`ll'|16 16 16 16|;
+	_dasp_tab new, col(5) group(`hgroup') level(`level');
+	_dasp_tab width |`ll'|16 16 16 16|;
 	
-	.`table'.strcolor . . yellow .  .;
-	.`table'.numcolor yellow yellow . yellow  yellow;
-	.`table'.numfmt %16.0g  %16.`dec'f  %16.`dec'f %16.`dec'f  %16.`dec'f;
+	_dasp_tab strcolor . . yellow .  .;
+	_dasp_tab numcolor yellow yellow . yellow  yellow;
+	_dasp_tab numfmt %16.0g  %16.`dec'f  %16.`dec'f %16.`dec'f  %16.`dec'f;
 	
 	di _n as text "{col 4} Optimal Targeting of Groups for Poverty Reduction";
-     di as text  "{col 5}Number of observations      :{col 30}" %-10.0f `nobser'  ;
-	 di as text  "{col 5}Time of computation       : {col 30}" %-10.2f `ptime'  "second(s)";
+     di as text  "{col 5}Number of observations    : " %12.0f `nobser'  ;
+	 di as text  "{col 5}Time of computation       : " %12.2f `ptime'  " second(s)";
 	   di as text     "{col 5}Per capita transfer       :  " %10.2f `trans';
 	   di as text     "{col 5}Used per capita transfer  :  " %10.2f `trans'-`dcost';
        if ("`hsize'"!="")   di as text     "{col 5}Household size  :  `hsize'";
@@ -254,17 +254,17 @@ tempname table;
                             di  as text "{col 5}Parameter alpha : "  %5.2f `alpha'       ;
                             di  as text "{col 5}Partition       :  `partition'";
     
-	.`table'.sep, top;
-	.`table'.titles "Group  " "Fgt Index"  "Population "  "  Optimal G.P.C. "  " Optimal P.C."  ;
-	.`table'.titles "       " "         "  "   Share   "   "Transfer"   "Transfer"  ;
-	.`table'.sep, mid;
+	_dasp_tab sep, top;
+	_dasp_tab titles "Group  " "FGT index"  "Population "  "  Optimal G.P.C. "  " Optimal P.C."  ;
+	_dasp_tab titles "       " "         "  "   Share   "   "Transfer"   "Transfer"  ;
+	_dasp_tab sep, mid;
 	
 	local nalt = "ddd";
 	forvalues i=1/$indica{;
-            .`table'.numcolor white yellow yellow yellow yellow  ;
-		  .`table'.row `Variable'[`i'] `EST1'[`i']  `EST2'[`i'] `EST3'[`i'] `EST4'[`i']  ;    
+            _dasp_tab numcolor white yellow yellow yellow yellow  ;
+		  _dasp_tab row `Variable'[`i'] `EST1'[`i']  `EST2'[`i'] `EST3'[`i'] `EST4'[`i']  ;    
 		  };
-  .`table'.sep,bot;
+  _dasp_tab sep,bot;
 
 *set trace on ;
 

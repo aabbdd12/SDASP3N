@@ -412,20 +412,20 @@ tempname table;
 
 if (`model'==1) {;
 
-.`table'  = ._tab.new, col(`tab_col');
-.`table'.width  `line2';
-.`table'.numfmt  `line3';
+_dasp_tab new, col(`tab_col') group(`hgroup') level(`level');
+_dasp_tab width  `line2';
+_dasp_tab numfmt  `line3';
 
  di _n as text in white "{col `tab_col'}`title'";
-.`table'.sep, top;
+_dasp_tab sep, top;
 
 
-if (`nbsec'==1)	.`table'.titles "Groups  " "`lbs1'"   ;
-if (`nbsec'==2)	.`table'.titles "Groups  " "`lbs1'" "`lbs2'"   ;	
-if (`nbsec'==3)	.`table'.titles "Groups  " "`lbs1'" "`lbs2'"  "`lbs3'"  ;
-if (`nbsec'==4)	.`table'.titles "Groups  " "`lbs1'" "`lbs2'"  "`lbs3'"  "`lbs4'"   ;
-if (`nbsec'==5)	.`table'.titles "Groups  " "`lbs1'" "`lbs2'"  "`lbs3'"  "`lbs4'" "`lbs5'"   ;
-if (`nbsec'==6)	.`table'.titles "Groups  " "`lbs1'" "`lbs2'"  "`lbs3'"  "`lbs4'" "`lbs5'" "`lbs6'";
+if (`nbsec'==1)	_dasp_tab titles "Groups  " "`lbs1'"   ;
+if (`nbsec'==2)	_dasp_tab titles "Groups  " "`lbs1'" "`lbs2'"   ;	
+if (`nbsec'==3)	_dasp_tab titles "Groups  " "`lbs1'" "`lbs2'"  "`lbs3'"  ;
+if (`nbsec'==4)	_dasp_tab titles "Groups  " "`lbs1'" "`lbs2'"  "`lbs3'"  "`lbs4'"   ;
+if (`nbsec'==5)	_dasp_tab titles "Groups  " "`lbs1'" "`lbs2'"  "`lbs3'"  "`lbs4'" "`lbs5'"   ;
+if (`nbsec'==6)	_dasp_tab titles "Groups  " "`lbs1'" "`lbs2'"  "`lbs3'"  "`lbs4'" "`lbs5'" "`lbs6'";
 
 
 local q_rep=`quant_rep';
@@ -433,25 +433,25 @@ if (`pop'==1) {;
 local quant_rep=`quant_rep'+1;
 };
 
-	.`table'.sep, mid;
+	_dasp_tab sep, mid;
 forvalues i=1/`quant_rep' {;
          if (`nbsec'==1) {;
-                          .`table'.row _group[`i'] 
+                          _dasp_tab row _group[`i'] 
                           `pvar1'[`i']; 	
 	                   };
          if (`nbsec'==2) {;
-                          .`table'.row _group[`i'] 
+                          _dasp_tab row _group[`i'] 
                           `pvar1'[`i']
 				  `pvar2'[`i']; 	
 	                   };
 	   if (`nbsec'==3) {;
-                          .`table'.row _group[`i'] 
+                          _dasp_tab row _group[`i'] 
                           `pvar1'[`i']
 				  `pvar2'[`i'] 
                           `pvar3'[`i']; 	
 	                   };
 	   if (`nbsec'==4) {;
-                          .`table'.row _group[`i'] 
+                          _dasp_tab row _group[`i'] 
                           `pvar1'[`i']
 				  `pvar2'[`i'] 
                           `pvar3'[`i']
@@ -459,7 +459,7 @@ forvalues i=1/`quant_rep' {;
 	                   };
 
 	   if (`nbsec'==5) {;
-                          .`table'.row _group[`i'] 
+                          _dasp_tab row _group[`i'] 
                           `pvar1'[`i']
 				  `pvar2'[`i'] 
                           `pvar3'[`i']
@@ -467,7 +467,7 @@ forvalues i=1/`quant_rep' {;
 				  `pvar5'[`i']; 	
 	                   };
          if (`nbsec'==6) {;
-                          .`table'.row _group[`i'] 
+                          _dasp_tab row _group[`i'] 
                           `pvar1'[`i']
 				  `pvar2'[`i'] 
                           `pvar3'[`i']
@@ -475,11 +475,11 @@ forvalues i=1/`quant_rep' {;
                           `pvar5'[`i']
 				  `pvar6'[`i']; 	
 	                   };
-if (`pop'==1 & `i'==`q_rep') .`table'.sep, mid;
+if (`pop'==1 & `i'==`q_rep') _dasp_tab sep, mid;
 
 };
 
-.`table'.sep,bot;
+_dasp_tab sep,bot;
 
 };
 
@@ -494,43 +494,43 @@ if (`nbsec'>1) {;
 
 
 tempname table;
-.`table'  = ._tab.new, col(`tab_col');
-.`table'.width   `line2';
-.`table'.numfmt  `line3';
+_dasp_tab new, col(`tab_col') group(`hgroup') level(`level');
+_dasp_tab width   `line2';
+_dasp_tab numfmt  `line3';
 di _n as text in white "{col `tab_col'}`title'";
-.`table'.sep, top;
-if (`nbsec'==1)	.`table'.titles "Groups  " "`lbs1'"   ;
-if (`nbsec'==2)	.`table'.titles "Groups  " "`lbs1'" "`lbs2'"   "All"  ;	
-if (`nbsec'==3)	.`table'.titles "Groups  " "`lbs1'" "`lbs2'"  "`lbs3'"   "All"  ;
-if (`nbsec'==4)	.`table'.titles "Groups  " "`lbs1'" "`lbs2'"  "`lbs3'"  "`lbs4'"    "All"  ;
-if (`nbsec'==5)	.`table'.titles "Groups  " "`lbs1'" "`lbs2'"  "`lbs3'"  "`lbs4'" "`lbs5'"   "All"   ;
-if (`nbsec'==6)	.`table'.titles "Groups  " "`lbs1'" "`lbs2'"  "`lbs3'"  "`lbs4'" "`lbs5'" "`lbs6'"  "All" ;
+_dasp_tab sep, top;
+if (`nbsec'==1)	_dasp_tab titles "Groups  " "`lbs1'"   ;
+if (`nbsec'==2)	_dasp_tab titles "Groups  " "`lbs1'" "`lbs2'"   "All"  ;	
+if (`nbsec'==3)	_dasp_tab titles "Groups  " "`lbs1'" "`lbs2'"  "`lbs3'"   "All"  ;
+if (`nbsec'==4)	_dasp_tab titles "Groups  " "`lbs1'" "`lbs2'"  "`lbs3'"  "`lbs4'"    "All"  ;
+if (`nbsec'==5)	_dasp_tab titles "Groups  " "`lbs1'" "`lbs2'"  "`lbs3'"  "`lbs4'" "`lbs5'"   "All"   ;
+if (`nbsec'==6)	_dasp_tab titles "Groups  " "`lbs1'" "`lbs2'"  "`lbs3'"  "`lbs4'" "`lbs5'" "`lbs6'"  "All" ;
 
 local q_rep=`quant_rep';
 if (`pop'==1) {;
 local quant_rep=`quant_rep'+1;
 };
-.`table'.sep, mid;	
+_dasp_tab sep, mid;	
 forvalues i=1/`quant_rep' {;
          if (`nbsec'==1) {;
-                          .`table'.row _group[`i'] 
+                          _dasp_tab row _group[`i'] 
                           `pvar1'[`i']; 	
 	                   };
          if (`nbsec'==2) {;
-                          .`table'.row _group[`i'] 
+                          _dasp_tab row _group[`i'] 
                           `pvar1'[`i']
 				  `pvar2'[`i']
                           `tvar'[`i'];	
 	                   };
 	   if (`nbsec'==3) {;
-                          .`table'.row _group[`i'] 
+                          _dasp_tab row _group[`i'] 
                           `pvar1'[`i']
 				  `pvar2'[`i'] 
                           `pvar3'[`i'] 
                           `tvar'[`i'];	
 	                   };
 	   if (`nbsec'==4) {;
-                          .`table'.row _group[`i'] 
+                          _dasp_tab row _group[`i'] 
                           `pvar1'[`i']
 				  `pvar2'[`i'] 
                           `pvar3'[`i']
@@ -539,7 +539,7 @@ forvalues i=1/`quant_rep' {;
 	                   };
 
 	   if (`nbsec'==5) {;
-                          .`table'.row _group[`i'] 
+                          _dasp_tab row _group[`i'] 
                           `pvar1'[`i']
 				  `pvar2'[`i'] 
                           `pvar3'[`i']
@@ -548,7 +548,7 @@ forvalues i=1/`quant_rep' {;
                           `tvar'[`i'];	
 	                   };
          if (`nbsec'==6) {;
-                          .`table'.row _group[`i'] 
+                          _dasp_tab row _group[`i'] 
                           `pvar1'[`i']
 				  `pvar2'[`i'] 
                           `pvar3'[`i']
@@ -557,10 +557,10 @@ forvalues i=1/`quant_rep' {;
 				  `pvar6'[`i'] 
                           `tvar'[`i'];	
 	                   };
-if (`pop'==1 & `i'==`q_rep') .`table'.sep, mid;
+if (`pop'==1 & `i'==`q_rep') _dasp_tab sep, mid;
 
 };
-.`table'.sep,bot;
+_dasp_tab sep,bot;
 
 };
 

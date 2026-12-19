@@ -268,7 +268,7 @@ foreach g2 of local level_``i''_2 {;
 	if `fal' == 1 dis as error "Error : Modality " `g2' " is in Dist2 but not in Dist 1:  group variable (``i'')";
 	local nfals = `nfals'+`fal';
 };
-if (`nfals' > 0) exit ;
+if (`nfals' > 0) exit 459 ;
 }; 
 };
 

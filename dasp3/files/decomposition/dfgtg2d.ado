@@ -415,7 +415,7 @@ qui gen `hsize2'=1;
 tempvar Variable EST EST11 EST1 EST2 EST22  EST3 EST4 EST5 EST6 STE STE1 STE11 STE2 STE22 STE3 STE4 STE5 STE6;
 qui gen `Variable'="";
 qui gen `EST'=0;
-qui gen `STE'=0;
+qui gen double `STE'=0;
 
 qui gen `EST11'=0;
 qui gen `STE11'=0;
@@ -551,11 +551,11 @@ qui replace `EST6'      = `r(std6)' in `kk2';
 qui replace `Variable' = "Population" in `kk1';
 
  tempname table;
-        .`table'  = ._tab.new, col(6);
-        .`table'.width |`ll'|16 16 16 16 16|;
-        .`table'.strcolor . . yellow . . . ;
-        .`table'.numcolor yellow yellow . yellow  yellow   yellow  ;
-        .`table'.numfmt %16.0g  %16.`dec'f  %16.`dec'f %16.`dec'f %16.`dec'f %16.`dec'f ;
+        _dasp_tab new, col(6) group(`hgroup') level(`level');
+        _dasp_tab width |`ll'|16 16 16 16 16|;
+        _dasp_tab strcolor . . yellow . . . ;
+        _dasp_tab numcolor yellow yellow . yellow  yellow   yellow  ;
+        _dasp_tab numfmt %16.0g  %16.`dec'f  %16.`dec'f %16.`dec'f %16.`dec'f %16.`dec'f ;
         di _n as text "{col 4} Decomposition of the FGT index by groups";
        if ("`hweight'"!="") di as text     "{col 5}Sampling weight :  `hweight'";
        if ("`hgroup'"!="")  di as text     "{col 5}Group variable  :  `hgroup'";
@@ -563,63 +563,63 @@ qui replace `Variable' = "Population" in `kk1';
      
 	     di _n as text "{col 4} Population shares and FGT indices";
 	 
-        .`table'.sep, top;
-        .`table'.titles "Group  " "Initial   "   "Initial"   "Final "         "Final "     "Difference in"  ;
-        .`table'.titles "       " "Pop. share"   "FGT index"   "Pop. share"   "FGT index"  "FGT index    "  ;
-        .`table'.sep, mid;
+        _dasp_tab sep, top;
+        _dasp_tab titles "Group  " "Initial   "   "Initial"   "Final "         "Final "     "Difference in"  ;
+        _dasp_tab titles "       " "Pop. share"   "FGT index"   "Pop. share"   "FGT index"  "FGT index    "  ;
+        _dasp_tab sep, mid;
         local nalt = "ddd";
         forvalues i=1/`k2'{;
         
-             if (`i'/2!=round(`i'/2)) .`table'.numcolor white yellow yellow yellow yellow yellow  ;
-             if !(`i'/2!=round(`i'/2)) .`table'.numcolor white green   green  green  green  green ;
-                  if (`dste'==1 | (`i'/2!=round(`i'/2))) .`table'.row `Variable'[`i'] `EST11'[`i'] `EST'[`i']   `EST22'[`i'] `EST2'[`i'] `EST3'[`i'] ;
+             if (`i'/2!=round(`i'/2)) _dasp_tab numcolor white yellow yellow yellow yellow yellow  ;
+             if !(`i'/2!=round(`i'/2)) _dasp_tab numcolor white green   green  green  green  green ;
+                  if (`dste'==1 | (`i'/2!=round(`i'/2))) _dasp_tab row `Variable'[`i'] `EST11'[`i'] `EST'[`i']   `EST22'[`i'] `EST2'[`i'] `EST3'[`i'] ;
                         
                 };
-  .`table'.sep, mid;
-.`table'.numcolor white yellow yellow yellow yellow yellow  ;
-.`table'.row `Variable'[`kk1']  `EST11'[`kk1'] `EST'[`kk1']  `EST22'[`kk1']  `EST2'[`kk1'] `EST3'[`kk1'] ;
+  _dasp_tab sep, mid;
+_dasp_tab numcolor white yellow yellow yellow yellow yellow  ;
+_dasp_tab row `Variable'[`kk1']  `EST11'[`kk1'] `EST'[`kk1']  `EST22'[`kk1']  `EST2'[`kk1'] `EST3'[`kk1'] ;
 if (`dste'==1){;
-.`table'.numcolor white green   green  green green  green;
-.`table'.row `Variable'[`kk2'] `EST11'[`kk2']  `EST'[`kk2']  `EST22'[`kk2']  `EST2'[`kk2'] `EST3'[`kk2'] ;
+_dasp_tab numcolor white green   green  green green  green;
+_dasp_tab row `Variable'[`kk2'] `EST11'[`kk2']  `EST'[`kk2']  `EST22'[`kk2']  `EST2'[`kk2'] `EST3'[`kk2'] ;
 };
 
 
-.`table'.sep,bot;
+_dasp_tab sep,bot;
 
 
 
 
  tempname table;
-        .`table'  = ._tab.new, col(4);
-        .`table'.width |`ll'|16 16 16|;
-        .`table'.strcolor . . yellow .  ;
-        .`table'.numcolor yellow yellow . yellow  ;
-        .`table'.numfmt %16.0g  %16.`dec'f  %16.`dec'f %16.`dec'f ;
+        _dasp_tab new, col(4) group(`hgroup') level(`level');
+        _dasp_tab width |`ll'|16 16 16|;
+        _dasp_tab strcolor . . yellow .  ;
+        _dasp_tab numcolor yellow yellow . yellow  ;
+        _dasp_tab numfmt %16.0g  %16.`dec'f  %16.`dec'f %16.`dec'f ;
     di _n as text "{col 4} Decomposition components";
      
-        .`table'.sep, top;
-        .`table'.titles "Group  " "Poverty  "      "Population"  "Interaction"  ;
-        .`table'.titles "       " "Component"      "Component "   "Component  "  ;
-        .`table'.sep, mid;
+        _dasp_tab sep, top;
+        _dasp_tab titles "Group  " "Poverty  "      "Population"  "Interaction"  ;
+        _dasp_tab titles "       " "Component"      "Component "   "Component  "  ;
+        _dasp_tab sep, mid;
         local nalt = "ddd";
         forvalues i=1/`k2'{;
         
-             if (`i'/2!=round(`i'/2)) .`table'.numcolor white yellow yellow yellow  ;
-             if !(`i'/2!=round(`i'/2)) .`table'.numcolor white green   green  green  ;
-                  if (`dste'==1 | (`i'/2!=round(`i'/2))) .`table'.row `Variable'[`i'] `EST4'[`i']  `EST5'[`i'] `EST6'[`i'] ;
+             if (`i'/2!=round(`i'/2)) _dasp_tab numcolor white yellow yellow yellow  ;
+             if !(`i'/2!=round(`i'/2)) _dasp_tab numcolor white green   green  green  ;
+                  if (`dste'==1 | (`i'/2!=round(`i'/2))) _dasp_tab row `Variable'[`i'] `EST4'[`i']  `EST5'[`i'] `EST6'[`i'] ;
                         
                 };
 				
-  .`table'.sep, mid;
-.`table'.numcolor white yellow yellow yellow  ;
-.`table'.row `Variable'[`kk1'] `cont1'  `cont2'  `cont3'  ;
+  _dasp_tab sep, mid;
+_dasp_tab numcolor white yellow yellow yellow  ;
+_dasp_tab row `Variable'[`kk1'] `cont1'  `cont2'  `cont3'  ;
 if (`dste'==1){;
-.`table'.numcolor white green   green  green ;
-.`table'.row `Variable'[`kk2']  "===" "===" "===";
+_dasp_tab numcolor white green   green  green ;
+_dasp_tab row `Variable'[`kk2']  "===" "===" "===";
 };
 
 
-.`table'.sep,bot;
+_dasp_tab sep,bot;
 
 
 
@@ -774,7 +774,7 @@ cap ereturn clear;
 tempvar Variable EST EST11 EST1 EST2 EST22  EST3 EST4 EST5 EST6 STE STE1 STE11 STE2 STE22 STE3 STE4 STE5 STE6;
 qui gen `Variable'="";
 qui gen `EST'=0;
-qui gen `STE'=0;
+qui gen double `STE'=0;
 
 qui gen `EST11'=0;
 qui gen `STE11'=0;
@@ -1188,11 +1188,11 @@ qui replace `EST3'       = (`EST2'[`kk2']^2+`EST'[`kk2']^2)^0.5 in `kk2';
 qui replace `Variable' = "Population" in `kk1';
 
 tempname table;
-        .`table'  = ._tab.new, col(6);
-        .`table'.width |`ll'|16 16 16 16 16|;
-        .`table'.strcolor . . yellow . . . ;
-        .`table'.numcolor yellow yellow . yellow  yellow   yellow  ;
-        .`table'.numfmt %16.0g  %16.`dec'f  %16.`dec'f %16.`dec'f %16.`dec'f %16.`dec'f ;
+        _dasp_tab new, col(6) group(`hgroup') level(`level');
+        _dasp_tab width |`ll'|16 16 16 16 16|;
+        _dasp_tab strcolor . . yellow . . . ;
+        _dasp_tab numcolor yellow yellow . yellow  yellow   yellow  ;
+        _dasp_tab numfmt %16.0g  %16.`dec'f  %16.`dec'f %16.`dec'f %16.`dec'f %16.`dec'f ;
         di _n as text "{col 4} Decomposition of the FGT index by groups";
        if ("`hweight'"!="") di as text     "{col 5}Sampling weight :  `hweight'";
        if ("`hgroup'"!="")  di as text     "{col 5}Group variable  :  `hgroup'";
@@ -1200,61 +1200,61 @@ tempname table;
      
 	     di _n as text "{col 4} Population shares and FGT indices";
 	 
-        .`table'.sep, top;
-        .`table'.titles "Group  " "Initial   "   "Initial"   "Final "         "Final "     "Difference in"  ;
-        .`table'.titles "       " "Pop. share"   "FGT index"   "Pop. share"   "FGT index"  "FGT index    "  ;
-        .`table'.sep, mid;
+        _dasp_tab sep, top;
+        _dasp_tab titles "Group  " "Initial   "   "Initial"   "Final "         "Final "     "Difference in"  ;
+        _dasp_tab titles "       " "Pop. share"   "FGT index"   "Pop. share"   "FGT index"  "FGT index    "  ;
+        _dasp_tab sep, mid;
         local nalt = "ddd";
         forvalues i=1/`k2'{;
         
-             if (`i'/2!=round(`i'/2)) .`table'.numcolor white yellow yellow yellow yellow yellow  ;
-             if !(`i'/2!=round(`i'/2)) .`table'.numcolor white green   green  green  green  green ;
-                  if (`dste'==1 | (`i'/2!=round(`i'/2))) .`table'.row `Variable'[`i'] `EST11'[`i'] `EST'[`i']   `EST22'[`i'] `EST2'[`i'] `EST3'[`i'] ;
+             if (`i'/2!=round(`i'/2)) _dasp_tab numcolor white yellow yellow yellow yellow yellow  ;
+             if !(`i'/2!=round(`i'/2)) _dasp_tab numcolor white green   green  green  green  green ;
+                  if (`dste'==1 | (`i'/2!=round(`i'/2))) _dasp_tab row `Variable'[`i'] `EST11'[`i'] `EST'[`i']   `EST22'[`i'] `EST2'[`i'] `EST3'[`i'] ;
                         
                 };
-  .`table'.sep, mid;
-.`table'.numcolor white yellow yellow yellow yellow yellow  ;
-.`table'.row `Variable'[`kk1']  `EST11'[`kk1'] `EST'[`kk1']  `EST22'[`kk1']  `EST2'[`kk1'] `EST3'[`kk1'] ;
+  _dasp_tab sep, mid;
+_dasp_tab numcolor white yellow yellow yellow yellow yellow  ;
+_dasp_tab row `Variable'[`kk1']  `EST11'[`kk1'] `EST'[`kk1']  `EST22'[`kk1']  `EST2'[`kk1'] `EST3'[`kk1'] ;
 if (`dste'==1){;
-.`table'.numcolor white green   green  green green  green;
-.`table'.row `Variable'[`kk2'] `EST11'[`kk2']  `EST'[`kk2']  `EST22'[`kk2']  `EST2'[`kk2'] `EST3'[`kk2'] ;
+_dasp_tab numcolor white green   green  green green  green;
+_dasp_tab row `Variable'[`kk2'] `EST11'[`kk2']  `EST'[`kk2']  `EST22'[`kk2']  `EST2'[`kk2'] `EST3'[`kk2'] ;
 };
 
 
-.`table'.sep,bot;
+_dasp_tab sep,bot;
 
 
  tempname table;
-        .`table'  = ._tab.new, col(4);
-        .`table'.width |`ll'|16 16 16|;
-        .`table'.strcolor . . yellow .  ;
-        .`table'.numcolor yellow yellow . yellow  ;
-        .`table'.numfmt %16.0g  %16.`dec'f  %16.`dec'f %16.`dec'f ;
+        _dasp_tab new, col(4) group(`hgroup') level(`level');
+        _dasp_tab width |`ll'|16 16 16|;
+        _dasp_tab strcolor . . yellow .  ;
+        _dasp_tab numcolor yellow yellow . yellow  ;
+        _dasp_tab numfmt %16.0g  %16.`dec'f  %16.`dec'f %16.`dec'f ;
     di _n as text "{col 4} Decomposition components";
      
-        .`table'.sep, top;
-        .`table'.titles "Group  " "Poverty  "      "Population"  "Interaction"  ;
-        .`table'.titles "       " "Component"      "Component "   "Component  "  ;
-        .`table'.sep, mid;
+        _dasp_tab sep, top;
+        _dasp_tab titles "Group  " "Poverty  "      "Population"  "Interaction"  ;
+        _dasp_tab titles "       " "Component"      "Component "   "Component  "  ;
+        _dasp_tab sep, mid;
         local nalt = "ddd";
         forvalues i=1/`k2'{;
         
-             if (`i'/2!=round(`i'/2)) .`table'.numcolor white yellow yellow yellow  ;
-             if !(`i'/2!=round(`i'/2)) .`table'.numcolor white green   green  green  ;
-                  if (`dste'==1 | (`i'/2!=round(`i'/2))) .`table'.row `Variable'[`i'] `EST4'[`i']  `EST5'[`i'] `EST6'[`i'] ;
+             if (`i'/2!=round(`i'/2)) _dasp_tab numcolor white yellow yellow yellow  ;
+             if !(`i'/2!=round(`i'/2)) _dasp_tab numcolor white green   green  green  ;
+                  if (`dste'==1 | (`i'/2!=round(`i'/2))) _dasp_tab row `Variable'[`i'] `EST4'[`i']  `EST5'[`i'] `EST6'[`i'] ;
                         
                 };
 				
-  .`table'.sep, mid;
-.`table'.numcolor white yellow yellow yellow  ;
-.`table'.row `Variable'[`kk1'] `cont1'  `cont2'  `cont3'  ;
+  _dasp_tab sep, mid;
+_dasp_tab numcolor white yellow yellow yellow  ;
+_dasp_tab row `Variable'[`kk1'] `cont1'  `cont2'  `cont3'  ;
 if (`dste'==1){;
-.`table'.numcolor white green   green  green ;
-.`table'.row `Variable'[`kk2']  "===" "===" "===";
+_dasp_tab numcolor white green   green  green ;
+_dasp_tab row `Variable'[`kk2']  "===" "===" "===";
 };
 
 
-.`table'.sep,bot;
+_dasp_tab sep,bot;
 
 };
 

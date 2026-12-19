@@ -416,11 +416,11 @@ qui replace `REL_CR' = `tder'/`tder'                   in 3;
 
 
 tempname table;
-	.`table'  = ._tab.new, col(3);
-	.`table'.width |16|16 16|;
-	.`table'.strcolor . . yellow ;
-	.`table'.numcolor yellow yellow .  ;
-	.`table'.numfmt %16.0g  %16.`dec'f  %16.`dec'f ;
+	_dasp_tab new, col(3) group(`hgroup') level(`level');
+	_dasp_tab width |16|16 16|;
+	_dasp_tab strcolor . . yellow ;
+	_dasp_tab numcolor yellow yellow .  ;
+	_dasp_tab numfmt %16.0g  %16.`dec'f  %16.`dec'f ;
 	di _n as text "{col 4} Decomposition of the DER index of polarization by population groups: Araar (2008) approach.";
       
        if ("`hsize'"!="")   di as text     "{col 5}Household size  :  `hsize'";
@@ -429,67 +429,67 @@ tempname table;
                             di  as text "{col 5}Parameter alpha : "  %5.2f `alpha'       ;
                             di  as text "{col 5}Pure between-group polarization index : "  %8.`dec'f `pbar'       ;
      
-      .`table'.sep, top;
-	.`table'.titles "Component  " "Absolute"       "Relative " ;
-	.`table'.titles "       "     "Contribution"   "Contribution  " ;
-	.`table'.sep, mid;
+      _dasp_tab sep, top;
+	_dasp_tab titles "Component  " "Absolute"       "Relative " ;
+	_dasp_tab titles "       "     "Contribution"   "Contribution  " ;
+	_dasp_tab sep, mid;
 	local nalt = "ddd";
 	
         
-             .`table'.numcolor white yellow yellow  ;
-		 .`table'.row "Intra-Group" `ABS_CR'[1]  `REL_CR'[1];
-		 .`table'.row "Inter-Group" `ABS_CR'[2]  `REL_CR'[2];	        
-		 .`table'.sep, mid;
-		 .`table'.numcolor white yellow yellow;
-		 .`table'.row "Total"       `ABS_CR'[3]  `REL_CR'[3];
-		 .`table'.sep,bot;
+             _dasp_tab numcolor white yellow yellow  ;
+		 _dasp_tab row "Intra-Group" `ABS_CR'[1]  `REL_CR'[1];
+		 _dasp_tab row "Inter-Group" `ABS_CR'[2]  `REL_CR'[2];	        
+		 _dasp_tab sep, mid;
+		 _dasp_tab numcolor white yellow yellow;
+		 _dasp_tab row "Total"       `ABS_CR'[3]  `REL_CR'[3];
+		 _dasp_tab sep,bot;
 
 
 
 local nobsa_1 = `nobsa' - 1 ; 
 
 tempname table;
-	.`table'  = ._tab.new, col(5);
-	.`table'.width |`ll'|16 16 16 16|;
-	.`table'.strcolor . . yellow . . ;
-	.`table'.numcolor yellow yellow . yellow yellow ;
-	.`table'.numfmt %16.0g  %16.`dec'f  %16.`dec'f %16.`dec'f %16.`dec'f;
-	      .`table'.sep, top;
-	.`table'.titles "Group  " "Population"  "Income "  "polarization" "Ratio R" ;
-	.`table'.titles "       " "Share     "  "Share  "  "index   "     " " ;
-	.`table'.sep, mid;
+	_dasp_tab new, col(5) group(`hgroup') level(`level');
+	_dasp_tab width |`ll'|16 16 16 16|;
+	_dasp_tab strcolor . . yellow . . ;
+	_dasp_tab numcolor yellow yellow . yellow yellow ;
+	_dasp_tab numfmt %16.0g  %16.`dec'f  %16.`dec'f %16.`dec'f %16.`dec'f;
+	      _dasp_tab sep, top;
+	_dasp_tab titles "Group  " "Population"  "Income "  "polarization" "Ratio R" ;
+	_dasp_tab titles "       " "Share     "  "Share  "  "index   "     " " ;
+	_dasp_tab sep, mid;
 	local nalt = "ddd";
 	forvalues i=1/`nobsa_1'{;
         
-             .`table'.numcolor white yellow yellow yellow yellow ;
-		 .`table'.row `Variable'[`i'] `POPS'[`i']  `INCS'[`i'] `POLG'[`i'] `RATG'[`i'];	        
+             _dasp_tab numcolor white yellow yellow yellow yellow ;
+		 _dasp_tab row `Variable'[`i'] `POPS'[`i']  `INCS'[`i'] `POLG'[`i'] `RATG'[`i'];	        
              };
-.`table'.sep,bot;
+_dasp_tab sep,bot;
 
 	 di _n as text "{col 4} Intra-Group polarization";
 
 
 tempname table;
-	.`table'  = ._tab.new, col(6);
-	.`table'.width |`ll'|16 16 16 16 16|;
-	.`table'.strcolor . . yellow . . . ;
-	.`table'.numcolor yellow yellow . yellow yellow yellow;
-	.`table'.numfmt %16.0g  %16.`dec'f  %16.`dec'f %16.`dec'f %16.`dec'f %16.`dec'f;
-	      .`table'.sep, top;
-	.`table'.titles "Group  " "Absolute     "  "Relative    "  "The deficit"    "The surplus"   "The ratio ";
-	.`table'.titles "       " "Contribution "  "Contribution"  "Component (D) " " Component (S) "  " (D/S)";
-	.`table'.sep, mid;
+	_dasp_tab new, col(6) group(`hgroup') level(`level');
+	_dasp_tab width |`ll'|16 16 16 16 16|;
+	_dasp_tab strcolor . . yellow . . . ;
+	_dasp_tab numcolor yellow yellow . yellow yellow yellow;
+	_dasp_tab numfmt %16.0g  %16.`dec'f  %16.`dec'f %16.`dec'f %16.`dec'f %16.`dec'f;
+	      _dasp_tab sep, top;
+	_dasp_tab titles "Group  " "Absolute     "  "Relative    "  "The deficit"    "The surplus"   "The ratio ";
+	_dasp_tab titles "       " "Contribution "  "Contribution"  "Component (D) " " Component (S) "  " (D/S)";
+	_dasp_tab sep, mid;
 	local nalt = "ddd";
 	forvalues i=1/`nobsa_1'{;
         
-             .`table'.numcolor white yellow yellow yellow yellow yellow ;
-		 .`table'.row `Variable'[`i'] `ABSC'[`i']  `RELC'[`i'] _dg_D_Cont[`i'] _dg_S_Cont[`i'] _dg_RATIO_DS[`i'];	        
+             _dasp_tab numcolor white yellow yellow yellow yellow yellow ;
+		 _dasp_tab row `Variable'[`i'] `ABSC'[`i']  `RELC'[`i'] _dg_D_Cont[`i'] _dg_S_Cont[`i'] _dg_RATIO_DS[`i'];	        
              };
- .`table'.sep, mid;
+ _dasp_tab sep, mid;
 	
-             .`table'.numcolor white yellow yellow yellow yellow yellow ;
-		 .`table'.row "Total" `ABSC'[`nobsa']  `RELC'[`nobsa'] _dg_D_Cont[`nobsa'] _dg_S_Cont[`nobsa'] _dg_RATIO_DS[`nobsa'];	        
-             .`table'.sep,bot;
+             _dasp_tab numcolor white yellow yellow yellow yellow yellow ;
+		 _dasp_tab row "Total" `ABSC'[`nobsa']  `RELC'[`nobsa'] _dg_D_Cont[`nobsa'] _dg_S_Cont[`nobsa'] _dg_RATIO_DS[`nobsa'];	        
+             _dasp_tab sep,bot;
 
 drop __fker;
 drop _fker;

@@ -11,11 +11,13 @@ help for {hi:diprop }{right:Dialog box:  {bf:{dialog diprop}}}
 {cmd:FILE2(}{it:string}{cmd:)}  
 {cmd:HSIZE1(}{it:string}{cmd:)}  
 {cmd:HSIZE2(}{it:string}{cmd:)} 
+{cmd:DEC(}{it:int}{cmd:)}
+{cmd:DSTE(}{it:int}{cmd:)}
 ]
 
 {p}where {p_end}
 
-{p 8 8} {cmd:varname} is the group variable. This variable captures a socio-demographic group. For example, this variable could equal 1 for rural households and 2 for urban ones. When this option is used, the associated varlist should contain only one variable. {p_end}
+{p 8 8} {cmd:varname} is the group variable. This variable captures a socio-demographic group. For example, this variable could equal 1 for rural households and 2 for urban ones. The variable must be in the data of the two distributions, with the same codes. {p_end}
 
 
 {title:Version} 15.0 and higher.
@@ -37,6 +39,11 @@ help for {hi:diprop }{right:Dialog box:  {bf:{dialog diprop}}}
 {p 0 4} {cmdab:hsize1}    Household size for the first distribution. For example, to compute inequality at the individual level, one will want to weight household-level observations by household size (in addition to sampling weights, best set in survey design).{p_end}
 
 {p 0 4} {cmdab:hsize2}    Household size for the second distribution. For example, to compute inequality at the individual level, one will want to weight household-level observations by household size (in addition to sampling weights, best set in survey design). {p_end}
+
+
+{p 0 4} {cmdab:dec}    To set the number of decimals used in the display of results. {p_end}
+
+{p 0 4} {cmdab:dste}    To display the standard errors, between parentheses under the estimates: dste(1), by default. With dste(0), they are not displayed. {p_end}
 
 
 {title:Examples}

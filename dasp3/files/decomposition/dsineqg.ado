@@ -448,11 +448,11 @@ if "`index'"== "cvar" local kindex = "Coefficient of Variation";
 
 
  tempname table;
-	.`table'  = ._tab.new, col(3);
-	.`table'.width |`ll'|16 16|;
-	.`table'.strcolor . . yellow ;
-	.`table'.numcolor  yellow yellow yellow;
-	.`table'.numfmt %12.0g   %12.`dec'f %12.`dec'f ;
+	_dasp_tab new, col(3) group(`hgroup') level(`level');
+	_dasp_tab width |`ll'|16 16|;
+	_dasp_tab strcolor . . yellow ;
+	_dasp_tab numcolor  yellow yellow yellow;
+	_dasp_tab numfmt %12.0g   %12.`dec'f %12.`dec'f ;
        di _n as text "{col 4} Decomposition of the `kindex' inequality index by population groups (using the Shapley value).";
        di as text  "{col 5}Execution  time :    "  %10.2f `ptime' " second(s)";
        
@@ -460,26 +460,26 @@ if "`index'"== "cvar" local kindex = "Coefficient of Variation";
        if ("`hweight'"!="") di as text     "{col 5}Sampling weight :  `hweight'";
        if ("`hgroup'"!="")  di as text     "{col 5}Group variable  :  `hgroup'";
      
-	.`table'.sep, top;
-	.`table'.titles "            "   "Absolute  " "Relative  " ;
-	.`table'.titles "Components       "    "Contribution " "Contribution " ;
-	.`table'.sep, mid;
-    .`table'.numcolor white yellow yellow   ;
+	_dasp_tab sep, top;
+	_dasp_tab titles "            "   "Absolute  " "Relative  " ;
+	_dasp_tab titles "Components       "    "Contribution " "Contribution " ;
+	_dasp_tab sep, mid;
+    _dasp_tab numcolor white yellow yellow   ;
  
-	.`table'.row "Inter-Group"   `inter' `rinter';	
-	 .`table'.sep, mid;
-	 .`table'.row "Intra-Group Components"   "" "";
+	_dasp_tab row "Inter-Group"   `inter' `rinter';	
+	 _dasp_tab sep, mid;
+	 _dasp_tab row "Intra-Group Components"   "" "";
 	 
 	  forvalues i=1/`k1'{;
-             .`table'.numcolor  .  .  .    ;
-             .`table'.row `Group'[`i']  `ABSC'[`i'] `RELC'[`i']; 
+             _dasp_tab numcolor  .  .  .    ;
+             _dasp_tab row `Group'[`i']  `ABSC'[`i'] `RELC'[`i']; 
                     };
-					 .`table'.sep, mid;
-	.`table'.row "Intra-Group"   `intra' `rintra';                
-    .`table'.sep, mid;
-    .`table'.numcolor white yellow yellow   ;
-    .`table'.row "Total" `vindex'  1.0;
-	.`table'.sep, bot;
+					 _dasp_tab sep, mid;
+	_dasp_tab row "Intra-Group"   `intra' `rintra';                
+    _dasp_tab sep, mid;
+    _dasp_tab numcolor white yellow yellow   ;
+    _dasp_tab row "Total" `vindex'  1.0;
+	_dasp_tab sep, bot;
 
 
 

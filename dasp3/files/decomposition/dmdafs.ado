@@ -276,26 +276,26 @@ local ind4 = "M2";
 	di _n as text "{col 4} - `ind`z'' index";
 	local ll = 20;
         tempname table;
-        .`table'  = ._tab.new, col(3) sep(0);
-        .`table'.width |`ll'|16 16  |;
-        .`table'.strcolor . . yellow   ;
-        .`table'.numcolor yellow . yellow ;
-        .`table'.numfmt %16.0g  %16.`dec'f  %16.`dec'f ;
-        .`table'.sep, top;
-        .`table'.titles "Sources  "      "  Absolute  " "  Relative  " ;
-        .`table'.titles "         "      "Contribution" "Contribution" ;
-        .`table'.sep, mid;
+        _dasp_tab new, col(3) group(`hgroup') level(`level');
+        _dasp_tab width |`ll'|16 16  |;
+        _dasp_tab strcolor . . yellow   ;
+        _dasp_tab numcolor yellow . yellow ;
+        _dasp_tab numfmt %16.0g  %16.`dec'f  %16.`dec'f ;
+        _dasp_tab sep, top;
+        _dasp_tab titles "Sources  "      "  Absolute  " "  Relative  " ;
+        _dasp_tab titles "         "      "Contribution" "Contribution" ;
+        _dasp_tab sep, mid;
         local nalt = "ddd";
         forvalues i=1/`k2'{;
         
-                     if ((`i'/2!=round(`i'/2)))     .`table'.row `Variable'[`i'] `ABSC`z''[`i'] `RELC`z''[`i']; 
+                     if ((`i'/2!=round(`i'/2)))     _dasp_tab row `Variable'[`i'] `ABSC`z''[`i'] `RELC`z''[`i']; 
                      };
                      
-  .`table'.sep, mid;
-.`table'.numcolor white yellow yellow    ;
-.`table'.row  "Total"  `ABSC`z''[`ka'] `RELC`z''[`ka'];
+  _dasp_tab sep, mid;
+_dasp_tab numcolor white yellow yellow    ;
+_dasp_tab row  "Total"  `ABSC`z''[`ka'] `RELC`z''[`ka'];
 
-	.`table'.sep,bot;
+	_dasp_tab sep,bot;
 
 
 

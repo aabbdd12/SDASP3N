@@ -29,6 +29,7 @@ help for {hi:imdpov }{right:Dialog box:  {bf:{dialog imdpov}}}
 {cmd:LEVEL(}{it:real}{cmd:)}
 {cmd:CONF(}{it:string}{cmd:)} 
 {cmd:DEC(}{it:int}{cmd:)}
+{cmd:DSTE(}{it:int}{cmd:)}
 ]
 
 
@@ -88,6 +89,11 @@ by default.  {p_end}
 {p 0 4} {cmd:ndims: } With pinfo(vars), the number of dimensions. By default, all the rows that contain the name of a variable, from the first one. {p_end}
 {p 0 4} {cmd:Missing values: } An observation with a missing value in one dimension, or in hsize, is left out; the number of these observations is displayed. The indices 2 and 4 divide the line by the value: an observation with a value of 0 or less is also left out, and counted. {p_end}
  
+
+{p 0 4} {cmdab:dec}    To set the number of decimals used in the display of results. {p_end}
+
+{p 0 4} {cmdab:dste}    To display the standard errors, between parentheses under the estimates: dste(1), by default. With dste(0), they are not displayed. {p_end}
+
 
 {title:Specific options:}
 {p 2 4} {cmdab: - Chakravarty, Mukherjee, and Ranade (1998) index} {p_end}

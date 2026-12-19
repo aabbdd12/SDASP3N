@@ -205,7 +205,7 @@ global indica  = 1;
 
 tempvar Variable Estimate Estimate1 Estimate2 Estimate3 Estimate4 PL;
 qui gen `Variable'="";
-qui gen `Estimate'=0;
+qui gen double `Estimate'=0;
 qui gen `Estimate1'=0;
 qui gen `Estimate2'=0;
 qui gen `Estimate3'=0;
@@ -297,11 +297,11 @@ if ("`hgroup'"!="") local  1kk=`kk'-1;
 
 if "`appr'" ~= "all" {;
 tempname table;
-        .`table'  = ._tab.new, col(2)  separator(0) lmargin(0);
-        .`table'.width  `ll'|16   ;
-        .`table'.strcolor . . ;
-        .`table'.numcolor yellow yellow  ;
-        .`table'.numfmt %16.0g  %16.`dec'f  ;
+        _dasp_tab new, col(2) group(`hgroup') level(`level');
+        _dasp_tab width  `ll'|16   ;
+        _dasp_tab strcolor . . ;
+        _dasp_tab numcolor yellow yellow  ;
+        _dasp_tab numfmt %16.0g  %16.`dec'f  ;
                               if ("`est'"=="elas") di _n as text in white "{col 5}Elasticity of total poverty with respect to average income growth.";
 if ("`est'"=="smelas") di _n as text in white "{col 5}Semi-elasticity: the change of the poverty index when the incomes grow by `perc'%.";
        if ("`hsize'"!="")   di as text     "{col 5}Household size  :  `hsize'";
@@ -310,20 +310,20 @@ if ("`est'"=="smelas") di _n as text in white "{col 5}Semi-elasticity: the chang
        
         di  as text "{col 5}Parameter alpha : "  %5.2f `alpha'       ;
         di  as text "{col 5}Poverty line    : "  %12.2f `pline'       ;
-      .`table'.sep, top;
-        .`table'.titles "`component'  " "Estimate"   ;
+      _dasp_tab sep, top;
+        _dasp_tab titles "`component'  " "Estimate"   ;
         
-        .`table'.sep, mid;
+        _dasp_tab sep, mid;
         local nalt = "ddd";
         forvalues i=1/`1kk'{;
-                        .`table'.row `Variable'[`i'] `Estimate'[`i']  ; 
+                        _dasp_tab row `Variable'[`i'] `Estimate'[`i']  ; 
         };
- if ("`hgroup'"=="")  .`table'.sep,bot;
+ if ("`hgroup'"=="")  _dasp_tab sep,bot;
 if ("`hgroup'"!="") {;
-  .`table'.sep, mid;
-  .`table'.numcolor white green    ;
-  .`table'.row `Variable'[`kk'] `Estimate'[`kk']   ;
-  .`table'.sep,bot;
+  _dasp_tab sep, mid;
+  _dasp_tab numcolor white green    ;
+  _dasp_tab row `Variable'[`kk'] `Estimate'[`kk']   ;
+  _dasp_tab sep,bot;
 };
 
 };
@@ -331,11 +331,11 @@ if ("`hgroup'"!="") {;
 
 if "`appr'" == "all" {;
 tempname table;
-        .`table'  = ._tab.new, col(5)  separator(0) lmargin(0);
-        .`table'.width  `ll'|16|16|16|16   ;
-        .`table'.strcolor . . . . .;
-        .`table'.numcolor yellow yellow yellow yellow yellow   ;
-        .`table'.numfmt %16.0g  %16.`dec'f %16.`dec'f  %16.`dec'f  %16.`dec'f   ;
+        _dasp_tab new, col(5) group(`hgroup') level(`level');
+        _dasp_tab width  `ll'|16|16|16|16   ;
+        _dasp_tab strcolor . . . . .;
+        _dasp_tab numcolor yellow yellow yellow yellow yellow   ;
+        _dasp_tab numfmt %16.0g  %16.`dec'f %16.`dec'f  %16.`dec'f  %16.`dec'f   ;
                             if ("`est'"=="elas") di _n as text in white "{col 5}Elasticity of total poverty with respect to average income growth.";
 if ("`est'"=="smelas") di _n as text in white "{col 5}Semi-elasticity: the change of the poverty index when the incomes grow by `perc'%.";
        if ("`hsize'"!="")   di as text     "{col 5}Household size  :  `hsize'";
@@ -344,21 +344,21 @@ if ("`est'"=="smelas") di _n as text in white "{col 5}Semi-elasticity: the chang
        
         di  as text "{col 5}Parameter alpha : "  %5.2f `alpha'       ;
         di  as text "{col 5}Poverty line    : "  %12.2f `pline'       ;
-      .`table'.sep, top;
-        .`table'.titles "`component'  " "Estimate  "  "Estimate  "   "Estimate "  "Estimate  "   ;
-		.`table'.titles "`component'  " "Analytical"  "Simulated "   "Log Model"  "Numerical " ;
+      _dasp_tab sep, top;
+        _dasp_tab titles "`component'  " "Estimate  "  "Estimate  "   "Estimate "  "Estimate  "   ;
+		_dasp_tab titles "`component'  " "Analytical"  "Simulated "   "Log Model"  "Numerical " ;
         
-        .`table'.sep, mid;
+        _dasp_tab sep, mid;
         local nalt = "ddd";
         forvalues i=1/`1kk'{;
-                        .`table'.row `Variable'[`i'] `Estimate1'[`i']  `Estimate2'[`i'] `Estimate3'[`i'] `Estimate4'[`i'] ; 
+                        _dasp_tab row `Variable'[`i'] `Estimate1'[`i']  `Estimate2'[`i'] `Estimate3'[`i'] `Estimate4'[`i'] ; 
         };
- if ("`hgroup'"=="")  .`table'.sep,bot;
+ if ("`hgroup'"=="")  _dasp_tab sep,bot;
 if ("`hgroup'"!="") {;
-  .`table'.sep, mid;
-  .`table'.numcolor white green green green green    ;
-  .`table'.row `Variable'[`kk'] `Estimate1'[`kk'] `Estimate2'[`kk'] `Estimate3'[`kk'] `Estimate4'[`kk']   ;
-  .`table'.sep,bot;
+  _dasp_tab sep, mid;
+  _dasp_tab numcolor white green green green green    ;
+  _dasp_tab row `Variable'[`kk'] `Estimate1'[`kk'] `Estimate2'[`kk'] `Estimate3'[`kk'] `Estimate4'[`kk']   ;
+  _dasp_tab sep,bot;
 };
 
 };

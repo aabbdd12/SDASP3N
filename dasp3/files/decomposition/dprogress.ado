@@ -385,34 +385,34 @@ qui replace `RELC'         = 0.0    in `kb';
 
 
         tempname table;
-        .`table'  = ._tab.new, col(6);
-        .`table'.width |`ll'|16 16 16 16 16 |;
-        .`table'.strcolor . . . yellow . .  ;
-        .`table'.numcolor yellow yellow yellow . yellow yellow ;;
-        .`table'.numfmt %16.0g  %16.2f  %16.`dec'f %16.`dec'f %16.`dec'f %16.2f ;
+        _dasp_tab new, col(6) group(`hgroup') level(`level');
+        _dasp_tab width |`ll'|16 16 16 16 16 |;
+        _dasp_tab strcolor . . . yellow . .  ;
+        _dasp_tab numcolor yellow yellow yellow . yellow yellow ;;
+        _dasp_tab numfmt %16.0g  %16.2f  %16.`dec'f %16.`dec'f %16.`dec'f %16.2f ;
         di _n as text "{col 4} Decomposition of the Kakwani progressivity index by tax sources.";
        if ("`hsize'"!="")   di as text     "{col 5}Household size  :  `hsize'";
        if ("`hweight'"!="") di as text     "{col 5}Sampling weight :  `hweight'";
-        .`table'.sep, top;
-        .`table'.titles "Sources  "  "Taxe   "   "Gini"   "Concentration"  "  Absolute  " "  Relative  " ;
-        .`table'.titles "         "  " Share   "   "Index" " Index       "     "Contribution" "Contribution" ;
-        .`table'.sep, mid;
+        _dasp_tab sep, top;
+        _dasp_tab titles "Sources  "  "Tax   "   "Gini"   "Concentration"  "  Absolute  " "  Relative  " ;
+        _dasp_tab titles "         "  " Share   "   "Index" " Index       "     "Contribution" "Contribution" ;
+        _dasp_tab sep, mid;
         local nalt = "ddd";
         forvalues i=1/`k2'{;
         
-             if (`i'/2!=round(`i'/2)) .`table'.numcolor white yellow yellow  yellow  yellow yellow ;
-             if !(`i'/2!=round(`i'/2)) .`table'.numcolor white green green  green  green green ;
-                  if (`dste'==1 | (`i'/2!=round(`i'/2))) .`table'.row `Variable'[`i'] `INCS'[`i']  `GINI'[`i'] `CONC'[`i'] `ABSC'[`i'] `RELC'[`i'];         
+             if (`i'/2!=round(`i'/2)) _dasp_tab numcolor white yellow yellow  yellow  yellow yellow ;
+             if !(`i'/2!=round(`i'/2)) _dasp_tab numcolor white green green  green  green green ;
+                  if (`dste'==1 | (`i'/2!=round(`i'/2))) _dasp_tab row `Variable'[`i'] `INCS'[`i']  `GINI'[`i'] `CONC'[`i'] `ABSC'[`i'] `RELC'[`i'];         
               };
                      
-  .`table'.sep, mid;
-.`table'.numcolor white yellow yellow  yellow yellow  yellow;
-.`table'.row  "Total" `INCS'[`ka']  `GINI'[`ka'] `CONC'[`ka'] `ABSC'[`ka'] `RELC'[`ka'];
+  _dasp_tab sep, mid;
+_dasp_tab numcolor white yellow yellow  yellow yellow  yellow;
+_dasp_tab row  "Total" `INCS'[`ka']  `GINI'[`ka'] `CONC'[`ka'] `ABSC'[`ka'] `RELC'[`ka'];
 if (`dste'==1){;
-.`table'.numcolor white green   green green green green ;
-.`table'.row " " `INCS'[`kb']  `GINI'[`kb'] `CONC'[`kb'] `ABSC'[`kb'] `RELC'[`kb'];
+_dasp_tab numcolor white green   green green green green ;
+_dasp_tab row " " `INCS'[`kb']  `GINI'[`kb'] `CONC'[`kb'] `ABSC'[`kb'] `RELC'[`kb'];
 };
-        .`table'.sep,bot;
+        _dasp_tab sep,bot;
 
 		
 		/******/
@@ -443,7 +443,7 @@ local cnam;
 
 if ("`xlan'"~="fr") {;
 
-local cnam `"`cnam' "Taxe Share""';
+local cnam `"`cnam' "Tax Share""';
 
   local cnam `"`cnam' "Gini Index""';
 
@@ -500,7 +500,7 @@ if (`i'==`lng1' | `i'==`lng')               local rnamn `rnamn'  `temn'       ;
 global rnamn `"`rnamn'"';
 
 
-local cnamn `index' @ ;                      local cnamn `cnamn' Taxe share  @;
+local cnamn `index' @ ;                      local cnamn `cnamn' Tax share  @;
 local cnamn `cnamn' Gini Index  @;
 local cnamn `cnamn' Concentration Index @;
 local cnamn `cnamn' Absolute contribution @;

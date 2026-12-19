@@ -357,7 +357,6 @@ qui replace _case = "`_case'" in `ninter' ;
 if (`s2'>`y'[`i'] & `s2'<`y'[`i'+1]) {;
      if ("`_case'"=="A")  local _case = "B";
 else if ("`_case'"=="B")  local _case = "A";
-dis "ch point `_case'";
 local z_et = `s2';
 local ninter=`ninter'+1;
 qui replace _num =  `ninter' in `ninter' ;
@@ -438,23 +437,23 @@ qui replace _case = "`_case'"   in `ninter' ;
 
 if (`bnodif' == 0 & `ninter'>=1) {;
 tempname table;
-	.`table'  = ._tab.new, col(5)  separator(0) lmargin(0);
-	.`table'.width  16 16 16 16 16 ;
-	.`table'.strcolor . . yellow . .;
-	.`table'.numcolor yellow yellow . yellow  yellow ;
-	.`table'.numfmt %16.0g  %16.`dec'f %16.`dec'f %16.`dec'f   %16s;
+	_dasp_tab new, col(5) group(`hgroup') level(`level');
+	_dasp_tab width  16 16 16 16 16 ;
+	_dasp_tab strcolor . . yellow . .;
+	_dasp_tab numcolor yellow yellow . yellow  yellow ;
+	_dasp_tab numfmt %16.0g  %16.`dec'f %16.`dec'f %16.`dec'f   %16s;
 
        
-      .`table'.sep, top;
-      .`table'.titles "Number of   " "Critical  "  "Min. range of" "Max. range of"	"Case";
-	.`table'.titles "intersection" "pov. line"  "pov. lines  " "pov. line "	"    ";
+      _dasp_tab sep, top;
+      _dasp_tab titles "Number of   " "Critical  "  "Min. range of" "Max. range of"	"Case";
+	_dasp_tab titles "intersection" "pov. line"  "pov. lines  " "pov. line "	"    ";
 	
-	.`table'.sep, mid;
+	_dasp_tab sep, mid;
 	local nalt = "ddd";
 	forvalues i=1/`ninter'{;
-           		.`table'.row `i' _pline[`i'] _irange_pline[`i'] _arange_pline[`i'] _case[`i']; 
+           		_dasp_tab row `i' _pline[`i'] _irange_pline[`i'] _arange_pline[`i'] _case[`i']; 
 	};
-   .`table'.sep,bot;
+   _dasp_tab sep,bot;
  disp in white " Notes :    ";
 disp in white " _case A: Before this intersection, distribution 1 dominates (in welfare) distribution 2.";
 disp in white " _case B: Before this intersection, distribution 2 dominates (in welfare) distribution 1.";

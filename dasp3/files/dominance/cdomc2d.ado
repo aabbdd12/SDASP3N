@@ -390,7 +390,7 @@ tempvar Variable EST EST1 EST2 EST3 EST4 STE STE1 STE2 STE3 STE4;
 
 qui gen `Variable'="";
 qui gen `EST'=0;
-qui gen `STE'=0;
+qui gen double `STE'=0;
 
 qui gen `EST2'=0;
 qui gen `STE2'=0;
@@ -445,8 +445,8 @@ local                     ft = "Difference";
 if ("`est'"=="rat") local ft = "Ratio";
 
   tempname table;
-	.`table'  = ._tab.new, col(2);
-	.`table'.width |16 |16|;
+	_dasp_tab new, col(2) group(`hgroup') level(`level');
+	_dasp_tab width |16 |16|;
 	                         di as text     "{col 4}Normalized by cost :  `cnor'";
        if ("`hsize'"!="")   di as text     "{col 4}Household size     :  `hsize'";
        if ("`hweight'"!="") di as text     "{col 4}Sampling weight    :  `hweight'";
@@ -454,23 +454,23 @@ if ("`est'"=="rat") local ft = "Ratio";
                             di as text     "{col 4}Parameter alpha    : "  %5.2f `alpha'       ;
      			          di as text       "{col 4}Poverty line       : "  %5.2f `pline'       ;
 						  
-	.`table'.strcolor . .  ;
-	.`table'.numcolor yellow yellow  ;
-	.`table'.numfmt %16.`dec'f  %16.`dec'f  ;
+	_dasp_tab strcolor . .  ;
+	_dasp_tab numcolor yellow yellow  ;
+	_dasp_tab numfmt %16.`dec'f  %16.`dec'f  ;
          
-	.`table'.sep, top;
-	.`table'.titles  "Group    "   " `ft' "   ;
-	.`table'.numcolor yellow yellow  ;
-	.`table'.sep,mid;
+	_dasp_tab sep, top;
+	_dasp_tab titles  "Group    "   " `ft' "   ;
+	_dasp_tab numcolor yellow yellow  ;
+	_dasp_tab sep,mid;
      forvalues i=1/`k2'{;
         
-             if (`i'/2!=round(`i'/2)) .`table'.numcolor white  yellow  ;
-             if !(`i'/2!=round(`i'/2)) .`table'.numcolor white green  ;
-		  if (`dste'==1 | (`i'/2!=round(`i'/2))) .`table'.row `Variable'[`i']  `EST3'[`i'];
+             if (`i'/2!=round(`i'/2)) _dasp_tab numcolor white  yellow  ;
+             if !(`i'/2!=round(`i'/2)) _dasp_tab numcolor white green  ;
+		  if (`dste'==1 | (`i'/2!=round(`i'/2))) _dasp_tab row `Variable'[`i']  `EST3'[`i'];
               	        
                 };
 
-.`table'.sep,bot;
+_dasp_tab sep,bot;
 
 
 

@@ -290,23 +290,23 @@ if (dif[`chk']<0)  local _case="B";
 };
 if (`bnodif' == 0 & `ninter'>=1) {;
 tempname table;
-	.`table'  = ._tab.new, col(5)  separator(0) lmargin(0);
-	.`table'.width  16 16 16 16 16 ;
-	.`table'.strcolor . . yellow . .;
-	.`table'.numcolor yellow yellow . yellow  yellow ;
-	.`table'.numfmt %16.0g  %16.`dec'f %16.`dec'f %16.`dec'f   %16s;
+	_dasp_tab new, col(5) group(`hgroup') level(`level');
+	_dasp_tab width  16 16 16 16 16 ;
+	_dasp_tab strcolor . . yellow . .;
+	_dasp_tab numcolor yellow yellow . yellow  yellow ;
+	_dasp_tab numfmt %16.0g  %16.`dec'f %16.`dec'f %16.`dec'f   %16s;
 
        
-      .`table'.sep, top;
-      .`table'.titles "Number of   " "Critical  "  "Min. range of" "Max. range of"	"Case";
-	.`table'.titles "intersection" "percentile"  "percentiles  " "percentiles  "	"    ";
+      _dasp_tab sep, top;
+      _dasp_tab titles "Number of   " "Critical  "  "Min. range of" "Max. range of"	"Case";
+	_dasp_tab titles "intersection" "percentile"  "percentiles  " "percentiles  "	"    ";
 	
-	.`table'.sep, mid;
+	_dasp_tab sep, mid;
 	local nalt = "ddd";
 	forvalues i=1/`ninter'{;
-           		.`table'.row `i' _perc[`i'] _irange_perc[`i'] _arange_perc[`i'] _case[`i']; 
+           		_dasp_tab row `i' _perc[`i'] _irange_perc[`i'] _arange_perc[`i'] _case[`i']; 
 	};
-   .`table'.sep,bot;
+   _dasp_tab sep,bot;
 disp in white " Notes :    ";
 disp in white " _case A: Curve_1 is below Curve_2 before the intersection.";
 disp in white " _case B: Curve_1 is above  Curve_2 before the intersection.";  

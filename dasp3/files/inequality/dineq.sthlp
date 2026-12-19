@@ -1,4 +1,4 @@
-﻿{smcl}
+{smcl}
 {* January 2007}{...}
 {hline}
 {hi:DASP 3.10 : Distributive Analysis Stata Package}{right:{bf:PEP}}
@@ -8,6 +8,7 @@ help for {hi:dineq }{right:Dialog box:  {bf:{dialog dineq}}}
 {p 8 10}{cmd:dineq}  {it:varlist}  {cmd:,} [ 
 {cmd:FILE1(}{it:string}{cmd:)}  
 {cmd:FILE2(}{it:string}{cmd:)} 
+{cmd:INDEX(}{it:string}{cmd:)}  
 {cmd:RANK1(}{it:varname}{cmd:)}  
 {cmd:RANK2(}{it:varname}{cmd:)} 
 {cmd:HSIZE1(}{it:string}{cmd:)}  
@@ -18,6 +19,13 @@ help for {hi:dineq }{right:Dialog box:  {bf:{dialog dineq}}}
 {cmd:LEVEL(}{it:real}{cmd:)}
 {cmd:CONF(}{it:string}{cmd:)}
 {cmd:TEST(}{it:real}{cmd:)}
+{cmd:DEC(}{it:int}{cmd:)}
+{cmd:EPSIlon(}{it:real}{cmd:)}
+{cmd:THETA(}{it:real}{cmd:)}
+{cmd:P1(}{it:real}{cmd:)}
+{cmd:P2(}{it:real}{cmd:)}
+{cmd:P3(}{it:real}{cmd:)}
+{cmd:P4(}{it:real}{cmd:)}
 ]
 
 {p}where {p_end}
@@ -43,20 +51,21 @@ help for {hi:dineq }{right:Dialog box:  {bf:{dialog dineq}}}
 {title:Common options:}
 {p 0 4} {cmdab:file1}    The data of the first distribution: a stored file, or the name of an open frame (Stata 16 or higher). By default, the data in memory are used as they are, with the changes that are not saved. {p_end}
 {p 0 4} {cmdab:file2}    The data of the second distribution: a stored file, or the name of an open frame (Stata 16 or higher). By default, the data in memory are used as they are, with the changes that are not saved. {p_end}
-{p 0 4} {cmdab:hsize1}    Household size for the first distribution. For example, to compute poverty at the individual level, one will want to weight household-level observations by household size (in addition to sampling weights, best set in survey design).{p_end}
+{p 0 4} {cmdab:hsize1}    Household size for the first distribution. For example, to compute inequality at the individual level, one will want to weight household-level observations by household size (in addition to sampling weights, best set in survey design).{p_end}
 
-{p 0 4} {cmdab:hsize2}    Household size for the second distribution. For example, to compute poverty at the individual level, one will want to weight household-level observations by household size (in addition to sampling weights, best set in survey design). {p_end}
+{p 0 4} {cmdab:hsize2}    Household size for the second distribution. For example, to compute inequality at the individual level, one will want to weight household-level observations by household size (in addition to sampling weights, best set in survey design). {p_end}
 
 {p 0 4} {cmdab:cond1}    To set a logical expression that will capture a socio-demographic group for the first distribution (for example, zone==3). See the help for {help operator}. {p_end}
 {p 0 4} {cmdab:cond2}    To set a logical expression that will capture a socio-demographic group for the second distribution (for example, zone==2 & education==5). See the help for {help operator}.{p_end}
 
-{p 0 4} {cmdab:hgroup}   Variable(s) that capture a socio-demographic group. For example, this variable could equal 1 for rural households and 2 for urban ones. When this option is used, the associated varlist should contain only one variable. 
+{p 0 4} {cmdab:hgroup}   Variable(s) that capture a socio-demographic group. For example, this variable could equal 1 for rural households and 2 for urban ones. The variable must be in the data of the two distributions, with the same codes. 
                          Note that one can indicate more than one group variable. For instance: hgroup(gse sex zone).  {p_end}
 
 {p 0 4} {cmdab:level}     To set the confidence level of the confidence interval to be produced.{p_end}
 {p 0 4} {cmdab:conf}     To set the type of confidence interval desired: "ts" for two-sided, "lb" for lower-bounded and "ub" for upper-bounded.{p_end}
 {p 0 4} {cmdab:test}   To test if the difference is equal to a given value. For instance, test(0.03). {p_end}
-{p 0 4} {cmdab:index}  To indicate the desired inequality index: {p_end}
+{p 0 4} {cmdab:dec}   To set the number of decimals used in the display of results. {p_end}
+{p 0 4} {cmdab:index}  To indicate the desired inequality index (by default, index(gini)): {p_end}
 {p 3 4}  {cmdab:gini:}  Gini index.{p_end}
 {p 3 4}  {cmdab:agini:}  Absolute Gini index.{p_end}
 {p 3 4}  {cmdab:conc:}  Concentration index.{p_end}
@@ -81,12 +90,22 @@ help for {hi:dineq }{right:Dialog box:  {bf:{dialog dineq}}}
 {p 2 4} {cmdab:theta}     The value of the parameter theta (see the users' manual for more details). By default, this parameter is set to 1. {p_end}
 
 
-{p 0 4} {cmdab:Quantile ratio index} {p_end}
-{p 2 4} {cmdab:p1-p2}     Percentile values. {p_end}
+{p 0 4} {cmdab:Quantile ratio index and share ratio index (the percentiles)} {p_end}
+{p 2 4} The meaning of p2() and its default value are not the same in the two indices: {p_end}
 
+{col 5}{hline 72}
+{col 5}Option{col 15}With {cmd:index(qr)}{col 33}Default{col 45}With {cmd:index(sr)}{col 70}Default
+{col 5}{hline 72}
+{col 5}{cmd:p1()}{col 15}lower rank{col 33}{bf:0.1}{col 45}start of lower part{col 70}{bf:0.1}
+{col 5}{cmd:p2()}{col 15}upper rank{col 33}{bf:0.9}{col 45}end of lower part{col 70}{bf:0.2}
+{col 5}{cmd:p3()}{col 15}not used{col 33}-{col 45}start of upper part{col 70}{bf:0.8}
+{col 5}{cmd:p4()}{col 15}not used{col 33}-{col 45}end of upper part{col 70}{bf:0.9}
+{col 5}{hline 72}
 
-{p 0 4} {cmdab:Share ratio index} {p_end}
-{p 2 4} {cmdab:p1-p4}     Percentile values. {p_end}
+{p 4 4} index(sr) divides two shares of the total. A percentile often falls inside a household: only the part of this household that is below the percentile is counted. {p_end}
+
+{p 2 4} When p2() is not typed, it is therefore 0.9 with index(qr), and 0.2 with index(sr). A value that is typed is always used. {p_end}
+{p 2 4} Quantile ratio: Q(p1)/Q(p2).  Share ratio: [GL(p2) - GL(p1)]/[GL(p4) - GL(p3)]. {p_end}
 
 {title:Detailed description:}
 Quantile ratio

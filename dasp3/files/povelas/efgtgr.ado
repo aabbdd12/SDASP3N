@@ -16,7 +16,7 @@ capture program drop efgtgr2;
 program define efgtgr2, rclass;
 version 9.2;
 syntax varlist [,  FWeight(string) HSize(string) HGroup(varname)
- GNumber(int -1) AL(real 0) PL(string)  CONF(string) LEVEL(real 95)];
+ GNumber(int -1) AL(real 0) PL(string)  CONF(string) LEVEL(real 95) GROWTH(string)];
 preserve;
 tokenize `varlist';
 tempvar hs hst;
@@ -56,7 +56,10 @@ if (`al' > 0)  {;
 			qui replace    `denum' = `hst'*(1 - `1' / `pl' )^`al'                    if (`pl'>`1');
 		    };
 
-qui svy: mean `num' `hs' `denum' `hst';
+tempvar _ty _gy;
+qui gen double `_ty' = `hst'*`1';
+qui gen double `_gy' = `hs'*`1';
+qui svy: mean `num' `hs' `denum' `hst' `_ty' `_gy';
 
 cap drop matrix _aa;
 matrix _aa=e(b);
@@ -66,6 +69,9 @@ global ws3=el(_aa,1,3);
 global ws4=el(_aa,1,4);
 
 local est=($ws1*$ws4)/($ws2*$ws3); 
+local w5=el(_aa,1,5); local w6=el(_aa,1,6);
+/* growth(pop): the growth of the group adds 1% to the average income of the population: the estimate x mu/mu_g */
+if ("`growth'"=="pop") local est=($ws1*`w5')/($ws3*`w6');
 cap drop matrix mat;
 matrix mat=e(V);
 cap drop matrix gra;
@@ -74,8 +80,11 @@ matrix gra=
 ($ws4)/($ws2*$ws3)\
 -($ws1*$ws4)/($ws2^2*$ws3)\
 -($ws1*$ws4)/($ws3^2*$ws2)\
-($ws1)/($ws2*$ws3)
+($ws1)/($ws2*$ws3)\
+0\
+0
 );
+if ("`growth'"=="pop") matrix gra=(`w5'/($ws3*`w6')\ 0\ -$ws1*`w5'/($ws3^2*`w6')\ 0\ $ws1/($ws3*`w6')\ -$ws1*`w5'/($ws3*`w6'^2));
 cap matrix drop _zz;
 matrix _zz=gra'*mat*gra;
 local std= el(_zz,1,1)^0.5; 
@@ -102,7 +111,12 @@ version 9.2;
 syntax varlist(min=1)[, HSize(varname) HGroup(varname) 
 ALpha(real 0) PLine(real 0) 
 CONF(string)
-LEVEL(real 95) DEC(int 6)];
+LEVEL(real 95) DEC(int 6) GROWTH(string)];
+if ("`growth'"=="") local growth = "group";
+if (!inlist("`growth'", "group", "pop")) {;
+di as err "growth(`growth'): write group (the incomes of the group grow by 1%) or pop (the average income of the population grows by 1%, and this growth comes from the group)";
+exit 198;
+};
 _dasp_chkel, pline(`pline') alpha(`alpha');
 /* the observations with a missing value are left out, with a warning; the command then runs on the others */
 qui _dasp_left `varlist' `hsize' `hgroup', count;
@@ -159,10 +173,10 @@ preserve;
 local ci=100-`level';
 tempvar Variable Estimate STE LB UB PL;
 qui gen `Variable'="";
-qui gen `Estimate'=0;
-qui gen `STE'=0;
-qui gen `LB'=0;
-qui gen `UB'=0;
+qui gen double `Estimate'=0;
+qui gen double `STE'=0;
+qui gen double `LB'=0;
+qui gen double `UB'=0;
 qui gen `PL'=0;
 
 tempvar _ths _fw;
@@ -196,7 +210,7 @@ if ( "`grlab`kk''" == "") local grlab`kk' = "Group_`kk'";
 qui replace `Variable' = "`kk': `grlab`kk''" in `k';
 
 efgtgr2 `1' ,   hsize(`_ths') pl(`pline') al(`alpha')   conf(`conf') 
-level(`level') hgroup(`hgroup') gnumber(`kk');
+level(`level') hgroup(`hgroup') gnumber(`kk') growth(`growth');
 qui replace `Estimate' = `r(est)' in `k';
 qui replace `STE'      = `r(std)' in `k';
 qui replace `LB'       = `r(lb)'  in `k';
@@ -228,11 +242,11 @@ if ("`conf'"=="ub")   qui replace `LB'       =.  in `kk';
 local 1kk = $indica;
 if ("`hgroup'"!="") local  1kk=`kk'-1;
 tempname table;
-	.`table'  = ._tab.new, col(5)  separator(0) lmargin(0);
-	.`table'.width  `ll'|16 16 16 16  ;
-	.`table'.strcolor . . yellow . .  ;
-	.`table'.numcolor yellow yellow . yellow yellow  ;
-	.`table'.numfmt %16.0g  %16.`dec'f  %16.`dec'f %16.`dec'f %16.`dec'f;
+	_dasp_tab new, col(5) group(`hgroup') level(`level');
+	_dasp_tab width  `ll'|16 16 16 16  ;
+	_dasp_tab strcolor . . yellow . .  ;
+	_dasp_tab numcolor yellow yellow . yellow yellow  ;
+	_dasp_tab numfmt %16.0g  %16.`dec'f  %16.`dec'f %16.`dec'f %16.`dec'f;
 	                      di _n as text in white "{col 5}Elasticity of total poverty with respect to average income growth.";
        if ("`hsize'"!="")   di as text     "{col 5}Household size  :  `hsize'";
        if ("`hweight'"!="") di as text     "{col 5}Sampling weight :  `hweight'";
@@ -240,26 +254,32 @@ tempname table;
        
         di  as text "{col 5}Parameter alpha : "  %5.2f `alpha'       ;
         di  as text "{col 5}Poverty line    : "  %12.2f `pline'       ;
-      .`table'.sep, top;
-	.`table'.titles "`component'  " "Estimate" "STE "	"  LB  " "  UB  "  ;
+      _dasp_tab sep, top;
+	_dasp_tab titles "`component'  " "Estimate" "STE "	"  LB  " "  UB  "  ;
 	
-	.`table'.sep, mid;
+	_dasp_tab sep, mid;
 	local nalt = "ddd";
 	forvalues i=1/`1kk'{;
-           		.`table'.row `Variable'[`i'] `Estimate'[`i'] `STE'[`i'] `LB'[`i'] `UB'[`i'] ; 
+           		_dasp_tab row `Variable'[`i'] `Estimate'[`i'] `STE'[`i'] `LB'[`i'] `UB'[`i'] ; 
 	};
- if ("`hgroup'"=="")  .`table'.sep,bot;
+ if ("`hgroup'"=="")  _dasp_tab sep,bot;
 if ("`hgroup'"!="") {;
-  .`table'.sep, mid;
-  .`table'.numcolor white green   green  green green  ;
-  .`table'.row `Variable'[`kk'] `Estimate'[`kk']  `STE'[`kk'] `LB'[`kk'] `UB'[`kk'] ;
-  .`table'.sep,bot;
+  _dasp_tab sep, mid;
+  _dasp_tab numcolor white green   green  green green  ;
+  _dasp_tab row `Variable'[`kk'] `Estimate'[`kk']  `STE'[`kk'] `LB'[`kk'] `UB'[`kk'] ;
+  _dasp_tab sep,bot;
 };
 
 
 if ("`hgroup'"!="") {;
+if ("`growth'"=="group") {;
 di as text "{col 5}Incomes grow by 1% in one group only:";
 di as text "{col 5}the change of total poverty, in %, is the population share of the group x its estimate.";
+};
+if ("`growth'"=="pop") {;
+di as text "{col 5}The average income of the population grows by 1%, and all this growth comes from one group:";
+di as text "{col 5}the estimate is the change of total poverty, in %.";
+};
 };
 cap ereturn clear;
 local est="(";

@@ -33,7 +33,7 @@ BEGIN
     
 	
 	TEXT txt_ind     +10    +20    140      .,                 ///  
-                  label("Inequality/Concentration index:   ")    
+                  label("Index:")    
 				  
     COMBOBOX  cb_index      160    @     200      .,                  ///
              dropdownlist                                          ///

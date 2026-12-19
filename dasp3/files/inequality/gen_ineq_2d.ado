@@ -27,10 +27,11 @@ CHANGE(string)
 dec1(int 4)
 dec2(int 4)
 LEVEL(int 95)  CONF(string) TYPE(string) 
-EPSIlon(real 0.5)  THETA(real 1) p1(real 0.1) p2(real 0.2) p3(real 0.8) p4(real 0.9)
+EPSIlon(real 0.5)  THETA(real 1) p1(real 0.1) p2(real -1) p3(real 0.8) p4(real 0.9)
 index(string) BOOT(string) NREP(string) TEST(string)
 *
 ];
+if (`p2' == -1) local p2 = cond("`index'" == "qr", 0.9, 0.2);   /* p2() not typed: 0.9 for the quantile ratio, 0.2 for the share ratio */
 /* The two distributions are copied in two frames, dropped at the end of the command (an error too). */
 tempname _dasp_f1 _dasp_f2;
 tempfile _dasp_m1 _dasp_m2;
@@ -109,7 +110,7 @@ tempvar _ths1;
 qui gen  `_ths1'=1;
 if ( "`hsize1'"!="") qui replace `_ths1'=`hsize1';
 tempvar _ths2;
-qui gen  `_ths2'=2;
+qui gen  `_ths2'=1;
 if ( "`hsize2'"!="") qui replace `_ths2'=`hsize2';
 
 
@@ -267,7 +268,7 @@ foreach g2 of local level_``i''_2 {;
 	if `fal' == 1 dis as error "Error : Modality " `g2' " is in Dist2 but not in Dist 1: : group variable (``i'')";
 	local nfals = `nfals'+`fal';
 };
-if (`nfals' > 0) exit ;
+if (`nfals' > 0) exit 459 ;
 }; 
 };
 
@@ -284,7 +285,7 @@ gen `cd`dd''=(`cond`dd'');
 qui replace `_ths`dd''=`_ths`dd''*`cd`dd'';
 qui sum `_ths`dd'';
 if (`r(sum)'==0) {;
-dis as error " With condition(s) of distribution_1, the number of observations is 0.";
+dis as error " With condition(s) of distribution_`dd', the number of observations is 0.";
 exit 2000;
 };
 };
@@ -449,17 +450,12 @@ matrix _ms_pop = _ms_1_pop, _ms_2_pop,difp
 
 	  
     if("`index'" == "gini") {
-	if ("`rank1'"=="" | "`rank1'"=="`1'" ) &  ("`rank2'"~="" | ( "`rank2'"~="`2'" & "`rank2'"~="" ))      &     ("`type'"=="")  local indexa = "Difference between Gini and concentration"
-	if ("`rank1'"=="" | "`rank1'"=="`1'" ) & ("`rank2'"=="" | "`rank2'"=="`2'" )   & ("`type'"=="")     local indexa = "Difference between Gini"
-	if ("`rank1'"~="" | ("`rank1'"~="`1'"  & "`rank1'"~="" ))  &  ("`rank2'"=="" | "`rank2'"=="`2'" )     &   ("`type'"=="")                      local indexa = "Difference between concentration and Gini"
-	if ("`rank1'"~="" & "`rank2'"~="" ) & ("`rank1'"~="`1'" & "`rank2'"~="`2'" ) & ("`type'"=="")     local indexa = "Difference between concentration"
-	
-		
-	if ("`rank1'"=="" | "`rank1'"=="`1'" ) &  ("`rank2'"~="" | "`rank2'"~="`2'" )     & ("`type'"=="abs")                     local indexa = "Difference between absolute Gini and absolute concentration"	
-	if ("`rank1'"=="" | "`rank1'"=="`1'" ) & ("`rank2'"=="" | "`rank2'"=="`2'" ) & ("`type'"=="abs")     local indexa = "Difference between absolute Gini"
-
-	if ("`rank1'"~="" | "`rank1'"~="`1'" ) &  ("`rank2'"=="" | "`rank2'"=="`2'" )     &  ("`type'"=="abs")                     local indexa = "Difference between absolute concentration and absolute Gini"
-	if ("`rank1'"~="" & "`rank2'"~="" ) & ("`rank1'"~="`1'" & "`rank2'"~="`2'" ) & ("`type'"=="abs")      local indexa = "Difference between absolute concentration"
+	local y1 : word 1 of `namelist'
+	local y2 : word 2 of `namelist'
+	local abs = cond("`type'" == "abs", "absolute ", "")
+	local i1 = cond("`rank1'" != "" & "`rank1'" != "`y1'", "`abs'concentration", "`abs'Gini")
+	local i2 = cond("`rank2'" != "" & "`rank2'" != "`y2'", "`abs'concentration", "`abs'Gini")
+	local indexa = "Difference between " + cond("`i1'" == "`i2'", "`i1'", "`i1' and `i2'")
 	}
 	
       if("`index'" == "atk") {
@@ -499,10 +495,10 @@ matrix _ms_pop = _ms_1_pop, _ms_2_pop,difp
 	   if ("`hweighta2'"!="") di as text     "{col 5}Sampling weight 2 {col 25}: `hweighta2'"
 	   
        if ("`hgroup'"!="")  di as text     "{col 5}Group variable(s) {col 25}: `hgroup'"
-       if ("`index'" == "atk") di as text     "{col 5}Epsilon {col 25}:`epsilon'"
+       if ("`index'" == "atk") di as text     "{col 5}Epsilon {col 25}: `epsilon'"
 	   if ("`index'" == "entropy") di as text     "{col 5}Theta {col 25}: `theta'"
 	   	 if "`index'" == "qr"  di as text     "{col 5}Quantile ratio {col 25}: Q(p1=`p1')/Q(p2=`p2') "
-        if "`index'" == "sr"  di as text     "{col 5}Share ratio {col 25}: (Q(p2=`p1') -  Q(p1=`p2'))/(Q(p4=`p4') -  Q(p3=`p3')) "
+        if "`index'" == "sr"  di as text     "{col 5}Share ratio {col 25}: (GL(p2=`p2') - GL(p1=`p1'))/(GL(p4=`p4') - GL(p3=`p3')) "
 
 
 

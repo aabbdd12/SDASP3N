@@ -68,8 +68,15 @@ BEGIN
                   label("Poverty line (z):   ")        
    
    EDIT    ed_pl   +130    @     260      .,                 ///
-           default(10000) option(pline)	  		             ///
-      
+                      default(10000) option(pline)
+
+   TEXT txt_growth  460     +25    130      .,                 ///
+                  label("Growth of 1%:   ")
+
+   COMBOBOX cb_growth  +130    @     260      .,                 ///
+           dropdownlist contents(cb_growth_c) values(cb_growth_v)   ///
+           default(group) option(growth)
+
 
      	 		
    
@@ -82,6 +89,18 @@ END
 
 
 
+
+LIST cb_growth_c
+BEGIN
+  The incomes of the group
+  The national average, from the group
+END
+
+LIST cb_growth_v
+BEGIN
+  group
+  pop
+END
 
 LIST cb_nor
 BEGIN
@@ -136,6 +155,9 @@ BEGIN
 		       
 			optionarg main.ed_al
 			optionarg main.ed_pl
+			if !main.cb_growth.isdefault() {
+			optionarg main.cb_growth
+			}
 					
 		
 			if !resop.sp_dec.isdefault() {

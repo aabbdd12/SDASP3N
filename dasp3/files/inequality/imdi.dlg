@@ -573,6 +573,9 @@ BEGIN
 	   if !main.cb_abs.isdefault() {
                         optionarg main.cb_abs
                         }
+	   if !main.cb_we.isdefault() {
+                        optionarg main.cb_we
+                        }
 
 				                  
         put " " /program dim1_output

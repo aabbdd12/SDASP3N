@@ -71,7 +71,7 @@ by default. With {cmd:ipov}, the following poverty indices and their standard er
 
 {p 0 4} {cmdab:inisave} To save the information of the dialog box in this file. In another session, open the dialog box and use its button Load to find the information again. {p_end}
 
-{p 0 4} {cmdab:index}  To indicate the desired poverty index: {p_end}
+{p 0 4} {cmdab:index}  To indicate the desired poverty index (by default, index(fgt)): {p_end}
 
 {p 3 4} {cmdab:fgt:  }  The FGT poverty index. {p_end} 
 {p 3 4} {cmdab:ede:  }  The equally-distributed-equivalent (EDE) index. {p_end} 

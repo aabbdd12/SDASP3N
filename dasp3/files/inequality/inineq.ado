@@ -40,10 +40,10 @@ preserve;
 sort `yyy', stable;
 qui cap drop if `yyy'>=. | `fw'>=.;
 tempvar ww qp glp pc;
-qui gen `ww'=sum(`fw');
-qui gen `pc'=`ww'/`ww'[_N];
-qui gen `qp' = `yyy' ;
-qui gen `glp' double = sum(`fw'*`yyy')/`ww'[_N];
+qui gen double `ww'=sum(`fw');
+qui gen double `pc'=`ww'/`ww'[_N];
+qui gen double `qp' = `yyy';
+qui gen double `glp' = sum(`fw'*`yyy')/`ww'[_N];
 qui sum `yyy' [aw=`fw'];
 local i=1;
 while (`pc'[`i'] < `xval') {;
@@ -52,11 +52,11 @@ local i=`i'+1;
 local ar=`i'-1;
 if (`i'> 1) {;
 local qnt =`qp'[`ar'] +((`qp'[`i'] -`qp'[`ar']) /(`pc'[`i']-`pc'[`ar']))*(`pc'[`i']-`pc'[`ar']);
-local glor=`glp'[`ar']+((`glp'[`i']-`glp'[`ar'])/(`pc'[`i']-`pc'[`ar']))*(`pc'[`i']-`pc'[`ar']);
+local glor=`glp'[`ar']+((`glp'[`i']-`glp'[`ar'])/(`pc'[`i']-`pc'[`ar']))*(`xval'-`pc'[`ar']);
 };
 if (`i'==1) {;
 local qnt =(max(0,`qp'[`i'])/(`pc'[`i']))*(`pc'[`i']);
-local glor=(max(0,`glp'[`i'])/(`pc'[`i']))*(`pc'[`i']);
+local glor=(`glp'[`i']/`pc'[`i'])*`xval';
 };
 
 return scalar qnt  = `qnt';
@@ -221,10 +221,10 @@ local ci=100-`level';
 
 tempvar Variable Estimate STE LB UB;
 qui gen `Variable'="";
-qui gen `Estimate'=0;
-qui gen `STE'=0;
-qui gen `LB'=0;
-qui gen `UB'=0;
+qui gen double `Estimate'=0;
+qui gen double `STE'=0;
+qui gen double `LB'=0;
+qui gen double `UB'=0;
 
 
 tempvar _ths;
@@ -309,11 +309,11 @@ local hr = "p3 = `p3' / p4 = `p4'";
 
 if ("`hgroup'"!="") local  1kk=`kk'-1;
 tempname table;
-	.`table'  = ._tab.new, col(5)  separator(0) lmargin(0);
-	.`table'.width  `ll'|16 16 16 16 ;
-	.`table'.strcolor . . yellow . . ;
-	.`table'.numcolor yellow yellow . yellow yellow ;
-	.`table'.numfmt %16.0g  %16.`dec'f  %16.`dec'f %16.`dec'f %16.`dec'f ;
+	_dasp_tab new, col(5) group(`hgroup') level(`level');
+	_dasp_tab width  `ll'|16 16 16 16 ;
+	_dasp_tab strcolor . . yellow . . ;
+	_dasp_tab numcolor yellow yellow . yellow yellow ;
+	_dasp_tab numfmt %16.0g  %16.`dec'f  %16.`dec'f %16.`dec'f %16.`dec'f ;
 	                      di _n as text in white "{col 5}Index            :  `ind' index of inequality";
                             di as text     "{col 5}Lower  rank      :  `lr'";
                             di as text     "{col 5}Higher rank      :  `hr'";
@@ -322,20 +322,20 @@ tempname table;
        if ("`hgroup'"!="")  di as text     "{col 5}Group variable   :  `hgroup'";
 
        
-      .`table'.sep, top;
-	.`table'.titles "`component'  " "Estimate" "STE "	"  LB  " "  UB  ";
+      _dasp_tab sep, top;
+	_dasp_tab titles "`component'  " "Estimate" "STE "	"  LB  " "  UB  ";
 	
-	.`table'.sep, mid;
+	_dasp_tab sep, mid;
 	local nalt = "ddd";
 	forvalues i=1/`1kk'{;
-           		.`table'.row `Variable'[`i'] `Estimate'[`i'] `STE'[`i'] `LB'[`i'] `UB'[`i']; 
+           		_dasp_tab row `Variable'[`i'] `Estimate'[`i'] `STE'[`i'] `LB'[`i'] `UB'[`i']; 
 	};
- if ("`hgroup'"=="")  .`table'.sep,bot;
+ if ("`hgroup'"=="")  _dasp_tab sep,bot;
 if ("`hgroup'"!="") {;
-  .`table'.sep, mid;
-  .`table'.numcolor white green   green  green green ;
-  .`table'.row `Variable'[`kk'] `Estimate'[`kk']  `STE'[`kk'] `LB'[`kk'] `UB'[`kk'];
-  .`table'.sep,bot;
+  _dasp_tab sep, mid;
+  _dasp_tab numcolor white green   green  green green ;
+  _dasp_tab row `Variable'[`kk'] `Estimate'[`kk']  `STE'[`kk'] `LB'[`kk'] `UB'[`kk'];
+  _dasp_tab sep,bot;
 };
 
 cap ereturn clear;

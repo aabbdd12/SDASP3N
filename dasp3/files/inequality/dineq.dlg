@@ -19,7 +19,7 @@ POSITION . . 900 420
   DEFINE vposds 340
   
 
-DIALOG main, label("DASP 3.10 | Difference Between inequality Indices --> dineq command") tabtitle("Main")
+DIALOG main, label("DASP 3.10 | Difference Between Inequality Indices --> dineq command") tabtitle("Main")
 
 
 BEGIN
@@ -31,7 +31,7 @@ BEGIN
     
 	
 	TEXT txt_ind     +10    +20    140      .,                 ///  
-                  label("Inequality/Concentration index:   ")    
+                  label("Index:")    
 				  
     COMBOBOX  cb_index      160    @     200      .,                  ///
              dropdownlist                                          ///

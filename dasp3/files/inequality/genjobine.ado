@@ -7,7 +7,7 @@ version 15;
 syntax varlist(min=1)[, 
 HSize(varname)  
 HGroup(varlist)
-p1(real 0.1) p2(real 0.2) p3(real 0.8) p4(real 0.9) index(string) 
+p1(real 0.1) p2(real -1) p3(real 0.8) p4(real 0.9) index(string) 
 XRNAMES(string) 
 LAN(string) 
 xshe(string) modrep(string) 
@@ -21,6 +21,7 @@ dec1(int 4)
 dec2(int 4)
 LEVEL(int 95)  CONF(string) *
 ];
+if (`p2' == -1) local p2 = cond("`index'" == "qr", 0.9, 0.2);   /* p2() not typed: 0.9 for the quantile ratio, 0.2 for the share ratio */
 
 
 version 15;
@@ -116,7 +117,7 @@ if ("`index'"=="sr")  local ind = "Share ratio"
 
    	  di _n as text in white "{col 5}Index            :  `ind' index"
 	  if "`index'" == "qr"  di as text     "{col 5}Quantile ratio   :  Q(p1=`p1')/Q(p2=`p2') "
-      if "`index'" == "sr"  di as text     "{col 5}Share ratio      :  (Q(p2=`p1') -  Q(p1=`p2'))/(Q(p4=`p4') -  Q(p3=`p3')) "
+      if "`index'" == "sr"  di as text     "{col 5}Share ratio      :  (GL(p2=`p2') - GL(p1=`p1'))/(GL(p4=`p4') - GL(p3=`p3')) "
        if ("`hsize'"!="")   di as text     "{col 5}Household size   :  `hsize'"
        if ("`hweight'"!="") di as text     "{col 5}Sampling weight  :  `hweight'"
        if ("`hgroup'"!="")  di as text     "{col 5}Group variable(s):  `hgroup'"
@@ -144,9 +145,9 @@ if ("`hgroup'" ~= "" ) local gro = 1
 if "`xtit'"==""   local xtit Table ##:  `ind' inequality index
 if `gro' == 1   local xtit `xtit' by population groups
 if "`index'" == "qr" local note1 Quantile ratio inequality index  = Q(p1=`p1') /  Q(p2=`p2')
-if "`index'" == "sr" local note1 Share ratio inequality index     = (Q(p2=`p1') -  Q(p1=`p2')) /  (Q(p4=`p4') -  Q(p3=`p3'))
+if "`index'" == "sr" local note1 Share ratio inequality index     = (GL(p2=`p2') - GL(p1=`p1'))/(GL(p4=`p4') - GL(p3=`p3'))
 #delimit ;
- mk_xls_m1  `tmatna' ,  df1(`fr')    level(`level') conf(`ci') hgroup(`hgroup') dec1(`dec1') dec2(`dec2')  pop(`pop')       xtit(`xtit') 
+ mk_xls_m1  `tmatna' ,  df1(`fr')    level(`level') conf(`conf') hgroup(`hgroup') dec1(`dec1') dec2(`dec2')  pop(`pop')       xtit(`xtit') 
  dste(0)  xfil(`xfil') xshe(`xshe') modrep(`modrep')  fcname(Population groups) gro(`gro')
  note1(`note1')  note2(`note2')  note3(`note3')  note4(`note4')  note5(`note5')  note6(`note7') ;
  #delimit cr

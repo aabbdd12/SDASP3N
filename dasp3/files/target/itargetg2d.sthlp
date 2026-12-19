@@ -19,7 +19,8 @@ help for {hi:itargetg2d }{right:Dialog box:  {bf:{dialog itargetg2d}}}
 {cmd:SLEVEL(}{it:int}{cmd:)}
 {cmd:SO(}{it:real}{cmd:)}
 {cmd:CNOR(}{it:string}{cmd:)}
-{cmd:DEC(}{it:int}{cmd:)}]
+{cmd:DEC(}{it:int}{cmd:)}
+{cmd:DSTE(}{it:int}{cmd:)}]
 
 
  
@@ -62,6 +63,11 @@ by default. {p_end}
 {p 0 4} {cmdab:so}    Spill-over parameter, in % (0 by default): what one more unit of the first dimension adds to the second one. so(10): 0.10 unit. With type(prop): what an increase of 1% of the first dimension adds to the second one. so(10): 0.10%. {p_end}
 
 {p 0 4} {cmdab:cnor}    Select the option "yes" to divide the impact by the cost of the transfer, per head of the population. By default, cnor(no). {p_end}
+
+{p 0 4} {cmdab:dec}    To set the number of decimals used in the display of results. {p_end}
+
+{p 0 4} {cmdab:dste}    To display the standard errors, between parentheses under the estimates: dste(1), by default. With dste(0), they are not displayed. {p_end}
+
 
 {title:Example}
 sysuse targeting.dta, replace

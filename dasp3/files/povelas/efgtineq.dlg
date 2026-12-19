@@ -65,8 +65,15 @@ BEGIN
                   label("Poverty line (z):   ")        
    
    EDIT    ed_pl   +130    @     260      .,                 ///
-           default(10000) option(pline)	  		             ///
-      
+                      default(10000) option(pline)
+
+   TEXT txt_ineq  460     +25    130      .,                 ///
+                  label("Increase of 1%:   ")
+
+   COMBOBOX cb_ineq  +130    @     260      .,                 ///
+           dropdownlist contents(cb_ineq_c) values(cb_ineq_v)   ///
+           default(pop) option(ineq)
+
 
          DEFINE _x 700
      DEFINE _y 350
@@ -77,6 +84,18 @@ END
 
 
 
+
+LIST cb_ineq_c
+BEGIN
+  The national Gini, from the group
+  The Gini of the group
+END
+
+LIST cb_ineq_v
+BEGIN
+  pop
+  group
+END
 
 LIST cb_nor
 BEGIN
@@ -131,6 +150,9 @@ BEGIN
 	                
 			optionarg main.ed_al
 			optionarg main.ed_pl
+			if !main.cb_ineq.isdefault() {
+			optionarg main.cb_ineq
+			}
 					
 		
 			if !resop.sp_dec.isdefault() {

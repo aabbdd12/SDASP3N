@@ -222,29 +222,29 @@ local ll=max(`ll',length("`label`f''"));
 
 local k2 = 2*$indica;
  tempname table;
-        .`table'  = ._tab.new, col(4);
-        .`table'.width |`ll'|16 16 16|;
-        .`table'.strcolor . . yellow .  ;
-        .`table'.numcolor yellow yellow . yellow   ;
-        .`table'.numfmt %16.0g  %16.`dec'f  %16.`dec'f %16.`dec'f ;
+        _dasp_tab new, col(4) group(`1') level(`level');
+        _dasp_tab width |`ll'|16 16 16|;
+        _dasp_tab strcolor . . yellow .  ;
+        _dasp_tab numcolor yellow yellow . yellow   ;
+        _dasp_tab numfmt %16.0g  %16.`dec'f  %16.`dec'f %16.`dec'f ;
         di _n as text "{col 4} Change in group population shares";
        if ("`hweight'"!="") di as text     "{col 5}Sampling weight :  `hweight'";
-       if ("`hgroup'"!="")  di as text     "{col 5}Group variable  :  `hgroup'";
+       if ("`1'"!="")  di as text     "{col 5}Group variable  :  `1'";
 
 
-        .`table'.sep, top;
-        .`table'.titles "Group  " "Initial   "    "Final "            "Difference in"  ;
-        .`table'.titles "       " "Pop. share"    "Pop. share"      "Pop. share   "  ;
-        .`table'.sep, mid;
+        _dasp_tab sep, top;
+        _dasp_tab titles "Group  " "Initial   "    "Final "            "Difference in"  ;
+        _dasp_tab titles "       " "Pop. share"    "Pop. share"      "Pop. share   "  ;
+        _dasp_tab sep, mid;
         local nalt = "ddd";
         forvalues i=1/`k2'{;
         
-             if (`i'/2!=round(`i'/2)) .`table'.numcolor white yellow yellow yellow   ;
-             if !(`i'/2!=round(`i'/2)) .`table'.numcolor white green   green  green  ;
-                  if (`dste'==1 | (`i'/2!=round(`i'/2))) .`table'.row `Variable'[`i'] `EST1'[`i'] `EST2'[`i']  `EST3'[`i'] ;
+             if (`i'/2!=round(`i'/2)) _dasp_tab numcolor white yellow yellow yellow   ;
+             if !(`i'/2!=round(`i'/2)) _dasp_tab numcolor white green   green  green  ;
+                  if (`dste'==1 | (`i'/2!=round(`i'/2))) _dasp_tab row `Variable'[`i'] `EST1'[`i'] `EST2'[`i']  `EST3'[`i'] ;
                         
                 };
-.`table'.sep,bot;
+_dasp_tab sep,bot;
 
 
 
@@ -401,29 +401,29 @@ local ll=max(`ll',length("`label`k''"));
 
 };
  tempname table;
-        .`table'  = ._tab.new, col(4);
-        .`table'.width |`ll'|16 16 16|;
-        .`table'.strcolor . . yellow .  ;
-        .`table'.numcolor yellow yellow . yellow   ;
-        .`table'.numfmt %16.0g  %16.`dec'f  %16.`dec'f %16.`dec'f ;
+        _dasp_tab new, col(4) group(`1') level(`level');
+        _dasp_tab width |`ll'|16 16 16|;
+        _dasp_tab strcolor . . yellow .  ;
+        _dasp_tab numcolor yellow yellow . yellow   ;
+        _dasp_tab numfmt %16.0g  %16.`dec'f  %16.`dec'f %16.`dec'f ;
         di _n as text "{col 4} Change in group population shares";
        if ("`hweight'"!="") di as text     "{col 5}Sampling weight :  `hweight'";
        if ("`1'"!="")  di as text     "{col 5}Group variable  :  `1'";
 
 
-        .`table'.sep, top;
-        .`table'.titles "Group  " "Initial   "    "Final "            "Difference in"  ;
-        .`table'.titles "       " "Pop. share"    "Pop. share"      "Pop. share   "  ;
-        .`table'.sep, mid;
+        _dasp_tab sep, top;
+        _dasp_tab titles "Group  " "Initial   "    "Final "            "Difference in"  ;
+        _dasp_tab titles "       " "Pop. share"    "Pop. share"      "Pop. share   "  ;
+        _dasp_tab sep, mid;
         local nalt = "ddd";
         forvalues i=1/`k2'{;
         
-             if (`i'/2!=round(`i'/2)) .`table'.numcolor white yellow yellow yellow   ;
-             if !(`i'/2!=round(`i'/2)) .`table'.numcolor white green   green  green  ;
-                  if (`dste'==1 | (`i'/2!=round(`i'/2))) .`table'.row `Variable'[`i'] `EST1'[`i'] `EST2'[`i']  `EST3'[`i'] ;
+             if (`i'/2!=round(`i'/2)) _dasp_tab numcolor white yellow yellow yellow   ;
+             if !(`i'/2!=round(`i'/2)) _dasp_tab numcolor white green   green  green  ;
+                  if (`dste'==1 | (`i'/2!=round(`i'/2))) _dasp_tab row `Variable'[`i'] `EST1'[`i'] `EST2'[`i']  `EST3'[`i'] ;
                         
                 };
-.`table'.sep,bot;
+_dasp_tab sep,bot;
 
 };
 

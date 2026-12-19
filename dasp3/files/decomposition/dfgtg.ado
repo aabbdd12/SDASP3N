@@ -120,7 +120,7 @@ local ci=100-`level';
 tempvar Variable EST EST1 EST2 EST3 EST4 STE STE1 STE2 STE3 STE4;
 qui gen `Variable'="";
 qui gen `EST'=0;
-qui gen `STE'=0;
+qui gen double `STE'=0;
 
 qui gen `EST2'=0;
 qui gen `STE2'=0;
@@ -198,11 +198,11 @@ local hweight=`"`e(wvar)'"';
 cap ereturn clear; 
 
 	tempname table;
-	.`table'  = ._tab.new, col(5);
-	.`table'.width |`ll'|16 16 16 16|;
-	.`table'.strcolor . . yellow . . ;
-	.`table'.numcolor yellow yellow . yellow yellow ;
-	.`table'.numfmt %16.0g  %16.`dec'f  %16.`dec'f %16.`dec'f %16.`dec'f;
+	_dasp_tab new, col(5) group(`hgroup') level(`level');
+	_dasp_tab width |`ll'|16 16 16 16|;
+	_dasp_tab strcolor . . yellow . . ;
+	_dasp_tab numcolor yellow yellow . yellow yellow ;
+	_dasp_tab numfmt %16.0g  %16.`dec'f  %16.`dec'f %16.`dec'f %16.`dec'f;
 	di _n as text "{col 4} Decomposition of the FGT index by groups";
                             di as text in white "{col 5}Poverty index   :  `norm'`ind'FGT index";
        if ("`hsize'"!="")   di as text     "{col 5}Household size  :  `hsize'";
@@ -210,28 +210,28 @@ cap ereturn clear;
        if ("`hgroup'"!="")  di as text     "{col 5}Group variable  :  `hgroup'";
                             di  as text "{col 5}Parameter alpha : "  %5.2f `alpha'       ;
      
-	.`table'.sep, top;
-	.`table'.titles "Group  " "FGT index"  "Population "  "  Absolute  " "  Relative  " ;
-	.`table'.titles "       " "         "  "   share   "  "contribution" "contribution" ;
-	.`table'.sep, mid;
+	_dasp_tab sep, top;
+	_dasp_tab titles "Group  " "FGT index"  "Population "  "  Absolute  " "  Relative  " ;
+	_dasp_tab titles "       " "         "  "   share   "  "contribution" "contribution" ;
+	_dasp_tab sep, mid;
 	local nalt = "ddd";
 	forvalues i=1/`k2'{;
         
-             if (`i'/2!=round(`i'/2)) .`table'.numcolor white yellow yellow yellow yellow ;
-             if !(`i'/2!=round(`i'/2)) .`table'.numcolor white green   green  green green ;
-		  if (`dste'==1 | (`i'/2!=round(`i'/2))) .`table'.row `Variable'[`i'] `EST'[`i']  `EST2'[`i'] `EST3'[`i'] `EST4'[`i'];
+             if (`i'/2!=round(`i'/2)) _dasp_tab numcolor white yellow yellow yellow yellow ;
+             if !(`i'/2!=round(`i'/2)) _dasp_tab numcolor white green   green  green green ;
+		  if (`dste'==1 | (`i'/2!=round(`i'/2))) _dasp_tab row `Variable'[`i'] `EST'[`i']  `EST2'[`i'] `EST3'[`i'] `EST4'[`i'];
               	        
                 };
-  .`table'.sep, mid;
-.`table'.numcolor white yellow yellow yellow yellow ;
-.`table'.row `Variable'[`kk1'] `EST'[`kk1']  `EST2'[`kk1'] `EST3'[`kk1'] `EST4'[`kk1'];
+  _dasp_tab sep, mid;
+_dasp_tab numcolor white yellow yellow yellow yellow ;
+_dasp_tab row `Variable'[`kk1'] `EST'[`kk1']  `EST2'[`kk1'] `EST3'[`kk1'] `EST4'[`kk1'];
 if (`dste'==1){;
-.`table'.numcolor white green   green  green green ;
-.`table'.row `Variable'[`kk2'] `EST'[`kk2']  `EST2'[`kk2'] `EST3'[`kk2'] `EST4'[`kk2'];
+_dasp_tab numcolor white green   green  green green ;
+_dasp_tab row `Variable'[`kk2'] `EST'[`kk2']  `EST2'[`kk2'] `EST3'[`kk2'] `EST4'[`kk2'];
 };
 
 
-.`table'.sep,bot;
+_dasp_tab sep,bot;
 
 
 //=============

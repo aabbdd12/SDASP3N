@@ -140,7 +140,7 @@ if ("`hgroup'" ~= "" ) local gro = 1
 if "`xtit'"==""   local xtit  Table ##: Coefficient of variation index
 if `gro' == 1     local xtit `xtit' by population groups
 #delimit ;
- mk_xls_m1  `tmatna' ,  df1(`fr')    level(`level') conf(`ci') hgroup(`hgroup') dec1(`dec1') dec2(`dec2')  pop(`pop')       xtit(`xtit') 
+ mk_xls_m1  `tmatna' ,  df1(`fr')    level(`level') conf(`conf') hgroup(`hgroup') dec1(`dec1') dec2(`dec2')  pop(`pop')       xtit(`xtit') 
  dste(0)  xfil(`xfil') xshe(`xshe') modrep(`modrep')  fcname(Population groups) gro(`gro')
  note1(`note1')  note2(`note2')  note3(`note3')  note4(`note4')  note5(`note5')  note6(`note7') ;
  #delimit cr

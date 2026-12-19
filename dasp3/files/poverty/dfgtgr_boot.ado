@@ -940,55 +940,55 @@ local lb_redsh  = ".";
 
 
       tempname table;
-	.`table'  = ._tab.new, col(5);
-	.`table'.width  20|16 16 16 16  ;
-	.`table'.strcolor . . yellow . .  ;
-	.`table'.numcolor yellow yellow . yellow yellow ;
-	.`table'.numfmt %16.0g  %16.`dec'f  %16.`dec'f %16.`dec'f %16.`dec'f ;
+	_dasp_tab new, col(5) group(`hgroup') level(`level');
+	_dasp_tab width  20|16 16 16 16  ;
+	_dasp_tab strcolor . . yellow . .  ;
+	_dasp_tab numcolor yellow yellow . yellow yellow ;
+	_dasp_tab numfmt %16.0g  %16.`dec'f  %16.`dec'f %16.`dec'f %16.`dec'f ;
 	 di _n as text in white "{col 4}Decomposition of the variation in the FGT index into growth and redistribution.";
         di  as text "{col 4}Parameter alpha : "  %12.2f `alpha'       ;
        di  as text "{col 4}Poverty line    : "  %12.2f `pline'       ;
-      .`table'.sep, top;
-	.`table'.titles "`component'  " "Estimate"  "STE "  "  LB  " "  UB  "   ;
+      _dasp_tab sep, top;
+	_dasp_tab titles "`component'  " "Estimate"  "STE "  "  LB  " "  UB  "   ;
 	
-	.`table'.sep, mid;
+	_dasp_tab sep, mid;
 	local nalt = "ddd";
 	
-      .`table'.row "Distribution_1" el(_res_d1,1,1)  el(_res_d1,1,2) `lb_d1'  `ub_d1'  ; 
-      .`table'.row "Distribution_2" el(_res_d2,1,1)  el(_res_d2,1,2) `lb_d2'  `ub_d2'  ;
+      _dasp_tab row "Distribution_1" el(_res_d1,1,1)  el(_res_d1,1,2) `lb_d1'  `ub_d1'  ; 
+      _dasp_tab row "Distribution_2" el(_res_d2,1,1)  el(_res_d2,1,2) `lb_d2'  `ub_d2'  ;
 
 
-  .`table'.sep,mid;
-  .`table'.numcolor white white   white  white  white ;
-  .`table'.row "Difference: (d2-d1)" el(_res_di,1,1)  el(_res_di,1,2) `lb_dif'  `ub_dif'  ;
+  _dasp_tab sep,mid;
+  _dasp_tab numcolor white white   white  white  white ;
+  _dasp_tab row "Difference: (d2-d1)" el(_res_di,1,1)  el(_res_di,1,2) `lb_dif'  `ub_dif'  ;
 
-  .`table'.sep,mid;
+  _dasp_tab sep,mid;
 
-  .`table'.numcolor white white   white  white  white ;  
+  _dasp_tab numcolor white white   white  white  white ;  
      
-    .`table'.titles "  " "  Datt & Ravallion approach: reference period  t1" "" "" " " ;
+    _dasp_tab titles "  " "  Datt & Ravallion approach: reference period  t1" "" "" " " ;
    
-.`table'.sep, mid;
-  .`table'.row  "Growth         " el(_res_grt1,1,1)  el(_res_grt1,1,2) `lb_grt1'     `ub_grt1'  ;
+_dasp_tab sep, mid;
+  _dasp_tab row  "Growth         " el(_res_grt1,1,1)  el(_res_grt1,1,2) `lb_grt1'     `ub_grt1'  ;
 
-   .`table'.row "Redistribution " el(_res_redt1,1,1)  el(_res_redt1,1,2) `lb_redt1'  `ub_redt1'  ;
+   _dasp_tab row "Redistribution " el(_res_redt1,1,1)  el(_res_redt1,1,2) `lb_redt1'  `ub_redt1'  ;
 
-   .`table'.row "Residue        " el(_res_rest1,1,1)  "---" "---"   "---"   ;
+   _dasp_tab row "Residue        " el(_res_rest1,1,1)  "---" "---"   "---"   ;
 
- .`table'.sep, mid;
-    .`table'.titles " " "  Datt & Ravallion approach: reference period  t2" "" "" " "  ;
-.`table'.sep, mid;    
-  .`table'.row  "Growth         "          el(_res_grt2,1,1)  el(_res_grt2,1,2) `lb_grt2'  `ub_grt2'  ;
-   .`table'.row "Redistribution " el(_res_redt2,1,1)  el(_res_redt2,1,2) `lb_redt2'  `ub_redt2'  ;
-   .`table'.row "Residue        " el(_res_rest2,1,1)  "---" "---"   "---"   ;
-   .`table'.sep, mid;
-    .`table'.titles " "  "  Shapley approach" "" "" " " ;
-.`table'.sep, mid;    
-  .`table'.row  "Growth         "          el(_res_grsh,1,1)  el(_res_grsh,1,2) `lb_grsh'  `ub_grsh'  ;
-   .`table'.row "Redistribution " el(_res_redsh,1,1)  el(_res_redsh,1,2) `lb_redsh'  `ub_redsh'  ;
+ _dasp_tab sep, mid;
+    _dasp_tab titles " " "  Datt & Ravallion approach: reference period  t2" "" "" " "  ;
+_dasp_tab sep, mid;    
+  _dasp_tab row  "Growth         "          el(_res_grt2,1,1)  el(_res_grt2,1,2) `lb_grt2'  `ub_grt2'  ;
+   _dasp_tab row "Redistribution " el(_res_redt2,1,1)  el(_res_redt2,1,2) `lb_redt2'  `ub_redt2'  ;
+   _dasp_tab row "Residue        " el(_res_rest2,1,1)  "---" "---"   "---"   ;
+   _dasp_tab sep, mid;
+    _dasp_tab titles " "  "  Shapley approach" "" "" " " ;
+_dasp_tab sep, mid;    
+  _dasp_tab row  "Growth         "          el(_res_grsh,1,1)  el(_res_grsh,1,2) `lb_grsh'  `ub_grsh'  ;
+   _dasp_tab row "Redistribution " el(_res_redsh,1,1)  el(_res_redsh,1,2) `lb_redsh'  `ub_redsh'  ;
 
 
-  .`table'.sep,bot;
+  _dasp_tab sep,bot;
 
 ereturn scalar c1=el(_res_grt1,1,1);
 ereturn scalar c2=el(_res_redt1,1,1);

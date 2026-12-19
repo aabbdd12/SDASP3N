@@ -1,336 +1,178 @@
-/*************************************************************************/
-/* DASP  : Distributive Analysis Stata Package  (version 2.1)            */
-/*************************************************************************/
-/* Conceived and programmed by Dr. Araar Abdelkrim  (2006-2010)          */
-/* Universit Laval, Quebec, Canada                                      */
-/* email : aabd@ecn.ulaval.ca                                            */
-/* Phone : 1 418 656 7507                                                */
-/*************************************************************************/
-/* module  : imdi                                                       */
-/*************************************************************************/
-
-
-#delim ;
-cap program drop dsmdi2;
-program define dsmdi2, rclass;
-syntax varlist(min=1 max=1) [, FWeight(string) RANK(string) TYPE(string)];
-version 8.0;
-tokenize `varlist';
-qui {;
-preserve;
-local rho=2;
-tempvar fw;
-qui gen `fw'=`fweight';
-sum `fw';
-if ("`rank'"=="") _dasp_gsort `1';
-if ("`rank'"!="") _dasp_gsort `rank';
-cap drop if `1' >=.; 
-cap drop if `fw'>=.;
-qui gen _dg_vr = sum(`fw')^`rho'; gen _dg_p = _dg_vr  - _dg_vr[_n-1];
-replace _dg_p = _dg_vr[1] in 1; replace _dg_p = _dg_p / _dg_vr[_N];
-gen  _dg_xi = sum(_dg_p*`1');  local xi = _dg_xi[_N];
-sum `1' [aw=`fw']; local mu = `r(mean)';
-local est = 1 - `xi'/`mu';
-if ("`type'"=="abs") local est = `mu' - `xi';
-restore; 
-};
-return scalar est = `est';
-return scalar mu   = `mu'  ;
-end;
-
-
-
-cap program drop imdi2;  
-program define imdi2, rclass ;    
-version 9.2;         
-syntax varlist (max=12) [, FWeight(string) TOT(string) HGroup(varname)  
-GNumber(int -1) ISHARE(string)
-lam1(real 0.5)  lam2(real 0.5)
-lam3(real 0.5)  lam4(real 0.5)
-lam5(real 0.5)  lam6(real 0.5)
-lam7(real 0.5)  lam8(real 0.5)
-lam9(real 0.5)  lam10(real 0.5)
-lam11(real 0.5) lam12(real 0.5)
-
-TYPE(string)];
-preserve;
-tokenize `varlist';
-tempvar fw;                 qui gen `fw'=`fweight'; 
-if ("`hgroup'"!="") qui replace     `fw'=`fweight'*(`hgroup'==`gnumber');
-local est =0;
-qui sum `tot' [aw=`fweight'], meanonly; local mut=`r(mean)';
-local ish = 1/$ndim;
-forvalues i=1/$ndim {;
-
-if ("`ishare'"=="yes") {;
-qui sum ``i'' [aw=`fweight'], meanonly; local mus=`r(mean)';
-local ish = `mus'/`mut';
-};
-
-dsmdi2 ``i'' , fweight(`fw') type(`type');
-local est1=`lam`i''*`r(est)'; 
-dsmdi2 ``i'' , fweight(`fw') rank(`tot') type(`type');
-local est2=(1-`lam`i'')*`r(est)'; 
-local est= `est' + `ish'*(`est1'+`est2');
-local cest`i' = `ish'*(`est1'+`est2');
-};
-
-forvalues i=1/$ndim {;
-return scalar est`i'  = `cest`i''/`est' * 100;
-};
-
-return scalar est  = `est';
-end;     
-
-
-
-capture program drop imdi;
-program define imdi, eclass;
-version 9.2;
-syntax varlist(min=1)[, HSize(varname) 
-lam1(real 0.5)  lam2(real 0.5)
-lam3(real 0.5)  lam4(real 0.5)
-lam5(real 0.5)  lam6(real 0.5)
-lam7(real 0.5)  lam8(real 0.5)
-lam9(real 0.5)  lam10(real 0.5)
-lam11(real 0.5) lam12(real 0.5)
-lambda(real 0.5) ishare(string)
-TYPE(string) HGroup(varname)  
-DEC(int 6)];
-/* the observations with a missing value are left out, with a warning; the command then runs on the others */
-qui _dasp_left `varlist' `hsize' `hgroup', count;
-if (r(N) > 0) {;
-preserve;
-_dasp_left `varlist' `hsize' `hgroup';
-imdi `0';
-exit;
-};
-if ("`hgroup'"!="") _dasp_hgnum `hgroup';
-
-
-
-local ll=0;
-
-qui svyset ;
-if ( "`r(settings)'"==", clear") qui svyset _n, vce(linearized);
-
-
-_nargs     `varlist';
-global ndim=$indica;
-cap drop __total; qui gen __total=0;
-forvalues i=1/$ndim {;
-qui replace __total = __total+``i'';
-};
-
-if ("`lambda'"!="") forvalues i=1/12{;
-if ("`lam`i''"=="") local lam`i' = `lambda';
-
-};
-
-local hweight=""; 
-_dasp_wvar; 
-local hweight=`"`e(wvar)'"';
-cap ereturn clear; 
-
-/* ERRORS */
-
-if ("`hgroup'"!="") {;
-
-preserve;
-capture {;
-local lvgroup:value label `hgroup';
-if ("`lvgroup'"!="") {;
-uselabel `lvgroup' , clear;
-qui count;
-forvalues i=1/`r(N)' {;
-local tem=value[`i'];
-local grlab`tem' = label[`i'];
-};
-};
-};
-restore;
-preserve;
-qui tabulate `hgroup', matrow(gn);
-svmat int gn;
-global indica=r(r);
-tokenize `varlist';
-};
-
-if ("`hgroup'"=="") {;
- tokenize `varlist';
-_nargs    `varlist';
-global indica=1;
-preserve;
-};
-
-
-tempvar Variable Estimate STD LB UB;
-qui gen `Variable'="";
-qui gen `Estimate'=0;
-qui gen `STD'=0;
-
-cap drop _dg_nvar_i;
-qui gen _dg_nvar_i="";
-forvalues i=1/$ndim {;
-local tmp="``i''";
-qui gen c_`tmp'=0;
-};
-
-
-tempvar _fw;
-
-qui gen `_fw'=1;
-if ( "`hsize'"!="")   qui replace `_fw'=`hsize';
-
-if ( "`hweight'"!="") qui replace `_fw'=`_fw'*`hweight';
-
-
-
-local ll=length("`1': `grlab`1''");
-local component = "Variable";
-forvalues k = 1/$indica {;
-
-if ("`hgroup'"=="") {;
-local tind="MDI";
-
-
-qui replace `Variable' = "MDI_Population" in `k';
-
-qui replace _dg_nvar_i = "MDI_Population" in `k';
-
-imdi2 `varlist' , fweight(`_fw')  tot(__total)   
-lam1(`lam1')  lam2(`lam2')
-lam3(`lam3')  lam4(`lam4')
-lam5(`lam5')  lam6(`lam6')
-lam7(`lam7')  lam8(`lam8')
-lam9(`lam9')  lam10(`lam10')
-lam11(`lam11') lam12(`lam12')
-ishare(`ishare')
-type(`type');
-
-qui replace `Estimate' = `r(est)' in `k';
-
-forvalues i=1/$ndim {;
-local tmp="``i''";
-qui qui replace c_`tmp'= `r(est`i')' in `k';
-};
-
-};
-
-
-
-if ("`hgroup'"!="") {;
-local kk = gn1[`k'];
-local label`k'  : label (`hgroup') `kk';
-if "`label`k''"=="" local label`k'="Group: `kk'";
-qui replace `Variable' = "`k': `label`k''" in `k';
-qui replace _dg_nvar_i = "`k': `label`k''" in `k';
-imdi2 `varlist' , fweight(`_fw') tot(__total)  
-lam1(`lam1')  lam2(`lam2')
-lam3(`lam3')  lam4(`lam4')
-lam5(`lam5')  lam6(`lam6')
-lam7(`lam7')  lam8(`lam8')
-lam9(`lam9')  lam10(`lam10')
-lam11(`lam11') lam12(`lam12')
-hgroup(`hgroup') gnumber(`kk') 
-ishare(`ishare')
-type(`type');
-
-qui replace `Estimate' = `r(est)' in `k';
-
-forvalues i=1/$ndim {;
-local tmp="``i''";
-qui qui replace c_`tmp'= `r(est`i')' in `k';
-};
-
-local ll=max(`ll',length("`kk': `grlab`k''"));
-local component = "Group";
-};
-
-};
-
-local ll=`ll'+20;
-
-
-if ("`hgroup'"!="") {;
-local kk =$indica + 1;
-qui count;
-if (`r(N)'<`kk') qui set obs `kk';
-imdi2 `varlist' , fweight(`_fw') tot(__total)  
-lam1(`lam1')  lam2(`lam2')
-lam3(`lam3')  lam4(`lam4')
-lam5(`lam5')  lam6(`lam6')
-lam7(`lam7')  lam8(`lam8')
-lam9(`lam9')  lam10(`lam10')
-lam11(`lam11') lam12(`lam12')
-ishare(`ishare')
- type(`type');
-qui replace `Variable' = "Population" in `kk';
-qui replace _dg_nvar_i =  "Population" in `kk';
-qui replace `Estimate' = `r(est)' in `kk';
-forvalues i=1/$ndim {;
-local tmp="``i''";
-qui qui replace c_`tmp'= `r(est`i')' in `kk';
-};
-
-};
-
-local 1kk = $indica;
-local index = "mdi";
-if ("`rank'"!="") local index = "Concentration";
-
-if ("`hgroup'"!="") local  1kk=`kk'-1;
-tempname table;
-	.`table'  = ._tab.new, col(2)  separator(0) lmargin(0);
-	.`table'.width  `ll'|16  ;
-	.`table'.strcolor . .  ;
-	.`table'.numcolor yellow  yellow  ;
-	.`table'.numfmt %16.0g  %16.`dec'f   ;
-	                      di _n as text in white "{col 5}Index            :  `index' index";
-       if ("`hsize'"!="")   di as text     "{col 5}Household size   :  `hsize'";
-       if ("`hweight'"!="") di as text     "{col 5}Sampling weight  :  `hweight'";
-       if ("`hgroup'"!="")  di as text     "{col 5}Group variable   :  `hgroup'";
-
-       
-      .`table'.sep, top;
-	.`table'.titles "`component'  " "Estimate";
-	
-	.`table'.sep, mid;
-	local nalt = "ddd";
-	forvalues i=1/`1kk'{;
-           		.`table'.row `Variable'[`i'] `Estimate'[`i']; 
-	};
- if ("`hgroup'"=="")  .`table'.sep,bot;
-if ("`hgroup'"!="") {;
-  .`table'.sep, mid;
-  .`table'.numcolor white green    ;
-  .`table'.row `Variable'[`kk'] `Estimate'[`kk']  ;
-  .`table'.sep,bot;
-};
-
-
-disp _n;
-      disp in green  "{hline 60}";
-      disp in yellow "Relative Contributions (in %)";
-      disp in green  "{hline 60}";
-global indica1 = $indica+1;
-local ntab=ceil($ndim/5)-1;
-forvalues i=0/`ntab' {; 
-local b= `i'*5+1;
-local e= min(`b'+4,$ndim);
-local indica2 = $indica1-1;
-if ("`hgroup'"!="") tabdisp  _dg_nvar_i in 1/$indica1, cellvar(c_``b''-c_``e'') concise format(%18.2f) left total;
-if ("`hgroup'"=="") tabdisp  _dg_nvar_i in 1/`indica2', cellvar(c_``b''-c_``e'') concise format(%18.2f);
-};
-
-cap ereturn clear;
-local kk =$indica + 1;
-qui keep in 1/`kk';
-tempname ES;
-mkmat `Estimate', matrix(`ES');
-ereturn matrix est = `ES';
-restore;
-end;
-
-
-
+*! imdi: hybrid multidimensional inequality index, Araar (2009) (DASP 3.10)
+* For each dimension: w_k * [ lambda_k * Gini + (1 - lambda_k) * concentration index, the persons ranked by the total ]
+* The standard errors: linearisation of the index (the averages, the shares and the ranks are estimated), then the survey design
+capture program drop imdi
+program define imdi, eclass
+	version 15
+	syntax varlist(min=1 max=12 numeric) [, HSize(varname) HGroup(varname) LAMBDA(string) ///
+		lam1(string) lam2(string) lam3(string) lam4(string) lam5(string) lam6(string) ///
+		lam7(string) lam8(string) lam9(string) lam10(string) lam11(string) lam12(string) ///
+		ISHARE(string) TYPE(string) LEVEL(real 95) CONF(string) DEC(int 6) ]
+	* the observations with a missing value are left out, with a warning; the command then runs on the others
+	quietly _dasp_left `varlist' `hsize' `hgroup', count
+	if r(N) > 0 {
+		preserve
+		_dasp_left `varlist' `hsize' `hgroup'
+		imdi `0'
+		exit
+	}
+	if "`hgroup'" != "" _dasp_hgnum `hgroup'
+	if "`type'" == "" local type rel
+	if !inlist("`type'", "rel", "abs") {
+		display as err "type(`type') is not a type of index: write rel (relative) or abs (absolute)"
+		exit 198
+	}
+	if "`ishare'" == "" local ishare no
+	if !inlist("`ishare'", "yes", "no") {
+		display as err "ishare(`ishare'): write yes (the weight of a dimension is its share in the total) or no (each dimension has the same weight)"
+		exit 198
+	}
+	if "`conf'" == "" local conf ts
+	* the parameters lambda_k: lam1(), lam2()... if they are given, lambda() for the others, 0.5 by default
+	if "`lambda'" == "" local lambda 0.5
+	local nd : word count `varlist'
+	forvalues k = 1/12 {
+		if "`lam`k''" == "" local lam`k' `lambda'
+		if !inrange(real("`lam`k''"), 0, 1) {
+			display as err "`lam`k'' : the parameters lambda() and lam1(), lam2()... are numbers between 0 and 1"
+			exit 198
+		}
+		if `k' <= `nd' local lams `lams' `lam`k''
+	}
+	quietly svyset
+	if "`r(settings)'" == ", clear" quietly svyset _n, vce(linearized)
+	_dasp_wvar
+	local hweight `"`e(wvar)'"'
+	quietly _dasp_df
+	local df = r(N_units) - r(N_strata)
+
+	preserve
+	tempvar hs hg sw z
+	quietly generate double `hs' = 1
+	if "`hsize'" != "" quietly replace `hs' = `hsize'
+	quietly generate double `sw' = 1
+	if "`hweight'" != "" quietly replace `sw' = `hweight'
+	quietly generate double `hg' = `hs'
+	local vals
+	if "`hgroup'" != "" quietly levelsof `hgroup', local(vals)
+	local ng : word count `vals'
+	tempname G P C r
+	if `ng' > 0 matrix `G' = J(`ng', 2, .)
+	matrix `P' = J(1, 2, .)
+	matrix `C' = J(`ng' + 1, `nd', .)
+	forvalues i = 1/`=`ng' + 1' {
+		if `i' <= `ng' {
+			local x : word `i' of `vals'
+			quietly replace `hg' = `hs' * (`hgroup' == `x')
+		}
+		else quietly replace `hg' = `hs'
+		capture drop `z'
+		mata: _dasp_imdi("`varlist'", "`hg'", "`sw'", "`lams'", "`type'" == "abs", "`ishare'" == "yes", "`z'", "`r'")
+		quietly svy: ratio `z' / `hg'
+		local se = sqrt(el(e(V), 1, 1))
+		if `i' <= `ng' {
+			matrix `G'[`i', 1] = `r'[1, 1]
+			matrix `G'[`i', 2] = `se'
+		}
+		else {
+			matrix `P'[1, 1] = `r'[1, 1]
+			matrix `P'[1, 2] = `se'
+		}
+		forvalues k = 1/`nd' {
+			matrix `C'[`i', `k'] = 100 * `r'[1, `k' + 1] / `r'[1, 1]
+		}
+	}
+	ereturn clear
+
+	local lshow `lams'
+	if "`: list uniq lams'" == "`lam1'" local lshow `lam1'
+	display _n as text "{col 5}Index            :  " cond("`type'" == "abs", "Absolute hybrid multidimensional inequality", "Hybrid multidimensional inequality") " index (Araar 2009)"
+	display as text "{col 5}Dimensions       :  `nd', " cond("`ishare'" == "yes", "weighted by their shares in the total", "with the same weight")
+	display as text "{col 5}Lambda           :  `lshow'"
+	if "`hsize'" != ""   display as text "{col 5}Household size   :  `hsize'"
+	if "`hweight'" != "" display as text "{col 5}Sampling weight  :  `hweight'"
+	if "`hgroup'" != ""  display as text "{col 5}Group variable   :  `hgroup'"
+	local mats `P'
+	if `ng' > 0 local mats `G' `P'
+	_dasp_tabest `mats', kind(one) df(`df') level(`level') conf(`conf') hgroup(`hgroup') dec1(`dec') dec2(`dec') pop(1) gro(`=`ng' > 0')
+
+	display _n as text "{col 5}Relative contributions (in %)"
+	tempvar nm
+	quietly set obs `=max(_N, `ng' + 1)'
+	quietly generate `nm' = ""
+	local rn
+	forvalues i = 1/`=`ng' + 1' {
+		local lab Population
+		if `i' <= `ng' {
+			local x : word `i' of `vals'
+			local lab : label (`hgroup') `x'
+			if `"`lab'"' == "`x'" local lab "Group_`hgroup'_`x'"
+			local rn `rn' g`x'
+		}
+		quietly replace `nm' = `"`lab'"' in `i'
+	}
+	local cv
+	local ct
+	forvalues k = 1/`nd' {
+		tempvar c`k'
+		quietly generate double `c`k'' = .
+		forvalues i = 1/`=`ng' + 1' {
+			quietly replace `c`k'' = `C'[`i', `k'] in `i'
+		}
+		local cv `cv' `c`k''
+		local ct `"`ct' "`: word `k' of `varlist''""'
+	}
+	_dasp_tab vars `cv', names(`nm') first(`=cond(`ng' > 0, "Group", " ")') rows(`=`ng' + 1') fmt(%18.2f) titles(`ct') group(`hgroup')
+
+	tempname est std
+	if `ng' > 0 matrix `P' = `G' \ `P'
+	matrix `est' = `P'[1..., 1]
+	matrix `std' = `P'[1..., 2]
+	foreach m in est std {
+		matrix rownames ``m'' = `rn' Population
+	}
+	matrix colnames `est' = Estimate
+	matrix colnames `std' = STE
+	matrix rownames `C' = `rn' Population
+	matrix colnames `C' = `varlist'
+	ereturn matrix contrib = `C'
+	ereturn matrix std = `std'
+	ereturn matrix est = `est'
+end
+
+version 15
+mata:
+mata set matastrict on
+// the absolute concentration index of x, the persons ranked by r, and the influence of each person on it
+real scalar _dasp_imdi_c(real colvector x, real colvector r, real colvector f, real colvector u)
+{
+	real colvector p, fs, xs, F, S, v, g
+	real scalar n, mu, B
+	n = rows(x); p = order((r, (1::n)), (1, 2)); fs = f[p]/sum(f); xs = x[p]
+	F = runningsum(fs); mu = sum(fs:*xs); B = sum(fs:*xs:*(2*F - fs))
+	g = fs:*xs; S = (J(n, 1, mu) - runningsum(g)) + g
+	v = (xs:*(2*F - fs)) + 2*S - g - J(n, 1, 2*B) - (xs - J(n, 1, mu))
+	u = J(n, 1, 0); u[p] = v
+	return(B - mu)
+}
+void _dasp_imdi(string scalar xn, string scalar hn, string scalar wn, string scalar lam, real scalar isabs, real scalar share, string scalar zn, string scalar rn)
+{
+	real matrix X; real colvector h, f, T, x, u1, u2, u, z; real rowvector L, c
+	real scalar D, d, mu, mt, A
+	X = st_data(., tokens(xn)); h = st_data(., hn); f = h:*st_data(., wn); D = cols(X)
+	L = strtoreal(tokens(lam)); c = J(1, D, 0); z = J(rows(X), 1, 0)
+	T = rowsum(X); mt = sum(f:*T)/sum(f)
+	for (d=1; d<=D; d++) {
+		x = X[,d]; mu = sum(f:*x)/sum(f)
+		A = L[d]*_dasp_imdi_c(x, x, f, u1) + (1 - L[d])*_dasp_imdi_c(x, T, f, u2)
+		u = L[d]*u1 + (1 - L[d])*u2
+		if (isabs & !share) { c[d] = A/D;       u = u/D; }
+		if (isabs & share)  { c[d] = A*mu/mt;   u = u*mu/mt + A*(x :- mu)/mt - A*mu/mt^2*(T :- mt); }
+		if (!isabs & !share) { c[d] = A/mu/D;   u = (u/mu - A/mu^2*(x :- mu))/D; }
+		if (!isabs & share) { c[d] = A/mt;      u = u/mt - A/mt^2*(T :- mt); }
+		z = z + u
+	}
+	(void) st_addvar("double", zn); st_store(., zn, h:*z)
+	st_matrix(rn, (sum(c), c))
+}
+end

@@ -601,7 +601,7 @@ qui replace `sdet4`k''  =  `r(ste`j')'   in `i';
 
 
   tempname table;
-	.`table'  = ._tab.new, col(6)  separator(0) lmargin(0);
+	_dasp_tab new, col(6) group(`hgroup') level(`level');
 
 
 	                        di as text     "{col 1}Multiple Overlapping Deprivation Analysis     ";
@@ -609,81 +609,78 @@ qui replace `sdet4`k''  =  `r(ste`j')'   in `i';
        if ("`hweight'"!="") di as text     "{col 2}Sampling weight    :  `hweight'";
        if ("`hgroup'"!="")  di as text     "{col 2}Group variable     :  `hgroup'";
        if (`_nmis'>0)       di as text     "{col 2}{err:Warning}            :  `_nmis' observation`_s1' with missing values left out";
-	      .`table'.width  1  16 16 16 16 16;
-		  
-   .`table'.row "Notes:" "" "" "" "" "";
-   .`table'.row "  - Dim1:  `sn1'" "" "" "" "" "";
-   .`table'.row "  - Dim2:  `sn2'" "" "" "" "" "";
-   .`table'.row "  - Dim3:  `sn3'" "" "" "" "" "";
-   .`table'.width  | 20 | 16 16 | 16 16 16|;
+	      di as text "{col 2}Dimensions         :  Dim1 = `sn1'";
+       di as text "{col 24}Dim2 = `sn2'";
+       di as text "{col 24}Dim3 = `sn3'";
+_dasp_tab width  | 20 | 16 16 | 16 16 16|;
  
     
-	.`table'.strcolor . . yellow  yellow  yellow  yellow ;
+	_dasp_tab strcolor . . yellow  yellow  yellow  yellow ;
 
 
        if ("`hgroup'"~="")  dis as text    "Results for the whole population" ;
-	  .`table'.sep, top;
-	 .`table'.width  | 20 | 22 10 | 24 12 12|;  
+	  _dasp_tab sep, top;
+	 _dasp_tab width  | 20 | 22 10 | 24 12 12|;  
 	 
-	.`table'.titles "Index" "    Headcount (H)"" ""   M0""" ""	 ;
+	_dasp_tab over "" "Headcount (H)" 2 "M0" 3;
 	
-	.`table'.width  | 20 | 16 16 | 16 16 16 |;  
+	_dasp_tab width  | 20 | 16 16 | 16 16 16 |;  
 	
-	.`table'.numcolor yellow yellow .  yellow yellow  yellow ;
-	.`table'.strcolor . . yellow  yellow  yellow  yellow ;
+	_dasp_tab numcolor yellow yellow .  yellow yellow  yellow ;
+	_dasp_tab strcolor . . yellow  yellow  yellow  yellow ;
 	
-	.`table'.numfmt %16.0g  %16.`dec'f  %16.`dec'f %16.`dec'f  %16.`dec'f  %16.`dec'f;
+	_dasp_tab numfmt %16.0g  %16.`dec'f  %16.`dec'f %16.`dec'f  %16.`dec'f  %16.`dec'f;
 	
-	.`table'.sep, mid;
-	.`table'.titles "Dimensions" "Union" "Intersection" "Cut-off = 1" "Cut-off = 2" "Cut-off = 3" 	 ;
+	
+	_dasp_tab titles "Dimensions" "Union" "Intersection" "Cut-off = 1" "Cut-off = 2" "Cut-off = 3" 	 ;
 	 
-	.`table'.sep, mid;
+	_dasp_tab sep, mid;
 	local nalt = "ddd";
      
-			.`table'.row " - One dimension:" "" "" "" "" "" ;
+			_dasp_tab section "One dimension";
 		forvalues k=1/3 {; 
-						        .`table'.row             `Dime'[`k'] `inter'[`k'] `union'[`k']   `inter0'[`k']  "---"  "---"; 
-								 if `dste' == 1    .`table'.row " " `sinter'[`k'] `sunion'[`k'] `sinter0'[`k'] "---" "---" ; 
+						        _dasp_tab row             `Dime'[`k'] `inter'[`k'] `union'[`k']   `inter0'[`k']  "---"  "---"; 
+								 if `dste' == 1    _dasp_tab row " " `sinter'[`k'] `sunion'[`k'] `sinter0'[`k'] "---" "---" ; 
 								
 						       };
 							  
-		 .`table'.row "" "" "" "" "" "";	
-		 .`table'.row " - Two dimensions:" "" "" "" "" "";					   
+		 _dasp_tab sep, mid;
+		 _dasp_tab section "Two dimensions";					   
 							   	forvalues k=4/6 {; 
-						                           .`table'.row `Dime'[`k'] `inter'[`k'] `union'[`k']  `inter0'[`k'] `union0'[`k'] "---"; 
-								 if `dste' == 1    .`table'.row " " `sinter'[`k'] `sunion'[`k']  `sinter0'[`k'] `sunion0'[`k'] "---"; 
+						                           _dasp_tab row `Dime'[`k'] `inter'[`k'] `union'[`k']  `inter0'[`k'] `union0'[`k'] "---"; 
+								 if `dste' == 1    _dasp_tab row " " `sinter'[`k'] `sunion'[`k']  `sinter0'[`k'] `sunion0'[`k'] "---"; 
 						       };
 							   
-				 .`table'.row "" "" "" "" "" "" ;				 
-				 .`table'.row " - Three dimensions:" "" "" "" "" "" ;
+				 _dasp_tab sep, mid;
+				 _dasp_tab section "Three dimensions";
 				local k=7;
-                  .`table'.row `Dime'[`k']             `inter'[`k']    `union'[`k']      `inter0'[9]    `inter0'[8]   `union0'[7] ;
-				   if `dste' == 1    .`table'.row " "  `sinter'[`k']  `sunion'[`k']     `sinter0'[9]   `sinter0'[8]   `sunion0'[7] ; 
+                  _dasp_tab row `Dime'[`k']             `inter'[`k']    `union'[`k']      `inter0'[9]    `inter0'[8]   `union0'[7] ;
+				   if `dste' == 1    _dasp_tab row " "  `sinter'[`k']  `sunion'[`k']     `sinter0'[9]   `sinter0'[8]   `sunion0'[7] ; 
 				
-					.`table'.sep,bot; 
+					_dasp_tab sep,bot; 
                               
 				 
 				 
 			 
 	if (`detail'==1) {;
 	  dis " Detailed results for the headcount index (H) and two dimensions:";
-	  .`table'  = ._tab.new, col(5)  separator(0) lmargin(0);
-	.`table'.width  | 20 | 24 | 24 | 20 | 20|;  
-	.`table'.numcolor yellow yellow .  yellow yellow ;
-	.`table'.strcolor . . yellow  yellow  yellow ;
-	.`table'.numfmt %16.0g  %16.`dec'f  %16.`dec'f %16.`dec'f  %16.`dec'f ;
-	.`table'.sep, top;
-	.`table'.titles "Dimensions" "Union: D1 OR D2" "Intersection: D1 and D2" "D1 and not D2" "D2 and not D1" 	 ;
+	  _dasp_tab new, col(5) group(`hgroup') level(`level');
+	_dasp_tab width  | 20 | 24 | 24 | 20 | 20|;  
+	_dasp_tab numcolor yellow yellow .  yellow yellow ;
+	_dasp_tab strcolor . . yellow  yellow  yellow ;
+	_dasp_tab numfmt %16.0g  %16.`dec'f  %16.`dec'f %16.`dec'f  %16.`dec'f ;
+	_dasp_tab sep, top;
+	_dasp_tab titles "Dimensions" "Union: D1 OR D2" "Intersection: D1 and D2" "D1 and not D2" "D2 and not D1" 	 ;
 	 
-	.`table'.sep, mid;
+	_dasp_tab sep, mid;
 	local nalt = "ddd";
       
 		 				   
 							   	forvalues k=1/3 {; 
-						                           .`table'.row `Dimedet'[`k'] `det1'[`k'] `det2'[`k']  `det3'[`k'] `det4'[`k'] ; 
-								 if `dste' == 1    .`table'.row " " `sdet1'[`k'] `sdet2'[`k']  `sdet3'[`k'] `sdet4'[`k'] ; 
+						                           _dasp_tab row `Dimedet'[`k'] `det1'[`k'] `det2'[`k']  `det3'[`k'] `det4'[`k'] ; 
+								 if `dste' == 1    _dasp_tab row " " `sdet1'[`k'] `sdet2'[`k']  `sdet3'[`k'] `sdet4'[`k'] ; 
 						       };
-		.`table'.sep, bottom;					   
+		_dasp_tab sep, bottom;					   
        };
 	   
 	   
@@ -703,82 +700,76 @@ if ( "`grlab`kk''" == "") local grlab`kk' = "Group_`kk'";
  
  
  tempname table;
-	.`table'  = ._tab.new, col(6)  separator(0) lmargin(0);
-	      .`table'.width  1  16 16 16 16 16;
-		  
-   .`table'.row "Notes:" "" "" "" "" "";
-   .`table'.row "  - Dim1:  `sn1'" "" "" "" "" "";
-   .`table'.row "  - Dim2:  `sn2'" "" "" "" "" "";
-   .`table'.row "  - Dim3:  `sn3'" "" "" "" "" "";
-   .`table'.width  | 20 | 16 16 | 16 16 16|;
+	_dasp_tab new, col(6) group(`hgroup') level(`level');
+	      _dasp_tab width  | 20 | 16 16 | 16 16 16|;
  
     
-	.`table'.strcolor . . yellow  yellow  yellow  yellow ;
+	_dasp_tab strcolor . . yellow  yellow  yellow  yellow ;
 
 
        
-	  .`table'.sep, top;
-	 .`table'.width  | 20 | 22 10 | 24 12 12|;  
+	  _dasp_tab sep, top;
+	 _dasp_tab width  | 20 | 22 10 | 24 12 12|;  
 	 
-	.`table'.titles "Index" "    Headcount (H)"" ""   M0""" ""	 ;
+	_dasp_tab over "" "Headcount (H)" 2 "M0" 3;
 	
-	.`table'.width  | 20 | 16 16 | 16 16 16 |;  
+	_dasp_tab width  | 20 | 16 16 | 16 16 16 |;  
 	
-	.`table'.numcolor yellow yellow .  yellow yellow  yellow ;
-	.`table'.strcolor . . yellow  yellow  yellow  yellow ;
+	_dasp_tab numcolor yellow yellow .  yellow yellow  yellow ;
+	_dasp_tab strcolor . . yellow  yellow  yellow  yellow ;
 	
-	.`table'.numfmt %16.0g  %16.`dec'f  %16.`dec'f %16.`dec'f  %16.`dec'f  %16.`dec'f;
+	_dasp_tab numfmt %16.0g  %16.`dec'f  %16.`dec'f %16.`dec'f  %16.`dec'f  %16.`dec'f;
 	
-	.`table'.sep, mid;
-	.`table'.titles "Dimensions" "Union" "Intersection" "Cut-off = 1" "Cut-off = 2" "Cut-off = 3" 	 ;
+	
+	_dasp_tab titles "Dimensions" "Union" "Intersection" "Cut-off = 1" "Cut-off = 2" "Cut-off = 3" 	 ;
 	 
-	.`table'.sep, mid;
+	_dasp_tab sep, mid;
 	local nalt = "ddd";
      
-			.`table'.row " - One dimension:" "" "" "" "" "" ;
+			_dasp_tab section "One dimension";
 		forvalues k=1/3 {; 
-						        .`table'.row             `Dime'[`k'] `inter`g''[`k'] `union`g''[`k']   `inter0`g''[`k']  "---"  "---"; 
-								 if `dste' == 1    .`table'.row " " `sinter`g''[`k'] `sunion`g''[`k'] `sinter0`g''[`k'] "---" "---" ; 
+						        _dasp_tab row             `Dime'[`k'] `inter`g''[`k'] `union`g''[`k']   `inter0`g''[`k']  "---"  "---"; 
+								 if `dste' == 1    _dasp_tab row " " `sinter`g''[`k'] `sunion`g''[`k'] `sinter0`g''[`k'] "---" "---" ; 
 								
 						       };
 							  
-		 .`table'.row "" "" "" "" "" "";	
-		 .`table'.row " - Two dimensions:" "" "" "" "" "";					   
+		 _dasp_tab sep, mid;
+		 _dasp_tab section "Two dimensions";					   
 							   	forvalues k=4/6 {; 
-						                           .`table'.row `Dime'[`k'] `inter`g''[`k'] `union`g''[`k']  `inter0`g''[`k'] `union0`g''[`k'] "---"; 
-								 if `dste' == 1    .`table'.row " " `sinter`g''[`k'] `sunion`g''[`k']  `sinter0`g''[`k'] `sunion0`g''[`k'] "---"; 
+						                           _dasp_tab row `Dime'[`k'] `inter`g''[`k'] `union`g''[`k']  `inter0`g''[`k'] `union0`g''[`k'] "---"; 
+								 if `dste' == 1    _dasp_tab row " " `sinter`g''[`k'] `sunion`g''[`k']  `sinter0`g''[`k'] `sunion0`g''[`k'] "---"; 
 						       };
 							   
-				 .`table'.row "" "" "" "" "" "" ;				 
-				 .`table'.row " - Three dimensions:" "" "" "" "" "" ;
+				 _dasp_tab sep, mid;
+				 _dasp_tab section "Three dimensions";
 				local k=7;
-                  .`table'.row `Dime'[`k']             `inter`g''[`k']    `union`g''[`k']      `inter0`g''[9]    `inter0`g''[8]   `union0`g''[7] ;
-				   if `dste' == 1    .`table'.row " "  `sinter`g''[`k']  `sunion`g''[`k']     `sinter0`g''[9]   `sinter0`g''[8]   `sunion0`g''[7] ; 
+                  _dasp_tab row `Dime'[`k']             `inter`g''[`k']    `union`g''[`k']      `inter0`g''[9]    `inter0`g''[8]   `union0`g''[7] ;
+				   if `dste' == 1    _dasp_tab row " "  `sinter`g''[`k']  `sunion`g''[`k']     `sinter0`g''[9]   `sinter0`g''[8]   `sunion0`g''[7] ; 
 				
-					.`table'.sep,bot; 
+					_dasp_tab sep,bot; 
                               
 				 
 				 
 			 
 if (`detail'==1) {;
 	  dis " Detailed results for the headcount index (H) and two dimensions:";
-	  .`table'  = ._tab.new, col(5)  separator(0) lmargin(0);
-	.`table'.width  | 20 | 24 | 24 | 20 | 20|;  
-	.`table'.numcolor yellow yellow .  yellow yellow ;
-	.`table'.strcolor . . yellow  yellow  yellow ;
-	.`table'.numfmt %16.0g  %16.`dec'f  %16.`dec'f %16.`dec'f  %16.`dec'f ;
-	.`table'.sep, top;
-	.`table'.titles "Dimensions" "Union: D1 OR D2" "Intersection: D1 and D2" "D1 and not D2" "D2 and not D1" 	 ;
+	  _dasp_tab new, col(5) group(`hgroup') level(`level');
+	_dasp_tab width  | 20 | 24 | 24 | 20 | 20|;  
+	_dasp_tab numcolor yellow yellow .  yellow yellow ;
+	_dasp_tab strcolor . . yellow  yellow  yellow ;
+	_dasp_tab numfmt %16.0g  %16.`dec'f  %16.`dec'f %16.`dec'f  %16.`dec'f ;
+	_dasp_tab sep, top;
+	_dasp_tab titles "Dimensions" "Union: D1 OR D2" "Intersection: D1 and D2" "D1 and not D2" "D2 and not D1" 	 ;
 	 
-	.`table'.sep, mid;
+	_dasp_tab sep, mid;
 	local nalt = "ddd";
       
 		 				   
 							   	forvalues k=1/3 {; 
-						                           .`table'.row `Dimedet'[`k'] `det1`g''[`k'] `det2`g''[`k']  `det3`g''[`k'] `det4`g''[`k'] ; 
-								 if `dste' == 1    .`table'.row " " `sdet1`g''[`k'] `sdet2`g''[`k']  `sdet3`g''[`k'] `sdet4`g''[`k'] ; 
+						                           _dasp_tab row `Dimedet'[`k'] `det1`g''[`k'] `det2`g''[`k']  `det3`g''[`k'] `det4`g''[`k'] ; 
+								 if `dste' == 1    _dasp_tab row " " `sdet1`g''[`k'] `sdet2`g''[`k']  `sdet3`g''[`k'] `sdet4`g''[`k'] ; 
 						       };
-		.`table'.sep, bottom;					   
+		_dasp_tab sep, bottom;					   
        };
 
 	   

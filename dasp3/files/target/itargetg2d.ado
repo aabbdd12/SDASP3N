@@ -516,7 +516,6 @@ type(string)  CONSTAM(real 1) PROP(real 1) LRES(int 0) SRES(string) DCI(string) 
 _get_gropts , graphopts(`options') ;
 	local options `"`s(graphopts)'"';
 
-local dste = 1;
 
 if ("`type'"=="")      local type="lump";
 if ("`cnor'"=="")      local cnor="no";
@@ -1020,11 +1019,11 @@ if ("`type'"~="lump")  local scheme = "Proportional       ";
 
 if ("`hgroup'"~="") {;
        tempname table;
-	.`table'  = ._tab.new, col(4);
-	.`table'.width |`ll'|16 20 16 |;
-	.`table'.strcolor . . yellow . ;
-	.`table'.numcolor yellow yellow . yellow ;
-	.`table'.numfmt %16.0g  %16.`dec'f  %16.`dec'f %16.`dec'f ;
+	_dasp_tab new, col(4) group(`hgroup') level(`level');
+	_dasp_tab width |`ll'|16 20 16 |;
+	_dasp_tab strcolor . . yellow . ;
+	_dasp_tab numcolor yellow yellow . yellow ;
+	_dasp_tab numfmt %16.0g  %16.`dec'f  %16.`dec'f %16.`dec'f ;
 	di _n as text "{col 4} Targeting population groups and poverty";
        			    di as text     "{col 5}Targeting  groups   :  `targetg'";
                             di as text     "{col 5}Targeting  scheme   :  `scheme'";
@@ -1035,29 +1034,29 @@ if ("`hgroup'"~="") {;
 							di as text     "{col 5}Parameter Spill-Over:  " %-9.0g `so'       ;
      			          di as text     "{col 5}Poverty line 1        : "  %5.2f `pline1'       ;	
 						  di as text     "{col 5}Poverty line 2        : "  %5.2f `pline2'       ;
-	.`table'.sep, top;
-	.`table'.titles "Group  " "Population  " "Multiplicative index"    "Impact on"  ;
-	.`table'.titles "       " "  Share    "   "           "           "Population" ;
-	.`table'.sep, mid;
+	_dasp_tab sep, top;
+	_dasp_tab titles "Group  " "Population  " "Multiplicative index"    "Impact on"  ;
+	_dasp_tab titles "       " "  Share    "   "           "           "Population" ;
+	_dasp_tab sep, mid;
 	local nalt = "ddd";
 	forvalues i=1/$indica{;
         
-             .`table'.numcolor white yellow yellow yellow  ;
-			 .`table'.row `Variable'[`i'] `EST1'[`i']  `EST2'[`i']  `EST8'[`i'] ;
-             .`table'.numcolor white green  green green ;
-		      if (`dste'== 1) .`table'.row "" `STE1'[`i']  `STE2'[`i']  `STE8'[`i'];
+             _dasp_tab numcolor white yellow yellow yellow  ;
+			 _dasp_tab row `Variable'[`i'] `EST1'[`i']  `EST2'[`i']  `EST8'[`i'] ;
+             _dasp_tab numcolor white green  green green ;
+		      if (`dste'== 1) _dasp_tab row "" `STE1'[`i']  `STE2'[`i']  `STE8'[`i'];
               	        
                 };
-  .`table'.sep, mid;
-.`table'.numcolor white yellow yellow yellow  ;
-.`table'.row `Variable'[`kk1'] `EST1'[`kk1']  `EST2'[`kk1']  `EST8'[`kk1'];
+  _dasp_tab sep, mid;
+_dasp_tab numcolor white yellow yellow yellow  ;
+_dasp_tab row `Variable'[`kk1'] `EST1'[`kk1']  `EST2'[`kk1']  `EST8'[`kk1'];
 if (`dste'==1){;
-.`table'.numcolor white green   green  green ;
-.`table'.row "" `STE1'[`kk1']  `STE2'[`kk1']  `STE8'[`kk1'];
+_dasp_tab numcolor white green   green  green ;
+_dasp_tab row "" `STE1'[`kk1']  `STE2'[`kk1']  `STE8'[`kk1'];
 };
 
 
-.`table'.sep,bot;
+_dasp_tab sep,bot;
 
 };
 
@@ -1068,24 +1067,24 @@ if ("`hgroup'"=="") {;
 local kk1 = 1;
 local kk2 = 2;
   tempname table;
-	.`table'  = ._tab.new, col(2);
-	.`table'.width |16 16|;
-	.`table'.strcolor . .  ;
-	.`table'.numcolor yellow yellow  ;
-	.`table'.numfmt %16.`dec'f  %16.`dec'f  ;
+	_dasp_tab new, col(2) group(`hgroup') level(`level');
+	_dasp_tab width |16 16|;
+	_dasp_tab strcolor . .  ;
+	_dasp_tab numcolor yellow yellow  ;
+	_dasp_tab numfmt %16.`dec'f  %16.`dec'f  ;
 	di _n as text "{col 1} Targeting population groups and poverty";
          
-	.`table'.sep, top;
-	.`table'.titles  "FGT index"  " Impact on "   ;
-	.`table'.titles  "         "   "Population"  ;
-	.`table'.numcolor yellow yellow  ;
-      .`table'.row   `EST2'[`kk1'] `EST3'[`kk1']; 
+	_dasp_tab sep, top;
+	_dasp_tab titles  "FGT index"  " Impact on "   ;
+	_dasp_tab titles  "         "   "Population"  ;
+	_dasp_tab numcolor yellow yellow  ;
+      _dasp_tab row   `EST2'[`kk1'] `EST3'[`kk1']; 
 if (`dste'==1){;
-.`table'.numcolor green   green   ;
-.`table'.row `EST2'[`kk2'] `EST3'[`kk2']; 
+_dasp_tab numcolor green   green   ;
+_dasp_tab row `EST2'[`kk2'] `EST3'[`kk2']; 
 };
 
-.`table'.sep,bot;
+_dasp_tab sep,bot;
 };
 
 
@@ -1208,27 +1207,27 @@ replace `ste' =`STE`coda''[`k'] in `tt';
 
      tempname table;
 	 local slevela =  100*`slevel';
-	.`table'  = ._tab.new, col(6);
-	.`table'.width |6| 6 | `ll'|16 16 | 20 |;
+	_dasp_tab new, col(6) group(`hgroup') level(`level');
+	_dasp_tab width |6| 6 | `ll'|16 16 | 20 |;
 	
-	.`table'.strcolor . . yellow . . .;
-	.`table'.numcolor yellow yellow . yellow yellow yellow;
-	.`table'.numfmt %6.0f %6.0f %16.0g  %16.`dec'f  %16.`dec'f  %-20s;
+	_dasp_tab strcolor . . yellow . . .;
+	_dasp_tab numcolor yellow yellow . yellow yellow yellow;
+	_dasp_tab numfmt %6.0f %6.0f %16.0g  %16.`dec'f  %16.`dec'f  %-20s;
 	  di _n as text "{col 4} "`tab_tit'[`h'] ;
-	.`table'.sep, top;
-	.`table'.titles "Rank  "     "Code " "Label "  "Estimated  "  "Standard"    "Test of difference" ;
-	.`table'.titles "      "     "     "  "     "  "Impact     "  "Error     "  "Signif. = `slevela'% " ;
-	.`table'.sep, mid;
+	_dasp_tab sep, top;
+	_dasp_tab titles "Rank  "     "Code " "Label "  "Estimated  "  "Standard"    "Test of difference" ;
+	_dasp_tab titles "      "     "     "  "     "  "Impact     "  "Error     "  "Signif. = `slevela'% " ;
+	_dasp_tab sep, mid;
 	
 	forvalues i=1/$indica{;
         
-             .`table'.numcolor white yellow yellow yellow yellow yellow ;
-			 .`table'.row `orde'[`i'] `codeg'[`i']  `groupg'[`i'] `est'[`i'] `ste'[`i'] `tres'[`i'];
+             _dasp_tab numcolor white yellow yellow yellow yellow yellow ;
+			 _dasp_tab row `orde'[`i'] `codeg'[`i']  `groupg'[`i'] `est'[`i'] `ste'[`i'] `tres'[`i'];
 			 return scalar est`i'  = `est'[`i'] ;
        };
 
 
-      .`table'.sep,bot;
+      _dasp_tab sep,bot;
 	
 };
 

@@ -411,11 +411,11 @@ qui replace `BETW'      = `stdtb' in `kk2';
 
 
 tempname table;
-	.`table'  = ._tab.new, col(5);
-	.`table'.width |`ll'|16 16 16 16|;
-	.`table'.strcolor . . yellow . . ;
-	.`table'.numcolor yellow yellow . yellow yellow ;
-	.`table'.numfmt %16.0g  %16.`dec'f  %16.`dec'f %16.`dec'f %16.`dec'f;
+	_dasp_tab new, col(5) group(`hgroup') level(`level');
+	_dasp_tab width |`ll'|16 16 16 16|;
+	_dasp_tab strcolor . . yellow . . ;
+	_dasp_tab numcolor yellow yellow . yellow yellow ;
+	_dasp_tab numfmt %16.0g  %16.`dec'f  %16.`dec'f %16.`dec'f %16.`dec'f;
 	 di _n as text "{col 4} Decomposition of the social polarization index by population groups";
 
        if ("`hsize'"!="")   di as text     "{col 5}Household size  :  `hsize'";
@@ -425,27 +425,27 @@ tempname table;
      
  
        di  as text "{col 5}Social polarization index : "  %10.8f `ttwith'+`ttbetw'  " (" %10.8f  `stdtt' ") "       ;
-	.`table'.sep, top;
-	.`table'.titles "Group  " "Population"  "Income "  "Within-Group" "Between-Group" ;
-	.`table'.titles "       " "Share     "  "Share  "  "Component   " "Component    " ;
-	.`table'.sep, mid;
+	_dasp_tab sep, top;
+	_dasp_tab titles "Group  " "Population"  "Income "  "Within-Group" "Between-Group" ;
+	_dasp_tab titles "       " "Share     "  "Share  "  "Component   " "Component    " ;
+	_dasp_tab sep, mid;
 	local nalt = "ddd";
 	forvalues i=1/`k2'{;
         
-             if (`i'/2!=round(`i'/2)) .`table'.numcolor white yellow yellow yellow yellow ;
-             if !(`i'/2!=round(`i'/2)) .`table'.numcolor white green   green  green green ;
-		 if (`dste'==1 | (`i'/2!=round(`i'/2))) .`table'.row `Variable'[`i'] `POPS'[`i']  `INCS'[`i'] `WITH'[`i'] `BETW'[`i'];	        
+             if (`i'/2!=round(`i'/2)) _dasp_tab numcolor white yellow yellow yellow yellow ;
+             if !(`i'/2!=round(`i'/2)) _dasp_tab numcolor white green   green  green green ;
+		 if (`dste'==1 | (`i'/2!=round(`i'/2))) _dasp_tab row `Variable'[`i'] `POPS'[`i']  `INCS'[`i'] `WITH'[`i'] `BETW'[`i'];	        
              };
 
-.`table'.sep, mid;
-.`table'.numcolor white yellow yellow yellow yellow ;
-.`table'.row `Variable'[`kk1'] `POPS'[`kk1']  `INCS'[`kk1'] `WITH'[`kk1'] `BETW'[`kk1'];
+_dasp_tab sep, mid;
+_dasp_tab numcolor white yellow yellow yellow yellow ;
+_dasp_tab row `Variable'[`kk1'] `POPS'[`kk1']  `INCS'[`kk1'] `WITH'[`kk1'] `BETW'[`kk1'];
 if (`dste'==1){;
-.`table'.numcolor white green   green  green green ;
-.`table'.row `Variable'[`kk2'] `POPS'[`kk2']  `INCS'[`kk2'] `WITH'[`kk2'] `BETW'[`kk2'];
+_dasp_tab numcolor white green   green  green green ;
+_dasp_tab row `Variable'[`kk2'] `POPS'[`kk2']  `INCS'[`kk2'] `WITH'[`kk2'] `BETW'[`kk2'];
 };
 
-.`table'.sep,bot;
+_dasp_tab sep,bot;
 
 cap ereturn clear;
 

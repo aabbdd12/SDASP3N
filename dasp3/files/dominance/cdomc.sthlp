@@ -18,6 +18,7 @@ help for {hi:cdomc }{right:Dialog box:  {bf:{dialog cdomc}}}
 {cmd:CNOR(}{it:string}{cmd:)}
 {cmd:FNOR(}{it:string}{cmd:)}
 {cmd:DEC(}{it:int}{cmd:)}
+{cmd:DSTE(}{it:int}{cmd:)}
 {cmd:DCI(}{it:string}{cmd:)}
 {cmd:LEVEL(}{it:string}{cmd:)}
 {cmd:LRES(}{it:int}{cmd:)} 
@@ -80,6 +81,8 @@ by default. {p_end}
 {p 0 4} {cmdab:conf}     To set the type of confidence interval desired: "ts" for two-sided, "lb" for lower-bounded and "ub" for upper-bounded.{p_end}
 
 {p 0 4} {cmdab:dec}    To set the number of decimals used in the display of results. {p_end}
+
+{p 0 4} {cmdab:dste}    To display the standard errors, between parentheses under the estimates: dste(1), by default. With dste(0), they are not displayed. {p_end}
 
 {p 0 4} {cmdab:dif}     If option "c1" is selected, the differences between the first curve and the others are displayed.{p_end}
  

@@ -127,51 +127,55 @@ if `nrep' > 0 di as txt "{col 5}Standard errors     :  Rao-Wu bootstrap of the s
 
 local names `""I(X)" "I(N)" "I(N|rank of X)" "I(E[N|X])" "Redistributive effect dI" "Vertical equity V" "Horizontal inequity H" "Reranking R" "mu_F" "mu_NR" "mu_NH" "Cost of inequality dC" "Vertical V*" "Horizontal H*" "Reranking R*""'
 local cv = invnormal(cond("`conf'" == "ts", 1 - (100 - `level') / 200, `level' / 100))
-local w 34
-local line "{col 3}{hline `w'}{c +}{hline 64}"
-di as txt "{col 3}{hline `w'}{c TT}{hline 64}"
-di as txt "{col 3}" %~`w's "Component" "{c |}" %16s "Estimate" %16s "STE" %16s "LB" %16s "UB"
+_dasp_tab new, col(`=cond(`nrep' > 0, 5, 2)') level(`level')
+_dasp_tab numfmt . %16.`dec'f %16.`dec'f %16.`dec'f %16.`dec'f
+if `nrep' > 0 _dasp_tab titles "Component" "Estimate" "STE" "LB" "UB"
+else          _dasp_tab titles "Component" "Estimate"
 forvalues i = 1 / 15 {
     if `i' == 1 local t "Inequality (Gini-Atkinson index)"
     if `i' == 5 local t "dI = V - H - R"
     if `i' == 9 local t "Mean-equivalent incomes (mean = 1)"
     if `i' == 12 local t "dC = V* - H* - R*"
     if inlist(`i', 1, 5, 9, 12) {
-        di as txt "`line'"
-        di as res "{col 3}" %-`w's "`t'"
+        if `i' > 1 _dasp_tab sep, mid
+        _dasp_tab section "`t'"
     }
     local nm : word `i' of `names'
-    _hidja_row `R' `i' `p' `cv' `conf' `dec' `w' "`nm'"
+    tempname e s lb ub
+    scalar `e' = cond(abs(`R'[`i', `p']) < 1e-12, 0, `R'[`i', `p'])
+    if `nrep' > 0 {
+        scalar `s' = `R'[`i', `p' + 1]
+        scalar `lb' = cond("`conf'" == "ub", ., `e' - `cv' * `s')
+        scalar `ub' = cond("`conf'" == "lb", ., `e' + `cv' * `s')
+        _dasp_tab row "`nm'" `e' `s' `lb' `ub'
+    }
+    else _dasp_tab row "`nm'" `e'
 }
-di as txt "{col 3}{hline `w'}{c BT}{hline 64}"
+_dasp_tab sep, bot
 
 if "`hgroup'" != "" {
-    di as txt _n "{col 5}The decomposition by group (standard errors below)"
-    di as txt "{col 3}{hline 24}{c TT}{hline 72}"
-    di as txt "{col 3}" %-24s "Group" "{c |}" %12s "I(X)" %12s "I(N)" %12s "dI" %12s "V" %12s "H" %12s "R"
-    di as txt "{col 3}{hline 24}{c +}{hline 72}"
+    di as txt _n "{col 5}The decomposition by group"
+    _dasp_tab new, col(7) group(`hgroup')
+    _dasp_tab numfmt . %12.`dec'f %12.`dec'f %12.`dec'f %12.`dec'f %12.`dec'f %12.`dec'f
+    _dasp_tab titles "Group" "I(X)" "I(N)" "dI" "V" "H" "R"
     forvalues k = 1 / `ngr' {
         local lb "Population"
         if `k' < `ngr' {
             local v = `G'[`k', 1]
             local lb : label (`hgroup') `v'
-            if "`lb'" == "`v'" local lb "`hgroup' = `v'"
+            if "`lb'" == "`v'" local lb "Group_`v'"
         }
-        else di as txt "{col 3}{hline 24}{c +}{hline 72}"
-        di as txt "{col 3}" %-24s abbrev("`lb'", 24) "{c |}" _c
+        else _dasp_tab sep, mid
+        local es
+        local ss
         foreach i in 1 2 5 6 7 8 {
-            di as res %12.`dec'f `R'[`i', 2 * `k' - 1] _c
+            local es `es' el(`R',`i',`=2*`k'-1')
+            local ss `ss' el(`R',`i',`=2*`k'')
         }
-        di
-        if `nrep' > 0 {
-            di as txt "{col 3}" %-24s "" "{c |}" _c
-            foreach i in 1 2 5 6 7 8 {
-                di as txt %12.`dec'f `R'[`i', 2 * `k'] _c
-            }
-            di
-        }
+        _dasp_tab row "`lb'" `es'
+        if `nrep' > 0 _dasp_tab row " " `ss'
     }
-    di as txt "{col 3}{hline 24}{c BT}{hline 72}"
+    _dasp_tab sep, bot
 }
 di as txt "{col 3}I(N|rank of X): net incomes with the ranks of the gross incomes.  E[N|X]: expected net income, given the gross income."
 di as txt "{col 3}Check of the smoothing: H with epsilon = 0 is " as res %9.6f `R'[17, `p'] as txt " (0 when the expected net incomes are well estimated)."
@@ -208,21 +212,3 @@ if `nrep' > 0 return matrix ste = `ste'
 restore
 end
 
-cap program drop _hidja_row
-program define _hidja_row
-args R i p cv conf dec w nm
-tempname e s
-scalar `e' = cond(abs(`R'[`i', `p']) < 1e-12, 0, `R'[`i', `p'])
-scalar `s' = `R'[`i', `p' + 1]
-local lb = `e' - `cv' * `s'
-local ub = `e' + `cv' * `s'
-di as txt "{col 3}" %-`w's "  `nm'" "{c |}" as res %16.`dec'f `e' _c
-if `s' >= . di
-else {
-    di as res %16.`dec'f `s' _c
-    if "`conf'" == "ub" di as res %16s "." _c
-    else di as res %16.`dec'f `lb' _c
-    if "`conf'" == "lb" di as res %16s "."
-    else di as res %16.`dec'f `ub'
-}
-end

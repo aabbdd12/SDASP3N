@@ -15,6 +15,7 @@ help for {hi:dipov }{right:Dialog box:  {bf:{dialog dipov}}}
 {cmd:COND1(}{it:string}{cmd:)}  
 {cmd:COND2(}{it:string}{cmd:)}  
 {cmd:HGroup(}{it:varlist}{cmd:)} 
+{cmd:INDEX(}{it:string}{cmd:)}
 {cmd:ALpha(}{it:real}{cmd:)}
 {cmd:PLINE1(}{it:real}{cmd:)} 
 {cmd:OPL1(}{it:string}{cmd:)} 
@@ -71,7 +72,7 @@ by default. {p_end}
 
 {p 0 4} {cmdab:cond2}    To set a logical expression that will capture a socio-demographic group for the second distribution (for example, zone==2 & education==5). See the help for {help operator}.{p_end}
 
-{p 0 4} {cmdab:hgroup}   Variable(s) that captures a socio-demographic group. For example, this variable could equal 1 for rural households and 2 for urban ones. When this option is used, the associated varlist should contain only one variable. 
+{p 0 4} {cmdab:hgroup}   Variable(s) that captures a socio-demographic group. For example, this variable could equal 1 for rural households and 2 for urban ones. The variable must be in the data of the two distributions, with the same codes. 
                          Note that one can indicate more than one group variable. For instance: hgroup(gse sex zone).  {p_end}
 						 
 {p 0 4} {cmdab:level}     To set the confidence level of the confidence interval to be produced.{p_end}
@@ -80,6 +81,14 @@ by default. {p_end}
 
 {p 0 4} {cmdab:test}   To test if the difference is equal to a given value. For instance, test(0.03). {p_end}
 
+
+
+{p 0 4} {cmdab:index}  To indicate the desired poverty index (by default, index(fgt)): {p_end}
+
+{p 3 4} {cmdab:fgt:  }  The FGT poverty index. {p_end}
+{p 3 4} {cmdab:ede:  }  The equally-distributed-equivalent (EDE) index. {p_end}
+{p 3 4} {cmdab:watts:}  The Watts poverty index. {p_end}
+{p 3 4} {cmdab:sst:  }  The Sen-Shorrocks-Thon index. {p_end}
 
 
 {title:Specific index options:}

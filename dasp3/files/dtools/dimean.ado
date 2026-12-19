@@ -215,7 +215,7 @@ m1(`est1')            m2(`est2')
 s1(`std1')            s2(`std2')
 df1(`df1')            df2(`df2')
 dif(`dif') sdif(`sdif')
-level(`level') conf(`conf') indep(`indep') test(`test');
+level(`level') conf(`conf') indep(`indep') test(`test') dec(`dec');
 
 
 

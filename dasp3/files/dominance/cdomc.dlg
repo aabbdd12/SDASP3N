@@ -203,6 +203,9 @@ SPINNER  sp_dec    10       25      50	  .,		        /*
 
 TEXT     sp_txt  70      25      160	  .,		                /*
    		*/ label("Number of decimals")	
+
+CHECKBOX   chk_opd     +240    @    150    .,                   ///
+             label("Display standard errors") option(dste) default(1)
    		
 
 
@@ -428,6 +431,9 @@ BEGIN
 	        optionarg res.sp_level
 			if !resop.sp_dec.isdefault() {
 			optionarg resop.sp_dec
+			}
+			if !resop.chk_opd.isdefault() {
+			optionarg resop.chk_opd
 			}
 
 			if !res.cb_ci.isdefault()    {

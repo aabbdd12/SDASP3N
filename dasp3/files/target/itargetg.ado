@@ -289,7 +289,6 @@ DIF(string) MIN(string) MAX(string) DGRA(int 1) SGRA(string) EGRA(string) *];
 _get_gropts , graphopts(`options') ;
 	local options `"`s(graphopts)'"';
 
-local dste = 1;
 
 if ("`type'"=="")      local type="lump";
 if ("`cnor'"=="")      local cnor="no";
@@ -360,7 +359,7 @@ tempvar Variable EST EST1 EST2 EST3 EST4 STE STE1 STE2 STE3 STE4;
 
 qui gen `Variable'="";
 qui gen `EST'=0;
-qui gen `STE'=0;
+qui gen double `STE'=0;
 
 qui gen `EST2'=0;
 qui gen `STE2'=0;
@@ -450,11 +449,11 @@ if ("`type'"~="lump")  local scheme = "Proportional       ";
 
 if ("`hgroup'"~="") {;
        tempname table;
-	.`table'  = ._tab.new, col(5);
-	.`table'.width |`ll'|16 16 16 16|;
-	.`table'.strcolor . . yellow . . ;
-	.`table'.numcolor yellow yellow . yellow yellow ;
-	.`table'.numfmt %16.0g  %16.`dec'f  %16.`dec'f %16.`dec'f %16.`dec'f;
+	_dasp_tab new, col(5) group(`hgroup') level(`level');
+	_dasp_tab width |`ll'|16 16 16 16|;
+	_dasp_tab strcolor . . yellow . . ;
+	_dasp_tab numcolor yellow yellow . yellow yellow ;
+	_dasp_tab numfmt %16.0g  %16.`dec'f  %16.`dec'f %16.`dec'f %16.`dec'f;
 	di _n as text "{col 4} Targeting population groups and poverty";
        			    di as text     "{col 5}Targeting  groups  :  `targetg'";
                             di as text     "{col 5}Targeting  scheme  :  `scheme'";
@@ -463,28 +462,28 @@ if ("`hgroup'"~="") {;
        if ("`hweight'"!="") di as text     "{col 5}Sampling weight    :  `hweight'";
                             di as text     "{col 5}Parameter alpha    : "  %5.2f `alpha'       ;
      			          di as text     "{col 5}Poverty line       : "  %5.2f `pline'       ;		
-	.`table'.sep, top;
-	.`table'.titles "Group  " "Population  " "FGT index"  "Impact on "  "Impact on" ;
-	.`table'.titles "       " "  Share    " "         "   "Group    "  "Population" ;
-	.`table'.sep, mid;
+	_dasp_tab sep, top;
+	_dasp_tab titles "Group  " "Population  " "FGT index"  "Impact on "  "Impact on" ;
+	_dasp_tab titles "       " "  Share    " "         "   "Group    "  "Population" ;
+	_dasp_tab sep, mid;
 	local nalt = "ddd";
 	forvalues i=1/`k2'{;
         
-             if (`i'/2!=round(`i'/2)) .`table'.numcolor white yellow yellow yellow yellow ;
-             if !(`i'/2!=round(`i'/2)) .`table'.numcolor white green   green  green green ;
-		  if (`dste'==1 | (`i'/2!=round(`i'/2))) .`table'.row `Variable'[`i'] `EST'[`i']  `EST2'[`i'] `EST4'[`i'] `EST3'[`i'];
+             if (`i'/2!=round(`i'/2)) _dasp_tab numcolor white yellow yellow yellow yellow ;
+             if !(`i'/2!=round(`i'/2)) _dasp_tab numcolor white green   green  green green ;
+		  if (`dste'==1 | (`i'/2!=round(`i'/2))) _dasp_tab row `Variable'[`i'] `EST'[`i']  `EST2'[`i'] `EST4'[`i'] `EST3'[`i'];
               	        
                 };
-  .`table'.sep, mid;
-.`table'.numcolor white yellow yellow yellow yellow ;
-.`table'.row `Variable'[`kk1'] `EST'[`kk1']  `EST2'[`kk1'] `EST4'[`kk1'] `EST3'[`kk1'];
+  _dasp_tab sep, mid;
+_dasp_tab numcolor white yellow yellow yellow yellow ;
+_dasp_tab row `Variable'[`kk1'] `EST'[`kk1']  `EST2'[`kk1'] `EST4'[`kk1'] `EST3'[`kk1'];
 if (`dste'==1){;
-.`table'.numcolor white green   green  green green ;
-.`table'.row `Variable'[`kk2'] `EST'[`kk2']  `EST2'[`kk2'] `EST4'[`kk2'] `EST3'[`kk2'];
+_dasp_tab numcolor white green   green  green green ;
+_dasp_tab row `Variable'[`kk2'] `EST'[`kk2']  `EST2'[`kk2'] `EST4'[`kk2'] `EST3'[`kk2'];
 };
 
 
-.`table'.sep,bot;
+_dasp_tab sep,bot;
 
 };
 
@@ -495,24 +494,24 @@ if ("`hgroup'"=="") {;
 local kk1 = 1;
 local kk2 = 2;
   tempname table;
-	.`table'  = ._tab.new, col(2);
-	.`table'.width |16 16|;
-	.`table'.strcolor . .  ;
-	.`table'.numcolor yellow yellow  ;
-	.`table'.numfmt %16.`dec'f  %16.`dec'f  ;
+	_dasp_tab new, col(2) group(`hgroup') level(`level');
+	_dasp_tab width |16 16|;
+	_dasp_tab strcolor . .  ;
+	_dasp_tab numcolor yellow yellow  ;
+	_dasp_tab numfmt %16.`dec'f  %16.`dec'f  ;
 	di _n as text "{col 1} Targeting population groups and poverty";
          
-	.`table'.sep, top;
-	.`table'.titles  "FGT index"  " Impact on "   ;
-	.`table'.titles  "         "   "Population"  ;
-	.`table'.numcolor yellow yellow  ;
-      .`table'.row   `EST2'[`kk1'] `EST3'[`kk1']; 
+	_dasp_tab sep, top;
+	_dasp_tab titles  "FGT index"  " Impact on "   ;
+	_dasp_tab titles  "         "   "Population"  ;
+	_dasp_tab numcolor yellow yellow  ;
+      _dasp_tab row   `EST2'[`kk1'] `EST3'[`kk1']; 
 if (`dste'==1){;
-.`table'.numcolor green   green   ;
-.`table'.row `EST2'[`kk2'] `EST3'[`kk2']; 
+_dasp_tab numcolor green   green   ;
+_dasp_tab row `EST2'[`kk2'] `EST3'[`kk2']; 
 };
 
-.`table'.sep,bot;
+_dasp_tab sep,bot;
 };
 
 

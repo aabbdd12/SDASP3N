@@ -1,0 +1,75 @@
+*! _dasp_tabest: the table of the estimates kept in matrices, one matrix for each variable of groups, the last one for the population (DASP 3.10)
+*! kind(one): estimate, standard error; kind(pl): and the poverty line; kind(two): two estimates, their difference and its standard error. Drawn by _dasp_tab.
+capture program drop _dasp_tabest
+program define _dasp_tabest
+	version 15
+	syntax namelist(min=1) [, kind(string) df(string) LEVEL(string) CONF(string) hgroup(string) dec1(integer 4) dec2(integer 4) dec3(integer 2) pop(integer 1) gro(integer 1) popm(string) ]
+	if "`conf'" == "" local conf ts
+	if !inlist("`conf'", "ts", "lb", "ub") {
+		display as err "conf(`conf') is not a type of confidence interval: write ts, lb or ub"
+		exit 198
+	}
+	if "`level'" == "" local level 95
+	local d1 = min(`dec1', 8)
+	local d2 = min(`dec2', 8)
+	local crit = invttail(`df', cond("`conf'" == "ts", (100-`level')/200, (100-`level')/100))
+	local corner = cond(`gro' == 1, "Group", " ")
+	if "`kind'" == "two" {
+		_dasp_tab new, col(7) level(`level')
+		_dasp_tab numfmt . %18.`d1'f %18.`d1'f %18.`d1'f %18.`d2'f %18.`d1'f %18.`d1'f
+		_dasp_tab titles "`corner'" "Estimate1" "Estimate2" "Difference" "STE" "LB" "UB"
+	}
+	else if "`kind'" == "pl" {
+		_dasp_tab new, col(6) level(`level')
+		_dasp_tab numfmt . %18.`d1'f %18.`d2'f %18.`d1'f %18.`d1'f %18.`dec3'f
+		_dasp_tab titles "`corner'" "Estimate" "STE" "LB" "UB" "P.Line"
+	}
+	else {
+		_dasp_tab new, col(5) level(`level')
+		_dasp_tab numfmt . %18.`d1'f %18.`d2'f %18.`d1'f %18.`d1'f
+		_dasp_tab titles "`corner'" "Estimate" "STE" "LB" "UB"
+	}
+	local nmat : word count `namelist'
+	local ng = cond(`gro' == 1, `nmat' - (`pop' > 0), 0)
+	forvalues g = 1/`ng' {
+		local m : word `g' of `namelist'
+		local v : word `g' of `hgroup'
+		_dasp_tab group `v'
+		quietly levelsof `v', local(vals)
+		forvalues i = 1/`=rowsof(`m')' {
+			local x : word `i' of `vals'
+			local lab
+			if "`x'" != "" local lab : label (`v') `x'
+			if `"`lab'"' == "`x'" local lab "Group_`v'_`x'"
+			_dasp_tabest_row `m' `i' `crit' `conf' "`kind'" `"`lab'"'
+		}
+	}
+	if `pop' > 0 & `ng' > 0 _dasp_tab sep, mid
+	if `pop' == 1 {
+		local m : word `nmat' of `namelist'
+		_dasp_tabest_row `m' 1 `crit' `conf' "`kind'" "Population"
+	}
+	if `pop' == 2 {
+		local names : rownames `popm'
+		forvalues i = 1/`=rowsof(`popm')' {
+			local lab : word `i' of `names'
+			_dasp_tabest_row `popm' `i' `crit' `conf' "`kind'" "`lab'"
+		}
+	}
+	_dasp_tab sep, bot
+end
+
+capture program drop _dasp_tabest_row
+program define _dasp_tabest_row
+	version 15
+	args m i crit conf kind lab
+	local two = ("`kind'" == "two")
+	tempname e s lb ub
+	scalar `e' = el(`m', `i', cond(`two', 5, 1))
+	scalar `s' = el(`m', `i', cond(`two', 6, 2))
+	scalar `lb' = cond("`conf'" == "ub", ., `e' - `crit'*`s')
+	scalar `ub' = cond("`conf'" == "lb", ., `e' + `crit'*`s')
+	if `two' _dasp_tab row `"`lab'"' el(`m',`i',1) el(`m',`i',3) `e' `s' `lb' `ub'
+	else if "`kind'" == "pl" _dasp_tab row `"`lab'"' `e' `s' `lb' `ub' el(`m',`i',3)
+	else _dasp_tab row `"`lab'"' `e' `s' `lb' `ub'
+end

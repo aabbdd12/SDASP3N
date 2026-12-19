@@ -237,11 +237,11 @@ local tyind1="FW_Dis1";
 local tyind2="FW_Dis2";
 
       tempname table;
-	.`table'  = ._tab.new, col(5);
-	.`table'.width  24|16 16 16 16 ;
-	.`table'.strcolor . . yellow . . ;
-	.`table'.numcolor yellow yellow . yellow yellow;
-	.`table'.numfmt %16.0g  %16.`dec'f  %16.`dec'f %16.`dec'f %16.`dec'f ;
+	_dasp_tab new, col(5) group(`hgroup') level(`level');
+	_dasp_tab width  24|16 16 16 16 ;
+	_dasp_tab strcolor . . yellow . . ;
+	_dasp_tab numcolor yellow yellow . yellow yellow;
+	_dasp_tab numfmt %16.0g  %16.`dec'f  %16.`dec'f %16.`dec'f %16.`dec'f ;
       di _n as text in white "{col 5}Index            :  `index' index";
        
 local est1=el(_res_d1,1,1);
@@ -263,7 +263,7 @@ m1(`est1')            m2(`est2')
 s1(`std1')            s2(`std2')
 df1(`df1')            df2(`df2')
 dif(`dif') sdif(`sdif')
-level(`level') conf(`conf') indep(`indep') test(`test');
+level(`level') conf(`conf') indep(`indep') test(`test') dec(`dec');
 
 
 ereturn clear;

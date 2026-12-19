@@ -20,25 +20,26 @@ if ("`hweight'"~="")    qui replace `fw'=`fw'*`hweight';
 if (`popa' == 0) {;
 tempvar vec_a vec_b vec_c;
 if ( `theta' !=  0 & `theta' != 1 ) {;
-gen   `vec_a' = `hsize'*`1'^`theta';    
-gen   `vec_b' = `hsize';           
-gen   `vec_c' = `hsize'*`1';     
+qui gen double `vec_a' = `hsize'*`1'^`theta';    
+qui gen double `vec_b' = `hsize';           
+qui gen double `vec_c' = `hsize'*`1';     
 };
 if ( `theta' ==  0) {;
-gen   double    `vec_a' = `hsize'*log(`1');    
-gen   double    `vec_b' = `hsize';           
-gen   double    `vec_c' = `hsize'*`1';  
+qui gen double `vec_a' = `hsize'*log(`1');    
+qui gen double `vec_b' = `hsize';           
+qui gen double `vec_c' = `hsize'*`1';  
 
 };
 
 if ( `theta' ==  1 ) {;
-gen   double    `vec_a' = `hsize'*`1'*log(`1');    
-gen   double    `vec_b' = `hsize';           
-gen   double    `vec_c' = `hsize'*`1';  
+qui gen double `vec_a' = `hsize'*cond(`1'==0, 0, `1'*log(`1'));    
+qui gen double `vec_b' = `hsize';           
+qui gen double `vec_c' = `hsize'*`1';  
 
 };
 
 
+_dasp_ineqchk undefined `vec_a' `vec_b' `vec_c' `hsize' `1' quiet;
 if ("`hgroup'" ~="") {;
 qui levelsof `hgroup', local(vgr);
 local zz = wordcount("`vgr'");
@@ -73,21 +74,22 @@ cap drop  `vec_b'  ;
 cap drop  `vec_c'  ;
 
 if ( `theta' !=  0 & `theta' != 1 ) {;
-gen   `vec_a' = `hsize'*``i''^`theta';    
-gen   `vec_b' = `hsize';           
-gen   `vec_c' = `hsize'*``i'';     
+qui gen double `vec_a' = `hsize'*``i''^`theta';    
+qui gen double `vec_b' = `hsize';           
+qui gen double `vec_c' = `hsize'*``i'';     
 };
 if ( `theta' ==  0) {;
-gen   double    `vec_a' = `hsize'*log(``i'');    
-gen   double    `vec_b' = `hsize';           
-gen   double    `vec_c' = `hsize'*``i'';  
+qui gen double `vec_a' = `hsize'*log(``i'');    
+qui gen double `vec_b' = `hsize';           
+qui gen double `vec_c' = `hsize'*``i'';  
 };
 
 if ( `theta' ==  1 ) {;
-gen   double    `vec_a' = `hsize'*``i''*log(``i'');    
-gen   double    `vec_b' = `hsize';           
-gen   double    `vec_c' = `hsize'*``i'';  
+qui gen double `vec_a' = `hsize'*cond(``i''==0, 0, ``i''*log(``i''));    
+qui gen double `vec_b' = `hsize';           
+qui gen double `vec_c' = `hsize'*``i'';  
 };
+_dasp_ineqchk undefined `vec_a' `vec_b' `vec_c' `hsize' ``i'';
 qui svy: mean `vec_a' `vec_b' `vec_c'  ;
 if ( `theta' !=  0  & `theta' != 1 )  qui nlcom   ( 1/(`theta'*(`theta'-1) ) )*((_b[`vec_a']/_b[`vec_b'])/((_b[`vec_c']/_b[`vec_b'])^`theta') - 1) , iterate(50000);
 if ( `theta' ==  0)                  qui nlcom   log(_b[`vec_c']/_b[`vec_b'])-_b[`vec_a']/_b[`vec_b']   , iterate(50000);

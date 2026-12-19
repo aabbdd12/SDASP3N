@@ -7,19 +7,20 @@ HSize1(string) HSize2(string)
 COND1(string)  COND2(string)  
 HGROUP(string)
 TYPE(string) LEVEL(real 95) CONF(string) TEST(string) 
-EPSIlon(real 0.5)  THETA(real 1) p1(real 0.1) p2(real 0.2) p3(real 0.8) p4(real 0.9)
+EPSIlon(real 0.5)  THETA(real 1) p1(real 0.1) p2(real -1) p3(real 0.8) p4(real 0.9)
 INISAVE(string) index(string) BOOT(string) NREP(string) TEST(string)
 XFIL(string) XSHE(string)  XLAN(string) XTIT(string) MODREP(string)
+DEC(int -1)
 dec1(int 4)
 dec2(int 4)
-TEST(string)
 ];
 if ("`hgroup'"!="") _dasp_hgnum `hgroup';
+local _typed `"`0'"'; if (`dec'>=0) local 0 `"`0' dec1(`dec') dec2(`dec')"';
 
 
  if "`index'" == ""  local index = "gini" ;
  if ("`inisave'" ~="") {;
-  qui asdbsave_di_dasp `0' diabox(dineq);
+  qui asdbsave_di_dasp `_typed' diabox(dineq);
   };
 
   /*
@@ -46,6 +47,7 @@ if `fal' == 1 {;
 	exit 198;
 };
 };
+_dasp_ineqchk options, index(`index') rank(`rank1'`rank2') command(dineq) p1(`p1') p2(`p2') p3(`p3') p4(`p4') epsilon(`epsilon') conf(`conf');
  if ("`index'" == "agini" | "`index'" == "aconc")  local type = "abs" ;
 gen_ineq_2d  `0' ;
 

@@ -16,6 +16,8 @@ help for {hi:dfgtg2d }{right:Dialog box:  {bf:{dialog dfgtg2d}}}
 {cmd:ALpha(}{it:real}{cmd:)}
 {cmd:PLINE(}{it:real}{cmd:)} 
 {cmd:REF(}{it:string}{cmd:)} 
+{cmd:DEC(}{it:int}{cmd:)}
+{cmd:DSTE(}{it:int}{cmd:)}
 ]
 
 {p}where {p_end}
@@ -46,7 +48,7 @@ help for {hi:dfgtg2d }{right:Dialog box:  {bf:{dialog dfgtg2d}}}
 
 {p 0 4} {cmdab:hsize2}    Household size for the second distribution. For example, to compute poverty at the individual level, one will want to weight household-level observations by household size (in addition to sampling weights, best set in survey design). {p_end}
 
-{p 0 4} {cmdab:hgroup}    Variable that captures a socio-demographic group. For example, this variable could equal 1 for rural households and 2 for urban ones. When this option is used, the associated varlist should contain only one variable. {p_end}
+{p 0 4} {cmdab:hgroup}    Variable that captures a socio-demographic group. For example, this variable could equal 1 for rural households and 2 for urban ones. The variable must be in the data of the two distributions, with the same codes. {p_end}
 
 {p 0 8} {cmdab: The variable must have the same name and the same categories in the two distributions.} 
 
@@ -55,6 +57,11 @@ help for {hi:dfgtg2d }{right:Dialog box:  {bf:{dialog dfgtg2d}}}
 {p 0 4} {cmdab:pline}    To set the poverty line. {p_end}
 
 {p 0 4} {cmdab:ref}     To set the reference period of the decomposition (1=initial, 2=final). Further, the user can set its value to zero (ref(0)) in order to perform the decomposition with the Shapley approach. {p_end}
+
+
+{p 0 4} {cmdab:dec}    To set the number of decimals used in the display of results. {p_end}
+
+{p 0 4} {cmdab:dste}    To display the standard errors, between parentheses under the estimates: dste(1), by default. With dste(0), they are not displayed. {p_end}
 
 
 {title:Examples}

@@ -16,7 +16,7 @@ capture program drop efgtineq2;
 program define efgtineq2, rclass;
 version 9.2;
 syntax varlist [,  HWeight(string) HSize(string) HGroup(varname)
- GNumber(int -1) AL(real 0) PL(string)  CONF(string) LEVEL(real 95)];
+ GNumber(int -1) AL(real 0) PL(string)  CONF(string) LEVEL(real 95) INEQ(string)];
 preserve;
 tokenize `varlist';
                      qui drop if `1'>=. ;
@@ -169,7 +169,7 @@ if (`al' == 0)         {;
 				qui replace    `num4' = `hs'*(`1'-`pl');                     
                         qui replace    `num5' = `hs';  
 
-qui svy: mean `vec_a' `vec_ag'  `num1' `num3' `num4' `num5';
+qui svy: mean `vec_a' `vec_ag'  `num1' `num3' `num4' `num5' `hst';
 
 cap drop matrix _aa;
 matrix _aa=e(b);
@@ -193,8 +193,15 @@ matrix gra=
 ($ws1/$ws2)*(1/$ws4)*($ws5/$ws6)\
 -($ws1/$ws2)*($ws3/$ws4^2)*($ws5/$ws6)\
 ($ws1/$ws2)*($ws3/$ws4)*(1/$ws6)\
--($ws1/$ws2)*($ws3/$ws4)*($ws5/$ws6^2)
+-($ws1/$ws2)*($ws3/$ws4)*($ws5/$ws6^2)\
+0
 );
+/* ineq(group): 1% of increase of the Gini index of the group, for a group with the whole population (the same scale as efgtgr and efgtine) */
+if ("`ineq'"=="group") {;
+local wt=el(_aa,1,7);
+local est=$ws3*$ws5*`wt'/($ws4*$ws6^2);
+matrix gra=(0\ 0\ `est'/$ws3\ -`est'/$ws4\ $ws3*`wt'/($ws4*$ws6^2)\ -2*`est'/$ws6\ `est'/`wt');
+};
 
 cap matrix drop _zz;
 matrix _zz=gra'*mat*gra;
@@ -212,7 +219,7 @@ if (`al1' >  0) qui replace    `num2' = `hs'*(1 - `1' / `pl' )^`al1'         if 
                 qui replace    `num5' = `hs'*`pl';     
 
 
-qui svy: mean `vec_a' `vec_ag'  `num1' `num2' `num3' `num4' `num5';
+qui svy: mean `vec_a' `vec_ag'  `num1' `num2' `num3' `num4' `num5' `hst';
 
 cap drop matrix _aa;
 matrix _aa=e(b);
@@ -237,8 +244,16 @@ matrix gra=
 ($ws1/$ws2)*((1/$ws5)*($ws6/$ws7))\
 -($ws1/$ws2)*($ws3/$ws5^2+($ws4/$ws5^2)*($ws6/$ws7))\
 ($ws1/$ws2)*(($ws4/$ws5)*(1/$ws7))\
--($ws1/$ws2)*(($ws4/$ws5)*($ws6/$ws7^2))
+-($ws1/$ws2)*(($ws4/$ws5)*($ws6/$ws7^2))\
+0
 );
+if ("`ineq'"=="group") {;
+local wt=el(_aa,1,8);
+local _k=`wt'*`pl'/($ws5*$ws7);
+local _e=($ws3+$ws4*$ws6/$ws7)*`_k';
+local est=`al'*`_e';
+matrix gra=(0\ 0\ `_k'\ `_k'*$ws6/$ws7\ -`_e'/$ws5\ `_k'*$ws4/$ws7\ -`_k'*$ws4*$ws6/$ws7^2-`_e'/$ws7\ `_e'/`wt');
+};
 
 cap matrix drop _zz;
 matrix _zz=gra'*mat*gra;
@@ -270,7 +285,12 @@ version 9.2;
 syntax varlist(min=1)[, HSize(varname) HGroup(varname) 
 ALpha(real 0) PLine(real 0) 
 CONF(string)
-LEVEL(real 95) DEC(int 6)];
+LEVEL(real 95) DEC(int 6) INEQ(string)];
+if ("`ineq'"=="") local ineq = "pop";
+if (!inlist("`ineq'", "group", "pop")) {;
+di as err "ineq(`ineq'): write pop (the Gini index of the population increases by 1%, and this increase comes from the group) or group (the Gini index of the group increases by 1%)";
+exit 198;
+};
 _dasp_chkel, pline(`pline') alpha(`alpha');
 /* the observations with a missing value are left out, with a warning; the command then runs on the others */
 qui _dasp_left `varlist' `hsize' `hgroup', count;
@@ -327,10 +347,10 @@ preserve;
 local ci=100-`level';
 tempvar Variable Estimate STE LB UB PL;
 qui gen `Variable'="";
-qui gen `Estimate'=0;
-qui gen `STE'=0;
-qui gen `LB'=0;
-qui gen `UB'=0;
+qui gen double `Estimate'=0;
+qui gen double `STE'=0;
+qui gen double `LB'=0;
+qui gen double `UB'=0;
 qui gen `PL'=0;
 
 tempvar _ths _fw;
@@ -374,7 +394,7 @@ if ( "`grlab`kk''" == "") local grlab`kk' = "Group_`kk'";
 qui replace `Variable' = "`kk': `grlab`kk''" in `k';
 
 efgtineq2 `1' ,   hweight(`hweight') hsize(`_ths') pl(`pline') al(`alpha')   conf(`conf') 
-level(`level') hgroup(`hgroup') gnumber(`kk');
+level(`level') hgroup(`hgroup') gnumber(`kk') ineq(`ineq');
 
 qui replace `Estimate' = `r(est)' in `k';
 qui replace `STE'      = `r(std)' in `k';
@@ -411,11 +431,11 @@ if ("`conf'"=="ub")   qui replace `LB'       =.  in `kk';
 local 1kk = $indica;
 if ("`hgroup'"!="") local  1kk=`kk'-1;
 tempname table;
-	.`table'  = ._tab.new, col(5)  separator(0) lmargin(0);
-	.`table'.width  `ll'|16 16 16 16  ;
-	.`table'.strcolor . . yellow . .  ;
-	.`table'.numcolor yellow yellow . yellow yellow  ;
-	.`table'.numfmt %16.0g  %16.`dec'f  %16.`dec'f %16.`dec'f %16.`dec'f;
+	_dasp_tab new, col(5) group(`hgroup') level(`level');
+	_dasp_tab width  `ll'|16 16 16 16  ;
+	_dasp_tab strcolor . . yellow . .  ;
+	_dasp_tab numcolor yellow yellow . yellow yellow  ;
+	_dasp_tab numfmt %16.0g  %16.`dec'f  %16.`dec'f %16.`dec'f %16.`dec'f;
 	                      di _n as text in white "{col 5}Elasticity of total poverty with respect to inequality.";
        if ("`hsize'"!="")   di as text     "{col 5}Household size  :  `hsize'";
        if ("`hweight'"!="") di as text     "{col 5}Sampling weight :  `hweight'";
@@ -423,26 +443,30 @@ tempname table;
        
         di  as text "{col 5}Parameter alpha : "  %5.2f `alpha'       ;
         di  as text "{col 5}Poverty line    : "  %12.2f `pline'       ;
-      .`table'.sep, top;
-	.`table'.titles "`component'  " "Estimate" "STE "	"  LB  " "  UB  "  ;
+      _dasp_tab sep, top;
+	_dasp_tab titles "`component'  " "Estimate" "STE "	"  LB  " "  UB  "  ;
 	
-	.`table'.sep, mid;
+	_dasp_tab sep, mid;
 	local nalt = "ddd";
 	forvalues i=1/`1kk'{;
-           		.`table'.row `Variable'[`i'] `Estimate'[`i'] `STE'[`i'] `LB'[`i'] `UB'[`i'] ; 
+           		_dasp_tab row `Variable'[`i'] `Estimate'[`i'] `STE'[`i'] `LB'[`i'] `UB'[`i'] ; 
 	};
- if ("`hgroup'"=="")  .`table'.sep,bot;
+ if ("`hgroup'"=="")  _dasp_tab sep,bot;
 if ("`hgroup'"!="") {;
-  .`table'.sep, mid;
-  .`table'.numcolor white green   green  green green  ;
-  .`table'.row `Variable'[`kk'] `Estimate'[`kk']  `STE'[`kk'] `LB'[`kk'] `UB'[`kk'] ;
-  .`table'.sep,bot;
+  _dasp_tab sep, mid;
+  _dasp_tab numcolor white green   green  green green  ;
+  _dasp_tab row `Variable'[`kk'] `Estimate'[`kk']  `STE'[`kk'] `LB'[`kk'] `UB'[`kk'] ;
+  _dasp_tab sep,bot;
 };
 
 
-if ("`hgroup'"!="") {;
-di as text "{col 5}Row of a group: the total Gini index increases by 1%, because of a larger spread";
-di as text "{col 5}of the incomes in this group only.";
+if ("`hgroup'"!="" & "`ineq'"=="pop") {;
+di as text "{col 5}The Gini index of the population increases by 1%, and all this increase comes from one group:";
+di as text "{col 5}the estimate is the change of total poverty, in %.";
+};
+if ("`hgroup'"!="" & "`ineq'"=="group") {;
+di as text "{col 5}The Gini index increases by 1% in one group only:";
+di as text "{col 5}the change of total poverty, in %, is the population share of the group x its estimate.";
 };
 cap ereturn clear;
 local est="(";

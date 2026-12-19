@@ -106,10 +106,9 @@ matrix rownames _ms_pop = `varlist'
 
 
 	  
-	if ("`rank'"=="" | "`rank'"=="`1'" ) & ("`type'"=="")     local index = "Gini";
-	if ("`rank'"~="" & "`rank'"~="`1'" ) & ("`type'"=="")     local index = "Concentration";
-	if ("`rank'"=="") & ("`type'"=="abs")  local index = "Absolute Gini";
-	if ("`rank'"~="") & ("`type'"=="abs")  local index = "Absolute concentration";
+	local isconc = "`rank'" != "" & !("`rank'" == "`1'" & `nvars' == 1)
+	if "`type'" == "abs" local index = cond(`isconc', "Absolute concentration", "Absolute Gini")
+	else                 local index = cond(`isconc', "Concentration", "Gini")
 
 	  di _n as text in white "{col 5}Index            :  `index' index"
        if ("`rank'"!="")    di as text     "{col 5}Ranking variable :  `rank'"
@@ -146,7 +145,7 @@ if ("`hgroup'" ~= "" ) local gro = 1
 if `gro' == 1   local xtit `xtit' by population groups 
 if ("`hgroup'" ~= "" ) local gro = 1
 #delimit ;
- mk_xls_m1  `tmatna' ,  df1(`fr')    level(`level') conf(`ci') hgroup(`hgroup') dec1(`dec1') dec2(`dec2')  pop(`pop')       xtit(`xtit') 
+ mk_xls_m1  `tmatna' ,  df1(`fr')    level(`level') conf(`conf') hgroup(`hgroup') dec1(`dec1') dec2(`dec2')  pop(`pop')       xtit(`xtit') 
  dste(0)  xfil(`xfil') xshe(`xshe') modrep(`modrep')  fcname(Population groups) gro(`gro')
  note1(`note1')  note2(`note2')  note3(`note3')  note4(`note4')  note5(`note5')  note6(`note7') ;
  #delimit cr

@@ -341,10 +341,10 @@ _nargs    `varlist';
 local ci=100-`level';
 tempvar Variable Estimate STE LB UB PL;
 qui gen `Variable'="";
-qui gen `Estimate'=0;
-qui gen `STE'=0;
-qui gen `LB'=0;
-qui gen `UB'=0;
+qui gen double `Estimate'=0;
+qui gen double `STE'=0;
+qui gen double `LB'=0;
+qui gen double `UB'=0;
 qui gen `PL'=0;
 
 tempvar _ths _fw;
@@ -539,41 +539,41 @@ qui replace `EST5a'      = `r(a_std_M2)' in `k2';
 local kk1 = `k2'+1;
 local kk2 = `k2'+2;
 tempname table;
-	.`table'  = ._tab.new, col(6);
-	.`table'.width |`ll'|16 16 16 16 16|;
-	.`table'.strcolor . . yellow . . . ;
-	.`table'.numcolor yellow yellow . yellow yellow yellow ;
-	.`table'.numfmt %16.0g  %16.`dec'f  %16.`dec'f %16.`dec'f %16.`dec'f %16.`dec'f;
+	_dasp_tab new, col(6) group(`hgroup') level(`level');
+	_dasp_tab width |`ll'|16 16 16 16 16|;
+	_dasp_tab strcolor . . yellow . . . ;
+	_dasp_tab numcolor yellow yellow . yellow yellow yellow ;
+	_dasp_tab numfmt %16.0g  %16.`dec'f  %16.`dec'f %16.`dec'f %16.`dec'f %16.`dec'f;
 	di _n as text "{col 4} Alkire and Foster (2011) MDP indices";
 	    di as text     "{col 5}Dimensional cutoff :  `dcut'";
        if ("`hsize'"!="")   di as text     "{col 5}Household size  :  `hsize'";
        if ("`hweight'"!="") di as text     "{col 5}Sampling weight :  `hweight'";
        if ("`hgroup'"!="")  di as text     "{col 5}Group variable  :  `hgroup'";
      
-	.`table'.sep, top;
-	.`table'.titles "Group  " "Pop. share"  " H0 "  " M0 " " M1 " " M2 " ;
+	_dasp_tab sep, top;
+	_dasp_tab titles "Group  " "Pop. share"  " H0 "  " M0 " " M1 " " M2 " ;
 
-	.`table'.sep, mid;
+	_dasp_tab sep, mid;
 	local nalt = "ddd";
 	forvalues i=1/`k2'{;
         
-             if (`i'/2!=round(`i'/2)) .`table'.numcolor white yellow yellow yellow yellow yellow ;
-             if !(`i'/2!=round(`i'/2)) .`table'.numcolor white green   green  green green green ;
-		  if (`dste'==1 | (`i'/2!=round(`i'/2))) .`table'.row `Variable'[`i'] `EST1'[`i']  `EST2'[`i'] `EST3'[`i'] `EST4'[`i'] `EST5'[`i'];
+             if (`i'/2!=round(`i'/2)) _dasp_tab numcolor white yellow yellow yellow yellow yellow ;
+             if !(`i'/2!=round(`i'/2)) _dasp_tab numcolor white green   green  green green green ;
+		  if (`dste'==1 | (`i'/2!=round(`i'/2))) _dasp_tab row `Variable'[`i'] `EST1'[`i']  `EST2'[`i'] `EST3'[`i'] `EST4'[`i'] `EST5'[`i'];
               	        
                 };
 
 if ("`hgroup'"~=""){;
-  .`table'.sep, mid;
-.`table'.numcolor white yellow yellow yellow yellow yellow  ;
-.`table'.row `Variable'[`kk1'] `EST1'[`kk1']  `EST2'[`kk1'] `EST3'[`kk1'] `EST4'[`kk1'] `EST5'[`kk1'];
+  _dasp_tab sep, mid;
+_dasp_tab numcolor white yellow yellow yellow yellow yellow  ;
+_dasp_tab row `Variable'[`kk1'] `EST1'[`kk1']  `EST2'[`kk1'] `EST3'[`kk1'] `EST4'[`kk1'] `EST5'[`kk1'];
 if (`dste'==1){;
-.`table'.numcolor white green   green  green green green;
-.`table'.row `Variable'[`kk2'] `EST1'[`kk2']  `EST2'[`kk2'] `EST3'[`kk2'] `EST4'[`kk2'] `EST5'[`kk2'];
+_dasp_tab numcolor white green   green  green green green;
+_dasp_tab row `Variable'[`kk2'] `EST1'[`kk2']  `EST2'[`kk2'] `EST3'[`kk2'] `EST4'[`kk2'] `EST5'[`kk2'];
 };
 
 };
-.`table'.sep,bot;
+_dasp_tab sep,bot;
 
 
 
@@ -584,11 +584,11 @@ local ind5 = "M2";
 
 forvalues j = 2/5 {;
 	tempname table;
-	.`table'  = ._tab.new, col(5);
-	.`table'.width |`ll'|20 20 20 20|;
-	.`table'.strcolor . . yellow . . ;
-	.`table'.numcolor yellow yellow . yellow yellow ;
-	.`table'.numfmt %16.0g  %16.`dec'f  %16.`dec'f %16.`dec'f %16.2f;
+	_dasp_tab new, col(5) group(`hgroup') level(`level');
+	_dasp_tab width |`ll'|20 20 20 20|;
+	_dasp_tab strcolor . . yellow . . ;
+	_dasp_tab numcolor yellow yellow . yellow yellow ;
+	_dasp_tab numfmt %16.0g  %16.`dec'f  %16.`dec'f %16.`dec'f %16.2f;
 	di _n as text "{col 4} Decomposition of the AF-`ind`j'' index by groups";
                             di as text in white "{col 5}Poverty index   :  `norm'`ind'FGT index";
  	    di as text     "{col 5}Dimensional cutoff :  `dcut'";
@@ -596,28 +596,28 @@ forvalues j = 2/5 {;
        if ("`hweight'"!="") di as text     "{col 5}Sampling weight :  `hweight'";
        if ("`hgroup'"!="")  di as text     "{col 5}Group variable  :  `hgroup'";
      
-	.`table'.sep, top;
-	.`table'.titles "Group  " "Population"  "    `ind`j''     "  "  Absolute  " "  Relative  " ;
-	.`table'.titles "       " "   share   "   "        "  "contribution" "contribution (in %)" ;
-	.`table'.sep, mid;
+	_dasp_tab sep, top;
+	_dasp_tab titles "Group  " "Population"  "    `ind`j''     "  "  Absolute  " "  Relative  " ;
+	_dasp_tab titles "       " "   share   "   "        "  "contribution" "contribution (in %)" ;
+	_dasp_tab sep, mid;
 	local nalt = "ddd";
 	forvalues i=1/`k2'{;
         
-             if (`i'/2!=round(`i'/2)) .`table'.numcolor white yellow yellow yellow yellow ;
-             if !(`i'/2!=round(`i'/2)) .`table'.numcolor white green   green  green green ;
-		  if (`dste'==1 | (`i'/2!=round(`i'/2))) .`table'.row `Variable'[`i'] `EST1'[`i']  `EST`j''[`i'] `EST`j'a'[`i'] `EST`j'r'[`i'];
+             if (`i'/2!=round(`i'/2)) _dasp_tab numcolor white yellow yellow yellow yellow ;
+             if !(`i'/2!=round(`i'/2)) _dasp_tab numcolor white green   green  green green ;
+		  if (`dste'==1 | (`i'/2!=round(`i'/2))) _dasp_tab row `Variable'[`i'] `EST1'[`i']  `EST`j''[`i'] `EST`j'a'[`i'] `EST`j'r'[`i'];
               	        
                 };
-  .`table'.sep, mid;
-.`table'.numcolor white yellow yellow yellow yellow ;
-.`table'.row `Variable'[`kk1'] `EST1'[`kk1']  `EST`j''[`kk1'] `EST`j'a'[`kk1'] `EST`j'r'[`kk1'];
+  _dasp_tab sep, mid;
+_dasp_tab numcolor white yellow yellow yellow yellow ;
+_dasp_tab row `Variable'[`kk1'] `EST1'[`kk1']  `EST`j''[`kk1'] `EST`j'a'[`kk1'] `EST`j'r'[`kk1'];
 if (`dste'==1){;
-.`table'.numcolor white green   green  green green ;
-.`table'.row `Variable'[`kk2'] `EST1'[`kk2']  `EST`j''[`kk2'] `EST`j'a'[`kk2'] `EST`j'r'[`kk2'];
+_dasp_tab numcolor white green   green  green green ;
+_dasp_tab row `Variable'[`kk2'] `EST1'[`kk2']  `EST`j''[`kk2'] `EST`j'a'[`kk2'] `EST`j'r'[`kk2'];
 };
 
 
-.`table'.sep,bot;
+_dasp_tab sep,bot;
 
 };
 

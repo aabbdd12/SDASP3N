@@ -1,182 +1,48 @@
+*! _dasp_dif_table: the table of a difference between two estimates (dimean, dipola, ogtpr), drawn by _dasp_tab, and its test (DASP 3.10)
 #delim ;
-set more off;
-
-
-cap program drop _dasp_dif_table;
+capture program drop _dasp_dif_table;
 program define _dasp_dif_table, rclass;
-version 9.2;
-syntax varlist(min=2 max=2)[,  
+version 15;
+syntax varlist(min=2 max=2)[,
 NAME1(string) NAME2(string)
 M1(real 1)  M2(real 1)
 S1(real 1)  S2(real 1)
 DF1(int 1)   DF2(int 1)
 DIF(real 0) SDIF(real 1)
-LEVEL(int 95) INDEP(int 0)
+LEVEL(real 95) INDEP(int 0)
 CONF(string)
 TEST(string)
+PL1(string) PL2(string)
+DEC(int -1)
 ];
-
-
-                 
-
-
 if ("`conf'"=="") local conf="ts";
-if ("`conf'"!="ts")   local lvl = (1-(100-`level')/100);
-if ("`conf'"=="ts")   local lvl = (1-(100-`level')/200);
- /*local lvl = (1-(100-`level')/100);*/
-
-/* Display table of mean, std err, etc. */
-
-local cilc = 59;
-		noi di in smcl in gr "{hline 9}{c TT}{hline 68}";
-
-                 noi di in smcl in gr "Index    {c |}" /*
-                 */ _col(14) "Estimate" _col(25) /*
-                 */ "Std. Err." _col(41) "t" _col(47) /*
-         */ "P>|t|" _col(`cilc') `"[`=strsubdp("`level'")'% Conf. Interval]"';
-                 noi di in smcl in gr "{hline 9}{c +}{hline 68}"; 
-
-
-                      local lbl = "%9.0g  `lb'";
- if ("`conf'"=="ub")  local lbl = "-infinity  ";
-
- 
-  
- local beg = 9 - length(`"`name1'"');
-                 local tval = `m1'/`s1';
-                 local pval = tprob(`df1',`tval');
-                 local ub = `m1'-invttail(`df1',`lvl')*`s1';
-                 local lb = `m1'+invttail(`df1',`lvl')*`s1';
-if ("`conf'"=="ts") {;
-                 noi di in smcl in gr _col(`beg') `"`name1'"' /*
-                */ in gr _col(10) "{c |}" in ye /*
-                 */ _col(12) %9.0g  `m1'   /*
-                 */ _col(24) %9.0g  `s1'     /*
-                 */ _col(35) %8.0g  `tval'   /*
-                 */ _col(46) %6.4f  `pval'   /*
-                 */ _col(58) %9.0g  `lb'  /*
-                 */ _col(70) %9.0g  `ub';
-                 };
-
-if ("`conf'"=="lb")
-                   {;
-                noi di in smcl in gr _col(`beg') `"`name1'"' /*
-                */ in gr _col(10) "{c |}" in ye /*
-                 */ _col(12) %9.0g  `m1'   /*
-                 */ _col(24) %9.0g  `s1'     /*
-                 */ _col(35) %8.0g  `tval'   /*
-                 */ _col(46) %6.4f  `pval'   /*
-                 */ _col(58) %9.0g  `lb'   /*
-                 */ _col(70) "+infinity " ;
-                 };
-
-if ("`conf'"=="ub") 
-                   {;
-                 noi di in smcl in gr _col(`beg') `"`name1'"' /*
-                */ in gr _col(10) "{c |}" in ye /*
-                 */ _col(12) %9.0g  `m1'   /*
-                 */ _col(24) %9.0g  `s1'     /*
-                 */ _col(35) %8.0g  `tval'   /*
-                 */ _col(46) %6.4f  `pval'   /*
-                 */ _col(58) "-infinity "      /*
-                 */ _col(70)  %9.0g    `ub'   ;
-                 };
-
- 
- local beg = 9 - length(`"`name2'"');
-                 local tval = `m2'/`s2';
-                 local pval = tprob(`df2',`tval');
-               local ub = `m2'-invttail(`df2',`lvl')*`s2';
-               local lb = `m2'+invttail(`df2',`lvl')*`s2';
-              if ("`conf'"=="ts") {;
-                 noi di in smcl in gr _col(`beg') `"`name2'"' /*
-                */ in gr _col(10) "{c |}" in ye /*
-                 */ _col(12) %9.0g  `m2'   /*
-                 */ _col(24) %9.0g  `s2'     /*
-                 */ _col(35) %8.0g  `tval'   /*
-                 */ _col(46) %6.4f  `pval'   /*
-                 */ _col(58) %9.0g  `lb'  /*
-                 */ _col(70) %9.0g  `ub' ;
-                 };
-
-if ("`conf'"=="lb")
-                   {;
-                noi di in smcl in gr _col(`beg') `"`name2'"' /*
-                */ in gr _col(10) "{c |}" in ye /*
-                 */ _col(12) %9.0g  `m2'   /*
-                 */ _col(24) %9.0g  `s2'     /*
-                 */ _col(35) %8.0g  `tval'   /*
-                 */ _col(46) %6.4f  `pval'   /*
-                 */ _col(58) %9.0g  `lb'   /*
-                 */ _col(70) "+infinity " ;
-                 };
-
-if ("`conf'"=="ub") 
-                   {;
-                 noi di in smcl in gr _col(`beg') `"`name2'"' /*
-                */ in gr _col(10) "{c |}" in ye /*
-                 */ _col(12) %9.0g  `m2'   /*
-                 */ _col(24) %9.0g  `s2'     /*
-                 */ _col(35) %8.0g  `tval'   /*
-                 */ _col(46) %6.4f  `pval'   /*
-                 */ _col(58) "-infinity "      /*
-                 */ _col(70)  %9.0g    `ub'   ;
-                 };
-
-
-
-        di in smcl in gr "{hline 9}{c +}{hline 68}";
-
-                   local df  = `df1';
- if (`indep' == 0) local df  = `df1'+`df2' ;
-
-
- local beg = 9 - length(`"diff"');
-                 local tval = `dif'/`sdif';
-                 local pval = tprob(`df2',`tval');
-               local ub = `dif'-invttail(`df',`lvl')*`sdif';
-               local lb = `dif'+invttail(`df',`lvl')*`sdif';
-
-                 if ("`conf'"=="ts") {;
-                 noi di in smcl in gr _col(`beg') `"diff."' /*
-                */ in gr _col(10) "{c |}" in ye /*
-                 */ _col(12) %9.0g  `dif'   /*
-                 */ _col(24) %9.0g  `sdif'     /*
-                 */ _col(35) %8.0g  `tval'   /*
-                 */ _col(46) %6.4f  `pval'   /*
-                 */ _col(58) %9.0g  `lb'  /*
-                 */ _col(70) %9.0g  `ub';
-                 };
-				 
-				  return scalar pv= `pval';
-
-if ("`conf'"=="lb")
-                   {;
-                 noi di in smcl in gr _col(`beg') `"diff."' /*
-                */ in gr _col(10) "{c |}" in ye /*
-                 */ _col(12) %9.0g  `dif'   /*
-                 */ _col(24) %9.0g  `sdif'     /*
-                 */ _col(35) %8.0g  `tval'   /*
-                 */ _col(46) %6.4f  `pval'   /*
-                 */ _col(58) %9.0g  `lb'   /*
-                 */ _col(70) "+infinity " ;
-                 };
-
-if ("`conf'"=="ub") 
-                   {;
-                 noi di in smcl in gr _col(`beg') `"diff."' /*
-                */ in gr _col(10) "{c |}" in ye /*
-                 */ _col(12) %9.0g  `dif'   /*
-                 */ _col(24) %9.0g  `sdif'     /*
-                 */ _col(35) %8.0g  `tval'   /*
-                 */ _col(46) %6.4f  `pval'   /*
-                 */ _col(58) "-infinity "      /*
-                 */ _col(70)  %9.0g    `ub'  ;
-                 };
-
-
-di in smcl in gr "{hline 9}{c BT}{hline 68}";
-
+if (!inlist("`conf'", "ts", "lb", "ub")) {;
+display as err "conf(`conf') is not a type of confidence interval: write ts, lb or ub";
+exit 198;
+};
+local a = (100-`level')/100;
+if ("`conf'"=="ts") local a = (100-`level')/200;
+local df  = `df1';
+if (`indep' == 0) local df  = `df1'+`df2' ;
+local dec = min(`dec', 8);
+local f = cond(`dec' < 0, "%9.0g", "%18.`dec'f");
+local pl = ("`pl1'" != "");
+_dasp_tab new, col(`=5+`pl'') level(`level');
+_dasp_tab numfmt . `f' `f' `f' `f' %12.0g;
+_dasp_tab titles " " "Estimate" "STE" "LB" "UB" "P.Line";
+forvalues i=1/3 {;
+local m = cond(`i'==1, `m1', cond(`i'==2, `m2', `dif'));
+local s = cond(`i'==1, `s1', cond(`i'==2, `s2', `sdif'));
+local d = cond(`i'==1, `df1', cond(`i'==2, `df2', `df'));
+local lb = cond("`conf'"=="ub", ., `m' - invttail(`d', `a')*`s');
+local ub = cond("`conf'"=="lb", ., `m' + invttail(`d', `a')*`s');
+local nm = cond(`i'==1, `"`name1'"', cond(`i'==2, `"`name2'"', "Difference"));
+local z = cond(`i'==1, "`pl1'", cond(`i'==2, "`pl2'", `""---""'));
+if (`i'==3) _dasp_tab sep, mid;
+_dasp_tab row `"`nm'"' `m' `s' `lb' `ub' `z';
+};
+_dasp_tab sep, bot;
+return scalar pv = tprob(`df', `dif'/`sdif');
 
 if ("`test'" ~= "") {;
 
@@ -194,6 +60,8 @@ if ("`test'" ~= "") {;
                 local pr = `p'/2;
                 local pl = 1 - `pr';
         };
+        return scalar pvl = `pl';
+        return scalar pvu = `pr';
 
 
 
@@ -234,9 +102,4 @@ if ("`test'" ~= "") {;
  di in smcl in gr "{hline 9}{hline 69}";
  };
 
-
-
-      
-
 end;
-

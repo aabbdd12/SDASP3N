@@ -13,34 +13,37 @@ version 15.0;
 /************/
 tempvar vec_a vec_b vec_c vec_d vec_e vec_f   ;
 if ( `theta' !=  0 & `theta' != 1 ) {;
-gen   `vec_a' = `hsize1'*`1'^`theta';    
-gen   `vec_b' = `hsize1';           
-gen   `vec_c' = `hsize1'*`1';   
-gen   `vec_d' = `hsize2'*`2'^`theta';    
-gen   `vec_e' = `hsize2';           
-gen   `vec_f' = `hsize2'*`2';   
+qui gen double `vec_a' = `hsize1'*`1'^`theta';    
+qui gen double `vec_b' = `hsize1';           
+qui gen double `vec_c' = `hsize1'*`1';   
+qui gen double `vec_d' = `hsize2'*`2'^`theta';    
+qui gen double `vec_e' = `hsize2';           
+qui gen double `vec_f' = `hsize2'*`2';   
 };
 if ( `theta' ==  0) {;
-gen   double    `vec_a' = `hsize1'*log(`1');    
-gen   double    `vec_b' = `hsize1';           
-gen   double    `vec_c' = `hsize1'*`1';  
-gen   double    `vec_d' = `hsize2'*log(`2');    
-gen   double    `vec_e' = `hsize2';           
-gen   double    `vec_f' = `hsize2'*`2';  
+qui gen double `vec_a' = `hsize1'*log(`1');    
+qui gen double `vec_b' = `hsize1';           
+qui gen double `vec_c' = `hsize1'*`1';  
+qui gen double `vec_d' = `hsize2'*log(`2');    
+qui gen double `vec_e' = `hsize2';           
+qui gen double `vec_f' = `hsize2'*`2';  
 
 
 };
 
 if ( `theta' ==  1 ) {;
-gen   double    `vec_a' = `hsize1'*`1'*log(`1');    
-gen   double    `vec_b' = `hsize1';           
-gen   double    `vec_c' = `hsize1'*`1';  
-gen   double    `vec_d' = `hsize2'*`2'*log(`2');    
-gen   double    `vec_e' = `hsize2';           
-gen   double    `vec_f' = `hsize2'*`2'; 
+qui gen double `vec_a' = `hsize1'*cond(`1'==0, 0, `1'*log(`1'));    
+qui gen double `vec_b' = `hsize1';           
+qui gen double `vec_c' = `hsize1'*`1';  
+qui gen double `vec_d' = `hsize2'*cond(`2'==0, 0, `2'*log(`2'));    
+qui gen double `vec_e' = `hsize2';           
+qui gen double `vec_f' = `hsize2'*`2'; 
 
 };
 
+local quiet = cond("`hgroup'" == "", "", "quiet");
+_dasp_ineqchk undefined `vec_a' `vec_b' `vec_c' `hsize1' `1' `quiet';
+_dasp_ineqchk undefined `vec_d' `vec_e' `vec_f' `hsize2' `2' `quiet';
 if ("`hgroup'" =="") {;
 matrix __ms = J(1,6,0);
 qui svy: mean `vec_a' `vec_b' `vec_c'  `vec_d' `vec_e' `vec_f' ;

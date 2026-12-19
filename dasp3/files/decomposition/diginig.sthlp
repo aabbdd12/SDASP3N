@@ -14,6 +14,8 @@ help for {hi:diginig }{right:Dialog box:  {bf:{dialog diginig}}}
 {cmd:XFIL(}{it:string}{cmd:)}
 {cmd:XSHE(}{it:string}{cmd:)}
 {cmd:MODREP(}{it:string}{cmd:)}
+{cmd:DEC(}{it:int}{cmd:)}
+{cmd:DSTE(}{it:int}{cmd:)}
 ]
  
 

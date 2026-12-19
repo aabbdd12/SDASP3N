@@ -237,11 +237,11 @@ local ptime = `r(t1)';
 set more off;
 local ll = 20;
         tempname table;
-        .`table'  = ._tab.new, col(4);
-        .`table'.width |`ll'|16 16 16 |;
-        .`table'.strcolor . . yellow .  ;
-        .`table'.numcolor yellow yellow . yellow ;
-        .`table'.numfmt %16.0g  %16.`dec'f  %16.`dec'f %16.`dec'f ;
+        _dasp_tab new, col(4) group(`hgroup') level(`level');
+        _dasp_tab width |`ll'|16 16 16 |;
+        _dasp_tab strcolor . . yellow .  ;
+        _dasp_tab numcolor yellow yellow . yellow ;
+        _dasp_tab numfmt %16.0g  %16.`dec'f  %16.`dec'f %16.`dec'f ;
            di _n as text "{col 4} Decomposition of the FGT index by income components (using the Shapley value).";
            di as text  "{col 5}Execution  time :    "  %10.2f `ptime' " second(s)";
            di  as text "{col 5}Parameter alpha :    "  %10.2f `alpha'       ;
@@ -249,26 +249,26 @@ local ll = 20;
            di  as text "{col 5}FGT index       :    "  %10.6f `tfgt'       ;
        if ("`hsize'"!="")   di as text     "{col 5}Household size  :  `hsize'";
        if ("`hweight'"!="") di as text     "{col 5}Sampling weight :  `hweight'";
-        .`table'.sep, top;
-        .`table'.titles "Sources  "  "Income   "     "  Absolute  " "  Relative  " ;
-        .`table'.titles "         "  " Share   "     "Contribution" "Contribution" ;
-        .`table'.sep, mid;
+        _dasp_tab sep, top;
+        _dasp_tab titles "Sources  "  "Income   "     "  Absolute  " "  Relative  " ;
+        _dasp_tab titles "         "  " Share   "     "Contribution" "Contribution" ;
+        _dasp_tab sep, mid;
         local nalt = "ddd";
         forvalues i=1/`k2'{;
         
-             if (`i'/2!=round(`i'/2)) .`table'.numcolor  white yellow yellow   yellow ;
-             if !(`i'/2!=round(`i'/2)) .`table'.numcolor white green    green   green  ;
-             if (`dste'==1 | (`i'/2!=round(`i'/2))) .`table'.row `Variable'[`i'] `INCS'[`i']  `ABSC'[`i'] `RELC'[`i']; 
+             if (`i'/2!=round(`i'/2)) _dasp_tab numcolor  white yellow yellow   yellow ;
+             if !(`i'/2!=round(`i'/2)) _dasp_tab numcolor white green    green   green  ;
+             if (`dste'==1 | (`i'/2!=round(`i'/2))) _dasp_tab row `Variable'[`i'] `INCS'[`i']  `ABSC'[`i'] `RELC'[`i']; 
                     };
                      
-  .`table'.sep, mid;
-.`table'.numcolor white yellow yellow   yellow  ;
-.`table'.row  "Total" `INCS'[`ka']  `ABSC'[`ka'] `RELC'[`ka'];
+  _dasp_tab sep, mid;
+_dasp_tab numcolor white yellow yellow   yellow  ;
+_dasp_tab row  "Total" `INCS'[`ka']  `ABSC'[`ka'] `RELC'[`ka'];
 if (`dste'==1 ){;
-.`table'.numcolor white green   green green  ;
-.`table'.row " "  `INCS'[`kb']  `ABSC'[`kb'] `RELC'[`kb'];
+_dasp_tab numcolor white green   green green  ;
+_dasp_tab row " "  `INCS'[`kb']  `ABSC'[`kb'] `RELC'[`kb'];
 };
-	.`table'.sep,bot;
+	_dasp_tab sep,bot;
 
 
 if (`dste'~=1 ) {;
@@ -277,16 +277,8 @@ forvalues k=1/$indica {;
 qui replace Source = "`k': ``k''"    in `k';
 };
 
-disp _n;
-      disp in green  "{hline 60}";
-      disp in yellow "Marginal contributions:";
-      disp in green  "{hline 60}";
-local ntab=ceil($indica/5)-1;
-forvalues i=0/`ntab' {; 
-local b= `i'*5+1;
-local e= min(`b'+4,$indica);
-tabdisp Source in 1/$indica, cellvar(level_`b'-level_`e') concise format(%18.6f) left total;
-};
+di _n as text "{col 5}Marginal contributions";
+_dasp_tab vars level_1-level_$indica, names(Source) first("Sources") rows($indica) fmt(%18.6f);
 
 }; 
 

@@ -7,6 +7,7 @@ help for {hi:ineq }{right:Dialog box:  {bf:{dialog ineq}}}
 {title: Inequality Indices} 
 {p 8 10}{cmd:ineq}  {it:varlist}  {cmd:,}
 [ 
+{cmd:INDEX(}{it:string}{cmd:)}  
 {cmd:RANK(}{it:varname}{cmd:)}  
 {cmd:EPSIlon(}{it:real}{cmd:)} 
 {cmd:THETA(}{it:real}{cmd:)} 
@@ -58,7 +59,7 @@ by default. With {cmd:ineq}, the following inequality indices and their standard
 {p 0 4} {cmdab:dec}    To set the number of decimals used in the display of results. {p_end}
 
 
-{p 0 4} {cmdab:index}  To indicate the desired inequality index: {p_end}
+{p 0 4} {cmdab:index}  To indicate the desired inequality index (by default, index(gini)): {p_end}
 
 {p 3 4}  {cmdab:gini:}  Gini index.{p_end}
 {p 3 4}  {cmdab:agini:}  Absolute Gini index.{p_end}
@@ -74,19 +75,30 @@ by default. With {cmd:ineq}, the following inequality indices and their standard
 
 {title:Specific options of indices:}
 {p 0 4} {cmdab:Concentration and absolute concentration indices} {p_end}
-{p 2 4} {cmdab:rank}       If a ranking variable is indicated, concentration indices are estimated instead of Gini indices. {p_end}
+{p 2 4} {cmdab:rank}       The variable that ranks the households. It is required with index(conc) and index(aconc). With index(gini) or index(agini), concentration indices are estimated instead of Gini indices if it is given. {p_end}
 
 {p 0 4} {cmdab:Atkinson index} {p_end}
-{p 2 4} {cmdab:epsilon}     The value of the parameter epsilon (see the users' manual for more details). By default, this parameter is set to 0.5. {p_end}
+{p 2 4} {cmdab:epsilon}     The aversion to inequality, 0 or more (see the users' manual for more details). By default, this parameter is set to 0.5. With epsilon(1) or more, the index is not defined for an income of 0: these observations are left out, with a warning. {p_end}
 
 {p 0 4} {cmdab:Generalised entropy index} {p_end}
-{p 2 4} {cmdab:theta}     The value of the parameter theta (see the users' manual for more details). By default, this parameter is set to 1. {p_end}
+{p 2 4} {cmdab:theta}     The value of the parameter theta (see the users' manual for more details). By default, this parameter is set to 1: the Theil index. theta(0) is the mean logarithmic deviation. With theta(0) or less, the index is not defined for an income of 0: these observations are left out, with a warning. {p_end}
 
-{p 0 4} {cmdab:Quantile ratio index} {p_end}
-{p 2 4} {cmdab:p1-p2}     Percentile values. {p_end}
+{p 0 4} {cmdab:Quantile ratio index and share ratio index (the percentiles)} {p_end}
+{p 2 4} The meaning of p2() and its default value are not the same in the two indices: {p_end}
 
-{p 0 4} {cmdab:Share ratio index} {p_end}
-{p 2 4} {cmdab:p1-p4}     Percentile values. {p_end}
+{col 5}{hline 72}
+{col 5}Option{col 15}With {cmd:index(qr)}{col 33}Default{col 45}With {cmd:index(sr)}{col 70}Default
+{col 5}{hline 72}
+{col 5}{cmd:p1()}{col 15}lower rank{col 33}{bf:0.1}{col 45}start of lower part{col 70}{bf:0.1}
+{col 5}{cmd:p2()}{col 15}upper rank{col 33}{bf:0.9}{col 45}end of lower part{col 70}{bf:0.2}
+{col 5}{cmd:p3()}{col 15}not used{col 33}-{col 45}start of upper part{col 70}{bf:0.8}
+{col 5}{cmd:p4()}{col 15}not used{col 33}-{col 45}end of upper part{col 70}{bf:0.9}
+{col 5}{hline 72}
+
+{p 4 4} index(sr) divides two shares of the total. A percentile often falls inside a household: only the part of this household that is below the percentile is counted. {p_end}
+
+{p 2 4} When p2() is not typed, it is therefore 0.9 with index(qr), and 0.2 with index(sr). A value that is typed is always used. {p_end}
+{p 2 4} Quantile ratio: Q(p1)/Q(p2).  Share ratio: [GL(p2) - GL(p1)]/[GL(p4) - GL(p3)]. {p_end}
 
 {title:Detailed description:}
 
