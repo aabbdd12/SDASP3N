@@ -27,6 +27,7 @@ note16(string) note17(string) note18(string) note19(string)  note20(string)
 dislink(int 1)
 perclast(int 1)
 ];
+if "`xshe'" == "" local xshe "Table 01" ;
 
 
 tokenize "`xfil'" ,  parse(".");

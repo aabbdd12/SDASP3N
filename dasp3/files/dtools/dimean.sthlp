@@ -32,7 +32,7 @@ help for {hi:dimean }{right:Dialog box:  {bf:{dialog dimean}}}
  
 
 {title:Remark(s)}
-{p 4 6}{inp:1- Users should set their surveys' sampling design before using this module (and then save their data files). If the sampling design is not set, simple-random sampling (SRS) will be automatically assigned by default.} {p_end}
+{p 4 6}{inp:1- Users should set their surveys' sampling design before using this module (and then save their data files). If the sampling design is not set, simple random sampling (SRS) will be automatically assigned by default.} {p_end}
 {p 4 6}{inp:2- For each of the two distributions, users can use the data file currently in memory or a stored data file.} {p_end}
 
 {title:Options}
@@ -51,7 +51,7 @@ help for {hi:dimean }{right:Dialog box:  {bf:{dialog dimean}}}
 
 {p 0 4} {cmdab:level}     To indicate the confidence level. {p_end}
 
-{p 0 4} {cmdab:conf}      To set the type of confidence interval desired: "ts" for two-sided, "lb" for lower-bounded and "up" for upper-bounded.{p_end}
+{p 0 4} {cmdab:conf}      To set the type of confidence interval desired: "ts" for two-sided, "lb" for lower-bounded and "ub" for upper-bounded.{p_end}
 
 {p 0 4} {cmdab:test}   To test if the difference is equal to a given value. For instance, test(0.03). {p_end}
 

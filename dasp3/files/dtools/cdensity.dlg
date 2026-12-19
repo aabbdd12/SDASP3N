@@ -17,10 +17,10 @@ BEGIN
 
    
  GROUPBOX intvar       10     10    430  290,                      ///
-           label("Variable(s) of ineterst: ")
+           label("Variable(s) of interest: ")
            
   TEXT     tx_var111     20    +35    150      .,                 ///
-           label("Welafre variable(s):   ")  
+           label("Welfare variable(s):   ")  
   
   VARLIST  vl_var 150     @   280   .,                   ///
            label("Variables")

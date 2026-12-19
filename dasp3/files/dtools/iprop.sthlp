@@ -5,7 +5,7 @@
 help for {hi:iprop }{right:Dialog box:  {bf:{dialog iprop}}}
 {hline}
 
-{title: Proportion index} 
+{title:Proportion} 
 
 {p 8 10}{cmd:iprop}  {it:varname}  {cmd:,} 
 [   
@@ -24,9 +24,8 @@ help for {hi:iprop }{right:Dialog box:  {bf:{dialog iprop}}}
 {title:Version} 15.0 and higher.
 
 Users should set their surveys' sampling design before using this module 
-(and then save their data files). If the sampling design is not set, simple-random sampling (SRS) will be automatically assigned 
-by default. {cmd:iprop} estimates the following inequality indices and their standard errors {p_end}
-{p 4 8}{inp:. Coefficient of variation index}{p_end}
+(and then save their data files). If the sampling design is not set, simple random sampling (SRS) will be automatically assigned 
+by default. {cmd:iprop} estimates the proportions of the groups and their standard errors. {p_end}
 
 
 {title:Description} 
@@ -34,11 +33,11 @@ by default. {cmd:iprop} estimates the following inequality indices and their sta
 
 {title:Options}
 
-{p 0 4} {cmdab:hsize}   Household size. For example, to compute inequality at an individual level, one will want to weight household-level observations by household size (in addition to sampling weights, best set in survey design). {p_end}
+{p 0 4} {cmdab:hsize}   Household size. For example, to compute the proportions of individuals, one will want to weight household-level observations by household size (in addition to sampling weights, best set in survey design). {p_end}
  
 {p 0 4} {cmdab:level}   To set the confidence level of the confidence interval to be produced. {p_end}
 
-{p 0 4} {cmdab:conf}     To set the type of confidence interval desired: "ts" for two-sided, "lb" for lower-bounded and "up" for upper-bounded.{p_end}
+{p 0 4} {cmdab:conf}     To set the type of confidence interval desired: "ts" for two-sided, "lb" for lower-bounded and "ub" for upper-bounded.{p_end}
 
 {p 0 4} {cmdab:dec}    To set the number of decimals used in the display of results. {p_end}
 

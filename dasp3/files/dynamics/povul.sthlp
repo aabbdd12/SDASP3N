@@ -65,7 +65,7 @@ errors of the neighbours need not be zero. {p_end}
 
 {title:Remarks}
 {p 4 4} Users should set their surveys' sampling design before using this module. If the
-sampling design is not set, simple-random sampling (SRS) is assumed. {p_end}
+sampling design is not set, simple random sampling (SRS) is assumed. {p_end}
 {p 4 4} The standard errors are analytic: every statistic is linearized, the estimation of the
 model included (the influence functions of the regressions are stacked), and the variance is
 computed with the survey design. The shares above a limit use a kernel for the derivative of

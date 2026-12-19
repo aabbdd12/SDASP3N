@@ -26,7 +26,7 @@ help for {hi:imoda }{right:Dialog box:  {bf:{dialog imoda}}}
 
 {title:Description}
  {p}{cmd:Multiple Overlapping Deprivation Analysis}  Users should set their surveys' sampling design before using this module 
- (and save their data files). If the sampling design is not set, simple-random sampling (SRS) will be automatically assigned 
+ (and save their data files). If the sampling design is not set, simple random sampling (SRS) will be automatically assigned 
 by default. 
 
 
@@ -45,7 +45,7 @@ for urban ones. When this option is used, the associated varlist should contain 
 
 {p 0 4} {cmdab:level}    To set the confidence level of the confidence interval to be produced. {p_end}
 
-{p 0 4} {cmdab:conf}     To set the type of confidence interval desired: "ts" for two-sided, "lb" for lower-bounded and "up" for upper-bounded.{p_end}
+{p 0 4} {cmdab:conf}     To set the type of confidence interval desired: "ts" for two-sided, "lb" for lower-bounded and "ub" for upper-bounded.{p_end}
 
 {p 0 4} {cmdab:dec}      To set the number of decimals used in the display of results. {p_end}
 

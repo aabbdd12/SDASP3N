@@ -2,7 +2,7 @@
 {* August 2021}{...}
 {hline}
 {hi:DASP 3.10 : Distributive Analysis Stata Package}{right:{bf:PEP}}
-help for {hi:dginig }{right:Dialog box:  {bf:{dialog diginig}}}
+help for {hi:diginig }{right:Dialog box:  {bf:{dialog diginig}}}
 {hline}
 
 {title: Decomposition of Gini index of inequality by groups} 
@@ -18,16 +18,16 @@ help for {hi:dginig }{right:Dialog box:  {bf:{dialog diginig}}}
  
 
 {p}where {p_end}
-{p 8 8} {cmd:varname} is variable of interest (e.g., income per capita). {p_end}
+{p 8 8} {cmd:varname} is the variable of interest (e.g., income per capita). {p_end}
 
 
 {title:Version} 15.0 and higher.
 
 {title:Description}
-  {cmd:dginig} decomposes the Gini index of inequality by groups and provides standard errors on elements of the decompositions.
+  {cmd:diginig} decomposes the Gini index of inequality by groups and provides standard errors on the elements of the decomposition.
 
 {title:Remark}
-{p}Users should set their surveys' sampling design before using this module  (and then save their data files). If the sampling design is not set, simple-random sampling (SRS) will be automatically assigned  by default. {p_end}
+{p}Users should set their surveys' sampling design before using this module  (and then save their data files). If the sampling design is not set, simple random sampling (SRS) will be automatically assigned  by default. {p_end}
 
 
 {title:Options}
@@ -42,7 +42,7 @@ help for {hi:dginig }{right:Dialog box:  {bf:{dialog diginig}}}
 
 {p 2 4} {cmdab:dste}         If "0" is selected, standard errors are not displayed. {p_end}
 
-{p 2 8} {cmd:xfil}   To indicate the name of the Excel file, that will be used to save the results . {p_end}
+{p 2 8} {cmd:xfil}   To indicate the name of the Excel file that will be used to save the results. {p_end}
 
 {p 2 8} {cmd:xshe}   To indicate the name of the sheet of the Excel file. {p_end}
 

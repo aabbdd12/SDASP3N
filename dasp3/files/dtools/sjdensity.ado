@@ -159,14 +159,14 @@ if ("`sgemf'"~="" & `"`sgra'"'=="") {;
  dis as txt "(sgemf(): the EMF picture is no longer produced; the page of the figure is saved instead.)";
 };
 local kk=(`par1'+1)*(`par2'+1);
-if (`dgra'==1) {;
+if (`dgra'==1 | `"`sgra'"'~="") {;
  if ("`lab1'"=="") local  lab1 = "Dimension 1";
  if ("`lab2'"=="") local  lab2 = "Dimension 2";
  if ("`title'"=="") local title = "Joint density function";
  local wire = cond("`wire'`wireframe'"~="", "wire", "");
  local mesh = cond("`mesh'"~="", "mesh", "");
  _dasp_3d __xx __yy __zz in 1/`kk', names("f(x,y)") title(`"`title'"') xtitle(`"`lab1'"')
-  ytitle(`"`lab2'"') ztitle("f(x,y)") tgr(`tgr') `wire' `mesh' cut(`cut') saving(`"`sgra'"') cmd(sjdensity);
+  ytitle(`"`lab2'"') ztitle("f(x,y)") tgr(`tgr') `wire' `mesh' cut(`cut') saving(`"`sgra'"') cmd(sjdensity) view(`dgra');
 };
 
 

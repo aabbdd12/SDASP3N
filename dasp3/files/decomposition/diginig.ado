@@ -642,7 +642,7 @@ local k2=$indica*2+3;
 local k3=$indica*2+5;
 qui replace __compna = "Intra-groupes" in `k1';
 qui replace __compna = "Inter-groupes" in `k2';
-qui replace __compna = "Rsidu"        in `k3';
+qui replace __compna = "Résidu"        in `k3';
 };
 forvalues i=1(2)`lng'  {;
 local temn=__compna[`i'];

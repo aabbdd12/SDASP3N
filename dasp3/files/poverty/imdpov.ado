@@ -702,7 +702,7 @@ if (`index'==4)    local sindex="Tsui (2002)                                    
 if (`index'==5)    local sindex="Intersection headcount index                   ";
 if (`index'==6)    local sindex="Union headcount index                          ";
 if (`index'==7)    local sindex="Bourguignon and Chakravarty (2003)             ";
-if (`index'==8)    local sindex="Alkire and Foster (2007)                       ";
+if (`index'==8)    local sindex="Alkire and Foster (2011)                       ";
 
 
 if `index'!=8 {;
@@ -747,7 +747,7 @@ tempname table;
 	.`table'.strcolor . . yellow . . . ;
 	.`table'.numcolor yellow yellow . yellow yellow yellow ;
 	.`table'.numfmt %16.0g  %16.`dec'f  %16.`dec'f %16.`dec'f %16.`dec'f %16.`dec'f;
-	di _n as text "{col 4} Alkire and Foster (2007) MDP indices";
+	di _n as text "{col 4} Alkire and Foster (2011) MDP indices";
        if ("`hsize'"!="")   di as text     "{col 5}Household size  :  `hsize'";
        if ("`hweight'"!="") di as text     "{col 5}Sampling weight :  `hweight'";
        if ("`hgroup'"!="")  di as text     "{col 5}Group variable  :  `hgroup'";
@@ -791,7 +791,7 @@ tempname table;
 	.`table'.strcolor . . yellow .  . ;
 	.`table'.numcolor yellow yellow . yellow yellow ;
 	.`table'.numfmt %16.0g  %16.`dec'f  %16.`dec'f %16.`dec'f %16.`dec'f ;
-	di _n as text "{col 4} The relative contribution to the Alkire and Foster (2007) MDP indices";
+	di _n as text "{col 4} The relative contribution to the Alkire and Foster (2011) MDP indices";
      
 	.`table'.sep, top;
 	.`table'.titles "Group  "  " H0 "  " M0 " " M1 " " M2 " ;
@@ -817,7 +817,7 @@ tempname table;
 	.`table'.strcolor .  yellow .  . ;
 	.`table'.numcolor  yellow . yellow yellow ;
 	.`table'.numfmt %16.0g   %16.2f %16.2f %16.2f ;
-	di _n as text "{col 4} The relative contribution of dimensions to the Alkire and Foster (2007) ";
+	di _n as text "{col 4} The relative contribution of dimensions to the Alkire and Foster (2011) ";
 	di    as text "{col 4} MDP indices estimated at population level (results in %).";
      
 	.`table'.sep, top;

@@ -64,7 +64,7 @@ BEGIN
             contents(cb_abs)  values(cb_abs_val) option(type)     ///
             default(rel) 
 	 TEXT       txt_op3     460    +25    150      .,                 ///  
-             label("Dimenssional weights:   ")		
+             label("Dimensional weights:   ")		
 			
     COMBOBOX  cb_we      620    @     250      .,                  ///
             dropdownlist                                          ///
@@ -209,7 +209,7 @@ END
 LIST cb_we
 BEGIN
   Uniform weight
-  Weight by the dimensionnal averages
+  Weight by the dimensional averages
   
 END
 

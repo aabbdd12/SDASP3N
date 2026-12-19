@@ -249,7 +249,7 @@ local tit4="";
 if ("`rank'"!="" & `cl'!=2) {;
 local tit1="Concentration";
 local tit2="CC";
-if (`cl'==0 & "`hgroup'"=="" )  local tit1="Cumulative and Concentration Polarizartion";
+if (`cl'==0 & "`hgroup'"=="" )  local tit1="Cumulative and Concentration Polarization";
 };
 if ("`type'"=="gen") {;
 local tit3="Generalised ";

@@ -5,7 +5,7 @@
 help for {hi:ogtpr }{right:Dialog box:  {bf:{dialog ogtpr}}}
 {hline}
 
-{title: Optimal Targeting Groups for Poverty Reduction} 
+{title: Optimal Targeting of Population Groups for Poverty Reduction} 
 
 {p 8 10}{cmd:ogtpr}  {it:varlist}  {cmd:,} [ 
 {cmd:HSize(}{it:varname}{cmd:)} {cmd:HGroup(}{it:varname}{cmd:)} {cmd:PLine(}{it:real}{cmd:)}  {cmd:TRANS(}{it:real}{cmd:)}  {cmd:PART(}{it:int}{cmd:)}  {cmd:PARTItion(}{it:string}{cmd:)} {cmd:ERED(}{it:int}{cmd:)} 
@@ -13,7 +13,7 @@ help for {hi:ogtpr }{right:Dialog box:  {bf:{dialog ogtpr}}}
  
 
 {p}where {p_end}
-{p 8 8} {cmd:varlist} is the variable of wellbeing (income). {p_end}
+{p 8 8} {cmd:varlist} is the variable of well-being (income). {p_end}
 
 
 {title:Version} 15.0 and higher.
@@ -21,8 +21,8 @@ help for {hi:ogtpr }{right:Dialog box:  {bf:{dialog ogtpr}}}
 {title:Description}
  {p}{cmd:Poverty: Optimal Targeting by Population Groups}  {p_end}
  {p} Users should set their surveys' sampling design before using this module 
- (and save their data files). If the sampling design is not set, simple-random sampling (SRS) will be automatically assigned 
-by default. {cmd:ogtpr} estimates the group-lumpsum transfers  to reduce optimally  the aggregate poverty for a given predefined budget of transfers.
+ (and save their data files). If the sampling design is not set, simple random sampling (SRS) will be automatically assigned 
+by default. {cmd:ogtpr} estimates the group-lump-sum transfers  to reduce optimally  the aggregate poverty for a given predefined budget of transfers.
 {p_end}
 
 

@@ -178,7 +178,7 @@ call resop.ed_tit.setvalue "Table ##: Decomposition of progressvity by..."
 }
 
 if has_cond2{
-call resop.ed_tit.setvalue "Tableau ##: Dcomposition de la progressivité par..."
+call resop.ed_tit.setvalue "Tableau ##: Décomposition de la progressivité par..."
 }
 
 

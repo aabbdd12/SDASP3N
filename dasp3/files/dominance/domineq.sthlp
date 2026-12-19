@@ -34,8 +34,8 @@ help for {hi:domineq }{right:Dialog box:  {bf:{dialog domineq}}}
  
 
 {title:Remark(s)}
-{p 4 6}{inp:1-  Users should set their surveys' sampling design before using this module 
- (and save their data files). If the sampling design is not set, simple-random sampling (SRS) will be automatically assigned 
+{p 4 6}{inp:1-} Users should set their surveys' sampling design before using this module 
+ (and save their data files). If the sampling design is not set, simple random sampling (SRS) will be automatically assigned 
 by default. {p_end}
  {p 4 6}{inp:2- For each of the two distributions, users can use the data file currently in memory or a stored data file.} {p_end}
 
@@ -58,10 +58,6 @@ by default. {p_end}
 {p 0 4} {cmdab:cond1}    To set a logical expression that will capture a socio-demographic group for the first distribution (for example, zone==3). See the help for {help operator}. {p_end}
 
 {p 0 4} {cmdab:cond2}    To set a logical expression that will capture a socio-demographic group for the second distribution (for example, zone==2 & education==5). See the help for {help operator}.{p_end}
-
-{p 0 4} {cmdab:level}     To indicate the confidence level. {p_end}
-
-{p 0 4} {cmdab:conf}      To set the type of confidence interval desired: "ts" for two-sided, "lb" for lower-bounded and "up" for upper-bounded.{p_end}
 
 {p 0 4} {cmdab:dec}    To set the number of decimals used in the display of results. {p_end}
 

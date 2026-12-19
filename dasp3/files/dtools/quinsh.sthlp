@@ -20,9 +20,9 @@ help for {hi:quinsh }
 {title:Version} 15.0 and higher.
 
 {title:Description}
-{cmd:quinsh}  estimates the income share and cumulative income share by percentile group partitions. For instance, if the indicated group partition is 5, income shares are provided by quintiles}  
+{cmd:quinsh}  estimates the income share and cumulative income share by percentile groups. For instance, if the indicated group partition is 5, income shares are provided by quintiles.  
 
-{p}Users should set their surveys' sampling design before using this module (and save their data files). If the sampling design is not set, simple-random sampling (SRS) will be automatically assigned 
+{p}Users should set their surveys' sampling design before using this module (and save their data files). If the sampling design is not set, simple random sampling (SRS) will be automatically assigned 
 by default. 
 {p_end}
 
@@ -34,11 +34,11 @@ by default.
 
 {p 0 4} {cmdab:type}       Select the option type(cum) to estimate cumulative income shares. {p_end}
 
-{p 0 4} {cmdab:type}       Indicate the name of the variable that contains the group indicator to be generated. {p_end}
+{p 0 4} {cmdab:vname}   Indicate the name of the variable that contains the group indicator to be generated. {p_end}
 
 {p 0 4} {cmdab:dec}          To set the number of decimals used in the display of results. {p_end}
 
-{p 0 4} {cmdab:dgraph}          Indicate 1 if you would like to plot a graph bar of income shares. {p_end}
+{p 0 4} {cmdab:dgraph}          Indicate 1 if you would like to plot a bar graph of income shares. {p_end}
 
 
 {title:Examples}
@@ -48,7 +48,7 @@ quinsh exppcz, hsize(size) partition(10) dgraph(1)
 
 {title:Authors}
 Abdelkrim Araar
-Duclos Jean-Yves
+Jean-Yves Duclos
 
 {title:Contact}
 If you note any problems, please contact {bf:Abdelkrim Araar:} {browse "mailto:aabd@ecn.ulaval.ca"}

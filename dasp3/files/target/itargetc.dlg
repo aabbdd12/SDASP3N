@@ -70,7 +70,7 @@ BEGIN
  
            
   TEXT     tx_var3      20    +25    150      .,                 ///
-           label("Component variablese:   ")  
+           label("Component variables:   ")  
   
   VARLIST  vn_clist      150    @     280      .,                 ///
            option(clist) 

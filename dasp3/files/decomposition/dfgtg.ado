@@ -271,11 +271,11 @@ qui mkmat	 `EST'  `EST2' `EST3' `EST4',	matrix(`zz');
 
 local index = "FGT_Group (alpha=`alpha')";
 if (`alpha'==0)                  local index = "Headcount"; 
-if (`alpha'==0 & "`xlan'"=="fr") local index = "Taux de pauvret";
+if (`alpha'==0 & "`xlan'"=="fr") local index = "Taux de pauvreté";
 if (`alpha'==1)                  local index = "Average poverty gap";
 if (`alpha'==1 & "`xlan'"=="fr") local index = "Carence moyenne";
 if (`alpha'==2)                  local index = "Poverty severity";
-if (`alpha'==2 & "`xlan'"=="fr") local index = "Svrit de la pauvret";
+if (`alpha'==2 & "`xlan'"=="fr") local index = "Sévérité de la pauvreté";
 
 local cnam;
 			   local cnam `"`cnam' "`index'""';
@@ -290,7 +290,7 @@ global cnam `"`cnam'"';
 
 
                      local xtit = "Table ##: Decomposition of poverty by population groups (`hgroup')";
-if ("`xlan'"=="fr")  local xtit = "Tableau ##: Dcomposition de la pauvreté par groupes de population (`hgroup')";
+if ("`xlan'"=="fr")  local xtit = "Tableau ##: Décomposition de la pauvreté par groupes de population (`hgroup')";
 if ("`xtit'"~="")    local xtit = "`xtit'";
 
 

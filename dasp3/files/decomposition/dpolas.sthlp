@@ -23,8 +23,8 @@ help for {hi:dpolas }{right:Dialog box:  {bf:{dialog dpolas}}}
 {title:Version} 15.0 and higher.
 
 {title:Description}
-{p} This module can be used to perform a decomposition of the DER polarization index (see reference 3) by income sources. {p_end} 
-{p} Users should set their surveys' sampling design before using this module (and save their data files). If the sampling design is not set, simple-random sampling (SRS) will be automatically assigned by default. {p_end}
+{p} This module can be used to perform a decomposition of the DER polarization index (see reference 2) by income sources. {p_end} 
+{p} Users should set their surveys' sampling design before using this module (and save their data files). If the sampling design is not set, simple random sampling (SRS) will be automatically assigned by default. {p_end}
 
 
 {title:Options}
@@ -42,9 +42,9 @@ help for {hi:dpolas }{right:Dialog box:  {bf:{dialog dpolas}}}
 
 {title:References}  
 
-{p 4 4 2} 1_ Araar Abdelkrim (2008) {browse "https://ideas.repec.org/p/lvl/lacicr/0806.html":On the Decomposition of Polarization Indices: Illustrations with Chinese and Nigerian Household Surveys.}, CIRPEE W.P. 08-06 {p_end}
+{p 4 4 2} 1_ Araar Abdelkrim (2008) {browse "https://ideas.repec.org/p/lvl/lacicr/0806.html":On the Decomposition of Polarization Indices: Illustrations with Chinese and Nigerian Household Surveys}, CIRPEE W.P. 08-06 {p_end}
 
-{p 4 4 2} 2_ Duclos, Esteban and Ray (2004)  {browse "https://ideas.repec.org/a/ecm/emetrp/v72y2004i6p1737-1772.html":Polarization Concepts, Measurement, Estimation.}, Econometrica 72(6), 1737-1772 (2004){p_end}
+{p 4 4 2} 2_ Duclos, Esteban and Ray (2004)  {browse "https://ideas.repec.org/a/ecm/emetrp/v72y2004i6p1737-1772.html":Polarization: Concepts, Measurement, Estimation}, Econometrica 72(6), 1737-1772 (2004){p_end}
 
 
 {title:Examples}

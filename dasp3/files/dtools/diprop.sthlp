@@ -25,7 +25,7 @@ help for {hi:diprop }{right:Dialog box:  {bf:{dialog diprop}}}
 
 
 {title:Remark(s)}
-{p 4 6}{inp:1- Users should set their surveys' sampling design before using this module (and then save their data files). If the sampling design is not set, simple-random sampling (SRS) will be automatically assigned by default.} {p_end}
+{p 4 6}{inp:1- Users should set their surveys' sampling design before using this module (and then save their data files). If the sampling design is not set, simple random sampling (SRS) will be automatically assigned by default.} {p_end}
 {p 4 6}{inp:2- For each of the two distributions, users can use the data file currently in memory or a stored data file.} {p_end}
 
 {title:Options}

@@ -332,7 +332,7 @@ if ("`xtit'"=="")    local xtit = "Table ##: Decomposition of the FGT index by i
 if ("`xtit'"~="")    local xtit = "`xtit'";
 
  			   local note2 = "[-] Decomposition with the Shapley value.";
-if ( "`xlan'"=="fr") local note2 = "[-] Dcomposition selon la valeur de Shapley.";
+if ( "`xlan'"=="fr") local note2 = "[-] Décomposition selon la valeur de Shapley.";
 
 
 

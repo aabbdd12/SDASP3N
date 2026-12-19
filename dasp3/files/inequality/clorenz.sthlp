@@ -43,7 +43,6 @@ help for {hi:clorenz }{right:Dialog box:  {bf:{dialog clorenz}}}
 {p 4 8}{inp:. Deficit share curves}{p_end}
 {title:Options}
  
-{p 0 4} {cmdab:hweight} The sampling weight variable . {p_end}
 {p 0 4} {cmdab:hsize}   Household size. For example, to compute inequality at the individual level, one will want to weight household-level observations by household size (in addition to sampling weights, best set in survey design).{p_end}
   
 {p 0 4} {cmdab:hgroup}   Variable that captures a socio-demographic group. For example, this variable could equal 1 for rural households and 2 for urban ones. When this option is used, the associated varlist should contain only one variable. If the values of variable {it:hgroup} are labelled, the graphs that will be produced will automatically show these labels. {p_end}
@@ -54,11 +53,11 @@ help for {hi:clorenz }{right:Dialog box:  {bf:{dialog clorenz}}}
 {p 0 4} {cmdab:min}    To set the minimum value for the range of the horizontal (poverty line) axis. {p_end}
  
 {p 0 4} {cmdab:max}    To set the maximum value for the range of the horizontal (poverty line) axis. {p_end}
-{p 0 4} {cmdab:dif}     If option "ds" is selected, the difference between percentiles and Lorenz (concentration) curves are displayed. If option "c1" is selected, the differences between the first curve and the other curves are displayed.{p_end}
+{p 0 4} {cmdab:dif}     If option "ds" is selected, the differences between percentiles and Lorenz (concentration) curves are displayed. If option "c1" is selected, the differences between the first curve and the other curves are displayed.{p_end}
  
-{p 0 4} {cmdab:dci}      To draw the confidence interval of curves, selected the option "yes". {p_end}
+{p 0 4} {cmdab:dci}      To draw the confidence interval of curves, select the option "yes". {p_end}
 {p 0 4} {cmdab:level}    To set the confidence level of the confidence interval to be produced. {p_end}
-{p 0 4} {cmdab:conf}     To set the type of confidence interval desired: "ts" for two-sided, "lb" for lower-bounded and "up" for upper-bounded.{p_end}
+{p 0 4} {cmdab:conf}     To set the type of confidence interval desired: "ts" for two-sided, "lb" for lower-bounded and "ub" for upper-bounded.{p_end}
  
 {p 0 4} {cmdab:lres}    If option "1" is selected, the (x,y) coordinates of the curves are listed. {p_end}
 {p 0 4} {cmdab:sres}    To save the coordinates of the curves in a Stata file, indicate the name of that file using this option. {p_end}

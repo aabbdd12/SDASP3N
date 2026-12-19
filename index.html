@@ -1,157 +1,95 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>DASP - Distributive Analysis Stata Package</title>
-  <link href="https://fonts.googleapis.com/css?family=Open+Sans:400,600&display=swap" rel="stylesheet">
-  <style>
-    /* Reset and Base Styles */
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { font-family: 'Open Sans', sans-serif; line-height: 1.6; background: #f4f4f4; color: #333; }
-    a { text-decoration: none; color: inherit; }
-    ul { list-style: none; }
-    .container { width: 90%; max-width: 1100px; margin: 0 auto; padding: 0 14px; }
-
-    /* Header & Navigation */
-    header { background: #007BFF; color: #fff; padding: 1rem 0; }
-    nav { display: flex; justify-content: space-between; align-items: center; }
-    .logo h1 { font-size: 1.8rem; }
-    nav ul { display: flex; flex-wrap: wrap; }
-    nav ul li { margin-left: 1.5rem; }
-    nav ul li a { font-weight: 600; transition: color 0.3s ease; }
-    nav ul li a:hover { color: #e0e0e0; }
-
-    /* Hero Section */
-    .hero { 
-      background: linear-gradient(rgba(0,123,255,0.5), rgba(0,123,255,0.5)),
-                  #cccccc;   /* the same blue as before, without the template's placeholder picture */
-      height: 150px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #fff;
-      text-align: center;
-      margin-bottom: 1rem;
-    }
-    .hero h1 { font-size: 2.8rem; margin-bottom: 0.5rem; }
-    .hero p { font-size: 1.2rem; }
-
-    /* Main Content Sections */
-    section { background: #fff; padding: 2rem 0; margin-bottom: 1rem; }
-    section h2 { 
-      margin-bottom: 1rem; 
-      color: #007BFF; 
-      font-size: 1.8rem; 
-      border-bottom: 2px solid #007BFF; 
-      display: inline-block; 
-      padding-bottom: 0.3rem; 
-    }
-    section p { margin-bottom: 1rem; font-size: 1rem; }
-    .citation { font-style: italic; }
-    .features ul li { margin-bottom: 0.8rem; line-height: 1.5; }
-    
-    /* Footer */
-    footer { background: #007BFF; color: #fff; text-align: center; padding: 1rem 0; }
-    
-    @media (max-width: 768px) {
-      nav ul li { margin-left: 1rem; }
-      .hero { height: 250px; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DASP: Distributive Analysis Stata Package</title>
+<meta name="description" content="DASP is a free and comprehensive package of Stata modules for analyzing the distribution of living standards: poverty, inequality, polarization, equity.">
+<link rel="icon" href="assets/dasp.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Source+Code+Pro:wght@400;500&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/dasp.css">
 </head>
 <body>
-  <!-- Header & Navigation -->
-</head>
-<body>
-  <!-- Header & Navigation -->
-  <header>
-    <div class="container">
-      <nav>
-        <div class="logo"><h1>DASP</h1></div>
-        <ul>
-          <li><a href="index.html">Home</a></li>
-          <li><a href="about.html">About DASP</a></li>
-          <li><a href="manuals.html">DASP Manuals</a></li>
-          <li><a href="modules.html">DASP Modules</a></li>
-          <li><a href="examples.html">Examples</a></li>
-          <li><a href="faqs.html">FAQs</a></li>
-          <li><a href="install.html">Install DASP</a></li>
-          <li><a href="contact.html">Contact Us</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
-  
-  <!-- Hero Section -->
-  <section class="hero">
-    <div class="container">
-      <h1>Distributive Analysis Stata Package</h1>
-      <p>DASP is a comprehensive package of Stata modules for analyzing the distribution of living standards.</p>
-    </div>
-  </section>
-  
-  <!-- Main Objective Section -->
-  <!-- What is new in DASP 3.10 -->
-  <section class="container features">
-    <h2>What Is New in <i>DASP</i> 3.10 (December 2026)</h2>
-    <h3>New modules</h3>
-    <ul>
-      <li><code>povsp</code>: poverty spells, from a panel: the periods in poverty, their durations, entries and exits.</li>
-      <li><code>povul</code>: vulnerability to poverty, estimated from one survey.</li>
-      <li><code>hidja</code>: vertical equity, horizontal inequity and reranking in the redistributive effect of taxes and
-        transfers (Duclos, Jalbert and Araar, 2003), with standard errors.</li>
-    </ul>
-    <h3>Optimization</h3>
-    <ul>
-      <li>The heavy calculations are now made in Mata, with the same formulas. With about 85,000 households, all the examples
-        of the help files take 4 minutes instead of 36.</li>
-      <li>The curves with confidence intervals, the Shapley decompositions, the polarization indices, the elasticities and
-        the optimal targeting (<code>ogtpr</code>) gain the most.</li>
-      <li>The 3-D figures open in the web browser: turn them with the mouse, zoom, read the values, save a picture. No other
-        program is needed.</li>
-    </ul>
-    <p>To install or update <i>DASP</i>, see <a href="install.html">Install DASP</a>.</p>
-  </section>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 3v26h26" fill="none" stroke="#25282b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 29 29 3" stroke="#9aa7b2" stroke-width="1.6"/><path d="M3 29C17 27.5 26 20 29 3" fill="none" stroke="#ef5713" stroke-width="2.8" stroke-linecap="round"/></svg>DASP</a>
+  <button class="burger" type="button" aria-expanded="false">Menu</button>
+  <nav aria-label="Main" style="display:contents"><ul class="menu"><li><a href="index.html" aria-current="page">Home</a></li><li><a href="modules.html">Modules</a></li><li><a href="manuals.html">Manuals</a></li><li><a href="examples.html">Examples</a></li><li><a href="faqs.html">FAQs</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li class="go"><a href="install.html">Install DASP</a></li></ul></nav>
+</div></header>
+<main id="main">
+<div class="wrap open">
+  <div>
+    <h1>Distributive Analysis Stata Package</h1>
+    <p class="lead">DASP is a comprehensive package of Stata modules for analyzing the distribution of living standards.</p>
+    <div class="actions"><a class="button" href="install.html">Install DASP 3.10</a><a class="button plain" href="modules.html">See the modules</a></div>
+    <p class="facts">Free. For Stata 15 or higher. December 2026.</p>
+  </div>
+  <figure class="plot" id="fgt">
+    <figcaption>In Burkina Faso, rural areas were poorer whatever the poverty line</figcaption>
+    <p class="sub">Share of poor persons (%), by poverty line (FCFA per year), 1994. The bands are 95% confidence intervals.</p>
+    <svg viewBox="0 0 560 326" role="img" aria-label="Share of poor persons by poverty line, rural and urban areas, Burkina Faso 1994. The rural curve is above the urban curve at every line."><path d="M44 292.0H484" stroke="#aebac5"/><text x="36" y="296.5" text-anchor="end">0%</text><path d="M44 224.0H484" stroke="#e6eaee"/><text x="36" y="228.5" text-anchor="end">25%</text><path d="M44 156.0H484" stroke="#e6eaee"/><text x="36" y="160.5" text-anchor="end">50%</text><path d="M44 88.0H484" stroke="#e6eaee"/><text x="36" y="92.5" text-anchor="end">75%</text><path d="M44 20.0H484" stroke="#e6eaee"/><text x="36" y="24.5" text-anchor="end">100%</text><text x="44.0" y="312" text-anchor="middle">0</text><text x="154.0" y="312" text-anchor="middle">50,000</text><text x="264.0" y="312" text-anchor="middle">100,000</text><text x="374.0" y="312" text-anchor="middle">150,000</text><text x="484.0" y="312" text-anchor="middle">200,000</text><path d="M44.0 292.0L48.4 292.0L52.8 292.0L57.2 292.0L61.6 292.0L66.0 292.0L70.4 292.1L74.8 292.0L79.2 292.0L83.6 291.9L88.0 290.9L92.4 289.9L96.8 289.1L101.2 287.6L105.6 286.7L110.0 285.5L114.4 283.8L118.8 281.9L123.2 278.7L127.6 274.6L132.0 271.8L134.4 271.0L136.4 268.7L140.8 265.4L145.2 262.7L149.6 260.6L154.0 257.4L158.4 254.2L162.8 249.4L167.2 247.5L171.6 244.2L176.0 240.9L180.4 237.4L184.8 234.9L189.2 232.7L193.6 229.2L198.0 226.3L202.4 223.5L206.8 219.0L211.2 217.5L215.6 214.8L220.0 211.5L224.4 208.3L228.8 205.1L233.2 203.0L237.6 200.8L242.0 197.7L246.4 194.0L250.8 192.4L255.2 190.1L259.6 185.8L264.0 183.4L268.4 182.2L272.8 178.3L277.2 175.3L281.6 172.6L286.0 168.9L290.4 166.7L294.8 163.9L299.2 161.3L303.6 159.5L308.0 156.8L312.4 154.6L316.8 152.2L321.2 149.9L325.6 147.9L330.0 145.0L334.4 142.4L338.8 140.9L343.2 137.7L347.6 136.1L352.0 134.9L356.4 131.5L360.8 130.1L365.2 128.5L369.6 126.1L374.0 124.3L378.4 122.8L382.8 120.8L387.2 118.6L391.6 116.9L396.0 116.4L400.4 113.3L404.8 112.2L409.2 111.0L413.6 109.9L418.0 109.0L422.4 108.0L426.8 106.7L431.2 106.1L435.6 105.2L440.0 103.8L444.4 101.8L448.8 100.4L453.2 99.0L457.6 97.8L462.0 97.2L466.4 96.4L470.8 95.5L475.2 94.7L479.6 94.0L484.0 93.1L484.0 76.4L479.6 77.3L475.2 77.9L470.8 78.7L466.4 79.5L462.0 80.3L457.6 80.8L453.2 81.7L448.8 82.9L444.4 84.0L440.0 85.6L435.6 86.9L431.2 87.8L426.8 88.2L422.4 89.3L418.0 90.4L413.6 91.2L409.2 92.3L404.8 93.8L400.4 94.7L396.0 97.0L391.6 97.3L387.2 99.0L382.8 100.8L378.4 102.8L374.0 104.4L369.6 106.1L365.2 108.1L360.8 109.4L356.4 110.6L352.0 113.4L347.6 114.6L343.2 116.8L338.8 119.5L334.4 120.8L330.0 123.1L325.6 126.4L321.2 128.5L316.8 130.7L312.4 132.9L308.0 134.7L303.6 137.4L299.2 139.1L294.8 141.6L290.4 144.5L286.0 147.2L281.6 150.4L277.2 153.3L272.8 155.8L268.4 159.7L264.0 160.9L259.6 163.3L255.2 166.7L250.8 169.1L246.4 170.5L242.0 174.9L237.6 177.9L233.2 180.0L228.8 181.8L224.4 184.8L220.0 188.0L215.6 192.5L211.2 195.5L206.8 197.1L202.4 202.0L198.0 205.2L193.6 208.4L189.2 212.4L184.8 214.6L180.4 218.0L176.0 221.7L171.6 225.7L167.2 229.4L162.8 231.5L158.4 236.6L154.0 240.0L149.6 243.5L145.2 245.8L140.8 250.2L136.4 254.1L134.4 256.6L132.0 258.2L127.6 262.4L123.2 267.7L118.8 272.5L114.4 274.6L110.0 276.4L105.6 278.3L101.2 282.0L96.8 284.3L92.4 285.4L88.0 287.0L83.6 288.8L79.2 290.8L74.8 290.8L70.4 291.4L66.0 292.0L61.6 292.0L57.2 292.0L52.8 292.0L48.4 292.0L44.0 292.0Z" fill="#2a6db5" fill-opacity=".16"/><path d="M44.0 292.0L48.4 292.0L52.8 292.0L57.2 292.0L61.6 292.0L66.0 292.0L70.4 291.7L74.8 291.4L79.2 291.4L83.6 290.4L88.0 289.0L92.4 287.6L96.8 286.7L101.2 284.8L105.6 282.5L110.0 281.0L114.4 279.2L118.8 277.2L123.2 273.2L127.6 268.5L132.0 265.0L134.4 263.8L136.4 261.4L140.8 257.8L145.2 254.2L149.6 252.0L154.0 248.7L158.4 245.4L162.8 240.4L167.2 238.4L171.6 235.0L176.0 231.3L180.4 227.7L184.8 224.7L189.2 222.6L193.6 218.8L198.0 215.7L202.4 212.7L206.8 208.0L211.2 206.5L215.6 203.7L220.0 199.7L224.4 196.6L228.8 193.5L233.2 191.5L237.6 189.3L242.0 186.3L246.4 182.2L250.8 180.7L255.2 178.4L259.6 174.6L264.0 172.2L268.4 170.9L272.8 167.0L277.2 164.4L281.6 161.5L286.0 158.0L290.4 155.6L294.8 152.7L299.2 150.2L303.6 148.4L308.0 145.8L312.4 143.7L316.8 141.4L321.2 139.2L325.6 137.1L330.0 134.0L334.4 131.6L338.8 130.2L343.2 127.3L347.6 125.3L352.0 124.1L356.4 121.1L360.8 119.7L365.2 118.3L369.6 116.1L374.0 114.3L378.4 112.8L382.8 110.8L387.2 108.8L391.6 107.1L396.0 106.7L400.4 104.0L404.8 103.0L409.2 101.6L413.6 100.5L418.0 99.7L422.4 98.7L426.8 97.5L431.2 96.9L435.6 96.1L440.0 94.7L444.4 92.9L448.8 91.7L453.2 90.3L457.6 89.3L462.0 88.7L466.4 88.0L470.8 87.1L475.2 86.3L479.6 85.7L484.0 84.7" fill="none" stroke="#2a6db5" stroke-width="2.25" stroke-linejoin="round"/><text class="name" x="491" y="89.7">Urban</text><path d="M44.0 292.0L48.4 292.0L52.8 292.0L57.2 291.9L61.6 291.6L66.0 291.3L70.4 290.0L74.8 287.4L79.2 283.8L83.6 278.5L88.0 271.6L92.4 264.6L96.8 255.1L101.2 246.6L105.6 234.5L110.0 221.8L114.4 212.2L118.8 201.0L123.2 189.4L127.6 179.3L132.0 169.5L134.4 163.8L136.4 160.2L140.8 151.4L145.2 145.0L149.6 137.8L154.0 130.7L158.4 123.1L162.8 119.0L167.2 115.3L171.6 107.6L176.0 104.0L180.4 100.6L184.8 96.1L189.2 94.0L193.6 90.3L198.0 88.2L202.4 84.8L206.8 82.1L211.2 78.0L215.6 74.5L220.0 71.0L224.4 69.6L228.8 68.4L233.2 66.0L237.6 64.4L242.0 62.6L246.4 61.2L250.8 56.9L255.2 54.6L259.6 53.8L264.0 52.9L268.4 51.3L272.8 50.7L277.2 49.7L281.6 48.7L286.0 47.9L290.4 47.0L294.8 45.1L299.2 44.1L303.6 43.3L308.0 42.6L312.4 41.8L316.8 41.5L321.2 41.0L325.6 39.9L330.0 39.5L334.4 39.2L338.8 37.8L343.2 36.9L347.6 36.4L352.0 35.8L356.4 35.4L360.8 35.0L365.2 34.6L369.6 34.4L374.0 34.1L378.4 33.8L382.8 31.7L387.2 31.3L391.6 31.1L396.0 30.5L400.4 30.3L404.8 30.1L409.2 30.0L413.6 29.8L418.0 29.7L422.4 29.5L426.8 29.4L431.2 29.2L435.6 28.9L440.0 28.7L444.4 28.5L448.8 28.3L453.2 28.2L457.6 28.2L462.0 28.1L466.4 27.7L470.8 27.4L475.2 27.2L479.6 27.2L484.0 27.1L484.0 24.0L479.6 24.1L475.2 24.1L470.8 24.3L466.4 24.5L462.0 24.6L457.6 24.7L453.2 24.8L448.8 24.8L444.4 25.0L440.0 25.2L435.6 25.4L431.2 25.5L426.8 25.7L422.4 25.8L418.0 26.0L413.6 26.1L409.2 26.2L404.8 26.4L400.4 26.5L396.0 26.7L391.6 27.1L387.2 27.3L382.8 27.6L378.4 28.1L374.0 28.5L369.6 28.8L365.2 28.9L360.8 29.3L356.4 29.8L352.0 30.2L347.6 30.7L343.2 31.2L338.8 32.0L334.4 32.1L330.0 32.5L325.6 32.9L321.2 33.5L316.8 34.0L312.4 34.3L308.0 35.1L303.6 35.7L299.2 36.5L294.8 37.4L290.4 37.7L286.0 38.5L281.6 39.3L277.2 40.2L272.8 41.3L268.4 41.9L264.0 43.3L259.6 44.0L255.2 44.9L250.8 45.9L246.4 47.1L242.0 48.5L237.6 50.4L233.2 52.0L228.8 53.2L224.4 54.6L220.0 56.0L215.6 58.0L211.2 60.2L206.8 63.0L202.4 65.9L198.0 67.7L193.6 70.1L189.2 73.6L184.8 76.0L180.4 79.6L176.0 83.1L171.6 87.0L167.2 92.5L162.8 96.6L158.4 101.0L154.0 107.4L149.6 114.0L145.2 122.0L140.8 129.0L136.4 138.6L134.4 142.5L132.0 149.0L127.6 159.8L123.2 168.2L118.8 181.3L114.4 193.3L110.0 204.4L105.6 218.7L101.2 233.5L96.8 244.1L92.4 255.4L88.0 263.4L83.6 271.6L79.2 279.4L74.8 284.0L70.4 287.4L66.0 289.8L61.6 290.4L57.2 290.9L52.8 292.0L48.4 292.0L44.0 292.0Z" fill="#ef5713" fill-opacity=".16"/><path d="M44.0 292.0L48.4 292.0L52.8 292.0L57.2 291.4L61.6 291.0L66.0 290.5L70.4 288.7L74.8 285.7L79.2 281.6L83.6 275.0L88.0 267.5L92.4 260.0L96.8 249.6L101.2 240.1L105.6 226.6L110.0 213.1L114.4 202.8L118.8 191.1L123.2 178.8L127.6 169.5L132.0 159.2L134.4 153.1L136.4 149.4L140.8 140.2L145.2 133.5L149.6 125.9L154.0 119.0L158.4 112.1L162.8 107.8L167.2 103.9L171.6 97.3L176.0 93.5L180.4 90.1L184.8 86.0L189.2 83.8L193.6 80.2L198.0 77.9L202.4 75.4L206.8 72.6L211.2 69.1L215.6 66.2L220.0 63.5L224.4 62.1L228.8 60.8L233.2 59.0L237.6 57.4L242.0 55.6L246.4 54.2L250.8 51.4L255.2 49.7L259.6 48.9L264.0 48.1L268.4 46.6L272.8 46.0L277.2 44.9L281.6 44.0L286.0 43.2L290.4 42.4L294.8 41.2L299.2 40.3L303.6 39.6L308.0 38.8L312.4 38.1L316.8 37.8L321.2 37.2L325.6 36.4L330.0 36.0L334.4 35.7L338.8 34.9L343.2 34.0L347.6 33.5L352.0 33.0L356.4 32.6L360.8 32.1L365.2 31.8L369.6 31.6L374.0 31.3L378.4 31.0L382.8 29.7L387.2 29.3L391.6 29.1L396.0 28.6L400.4 28.4L404.8 28.3L409.2 28.1L413.6 28.0L418.0 27.8L422.4 27.7L426.8 27.6L431.2 27.3L435.6 27.1L440.0 27.0L444.4 26.7L448.8 26.6L453.2 26.5L457.6 26.4L462.0 26.3L466.4 26.1L470.8 25.8L475.2 25.6L479.6 25.6L484.0 25.5" fill="none" stroke="#ef5713" stroke-width="2.25" stroke-linejoin="round"/><text class="name" x="491" y="25.5">Rural</text><g class="zline" transform="translate(134.4 0)"><path d="M0 20V292" stroke="#25282b" stroke-width="1.25"/><path d="M-5 12h10l-5 8z" fill="#25282b"/></g><circle class="dot-urban" r="5" cx="134.4" cy="263.8" fill="#2a6db5" stroke="#fff" stroke-width="2"/><circle class="dot-rural" r="5" cx="134.4" cy="153.1" fill="#ef5713" stroke="#fff" stroke-width="2"/></svg>
+    <dl class="readout">
+      <div><dt>Poverty line</dt><dd id="line">41,099 FCFA</dd></div>
+      <div><dt><i style="--c:#ef5713"></i>Rural</dt><dd id="rural">51%</dd></div>
+      <div><dt><i style="--c:#2a6db5"></i>Urban</dt><dd id="urban">10%</dd></div>
+    </dl>
+    <input type="range" min="0" max="200" step="1" value="41" aria-label="Move the poverty line">
+    <p class="cmd">cfgt exppc, hsize(size) hgroup(zone) alpha(0) min(0) max(200000) dci(yes)</p>
+    <details><summary>Show the values</summary><div class="scroll"><table><tr><th>Poverty line</th><th>Rural</th><th>Urban</th></tr><tr><td class='n'>20,000</td><td class='n'>9% (7 to 11)</td><td class='n'>1% (0 to 2)</td></tr><tr><td class='n'>40,000</td><td class='n'>49% (45 to 53)</td><td class='n'>10% (7 to 12)</td></tr><tr><td class='n'>41,099</td><td class='n'>51% (47 to 55)</td><td class='n'>10% (8 to 13)</td></tr><tr><td class='n'>60,000</td><td class='n'>73% (69 to 77)</td><td class='n'>22% (19 to 26)</td></tr><tr><td class='n'>80,000</td><td class='n'>84% (81 to 87)</td><td class='n'>34% (30 to 38)</td></tr><tr><td class='n'>100,000</td><td class='n'>90% (88 to 91)</td><td class='n'>44% (40 to 48)</td></tr><tr><td class='n'>120,000</td><td class='n'>93% (92 to 94)</td><td class='n'>54% (50 to 58)</td></tr><tr><td class='n'>160,000</td><td class='n'>97% (96 to 98)</td><td class='n'>68% (65 to 72)</td></tr><tr><td class='n'>200,000</td><td class='n'>98% (97 to 99)</td><td class='n'>76% (73 to 79)</td></tr></table></div></details>
+    <script type="application/json" id="fgt-data">{"z":[0.0,2.0,4.0,6.0,8.0,10.0,12.0,14.0,16.0,18.0,20.0,22.0,24.0,26.0,28.0,30.0,32.0,34.0,36.0,38.0,40.0,41.099,42.0,44.0,46.0,48.0,50.0,52.0,54.0,56.0,58.0,60.0,62.0,64.0,66.0,68.0,70.0,72.0,74.0,76.0,78.0,80.0,82.0,84.0,86.0,88.0,90.0,92.0,94.0,96.0,98.0,100.0,102.0,104.0,106.0,108.0,110.0,112.0,114.0,116.0,118.0,120.0,122.0,124.0,126.0,128.0,130.0,132.0,134.0,136.0,138.0,140.0,142.0,144.0,146.0,148.0,150.0,152.0,154.0,156.0,158.0,160.0,162.0,164.0,166.0,168.0,170.0,172.0,174.0,176.0,178.0,180.0,182.0,184.0,186.0,188.0,190.0,192.0,194.0,196.0,198.0,200.0],"rural":[[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,-0.0,0.01],[0.23,0.04,0.42],[0.36,0.13,0.59],[0.54,0.27,0.81],[1.23,0.75,1.7],[2.32,1.7,2.94],[3.82,3.0,4.65],[6.24,4.98,7.49],[9.01,7.49,10.53],[11.78,10.09,13.47],[15.6,13.58,17.62],[19.09,16.68,21.49],[24.04,21.13,26.95],[29.01,25.81,32.22],[32.81,29.32,36.3],[37.08,33.45,40.71],[41.63,37.73,45.53],[45.02,41.44,48.6],[48.81,45.04,52.58],[51.05,47.12,54.98],[52.42,48.44,56.4],[55.82,51.7,59.94],[58.27,54.04,62.5],[61.06,56.69,65.44],[63.6,59.31,67.88],[66.15,62.09,70.21],[67.72,63.61,71.84],[69.15,64.95,73.35],[71.58,67.81,75.35],[72.96,69.13,76.8],[74.21,70.35,78.07],[75.73,72.02,79.43],[76.53,72.78,80.28],[77.87,74.16,81.58],[78.7,74.94,82.47],[79.65,76.19,83.11],[80.68,77.17,84.2],[81.95,78.67,85.23],[83.0,79.97,86.04],[84.0,81.25,86.75],[84.52,81.77,87.27],[84.99,82.2,87.78],[85.66,83.07,88.25],[86.26,83.68,88.84],[86.93,84.32,89.53],[87.44,84.85,90.03],[88.44,86.42,90.46],[89.08,87.29,90.86],[89.38,87.59,91.18],[89.67,87.91,91.44],[90.23,88.5,91.96],[90.44,88.71,92.18],[90.83,89.08,92.58],[91.17,89.45,92.89],[91.48,89.76,93.2],[91.77,90.07,93.48],[92.2,90.78,93.62],[92.54,91.14,93.95],[92.81,91.42,94.21],[93.07,91.7,94.44],[93.35,91.97,94.73],[93.46,92.08,94.84],[93.66,92.29,95.04],[93.98,92.68,95.27],[94.13,92.83,95.42],[94.24,92.95,95.54],[94.52,93.46,95.58],[94.84,93.79,95.9],[95.02,93.97,96.08],[95.23,94.2,96.25],[95.37,94.32,96.41],[95.54,94.5,96.59],[95.68,94.63,96.72],[95.74,94.7,96.78],[95.85,94.8,96.89],[95.97,94.93,97.02],[96.45,95.69,97.2],[96.57,95.83,97.3],[96.65,95.91,97.38],[96.84,96.13,97.55],[96.92,96.22,97.61],[96.96,96.27,97.66],[97.02,96.33,97.71],[97.07,96.38,97.76],[97.12,96.44,97.81],[97.18,96.5,97.86],[97.21,96.53,97.89],[97.3,96.62,97.98],[97.38,96.73,98.03],[97.44,96.79,98.08],[97.53,96.89,98.17],[97.59,96.95,98.23],[97.62,96.98,98.25],[97.64,97.0,98.28],[97.67,97.03,98.31],[97.76,97.18,98.34],[97.85,97.27,98.42],[97.93,97.36,98.5],[97.93,97.36,98.5],[97.97,97.4,98.54]],"urban":[[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.1,-0.03,0.22],[0.23,0.01,0.45],[0.23,0.01,0.45],[0.6,0.03,1.17],[1.12,0.4,1.84],[1.6,0.77,2.43],[1.94,1.06,2.82],[2.64,1.6,3.68],[3.49,1.95,5.02],[4.06,2.39,5.73],[4.7,3.0,6.4],[5.44,3.7,7.17],[6.91,4.88,8.93],[8.64,6.39,10.9],[9.93,7.43,12.44],[10.37,7.73,13.01],[11.24,8.56,13.93],[12.58,9.78,15.37],[13.88,10.79,16.97],[14.69,11.55,17.83],[15.91,12.71,19.11],[17.12,13.88,20.35],[18.97,15.67,22.26],[19.7,16.37,23.02],[20.97,17.57,24.38],[22.32,18.79,25.85],[23.64,20.06,27.22],[24.73,21.01,28.44],[25.53,21.79,29.26],[26.9,23.08,30.73],[28.04,24.17,31.91],[29.15,25.2,33.09],[30.87,26.85,34.89],[31.42,27.38,35.46],[32.48,28.37,36.59],[33.92,29.6,38.25],[35.09,30.79,39.4],[36.22,31.94,40.5],[36.95,32.73,41.18],[37.74,33.53,41.94],[38.87,34.68,43.06],[40.35,36.03,44.67],[40.91,36.61,45.2],[41.77,37.47,46.07],[43.18,39.03,47.33],[44.06,39.91,48.21],[44.51,40.38,48.65],[45.94,41.81,50.07],[46.93,42.89,50.98],[47.98,43.91,52.05],[49.26,45.27,53.24],[50.15,46.07,54.23],[51.21,47.11,55.31],[52.13,48.06,56.21],[52.78,48.71,56.85],[53.76,49.7,57.82],[54.51,50.53,58.49],[55.35,51.4,59.29],[56.18,52.26,60.11],[56.94,52.99,60.9],[58.08,54.06,62.1],[58.96,55.0,62.93],[59.49,55.54,63.43],[60.56,56.72,64.4],[61.28,57.33,65.23],[61.73,57.77,65.68],[62.84,59.0,66.69],[63.34,59.53,67.15],[63.86,60.11,67.62],[64.67,60.98,68.36],[65.32,61.66,68.98],[65.89,62.21,69.57],[66.62,62.95,70.28],[67.36,63.76,70.95],[67.97,64.38,71.57],[68.13,64.57,71.69],[69.11,65.69,72.54],[69.48,66.09,72.87],[69.99,66.56,73.42],[70.39,66.96,73.83],[70.7,67.29,74.12],[71.08,67.66,74.51],[71.52,68.14,74.91],[71.71,68.35,75.08],[72.04,68.69,75.39],[72.54,69.19,75.89],[73.2,69.93,76.48],[73.65,70.43,76.86],[74.14,70.97,77.3],[74.51,71.39,77.64],[74.73,71.63,77.84],[75.01,71.91,78.12],[75.34,72.25,78.43],[75.63,72.54,78.71],[75.86,72.78,78.94],[76.2,73.12,79.28]]}</script>
+  </figure>
+</div>
 
-  <section class="container">
-    <h2>Main Objective of the DASP Project</h2>
+<section class="band wash"><div class="wrap">
+  <h2>New in DASP 3.10</h2>
+  <div class="news">
+    <div><code>povsp</code><p>Poverty spells, from a panel: the periods in poverty, their durations, entries and exits.</p></div>
+    <div><code>povul</code><p>Vulnerability to poverty, estimated from one survey.</p></div>
+    <div><code>hidja</code><p>Vertical equity, horizontal inequity and reranking in the redistributive effect of taxes and transfers (Duclos, Jalbert and Araar, 2003), with standard errors.</p></div>
+  </div>
+  <div class="speed">
+    <div class="flow">
+      <h3>3-D figures in the web browser</h3>
+      <p><code>sjdensity</code>, <code>sjdistrub</code> and <code>dombdpov</code> draw their figure in a web page. Turn the surface with the mouse, zoom, read the values, cut the surface at a level, or change to a 2-D map.</p>
+      <p>The page is one <code>.html</code> file. It opens without Internet, so you can send it to a colleague.</p>
+      <p><a class="button" href="assets/examples/joint_density.html">Open this figure (4.9 MB)</a></p>
+    </div>
+    <a class="fig" href="assets/examples/joint_density.html"><img src="assets/examples/joint_density.png" width="820" height="690" alt="Surface of the joint density of gross and net incomes, drawn by sjdensity" loading="lazy"></a>
+  </div>
+  <div class="speed">
+    <div class="flow">
+      <h3>Much faster on large surveys</h3>
+      <p>The heavy calculations are now made in Mata, with the same formulas. The curves with confidence intervals, the Shapley decompositions, the polarization indices, the elasticities and the optimal targeting (<code>ogtpr</code>) gain the most.</p>
+    </div>
+    <div>
+      <dl class="bars"><dt>Before</dt><dd><i style="--w:1"></i>36 minutes</dd><dt>3.10</dt><dd><i style="--w:.119;background:var(--blue)"></i>4 minutes</dd></dl>
+      <p class="facts">Time to run all the examples of the help files, with surveys ten times larger (about 85,000 households).</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>What DASP does</h2>
+  <ul class="ticks"><li>Estimate the most popular statistics (indices, curves) used for the analysis of poverty, inequality, social welfare, and equity.</li><li>Estimate the differences in such statistics.</li><li>Estimate standard errors and confidence intervals by taking full account of survey design.</li><li>Support distributive analysis on more than one database.</li><li>Perform the most popular distributive decomposition procedures.</li><li>Check for the ethical robustness of distributive comparisons.</li><li>Unify syntax and parameter use across various estimation procedures for distributive analysis.</li></ul>
+</div></section>
+
+<section class="band wash"><div class="wrap two">
+  <div class="flow">
+    <h2>Main objective of the project</h2>
     <p>The main purpose of this project is to produce a comprehensive package of Stata modules to help analyze the distribution of living standards. It is hoped that this will be useful for measurement as well as for policy purposes.</p>
     <p>DASP is freely distributed and freely available. Please acknowledge its use by quoting it as:</p>
-    <p class="citation">Araar Abdelkrim and Jean-Yves Duclos (2007), "DASP: Distributive Analysis Stata Package", PEP, World Bank, UNDP and Université Laval.</p>
-  </section>
-  
-  <!-- Features Section -->
-  <section class="container features">
-    <h2>Features of the DASP Package</h2>
-    <ul>
-      <li> - Estimate the most popular statistics (indices, curves) used for the analysis of poverty, inequality, social welfare, and equity;</li>
-      <li> - Estimate the differences in such statistics;</li>
-      <li> - Estimate standard errors and confidence intervals by taking full account of survey design;</li>
-      <li> - Support distributive analysis on more than one database;</li>
-      <li> - Perform the most popular distributive decomposition procedures;</li>
-      <li> - Check for the ethical robustness of distributive comparisons;</li>
-      <li> - Unify syntax and parameter use across various estimation procedures for distributive analysis.</li>
-    </ul>
-  </section>
-  
-  <!-- Stata and Distributive Analysis Section -->
-  <section class="container">
-    <h2>Stata and Distributive Analysis</h2>
+    <p class="cite">Araar Abdelkrim and Jean-Yves Duclos (2007), &ldquo;DASP: Distributive Analysis Stata Package&rdquo;, PEP, World Bank, UNDP and Universit&eacute; Laval.</p>
+  </div>
+  <div class="flow">
+    <h2>Stata and distributive analysis</h2>
     <p>The Stata software has become a very popular tool to transform and process data. It comes with a large number of basic data management modules that are highly efficient for transforming large datasets. The flexibility of Stata also enables programmers to provide specialized <code>.ado</code> routines that add to the power of the software. This is indeed how DASP interacts with Stata.</p>
     <p>DASP, which stands for Distributive Analysis Stata Package, is mainly designed to assist researchers and policy analysts interested in conducting distributive analysis with Stata.</p>
-  </section>
-
-  <section class="container">
-    <h2>Explore other Stata routines</h2>
-    <p>A set Stata routines for the study of distributive analysis and specific econometric topics. <a href="stata_adds/Stata_Adds.html" style="color:blue;"> Explore...-></a> </p>
-  </section>
-  
-  <!-- Footer -->
-  <footer>
-    <div class="container">
-      <p>&copy; 2006-2026 DASP</p>
-    </div>
-  </footer>
+    <p><a href="stata_adds/Stata_Adds.html">Other Stata routines</a> for the study of distributive analysis and specific econometric topics.</p>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap"><strong>DASP</strong><span>&copy; 2006&ndash;2026 DASP</span><ul><li><a href="modules.html">Modules</a></li><li><a href="manuals.html">Manuals</a></li><li><a href="examples.html">Examples</a></li><li><a href="faqs.html">FAQs</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="install.html">Install</a></li></ul></div></footer>
+<script src="assets/dasp.js"></script>
 </body>
 </html>

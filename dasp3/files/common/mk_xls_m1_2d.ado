@@ -28,6 +28,7 @@ dislink(int 1)
 perclast(int 1)
 FILE1(string) FILE2(string) 
 ];
+if "`xshe'" == "" local xshe "Table 01" ;
 
 
 tokenize "`xfil'" ,  parse(".");

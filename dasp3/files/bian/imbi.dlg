@@ -106,7 +106,7 @@ END
 
 LIST cb_appr
 BEGIN
-  Parametric     : Ajwad & Quentin (2002)
+  Parametric     : Ajwad & Wodon (2002)
   Nonparametric : Derivative of L.L.E
 END
 
@@ -210,7 +210,7 @@ END
 LIST cb_lan
 BEGIN
   English
-  Franais
+  Français
 END
 
 
@@ -256,7 +256,7 @@ call resop.ed_tit.setvalue "Table ##: Decomposition of inequality by..."
 }
 
 if has_cond2{
-call resop.ed_tit.setvalue "Tableau ##: Decomposition de l'ingalit par..."
+call resop.ed_tit.setvalue "Tableau ##: Decomposition de l'inégalité par..."
 }
 
 

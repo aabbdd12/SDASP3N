@@ -313,7 +313,7 @@ dis  "dec = `dec'";
 	.`table'.numcolor yellow yellow . yellow yellow;
 	.`table'.numfmt %16.0g  %16.`dec'f  %16.`dec'f %16.`dec'f %16.`dec'f ;
       di _n as text in white "{col 5}Index            :  `index' index";
-      di as text     "{col 5}Paremeter alpha  :  `alpha'";
+      di as text     "{col 5}Parameter alpha  :  `alpha'";
        
 local est1=el(_res_d1,1,1);
 local est2=el(_res_d2,1,1);

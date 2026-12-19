@@ -173,7 +173,7 @@ TEXT     sp_txt  70      25      160      .,                            /*
    
 
 CHECKBOX ck_det 20 +30 160 . , /*
-                */ label("Display detailled resuts.") option(detail)   default(0)
+                */ label("Display detailed results.") option(detail)   default(0)
    
 
 

@@ -1012,7 +1012,7 @@ if ("`hgroup'"~="") {;
      			          di as text     "{col 5}Poverty line 1        : "  %5.2f `pline1'       ;	
 						  di as text     "{col 5}Poverty line 2        : "  %5.2f `pline2'       ;
 	.`table'.sep, top;
-	.`table'.titles "Group  " "Population  " "Mutiplicative index"    "Impact on"  ;
+	.`table'.titles "Group  " "Population  " "Multiplicative index"    "Impact on"  ;
 	.`table'.titles "       " "  Share    "   "           "           "Population" ;
 	.`table'.sep, mid;
 	local nalt = "ddd";

@@ -25,8 +25,8 @@ help for {hi:dfgtg }{right:Dialog box:  {bf:{dialog dfgtg}}}
 
 {title:Description}
  {p}{cmd:Poverty: FGT : Decomposition by groups}  Users should set their surveys' sampling design before using this module 
- (and save their data files). If the sampling design is not set, simple-random sampling (SRS) will be automatically assigned 
-by default. {cmd:dfgtg} decomposes FGT poverty indices by groups and provides standard errors on elements of the decompositions.
+ (and save their data files). If the sampling design is not set, simple random sampling (SRS) will be automatically assigned 
+by default. {cmd:dfgtg} decomposes FGT poverty indices by groups and provides standard errors on the elements of the decomposition.
 {p_end}
 
 
@@ -40,13 +40,13 @@ by default. {cmd:dfgtg} decomposes FGT poverty indices by groups and provides st
 
 {p 2 4} {cmdab:pline}        To set the poverty line. {p_end}
 
-{p 2 4} {cmdab:type}         To estimate non-normalised FGT (non Normalized by the poverty line), select the option "not". {p_end}
+{p 2 4} {cmdab:type}         To estimate non-normalised FGT (not normalised by the poverty line), select the option "not". {p_end}
 
 {p 2 4} {cmdab:dec}          To set the number of decimals used in the display of results. {p_end}
 
 {p 2 4} {cmdab:dste}         If "0" is selected, standard errors are not displayed. {p_end}
 
-{p 2 8} {cmd:xfil}   To indicate the name of the Excel file, that will be used to save the results . {p_end}
+{p 2 8} {cmd:xfil}   To indicate the name of the Excel file that will be used to save the results. {p_end}
 
 {p 2 8} {cmd:xshe}   To indicate the name of the sheet of the Excel file. {p_end}
 

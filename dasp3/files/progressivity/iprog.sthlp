@@ -46,13 +46,13 @@ help for {hi:iprog }{right:Dialog box:  {bf:{dialog iprog}}}
  
 {p 0 4} {cmdab:ginc}    Required to set the ranking variable, which is usually gross income, denoted by X above. {p_end}
  
-{p 0 4} {cmdab:type}    By default is Tax. Select option "b" for transfer components. {p_end}
+{p 0 4} {cmdab:type}    By default, the components are taxes. Select option "b" for transfer components. {p_end}
 
-{p 0 4} {cmdab:index}     By default is the Kakwani index. Select option "rs" for the Reynolds and Smolensky index. {p_end}
+{p 0 4} {cmdab:index}     By default, the index is the Kakwani index. Select option "rs" for the Reynolds and Smolensky index. {p_end}
 
 {p 0 4} {cmdab:level}   To set the confidence level of the confidence interval to be produced. {p_end}
 
-{p 0 4} {cmdab:conf}     To set the type of confidence interval desired: "ts" for two-sided, "lb" for lower-bounded and "up" for upper-bounded.{p_end}
+{p 0 4} {cmdab:conf}     To set the type of confidence interval desired: "ts" for two-sided, "lb" for lower-bounded and "ub" for upper-bounded.{p_end}
 
 {p 0 4} {cmdab:dec}    To set the number of decimals used in the display of results. {p_end}
 

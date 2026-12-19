@@ -14,7 +14,7 @@ capture program drop _dasp_3d
 program define _dasp_3d
 version 15
 syntax varlist(min=3 numeric) [if] [in], NAMes(string) [TItle(string) XTItle(string) YTItle(string) ///
-	ZTItle(string) TGR(int 1) WIRE MESH DIVerging CUT(string) CUTOFF SHOW(string) SAVing(string) CMD(string) COLors(string)]
+	ZTItle(string) TGR(int 1) WIRE MESH DIVerging CUT(string) CUTOFF SHOW(string) SAVing(string) CMD(string) COLors(string) VIEW(int 1)]
 marksample touse, novarlist
 gettoken x rest : varlist
 gettoken y zs : rest
@@ -72,10 +72,10 @@ if "`colors'" == "" local colors "black red blue green orange purple"
 mata: _d3_page("`x'", "`y'", "`zs'", `"`names'"', `"`title'"', `"`xtitle'"', `"`ytitle'"', `"`ztitle'"', ///
 	`mode', "`diverging'" != "", `"`page'"', `"`js'"', "`colors'", "`cut'", "`cutoff'" == "", "`show'")
 restore
-if "$DASP_3D_NOVIEW" != "1" {
+if "$DASP_3D_NOVIEW" != "1" & `view' == 1 {
 	view browse `"`page'"'
 }
-di as txt `"(the figure is in the web browser; the page: {browse "`page'"})"'
+di as txt cond(`view' == 1, "(the figure is in the web browser; the page: ", "(the page of the figure: ") `"{browse "`page'"})"'
 end
 
 mata:
@@ -195,15 +195,15 @@ void _d3_script(real scalar fh)
 	fput(fh, "D3.push({type:'surface',name:'Cut',x:[X[0],X[X.length-1]],y:[Y[0],Y[Y.length-1]],z:[[0,0],[0,0]],showscale:false,showlegend:false,")
 	fput(fh, " opacity:0.35,colorscale:[[0,'#555555'],[1,'#555555']],visible:false,hoverinfo:'skip'});")
 	fput(fh, "function ax(t){return {title:{text:t},gridcolor:'#DFE8F3',gridwidth:2,linecolor:'#EBF0F8',zerolinecolor:'#EBF0F8',showbackground:true,backgroundcolor:'white',ticks:''};}")
-	fput(fh, "var L3={template:null,paper_bgcolor:'white',title:{text:TT,x:0.5,xanchor:'center'},legend:{x:0,y:1},margin:{t:60},")
-	fput(fh, " scene:{xaxis:ax(XT),yaxis:ax(YT),zaxis:ax(ZT),aspectmode:'manual',aspectratio:{x:1.5,y:1.5,z:1}}};")
+	fput(fh, "var L3={template:null,paper_bgcolor:'white',title:{text:TT,x:0.5,xanchor:'center'},legend:{x:0,y:1},margin:{t:60,l:10,b:10},")
+	fput(fh, " scene:{xaxis:ax(XT),yaxis:ax(YT),zaxis:ax(ZT),aspectmode:'manual',aspectratio:{x:1.5,y:1.5,z:1},camera:{eye:{x:1.75,y:1.75,z:1.35},center:{x:0,y:0,z:-0.15}}}};")
 	fput(fh, "if(N==1){var P=['Viridis','Cividis','Plasma','Turbo','Portland','RdBu','Hot','Earth','Blues','Greys'];")
 	fput(fh, " L3.updatemenus=[{type:'dropdown',direction:'down',showactive:true,x:0,xanchor:'left',y:1.1,yanchor:'bottom',")
 	fput(fh, "  buttons:P.map(function(p){return {label:p,method:'restyle',args:[{colorscale:p},[0]]};})},")
 	fput(fh, " {type:'buttons',direction:'right',showactive:false,x:1,xanchor:'right',y:1.1,yanchor:'bottom',buttons:[")
 	fput(fh, "  {label:'Reverse',method:'restyle',args:[{reversescale:true},[0]]},{label:'Normal',method:'restyle',args:[{reversescale:false},[0]]},")
 	fput(fh, "  {label:'Bar on',method:'restyle',args:[{showscale:true},[0]]},{label:'Bar off',method:'restyle',args:[{showscale:false},[0]]}]}];")
-	fput(fh, " L3.margin={t:100};L3.title.y=1;L3.title.yanchor='bottom';L3.title.yref='paper';}")
+	fput(fh, " L3.margin={t:100,l:10,b:10};L3.title.y=1;L3.title.yanchor='bottom';L3.title.yref='paper';}")
 	fput(fh, "/* colours centred on a level c: red below, light grey at c, blue above; each side has all the depth of its colour */")
 	fput(fh, "var BR=[[103,0,31],[178,24,43],[214,96,77],[244,165,130],[253,219,199],[235,235,235],[209,229,240],[146,197,222],[67,147,195],[33,102,172],[5,48,97]];")
 	fput(fh, "function dcol(t){t=Math.max(-1,Math.min(1,t));var p=(t+1)*5,i=Math.min(9,Math.floor(p)),f=p-i,a=BR[i],b=BR[i+1];")

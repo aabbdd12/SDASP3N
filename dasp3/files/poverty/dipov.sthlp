@@ -34,7 +34,7 @@ help for {hi:dipov }{right:Dialog box:  {bf:{dialog dipov}}}
 
 {p 8 8} {cmd:varlist} is a list of two variables of welfare (variable of welfare of the first distribution followed by that of the second distribution).  {p_end}
 
-{title:Version} 15 and higher.
+{title:Version} 15.0 and higher.
 
 {title:Description}
  {p}{cmd:dipov}: To estimate the difference between poverty indices: {p_end}
@@ -49,7 +49,7 @@ help for {hi:dipov }{right:Dialog box:  {bf:{dialog dipov}}}
 
 {title:Remarks:}
 {p 4 6}{inp:1- Differences between FGT poverty indices}  Users should set their surveys' sampling design before using this module 
- (and to save their data files). If the sampling design is not set, simple-random sampling (SRS) will be automatically assigned 
+ (and save their data files). If the sampling design is not set, simple random sampling (SRS) will be automatically assigned 
 by default. {p_end}
  {p 4 6}{inp:2- For each of the two distributions, users can use the data file currently in memory or a stored data file.} {p_end}
 
@@ -76,13 +76,13 @@ by default. {p_end}
 						 
 {p 0 4} {cmdab:level}     To set the confidence level of the confidence interval to be produced.{p_end}
 
-{p 0 4} {cmdab:conf}     To set the type of confidence interval desired: "ts" for two-sided, "lb" for lower-bounded and "up" for upper-bounded.{p_end}
+{p 0 4} {cmdab:conf}     To set the type of confidence interval desired: "ts" for two-sided, "lb" for lower-bounded and "ub" for upper-bounded.{p_end}
 
 {p 0 4} {cmdab:test}   To test if the difference is equal to a given value. For instance, test(0.03). {p_end}
 
 
 
-{title:Specigic index options:}
+{title:Specific index options:}
 {p 0 4} {cmdab:FGT indices} {p_end}
 
 {p 0 4} {cmdab:alpha}    To set the FGT parameter (alpha). By default, alpha=0.   {p_end}
@@ -92,16 +92,16 @@ by default. {p_end}
 
 {p 0 4} {cmdab:prop1}    To set the value to be used as the proportion of the mean or quantile for the first distribution. {p_end}
 
-{p 0 4} {cmdab:perc1}    To set the percentile to be used if the option "quantile'' is selected in option "opl1" for the first distribution. {p_end}
+{p 0 4} {cmdab:perc1}    To set the percentile to be used if the option "quantile" is selected in option "opl1" for the first distribution. {p_end}
 
 
 {p 0 4} {cmdab:opl2}    To set the poverty line as a proportion of the mean "mean", the median "median" or the quantile "quantile" for the second distribution. {p_end}
 
 {p 0 4} {cmdab:prop2}    To set the value to be used as the proportion of the mean or quantile for the second distribution. {p_end}
 
-{p 0 4} {cmdab:perc2}    To set the percentile to be used if the option "quantile'' is selected in option "opl1" for the second distribution. {p_end}
+{p 0 4} {cmdab:perc2}    To set the percentile to be used if the option "quantile" is selected in option "opl2" for the second distribution. {p_end}
 
-{p 0 4} {cmdab:type}  To estimate non-normalised FGT (non normalised by the poverty line), select the option "not".  {p_end}
+{p 0 4} {cmdab:type}  To estimate non-normalised FGT (not normalised by the poverty line), select the option "not".  {p_end}
 
 
 
@@ -110,9 +110,9 @@ NOTE: All the examples illustrated in the present and in the following sections
       can be run by clicking on the blue hyperlinks.
 
 
-{p 0 4}   {cmd:Example 1:}  Estimating the  difference in FGT0 indices between male household head (i.e. sex=1) and female household head (i.e. sex=2). {p_end}
+{p 0 4}   {cmd:Example 1:}  Estimating the  difference in FGT0 indices between male- (sex=1) and female-headed households (sex=2). {p_end}
 
-sysuse bkf98I, replace , replace
+sysuse bkf98I, replace
 dipov exppc exppc, hsize1(size) cond1(sex==1) hsize2(size) cond2(sex==2) pline1(60000) pline2(60000) alpha(0) inisave(myexample) index(fgt)
 
 {txt}      ({stata "dasp_examples ex_dipov_01"    :example 1: click to run in command window})
@@ -120,7 +120,7 @@ dipov exppc exppc, hsize1(size) cond1(sex==1) hsize2(size) cond2(sex==2) pline1(
 
 
 
-{p 0 4}  {cmd :Example 2:}  Estimating the difference in FGT indices across population groups,  and where the poverty line is the average per capita expenditures at population level. {p_end}
+{p 0 4}  {cmd:Example 2:}  Estimating the difference in FGT0 indices between 1994 and 1998, with a poverty line of 60,000 in 1994 and the variable pline in 1998. {p_end}
 
 sysuse bkf98I.dta , replace
 dipov exppc exppc, file1(https://aabbdd12.github.io/SDASP3N/dasp3/examples/data/bkf94I.dta) hsize1(size) hsize2(size) pline1(60000) pline2(pline) alpha(0) inisave(myexample) index(fgt)

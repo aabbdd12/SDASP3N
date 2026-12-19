@@ -2,12 +2,12 @@
 {* August 2021}{...}
 {hline}
 {hi:DASP 3.10 : Distributive Analysis Stata Package}{right:{bf:PEP}}
-help for {hi:clorenzs2d }{right:Dialog box:  {bf:{dialog diclorenz}}}
+help for {hi:diclorenz }{right:Dialog box:  {bf:{dialog diclorenz}}}
 {hline}
 
 {title: Difference between Lorenz/concentration curves} 
 
-{p 8 10}{cmd:clorenzs2d}  {it:varlist}  {cmd:,} [ 
+{p 8 10}{cmd:diclorenz}  {it:varlist}  {cmd:,} [ 
 {cmd:FILE1(}{it:string}{cmd:)}  
 {cmd:FILE2(}{it:string}{cmd:)} 
 {cmd:RANK1(}{it:varname}{cmd:)}  
@@ -37,7 +37,7 @@ help for {hi:clorenzs2d }{right:Dialog box:  {bf:{dialog diclorenz}}}
 {title:Version} 15.0 and higher.
 
 {title:Description}
- {p}{cmd:clorenzs2d}: To estimate: {p_end}
+ {p}{cmd:diclorenz}: To estimate: {p_end}
  
 {p 4 8}{inp:. The difference between Lorenz/concentration curves for two distributions and their confidence interval.}{p_end}
 
@@ -45,7 +45,7 @@ help for {hi:clorenzs2d }{right:Dialog box:  {bf:{dialog diclorenz}}}
 
 {title:Remark(s)}
 {p 4 6}{inp:1- Difference between Lorenz/concentration curves}  Users should set their surveys' sampling design before using this module 
- (and save their data files). If the sampling design is not set, simple-random sampling (SRS) will be automatically assigned 
+ (and save their data files). If the sampling design is not set, simple random sampling (SRS) will be automatically assigned 
 by default. {p_end}
  {p 4 6}{inp:2- For each of the two distributions, users can use the data file currently in memory or a stored data file.} {p_end}
 
@@ -82,7 +82,7 @@ by default. {p_end}
 
 {p 0 4} {cmdab:level}   To set the confidence level of the confidence interval to be produced. {p_end}
 
-{p 0 4} {cmdab:conf}     To set the type of confidence interval desired: "ts" for two-sided, "lb" for lower-bounded and "up" for upper-bounded.{p_end}
+{p 0 4} {cmdab:conf}     To set the type of confidence interval desired: "ts" for two-sided, "lb" for lower-bounded and "ub" for upper-bounded.{p_end}
 
 
 {title:Examples}

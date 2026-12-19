@@ -14,7 +14,9 @@ help for {hi:cpropoorp }{right:Dialog box:  {bf:{dialog cpropoorp}}}
 {cmd:HSIZE2(}{it:string}{cmd:)} 
 {cmd:COND1(}{it:string}{cmd:)}  
 {cmd:COND2(}{it:string}{cmd:)}  
-{cmd:ALpha(}{it:real}{cmd:)}
+{cmd:ORDER(}{it:real}{cmd:)}
+{cmd:APP(}{it:string}{cmd:)}
+{cmd:CONS(}{it:real}{cmd:)}
 {cmd:MIN(}{it:real}{cmd:)} 
 {cmd:MAX(}{it:real}{cmd:)} 
 {cmd:TYPE(}{it:string}{cmd:)} 
@@ -44,7 +46,7 @@ help for {hi:cpropoorp }{right:Dialog box:  {bf:{dialog cpropoorp}}}
  
 {title:Remarks:}
 
-{p 4 7}{inp:1- Users should set their surveys' sampling design before using this module  (and to save their data files). If the sampling design is not set, simple-random sampling (SRS) will be automatically assigned by default.} {p_end}
+{p 4 7}{inp:1- Users should set their surveys' sampling design before using this module  (and save their data files). If the sampling design is not set, simple random sampling (SRS) will be automatically assigned by default.} {p_end}
 {p 4 7}{inp:2- For each of the two distributions, users can use the data file currently in memory or a stored data file.} {p_end}
 
 {title:Options}
@@ -54,9 +56,9 @@ help for {hi:cpropoorp }{right:Dialog box:  {bf:{dialog cpropoorp}}}
 
 {p 0 4} {cmdab:file2}    By default, the file in memory is used for the second distribution. If a stored file is to be used for the second distribution, select it with this option. {p_end}
 
-{p 0 4} {cmdab:hsize1}    Household size for the first distribution. For example, to compute poverty at the invididual level, one will want to weight household-level observations by household size (in addition to sampling weights, best set in survey design).{p_end}
+{p 0 4} {cmdab:hsize1}    Household size for the first distribution. For example, to compute poverty at the individual level, one will want to weight household-level observations by household size (in addition to sampling weights, best set in survey design).{p_end}
 
-{p 0 4} {cmdab:hsize2}    Household size for the second distribution. For example, to compute poverty at the invididual level, one will want to weight household-level observations by household size (in addition to sampling weights, best set in survey design). {p_end}
+{p 0 4} {cmdab:hsize2}    Household size for the second distribution. For example, to compute poverty at the individual level, one will want to weight household-level observations by household size (in addition to sampling weights, best set in survey design). {p_end}
 
 {p 0 4} {cmdab:cond1}    To set a logical expression that will capture a socio-demographic group for the first distribution (for example, zone==3). See the help for {help operator}. {p_end}
 
@@ -64,9 +66,9 @@ help for {hi:cpropoorp }{right:Dialog box:  {bf:{dialog cpropoorp}}}
 
 {p 0 4} {cmdab:order}    To set the ethical order of pro-poorness. By default, order=1.   {p_end}
 
-{p 0 4} {cmdab:papp}    To set the pro-poor approach. By default, the selected approach is absolute. Select papp(rel) for the relative approach.{p_end}
+{p 0 4} {cmdab:app}    To set the pro-poor approach. By default, the selected approach is absolute. Select app(rel) for the relative approach.{p_end}
 
-{p 0 4} {cmdab:cons}    To set the absolute pro-poor "standard": a constant. By default, cons=1.   {p_end}
+{p 0 4} {cmdab:cons}    To set the absolute pro-poor "standard": a constant. By default, cons=0.   {p_end}
 
 {p 0 4} {cmdab:min}    To set the minimum value for the range of the horizontal (poverty line) axis. {p_end}
  
@@ -84,7 +86,7 @@ help for {hi:cpropoorp }{right:Dialog box:  {bf:{dialog cpropoorp}}}
 
 {p 0 4} {cmdab:level}   To set the confidence level of the confidence interval to be produced. {p_end}
 
-{p 0 4} {cmdab:conf}     To set the type of confidence interval desired: "ts" for two sided, "lb" for lower-bounded and "up" for upper-bounded.{p_end}
+{p 0 4} {cmdab:conf}     To set the type of confidence interval desired: "ts" for two-sided, "lb" for lower-bounded and "ub" for upper-bounded.{p_end}
 
 
 
@@ -98,17 +100,17 @@ with income y_i and sampling weight w_i. Let f_i = w_i/N, where
 N = SUM(w_i). When the data are unweighted, w_i = 1 and N = n. 
     i=1
 
-Suppose that we have to distributions 1 and 2 and that the poverty line is denoted by z. 
+Suppose that we have two distributions 1 and 2 and that the poverty line is denoted by z. 
 The non-normalised FGT index can be written as follows:  
                         
-	                     1    i=n            
-	P(X, z, alpha)  =   ---   SUM (f_i)  p(x_i, z, alpha) 
-	                     n    i=1           
+	                   i=n
+	P(X, z, alpha)  =  SUM (f_i)  p(x_i, z, alpha)
+	                   i=1
         	                     
-p(x_i, z, alpha] is the individual poverty function witch determines the contribution
+p(x_i, z, alpha) is the individual poverty function that determines the contribution
 of individual i to total poverty P.  	                            
         	                                                     
-       p(x_i, z, alpha)  =     ( (z - x_i)/z  )^alpha * I[z > x_i] 
+       p(x_i, z, alpha)  =     (z - x_i)^alpha * I[z > x_i] 
                                   
 {title:[1] Absolute pro-poor curves}    
      	                                              
@@ -126,7 +128,7 @@ Denote the average standard of living by mu.
 
 The relative pro-poor curve of order s equals: 
 
-	DELTA(z, s)  =   NP_2(X, z*(mu_2/mu_1, alpha = s-1) - NP_1(X, z, alpha = s-1)
+	DELTA(z, s)  =   NP_2(X, z*(mu_2/mu_1), alpha = s-1) - NP_1(X, z, alpha = s-1)
 
 {title:Examples}
 

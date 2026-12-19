@@ -45,7 +45,7 @@ help for {hi:efgtine }{right:Dialog box:  {bf:{dialog efgtine}}}
 
 {title:Remark}
  {p} Users should set their surveys' sampling design before using this module 
- (and save their data files). If the sampling design is not set, simple-random sampling (SRS) will be automatically assigned 
+ (and save their data files). If the sampling design is not set, simple random sampling (SRS) will be automatically assigned 
 by default.
 {p_end}
 
@@ -70,11 +70,11 @@ by default.
 {p 4 8}{inp:(simulated) Simulated -counterfactual-;}{p_end}
 {p 4 8}{inp:(lnmodel) Parametrized (Log normal distribution of incomes);}{p_end}
 {p 4 8}{inp:(numeric) Numerical (Kernel density estimation);}{p_end}
-{p 4 8}{inp:(all) To estimate for each of the foor approaches).}{p_end}
+{p 4 8}{inp:(all) To estimate for each of the four approaches.}{p_end}
 
-{p 0 4} {cmdab:min}    To indicate the minimum range of the change (in percentage). {p_end}
+{p 0 4} {cmdab:min}    To indicate the minimum of the range of change (in percentage). {p_end}
  
-{p 0 4} {cmdab:max}    To indicate the maximum range the change (in percentage). {p_end}
+{p 0 4} {cmdab:max}    To indicate the maximum of the range of change (in percentage). {p_end}
  
 {p 0 4} {cmdab:lres}    If option "1" is selected, the (x,y) coordinates of the curves are listed. {p_end}
 
@@ -90,12 +90,13 @@ by default.
 {title:Reference(s)}
 
 {p 4 4 2} Araar, A. (2012) {browse "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2042163&download=yes":Expected poverty changes with economic growth and redistribution}, CIRPEE Working Paper, Université Laval. {p_end}
-{p 4 4 2} Bourguignon, F. (2002) "The growth elasticity of poverty reduction : explaining heterogeneity across countries and time periods", Tech. rep. . {p_end}
+{p 4 4 2} Bourguignon, F. (2002) "The growth elasticity of poverty reduction: explaining heterogeneity across countries and time periods", Tech. rep. . {p_end}
 {p 4 4 2} Kakwani, N. (1993) "Poverty and economic growth with application to Côte D’Ivoire", Review of Income and Wealth, 39(2): 121:139. {p_end}
 
 {title:Examples}
 
-{p 4 8}{inp:. efgtine income, pline(10000) alpha(1) }{p_end}
+sysuse Nigeria_2004I, replace
+efgtine income, hsize(hhsize) alpha(1) pline(10000) appr(all) est(elas)
 
 {title:Authors}
 Abdelkrim Araar

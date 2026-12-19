@@ -25,7 +25,7 @@ The module {cmd:efgtg} estimates FGT elasticities with respect to total inequali
 
 {title:Remark}
  {p} Users should set their surveys' sampling design before using this module 
- (and save their data files). If the sampling design is not set, simple-random sampling (SRS) will be automatically assigned 
+ (and save their data files). If the sampling design is not set, simple random sampling (SRS) will be automatically assigned 
 by default.
 {p_end}
 
@@ -40,14 +40,14 @@ by default.
 
 {p 0 4} {cmdab:pline}        To set the poverty line. {p_end}
 
-{p 0 4} {cmdab:prc}          Proportional change in total inequality (ex. prc=0.01). {p_end}
+{p 0 4} {cmdab:prc}          Percentage of change in total inequality (by default 1%). {p_end}
 
 {p 0 4} {cmdab:dec}          To set the number of decimals used in the display of results. {p_end}
 
 {title:Reference(s)}
 
 {p 4 4 2} Araar Abdelkrim and Jean-Yves Duclos (2007). {browse "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1023643":Poverty and Inequality Components: a Micro Framework}, W.P. 35-07 CIRPEE, Université Laval. {p_end}
-{p 4 4 2} Kakwani, N. (1993) "Poverty and economic growth with application to Côte D’Ivoire", Review of Income and Wealth, 39(2): 121:139. {p_end}
+{p 4 4 2} Kakwani, N. (1993) "Poverty and economic growth with application to Côte d’Ivoire", Review of Income and Wealth, 39(2): 121-139. {p_end}
 
 
 {title:Examples}

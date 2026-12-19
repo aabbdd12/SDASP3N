@@ -11,7 +11,7 @@ help for {hi:imbi }{right:Dialog box:  {bf:{dialog imbi}}}
 [   
 {cmd:WELfare(}{it:varname}{cmd:)} 
 {cmd:HRegion(}{it:string}{cmd:)}
-{cmd:APProach(}{it:int}{cmd:)}
+{cmd:APPR(}{it:string}{cmd:)}
 {cmd:MIN(}{it:real}{cmd:)}
 {cmd:MAX(}{it:real}{cmd:)}
 {cmd:BAND(}{it:real}{cmd:)}
@@ -21,31 +21,31 @@ help for {hi:imbi }{right:Dialog box:  {bf:{dialog imbi}}}
  
 
 {p}where {p_end}
-{p 8 8} {cmd:varlist} is a list of variables where the first is used to indicate the household benefit or frequency of use of a given public service and the first to indicate the number of eligible household members. {p_end}
+{p 8 8} {cmd:varlist} is a list of variables where the first is used to indicate the household benefit or frequency of use of a given public service and the second to indicate the number of eligible household members. {p_end}
 
 
 {title:Version} 15.0 and higher.
 
 {title:Description}
 
-{cmd:imdi} is designed to estimate the marginal benefit incidence for the five quintile population groups. {p_end}
+{cmd:imbi} is designed to estimate the marginal benefit incidence for the five quintiles of the population. {p_end}
 
 
 {title:Note}
 
-{p 0 4} Users should set their surveys' sampling design before using this module  (and then save their data files). If the sampling design is not set, simple-random sampling (SRS) will be automatically assigned 
+{p 0 4} Users should set their surveys' sampling design before using this module  (and then save their data files). If the sampling design is not set, simple random sampling (SRS) will be automatically assigned 
 by default. {p_end} 
 
 
 {title:Options}
 
-{p 0 4} {cmdab:welfare}   Indicator of individual wellbeing, like the per capita income. {p_end}
+{p 0 4} {cmdab:welfare}   Indicator of individual well-being, such as per capita income. {p_end}
 
-{p 0 4} {cmdab:hregion}   The spatial unit of analysis. With the cross-section data, we estimate the marginal impact based on observed variability of average benefits across the spatial units (Provinces or States).   {p_end}
+{p 0 4} {cmdab:hregion}   The spatial unit of analysis. With cross-section data, we estimate the marginal impact based on observed variability of average benefits across the spatial units (Provinces or States).   {p_end}
 
-{p 0 4} {cmdab:appr}   By default, the Ajwad and Quentin (2002) no linear econometric model is used to estimate the marginal benefit for each of the five quintiles. The other proposed approach (appr(dlle)) is the derivative of the locally linear estimator.   {p_end}
+{p 0 4} {cmdab:appr}   By default, the nonlinear econometric model of Ajwad and Wodon (2002) is used to estimate the marginal benefit for each of the five quintiles. The other proposed approach (appr(dlle)) is the derivative of the locally linear estimator.   {p_end}
 
-{p 0 4} {cmdab:band}     To indicate the desired bandwidth (by default, an "optimal" bandwidth is used ). {p_end}
+{p 0 4} {cmdab:band}     To indicate the desired bandwidth (by default, an "optimal" bandwidth is used). {p_end}
 
 {p 0 4} {cmdab:min}    To indicate the minimum range of the X-axis. {p_end}
  
@@ -56,7 +56,7 @@ by default. {p_end}
 
 {title:Examples}
 sysuse imbi_data, replace
-imbi u_pri e_pri, welfare( pcexpdr) hregion(state) appr(aq)
+imbi u_pri e_pri, welfare(pcexpdr) hregion(state) appr(aq)
 imbi u_pri e_pri, welfare(pcexpdr) hregion(state) min(0.7) max(0.9) band(0.1) appr(dlle) 
 
 {title:Reference(s)}

@@ -43,27 +43,25 @@ help for {hi:cprog }{right:Dialog box:  {bf:{dialog cprog}}}
 {p 4 8}{inp:. A tax T is Income Redistribution (IR) progressive if:}{p_end}
 {p 4 8}{inp:. PR(p) = C_X-T(p) - L_X(p)  > 0 for all p in ]0, 1[ }{p_end}
 
-{p 4 8}{inp:. A transfer B is Income Redistribution (IR) progressive}{p_end}
+{p 4 8}{inp:. A transfer B is Income Redistribution (IR) progressive if:}{p_end}
 {p 4 8}{inp:. PR(p) = C_X+B(p) - L_X(p)  > 0 for all p in ]0, 1[ }{p_end}
 
 
 {title:Options}
  
-{p 0 4} {cmdab:hweight} The sampling weight variable . {p_end}
-
 {p 0 4} {cmdab:hsize}   Household size. For example, to compute inequality at the individual level, one will want to weight household-level observations by household size (in addition to sampling weights, best set in survey design).{p_end}
   
 {p 0 4} {cmdab:hgroup}   Variable that captures a socio-demographic group. For example, this variable could equal 1 for rural households and 2 for urban ones. When this option is used, the associated varlist should contain only one variable. If the values of Variable {it:hgroup} are labelled, the graphs that will be produced will automatically show these labels. {p_end}
  
 {p 0 4} {cmdab:rank}    Required to set the ranking variable, which is usually gross income, denoted by X above. {p_end}
  
-{p 0 4} {cmdab:type}    By default is Tax. Select option "b" for transfer components. {p_end}
+{p 0 4} {cmdab:type}    By default, the components are taxes. Select option "b" for transfer components. {p_end}
 
 {p 0 4} {cmdab:min}    To set the minimum value for the range of the horizontal (poverty line) axis. {p_end}
  
 {p 0 4} {cmdab:max}    To set the maximum value for the range of the horizontal (poverty line) axis. {p_end}
 
-{p 0 4} {cmdab:appr}     By default is TR. Select option "IR" for the Income Redistribution approach. {p_end}
+{p 0 4} {cmdab:appr}     By default, the approach is TR. Select option "IR" for the Income Redistribution approach. {p_end}
 
 {p 0 4} {cmdab:lres}    If option "1" is selected, the (x,y) coordinates of the curves are listed. {p_end}
 

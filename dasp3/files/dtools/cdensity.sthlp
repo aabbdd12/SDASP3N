@@ -2,7 +2,7 @@
 {* August 2021}{...}
 {hline}
 {hi:DASP 3.10 : Distributive Analysis Stata Package}{right:{bf:PEP}}
-help for {hi:c_quantile}{right:Dialog box:  {bf:{dialog cdensity}}}
+help for {hi:cdensity}{right:Dialog box:  {bf:{dialog cdensity}}}
 {hline}
 
 {title:Density curves}
@@ -16,7 +16,6 @@ help for {hi:c_quantile}{right:Dialog box:  {bf:{dialog cdensity}}}
 {cmd:TYPE(}{it:string}{cmd:)} 
 {cmd:MIN(}{it:real}{cmd:)} 
 {cmd:MAX(}{it:real}{cmd:)} 
-{cmd:DIF(}{it:string}{cmd:)} 
 {cmd:LRES(}{it:int}{cmd:)} 
 {cmd:SRES(}{it:string}{cmd:)} 
 {cmd:DGRA(}{it:string}{cmd:)} 
@@ -45,11 +44,11 @@ help for {hi:c_quantile}{right:Dialog box:  {bf:{dialog cdensity}}}
 
 {p 0 4} {cmdab:type}    Select the option "dde" to draw the derivative of the density with respect to the variable on the x-axis. {p_end}
 
-{p 0 4} {cmdab:bcor}    Select the option "renor" to perform the boundary-bias correction with the renormalization approach. Select the option reflecs for the reflection approach.{p_end}
+{p 0 4} {cmdab:bcor}    Select the option "renor" to perform the boundary-bias correction with the renormalization approach. Select the option "reflec" for the reflection approach.{p_end}
 
 {p 0 4} {cmdab:border}    To indicate the order of correction (between 1 and 3) for the boundary-bias correction with the renormalization approach. {p_end}
   
-{p 0 4} {cmdab:band}    To indicate the desired bandwidth.  (By default, an "optimal" bandwidth is used (see for instance Silverman (1986)). {p_end}
+{p 0 4} {cmdab:band}    To indicate the desired bandwidth.  (By default, an "optimal" bandwidth is used (see for instance Silverman (1986))). {p_end}
 
 {p 0 4} {cmdab:min}    The minimum value of the range of the X-axis. {p_end}
  

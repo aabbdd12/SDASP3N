@@ -51,9 +51,9 @@ help for {hi:sjdensity}{right:Dialog box:  {bf:{dialog sjdensity}}}
 
 {p 0 4} {cmdab:ngroup}   Identification number of the group to select. {p_end}
  
-{p 0 4} {cmdab:band1}    To indicate the desired bandwidth for the variable X.  (By default, an "optimal" bandwidth is used (see for instance Silverman (1986)). {p_end}
+{p 0 4} {cmdab:band1}    To indicate the desired bandwidth for the variable X.  (By default, an "optimal" bandwidth is used (see for instance Silverman (1986))). {p_end}
 
-{p 0 4} {cmdab:band2}    To indicate the desired bandwidth for the variable Y.  (By default, an "optimal" bandwidth is used (see for instance Silverman (1986)). {p_end}
+{p 0 4} {cmdab:band2}    To indicate the desired bandwidth for the variable Y.  (By default, an "optimal" bandwidth is used (see for instance Silverman (1986))). {p_end}
 
 {p 0 4} {cmdab:min1}      The minimum value of the range of the X-axis. {p_end}
  
@@ -77,7 +77,7 @@ help for {hi:sjdensity}{right:Dialog box:  {bf:{dialog sjdensity}}}
 
 {p 0 4} {cmdab:sres}    To save the coordinates of the curves in a Stata file, indicate the name of that file using this option. {p_end}
 
-{p 0 4} {cmdab:sresg}    To save the coordinates of the curves in a GnuPlot-ASCII file, indicate the name of that file using this option. {p_end}
+{p 0 4} {cmdab:sresg}    To save the coordinates of the curves in a Gnuplot-ASCII file, indicate the name of that file using this option. {p_end}
 
 {p 0 4} {cmdab:tgr}      The type of graph: 1 for a surface in 3-D (the default), 2 for a map seen from above, in 2-D. {p_end}
 
@@ -87,7 +87,7 @@ help for {hi:sjdensity}{right:Dialog box:  {bf:{dialog sjdensity}}}
 
 {p 0 4} {cmdab:cut}      To cut the surface at a level: a plane at that level and the line where the surface crosses it (in 2-D, that line on the map; where the surface stays exactly at the level over an area, the map draws both edges of that area). With the cut, the colours follow the level: red below it, light grey at it, blue above it. {p_end}
 
-{p 0 4} {cmdab:dgra}     Set dgra(0) to not display the graph. {p_end}
+{p 0 4} {cmdab:dgra}     Set dgra(0) to not display the graph; with sgra(), its page is still saved. {p_end}
 
 {p 0 4} {cmdab:sgra}     To save the page of the graph (a *.html file), indicate the name of that file using this option. {p_end}
 

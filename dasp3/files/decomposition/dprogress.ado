@@ -464,7 +464,7 @@ if ("`xlan'"~="fr")  local cnam `"`cnam' "Contribution relative""';
 
 
 
-if ("`xtit'"=="")    local xtit = "Tableau ##: Decomposition de l'indice de progressivité de Kakwani par source de taxe";
+if ("`xtit'"=="")    local xtit = "Tableau ##: Décomposition de l'indice de progressivité de Kakwani par source de taxes";
 };
 global cnam `"`cnam'"';
 if ("`xtit'"~="")    local xtit = "`xtit'";

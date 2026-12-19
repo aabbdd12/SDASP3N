@@ -17,7 +17,7 @@ DEFINE  _dlgwd 890
 INCLUDE header
 
 
-DIALOG main, label("DASP 3.10 | Decomposition of the Alkire and Foster 2007 index by population groups --> dmdafg command") tabtitle("Main")
+DIALOG main, label("DASP 3.10 | Decomposition of the Alkire and Foster (2011) index by population groups --> dmdafg command") tabtitle("Main")
 BEGIN
   DEFINE col0  20
   DEFINE col1 200
@@ -92,7 +92,7 @@ GROUPBOX intvarmd    180     +100    460  390,                       ///
   
 
    TEXT     tx_in4     col4      @         @         .,           ///
-        label("Atributted weight")
+        label("Attributed weight")
   
       
  
@@ -1393,10 +1393,10 @@ call resop.ed_tit4.setvalue "Table ##: Decomposition AF-M2 by..."
 }
 
 if has_cond2{
-call resop.ed_tit1.setvalue "Tableau ##: Dcomposition de l'indice AF-H0 par..."
-call resop.ed_tit2.setvalue "Tableau ##: Dcomposition de l'indice AF-M0 par..."
-call resop.ed_tit3.setvalue "Tableau ##: Dcomposition de l'indice AF-M1 par..."
-call resop.ed_tit4.setvalue "Tableau ##: Dcomposition de l'indice AF-M2 par..."
+call resop.ed_tit1.setvalue "Tableau ##: Décomposition de l'indice AF-H0 par..."
+call resop.ed_tit2.setvalue "Tableau ##: Décomposition de l'indice AF-M0 par..."
+call resop.ed_tit3.setvalue "Tableau ##: Décomposition de l'indice AF-M1 par..."
+call resop.ed_tit4.setvalue "Tableau ##: Décomposition de l'indice AF-M2 par..."
 }
 
 

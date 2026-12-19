@@ -21,7 +21,7 @@ ALpha(real 0.5) FAST(int 0) BAND(string)
   qui asdbsave_di_dasp `0' diabox(dipola);
   };
 
- if "`index'" == "der"  dis "Index :  Duclos Esteban and Ray index of polarization (2004)";
+ if "`index'" == "der"  dis "Index :  Duclos, Esteban and Ray index of polarization (2004)";
  if "`index'" == "fw" dis   "Index :  Foster and Wolfson (1992)";
 
   

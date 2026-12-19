@@ -382,7 +382,7 @@ tempname table;
 	.`table'.numcolor yellow yellow . yellow yellow ;
 	.`table'.numfmt %16.0g  %16.`dec'f  %16.`dec'f %16.`dec'f %16.`dec'f ;
 	                      di _n as text in white "{col 5}Index            :  `index'";
-                            di as text     "{col 5}Paremeter alpha  :  `alpha'";
+                            di as text     "{col 5}Parameter alpha  :  `alpha'";
        if ("`hsize'"!="")   di as text     "{col 5}Household size   :  `hsize'";
        if ("`hweight'"!="") di as text     "{col 5}Sampling weight  :  `hweight'";
        if ("`hgroup'"!="")  di as text     "{col 5}Group variable   :  `hgroup'";

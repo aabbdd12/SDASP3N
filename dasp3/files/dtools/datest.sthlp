@@ -33,11 +33,11 @@ The command {cmd:datest} performs classical hypothesis testing.
 
 {p 0 4} {cmdab:ste}   Standard error of the estimate. {p_end}
 
-{p 0 4} {cmdab:slevel}      To indicate the level of the test in (%). {p_end}
+{p 0 4} {cmdab:slevel}      To indicate the level of the test (in %). {p_end}
 
-{p 0 4} {cmdab:dist}       By default the asymptotic distribution of the estimator is supposed to be normal. Select the option dist(tstud) for the t-student distribution. {p_end}
+{p 0 4} {cmdab:dist}       By default the asymptotic distribution of the estimator is supposed to be normal. Select the option dist(tstud) for the Student's t distribution. {p_end}
 
-{p 0 4} {cmdab:df}       If the t-student distribution is selected, the user can specify its degree of freedom. {p_end}
+{p 0 4} {cmdab:df}       If the Student's t distribution is selected, the user can specify its degrees of freedom. {p_end}
 
 
 {title:Examples}

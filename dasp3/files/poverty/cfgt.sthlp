@@ -30,8 +30,8 @@ help for {hi:cfgt }{right:Dialog box:  {bf:{dialog cfgt}}}
 
 {title:Notes:}
 
-{p 0 4} {cmdab:hweight} Users should set their surveys' sampling design {help svyset} before using this module 
- (and save their data files). If the sampling design is not set, simple-random sampling (SRS) will be automatically assigned 
+{p 0 4} Users should set their surveys' sampling design {help svyset} before using this module 
+ (and save their data files). If the sampling design is not set, simple random sampling (SRS) will be automatically assigned 
 by default. {p_end}
  
  
@@ -41,22 +41,22 @@ by default. {p_end}
   
 {p 0 4} {cmdab:hgroup}   Variable that captures a socio-demographic group. For example, this variable could equal 1 for rural households and 2 for urban ones. When this option is used, the associated varlist should contain only one variable. If the values of Variable {it:hgroup} are labelled, the graphs that will be produced will automatically show these labels.  {p_end}
   
-{p 0 4} {cmdab:type}    Selected the option "nor" for the normalised FGT curves. {p_end}
+{p 0 4} {cmdab:type}    Select the option "nor" for the normalised FGT curves. {p_end}
 
-{p 0 4} {cmdab:alpha}   To set the FGT parameter (alpha). By default, alhpha=0. {p_end}
+{p 0 4} {cmdab:alpha}   To set the FGT parameter (alpha). By default, alpha=0. {p_end}
 
 {p 0 4} {cmdab:min}    To set the minimum value for the range of the horizontal (poverty line) axis. {p_end}
  
 {p 0 4} {cmdab:max}    To set the maximum value for the range of the horizontal (poverty line) axis. {p_end}
  
-{p 0 4} {cmdab:dif}     If option "c1" is selected, the differences between the first and the rest curves are displayed (only for line curves). {p_end}
+{p 0 4} {cmdab:dif}     If option "c1" is selected, the differences between the first curve and the others are displayed (only for line curves). {p_end}
 
 
-{p 0 4} {cmdab:dci}      To draw the confidence interval of curves, selected the option "yes". {p_end}
+{p 0 4} {cmdab:dci}      To draw the confidence interval of curves, select the option "yes". {p_end}
 
 {p 0 4} {cmdab:level}    To set the confidence level of the confidence interval to be produced. {p_end}
 
-{p 0 4} {cmdab:conf}     To set the type of confidence interval desired: "ts" for two-sided, "lb" for lower-bounded and "up" for upper-bounded.{p_end}
+{p 0 4} {cmdab:conf}     To set the type of confidence interval desired: "ts" for two-sided, "lb" for lower-bounded and "ub" for upper-bounded.{p_end}
 
 
  

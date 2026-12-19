@@ -28,7 +28,7 @@ INCLUDE header
   DEFINE col20  450
   DEFINE vposds 340
 
-DIALOG main, label("DASP 3.10 | DASP| Pro-poor curves (primal approach) --> cpropoorp comman") tabtitle("Main")
+DIALOG main, label("DASP 3.10 | Pro-poor curves (primal approach) --> cpropoorp command") tabtitle("Main")
 
 
 

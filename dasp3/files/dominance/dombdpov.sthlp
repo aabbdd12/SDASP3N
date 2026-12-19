@@ -47,7 +47,7 @@ help for {hi:dombdpov }{right:Dialog box:  {bf:{dialog dombdpov}}}
 
 {p}where {p_end}
 
-{p 8 8} {cmd:varlist} is a list of four variables of interest (two first two are the two variables of interest for the first distribution 
+{p 8 8} {cmd:varlist} is a list of four variables of interest (the first two are the variables of interest for the first distribution 
 followed by the two variables of interest for the second distribution).  {p_end}
 
 {title:Version} 15.0 and higher.
@@ -57,7 +57,7 @@ followed by the two variables of interest for the second distribution).  {p_end}
 
  
 {title:Remarks:}
-{p 4 7} 1- Users should set their surveys' sampling design before using this module  (and save their data files). If the sampling design is not set, simple-random sampling (SRS) will be automatically assigned 
+{p 4 7} 1- Users should set their surveys' sampling design before using this module  (and save their data files). If the sampling design is not set, simple random sampling (SRS) will be automatically assigned 
 by default. {p_end}
 {p 4 7} 2- For each of the two distributions, users can use the data file currently in memory or a stored data file. {p_end}
 
@@ -96,17 +96,17 @@ by default. {p_end}
 
 {p 0 4} {cmdab:sres}    To save the coordinates of the curves in a Stata file, indicate the name of that file using this option. {p_end}
 
-{p 0 4} {cmdab:sresg}    To save the coordinates of the curves in a GnuPlot-ASCII file, indicate the name of that file using this option. {p_end}
+{p 0 4} {cmdab:sresg}    To save the coordinates of the curves in a Gnuplot-ASCII file, indicate the name of that file using this option. {p_end}
 
 {p 0 4} {cmdab:level}   To set the confidence level of the confidence interval to be produced. {p_end}
 
-{p 0 4} {cmdab:conf}     To set the type of confidence interval desired: "ts" for two-sided, "lb" for lower-bounded and "up" for upper-bounded.{p_end}
+{p 0 4} {cmdab:conf}     To set the type of confidence interval desired: "ts" for two-sided, "lb" for lower-bounded and "ub" for upper-bounded.{p_end}
 
-{p 0 4} {cmdab:dif}     By default its values is setted to 1. Select 0 if you do not like to plot the surface difference.{p_end}
+{p 0 4} {cmdab:dif}     By default, its value is 1. Select 0 if you do not want to plot the surface of the difference.{p_end}
 
-{p 0 4} {cmdab:lb}    Select 1 if you like to plot the surface lower bound of the confidence interval.{p_end}
+{p 0 4} {cmdab:lb}    Select 1 to plot the surface of the lower bound of the confidence interval.{p_end}
 
-{p 0 4} {cmdab:ub}    Select 1 if you like to plot the surface upper bound of the confidence interval.{p_end}
+{p 0 4} {cmdab:ub}    Select 1 to plot the surface of the upper bound of the confidence interval.{p_end}
 
 {p 0 4} {cmdab:tgr}      The type of graph: 1 for the surfaces in 3-D (the default), 2 for the maps seen from above, in 2-D: the difference, the lower bound and the upper bound, one after the other, each with its own scale of colours, from red (negative) to blue (positive), grey around zero. {p_end}
 
@@ -116,7 +116,7 @@ by default. {p_end}
 
 {p 0 4} {cmdab:cut}      To cut the surfaces at a level: a plane at that level and the line where each surface crosses it (in 2-D, that line on each map; where a surface stays exactly at the level over an area, as the difference does where no one is poor in either distribution, the map draws both edges of that area). With the cut, the colours of each surface follow the level: red below it, light grey at it, blue above it. The field of the page is filled with 0, where the difference changes sign; cut(0) shows the cut at once. {p_end}
 
-{p 0 4} {cmdab:dgra}     Set dgra(0) to not display the graph. {p_end}
+{p 0 4} {cmdab:dgra}     Set dgra(0) to not display the graph; with sgra(), its page is still saved. {p_end}
 
 {p 0 4} {cmdab:sgra}     To save the page of the graph (a *.html file), indicate the name of that file using this option. {p_end}
 

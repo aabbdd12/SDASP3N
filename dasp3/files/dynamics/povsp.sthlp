@@ -37,7 +37,7 @@ poverty, by duration and from one visit to the next; and the moves between two v
 
 {title:Remarks}
 {p 4 4} Users should set their surveys' sampling design before using this module. If the
-sampling design is not set, simple-random sampling (SRS) is assumed. The standard errors
+sampling design is not set, simple random sampling (SRS) is assumed. The standard errors
 take the design into account (linearization). {p_end}
 {p 4 4} A person is poor in a period when the living standard is below the poverty line.
 Every period is needed: an observation with a missing value in a period, in the size, in the

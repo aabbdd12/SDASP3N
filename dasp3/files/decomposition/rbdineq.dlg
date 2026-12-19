@@ -36,7 +36,7 @@ BEGIN
   
      
   TEXT   tx_indcat      20     +30   260   .,                      ///
-        label("Categorial independent variables:")
+        label("Categorical independent variables:")
   
   VARLIST vl_indcat   20      +20   390       .,   ///
   option(indcat)

@@ -465,7 +465,7 @@ matrix _ms_pop = _ms_1_pop, _ms_2_pop,difp
 	  	local indexa = "Difference between generalised entropy"
 	  }
       if ("`index'" == "covar") {
-	  		local indexa = "Difference between coefficient of convariance"
+	  		local indexa = "Difference between coefficients of variation"
 	  }
 
 	        if ("`index'" == "qr") {

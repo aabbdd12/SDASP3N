@@ -68,7 +68,7 @@ qui gen _y = - `b'/2 - (2*`m'*`3' + `n')/(4*(`m'*`3'^2+`n'*`3'+ `e'^2)^0.5) ;
 qui count if _y!=.;
 
 if (`r(N)'==0) {;
-        di in r "The selected distribution is not consistant with the aggregated data.";
+        di in r "The selected distribution is not consistent with the aggregated data.";
         di in r "Select another distribution.";
 	  exit 198;
 exit;
@@ -93,7 +93,7 @@ qui gen _y = 1 - `tet'*`3'^`gam'*(1-`3')^`del'*(`gam'/`3' - `del'/(1-`3')) ;
 qui count if _y!=.;
 
 if (`r(N)'==0) {;
-        di in r "The selected distribution is not consistant with the aggregated data.";
+        di in r "The selected distribution is not consistent with the aggregated data.";
         di in r "Select another distribution.";
 	  exit 198;
 exit;

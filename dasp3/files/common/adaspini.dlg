@@ -13,7 +13,7 @@ DIALOG main, label("DASP 3.10 | Initialise the dialog box") tabtitle("Main")
   
 BEGIN
   TEXT     tx_using      20     20     200        .,       ///
-        label("Filename of dasp dialog box inputs:")
+        label("File of the dialog box inputs:")
 
         FILE  fnamex      220    @     280      .,    ///
         label ("Browse...")    save                    ///
@@ -22,7 +22,7 @@ BEGIN
 END
 
 
-HELP hlp1,   view("help asubini")
+HELP hlp1,   view("help dasp")
 RESET res1
 OK ok1,      label("OK")
 CANCEL can1, label("Cancel")

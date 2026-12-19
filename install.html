@@ -1,225 +1,63 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Install DASP Modules - DASP Stata Package</title>
-  <link href="https://fonts.googleapis.com/css?family=Open+Sans:400,600&display=swap" rel="stylesheet">
-  <style>
-    /* Reset and Base Styles */
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-    body {
-      font-family: 'Open Sans', sans-serif;
-      background: #f4f4f4;
-      color: #333;
-      line-height: 1.6;
-    }
-    a {
-      text-decoration: none;
-    }
-    ul {
-      list-style: none;
-    }
-    
-    /* Container for consistent width */
-    .container {
-      width: 90%;
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 0 15px;
-    }
-    
-    /* Header & Navigation */
-    header {
-      background: #007BFF;
-      color: #fff;
-    }
-    nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 1rem 0;
-    }
-    .logo h1 {
-      font-size: 1.8rem;
-    }
-    nav ul {
-      display: flex;
-      flex-wrap: wrap;
-    }
-    nav ul li {
-      margin-left: 1.5rem;
-    }
-    nav ul li a {
-      font-weight: 600;
-      transition: color 0.3s ease;
-      color: #fff;  /* White links */
-    }
-    nav ul li a:hover {
-      color: #e0e0e0;
-    }
-    
-    /* Hero Section */
-    .hero {
-      background: linear-gradient(rgba(0,123,255,0.5), rgba(0,123,255,0.5)),
-                  #cccccc;   /* the same blue as before, without the template's placeholder picture */
-      height: 150px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #fff;
-      text-align: center;
-      margin-bottom: 1rem;
-    }
-    .hero h1 {
-      font-size: 2.8rem;
-      margin-bottom: 0.5rem;
-    }
-    .hero p {
-      font-size: 1.2rem;
-    }
-    
-    /* Main Content */
-    .main-content {
-      background: #fff;
-      padding: 2rem;
-      border: 1px solid #ddd;
-      border-radius: 4px;
-      margin-bottom: 1rem;
-    }
-    .main-content h2 {
-      color: #007BFF;
-      font-size: 1.8rem;
-      border-bottom: 2px solid #007BFF;
-      display: inline-block;
-      padding-bottom: 0.3rem;
-      margin-bottom: 1rem;
-    }
-    .main-content h3 {
-      color: #007BFF;
-      font-size: 1.4rem;
-      margin-top: 1.5rem;
-    }
-    .main-content p {
-      margin-bottom: 1rem;
-    }
-    .main-content pre {
-      background: #f0f0f0;
-      padding: 0.5rem;
-      overflow: auto;
-    }
-    .main-content code {
-      background: #f0f0f0;
-      padding: 0.2rem 0.4rem;
-    }
-    .main-content a {
-      color: #007BFF;
-    }
-    
-    /* Footer */
-    footer {
-      background: #007BFF;
-      color: #fff;
-      text-align: center;
-      padding: 1rem 0;
-      margin-top: 2rem;
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install DASP</title>
+<meta name="description" content="How to install DASP 3.10 in Stata.">
+<link rel="icon" href="assets/dasp.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Source+Code+Pro:wght@400;500&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/dasp.css">
 </head>
 <body>
-  <!-- Header & Navigation -->
-</head>
-<body>
-  <!-- Header & Navigation -->
-  <header>
-    <div class="container">
-      <nav>
-        <div class="logo"><h1>DASP</h1></div>
-        <ul>
-          <li><a href="index.html">Home</a></li>
-          <li><a href="about.html">About DASP</a></li>
-          <li><a href="manuals.html">DASP Manuals</a></li>
-          <li><a href="modules.html">DASP Modules</a></li>
-          <li><a href="examples.html">Examples</a></li>
-          <li><a href="faqs.html">FAQs</a></li>
-          <li><a href="install.html">Install DASP</a></li>
-          <li><a href="contact.html">Contact Us</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
-  
-  <!-- Hero Section -->
-  <section class="hero">
-    <div class="container">
-      <h1>Install DASP Modules</h1>
-      <p>Follow the instructions below to install the DASP package</p>
-    </div>
-  </section>
-  
-  <!-- Main Content -->
-  <div class="container">
-    <div class="main-content">
-      <h2>To install DASP 3.10, execute the following:</h2>
-      <pre>
-        set more off
-        net from https://aabbdd12.github.io/SDASP3N/dasp3
-        net install dasp_p1, force
-        net install dasp_p2, force
-        net install dasp_p3, force
-        net install dasp_p4, force
-        net install dasp_p5, force
-        net install dasp_p6, force
-        cap adddmenu profile.do _daspmenu
-        cap add_data_examples
-      </pre>
-      <p>The same commands update an earlier version of <i>DASP</i> 3: the option <code>force</code> replaces the files
-      already installed. The last command copies the data used in the examples of the help files.</p>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 3v26h26" fill="none" stroke="#25282b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 29 29 3" stroke="#9aa7b2" stroke-width="1.6"/><path d="M3 29C17 27.5 26 20 29 3" fill="none" stroke="#ef5713" stroke-width="2.8" stroke-linecap="round"/></svg>DASP</a>
+  <button class="burger" type="button" aria-expanded="false">Menu</button>
+  <nav aria-label="Main" style="display:contents"><ul class="menu"><li><a href="index.html">Home</a></li><li><a href="modules.html">Modules</a></li><li><a href="manuals.html">Manuals</a></li><li><a href="examples.html">Examples</a></li><li><a href="faqs.html">FAQs</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li class="go"><a href="install.html" aria-current="page">Install DASP</a></li></ul></nav>
+</div></header>
+<main id="main">
+<div class="pagehead"><div class="wrap"><h1>Install DASP</h1><p class="lead">Copy these lines, paste them in the command window of Stata, and press Enter.</p></div></div>
 
-      <h2>Without an internet connection in Stata</h2>
-      <p>Download the folder <a href="dasp31.rar">dasp31.rar</a> and unzip it in a folder such as <code>c:/temp</code>;
-      this gives the folder <code>c:/temp/dasp31</code>. Then execute:</p>
-      <pre>
-        set more off
-        net from c:/temp/dasp31
-        net install dasp_p1, force
-        net install dasp_p2, force
-        net install dasp_p3, force
-        net install dasp_p4, force
-        net install dasp_p5, force
-        net install dasp_p6, force
-        cap adddmenu profile.do _daspmenu
-      </pre>
-      <p>The data of the examples are in the folder <code>c:/temp/dasp31/examples/data</code>.</p>
-
-
-      
-      <h2>To install DASP 2.3, execute the following:</h2>
-      <pre>
-        set more off
-        net from https://aabbdd12.github.io/SDASP3N/modules/DASP_V2.3/dasp
-        net install dasp_p1, force
-        net install dasp_p2, force
-        net install dasp_p3, force
-        net install dasp_p4, force
-        addDMenu profile.do _daspmenu
-      </pre>
-      
-
-      
-      <p>Data of the examples of <i>DASP</i> 2.3: <a href="modules/Data_of_Examples.rar" target="_blank">download the data</a></p>
-    </div>
-  </div>
-  
-  <!-- Footer -->
-  <footer>
-    <div class="container">
-      <p>&copy; 2006-2026 DASP</p>
-    </div>
-  </footer>
+<div class="wrap band flow">
+  <h2>DASP 3.10</h2>
+  <div class="copy"><pre>set more off
+net from https://aabbdd12.github.io/SDASP3N/dasp3
+net install dasp_p1, force
+net install dasp_p2, force
+net install dasp_p3, force
+net install dasp_p4, force
+net install dasp_p5, force
+net install dasp_p6, force
+cap adddmenu profile.do _daspmenu
+cap add_data_examples</pre></div>
+  <p>The same lines update an earlier version of DASP 3: the option <code>force</code> replaces the files already installed. The last line copies the data used in the examples of the help files.</p>
+  <p>Close Stata and open it again: the DASP menu is in the menu <b>User</b>.</p>
+  <h2>Without an internet connection in Stata</h2>
+  <p>Download <a href="dasp31.rar">dasp31.rar</a> and unzip it in a folder such as <code>c:/temp</code>; this gives the folder <code>c:/temp/dasp31</code>. Then execute:</p>
+  <div class="copy"><pre>set more off
+net from c:/temp/dasp31
+net install dasp_p1, force
+net install dasp_p2, force
+net install dasp_p3, force
+net install dasp_p4, force
+net install dasp_p5, force
+net install dasp_p6, force
+cap adddmenu profile.do _daspmenu</pre></div>
+  <p>The data of the examples are in the folder <code>c:/temp/dasp31/examples/data</code>.</p>
+  <h2>DASP 2.3, for Stata 10 or higher</h2>
+  <div class="copy"><pre>set more off
+net from https://aabbdd12.github.io/SDASP3N/modules/DASP_V2.3/dasp
+net install dasp_p1, force
+net install dasp_p2, force
+net install dasp_p3, force
+net install dasp_p4, force
+addDMenu profile.do _daspmenu</pre></div>
+  <p>Data of the examples of DASP 2.3: <a href="modules/Data_of_Examples.rar">download the data</a>.</p>
+</div>
+</main>
+<footer><div class="wrap"><strong>DASP</strong><span>&copy; 2006&ndash;2026 DASP</span><ul><li><a href="modules.html">Modules</a></li><li><a href="manuals.html">Manuals</a></li><li><a href="examples.html">Examples</a></li><li><a href="faqs.html">FAQs</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="install.html">Install</a></li></ul></div></footer>
+<script src="assets/dasp.js"></script>
 </body>
 </html>

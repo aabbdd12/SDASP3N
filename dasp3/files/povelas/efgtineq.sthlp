@@ -1,16 +1,16 @@
 {smcl}
 {hline}
-{hi:DASP : Distributive Analysis Stata Package}{right:{bf:PEP, CIRPEE, World Bank and UNDP}}
+{hi:DASP 3.10 : Distributive Analysis Stata Package}{right:{bf:PEP, CIRPEE, World Bank and UNDP}}
 help for {hi:efgtineq }{right:Dialog box:  {bf:{dialog efgtineq}}}
 {hline}
 
 {title:Description}
 {p 8 8} 
-The module {cmd:efgtg} estimates FGT elasticities with respect to Gini inequality.
+The module {cmd:efgtineq} estimates FGT elasticities with respect to Gini inequality.
 
 {title:Syntax}
 
-{p 8 10}{cmd:efgtg}  {it:varlist}  {cmd:,} [ 
+{p 8 10}{cmd:efgtineq}  {it:varlist}  {cmd:,} [ 
 {cmd:HSize(}{it:varname}{cmd:)} {cmd:HGroup(}{it:varname}{cmd:)} {cmd:PLine(}{it:real}{cmd:)}  
 {cmd:ALpha(}{it:real}{cmd:)}  ]
  
@@ -23,7 +23,7 @@ The module {cmd:efgtg} estimates FGT elasticities with respect to Gini inequalit
 
 {title:Remark}
  {p} Users should set their surveys' sampling design before using this module 
- (and save their data files). If the sampling design is not set, simple-random sampling (SRS) will be automatically assigned 
+ (and save their data files). If the sampling design is not set, simple random sampling (SRS) will be automatically assigned 
 by default.
 {p_end}
 
@@ -43,7 +43,7 @@ by default.
 {title:Reference(s)}
 
 {p 4 4 2} Araar Abdelkrim and Jean-Yves Duclos (2007). {browse "https://ideas.repec.org/p/lvl/lacicr/0735.html":Poverty and Inequality Components: a Micro Framework}, W.P. 35-07 CIRPEE, Université Laval. {p_end}
-{p 4 4 2} Kakwani, N. (1993) "Poverty and economic growth with application to Côte D’Ivoire", Review of Income and Wealth, 39(2): 121:139. {p_end}
+{p 4 4 2} Kakwani, N. (1993) "Poverty and economic growth with application to Côte d’Ivoire", Review of Income and Wealth, 39(2): 121-139. {p_end}
 
 
 {title:Examples}

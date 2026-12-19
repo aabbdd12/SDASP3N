@@ -19,7 +19,7 @@ POSITION . . 900 420
   DEFINE vposds 340
   
 
-DIALOG main, label("DASP 3.10 | Difference Between ipolauality Indices --> dipola command") tabtitle("Main")
+DIALOG main, label("DASP 3.10 | Difference Between Polarization Indices --> dipola command") tabtitle("Main")
 
 
 BEGIN
@@ -185,11 +185,11 @@ END
 
 LIST cb_index
 BEGIN
-  Duclos Esteban and Ray index of polarization (2004)
+  Duclos, Esteban and Ray index of polarization (2004)
   Foster and Wolfson (1992)
   /*
   Esteban, Gradin and Ray (1999)
-  INaki Permanyer (2008)
+  Inaki Permanyer (2008)
   */
 END
 

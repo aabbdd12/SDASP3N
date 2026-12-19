@@ -1,7 +1,7 @@
 
 // Programmed by Araar Abdelkrim (04-2010)
 // Estimating the MBI with the nonlinear parametric regression
-// Approach: Ajwad and Quentin (2007)
+// Approach: Ajwad and Wodon (2002)
 
 #delim ;
 capture program drop imbi;
@@ -135,7 +135,7 @@ qui gen Group = "";
 disp in green "{hline 70}";
 
 dis "Marginal Benefit Incidence"; 
-dis  "Estimated with the Ajwad & Quentin approach";
+dis  "Estimated with the Ajwad & Wodon approach";
 tabdis Group in 1/5, cellvar(alpha beta marginBen) concise format(%16.6f) cellwidth(16);
 
 

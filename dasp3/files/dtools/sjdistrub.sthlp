@@ -89,7 +89,7 @@ between X and Y. Before version 3.10, {cmd:sjdistrub} drew this product only.{p_
 
 {p 0 4} {cmdab:cut}      To cut the surface at a level: a plane at that level and the line where the surface crosses it (in 2-D, that line on the map; where the surface stays exactly at the level over an area, the map draws both edges of that area). With the cut, the colours follow the level: red below it, light grey at it, blue above it. {p_end}
 
-{p 0 4} {cmdab:dgra}     Set dgra(0) to not display the graph. {p_end}
+{p 0 4} {cmdab:dgra}     Set dgra(0) to not display the graph; with sgra(), its page is still saved. {p_end}
 
 {p 0 4} {cmdab:sgra}     To save the page of the graph (a *.html file), indicate the name of that file using this option. {p_end}
 

@@ -46,7 +46,7 @@ help for {hi:dicfgt }{right:Dialog box:  {bf:{dialog dicfgt}}}
  
 {title:Remarks:}
 {p 4 6}{inp:1- Differences between FGT curves}  Users should set their surveys' sampling design before using this module 
- (and to save their data files). If the sampling design is not set, simple-random sampling (SRS) will be automatically assigned 
+ (and save their data files). If the sampling design is not set, simple random sampling (SRS) will be automatically assigned 
 by default. {p_end}
  {p 4 6}{inp:2- For each of the two distributions, users can use the data file currently in memory or a stored data file.} {p_end}
 
@@ -71,7 +71,7 @@ by default. {p_end}
  
 {p 0 4} {cmdab:max}    To set the maximum value for the range of the horizontal (poverty line) axis. {p_end}
  
-{p 0 4} {cmdab:type}  To estimate non-normalised FGT (non-normalised by the poverty line) curves, select the option "not".  {p_end}
+{p 0 4} {cmdab:type}  To estimate non-normalised FGT (not normalised by the poverty line) curves, select the option "not".  {p_end}
 
 {p 0 4} {cmdab:lres}    If option "1" is selected, the (x,y) coordinates of the curves are listed. {p_end}
 
@@ -85,7 +85,7 @@ by default. {p_end}
 
 {p 0 4} {cmdab:level}   To set the confidence level of the confidence interval to be produced. {p_end}
 
-{p 0 4} {cmdab:conf}     To set the type of confidence interval desired: "ts" for two-sided, "lb" for lower-bounded and "up" for upper-bounded.{p_end}
+{p 0 4} {cmdab:conf}     To set the type of confidence interval desired: "ts" for two-sided, "lb" for lower-bounded and "ub" for upper-bounded.{p_end}
 
 
 

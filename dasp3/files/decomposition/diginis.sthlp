@@ -25,10 +25,10 @@ help for {hi:diginis }{right:Dialog box:  {bf:{dialog diginis}}}
 {title:Version} 15.0 and higher.
 
 {title:Description}
-The command {cmd:diginis} decomposes the Gini index of inequality by income sources and provides standard errors on elements of the decompositions.
+The command {cmd:diginis} decomposes the Gini index of inequality by income sources and provides standard errors on the elements of the decomposition.
 
 {title:Remark}
-{p}Users should set their surveys' sampling design before using this module  (and save their data files). If the sampling design is not set, simple-random sampling (SRS) will be automatically assigned  by default. {p_end}
+{p}Users should set their surveys' sampling design before using this module  (and save their data files). If the sampling design is not set, simple random sampling (SRS) will be automatically assigned  by default. {p_end}
 
 
 {title:Options}
@@ -39,7 +39,7 @@ The command {cmd:diginis} decomposes the Gini index of inequality by income sour
  
 {p 2 4} {cmdab:type}         If "abs" is selected, the decomposed index is the absolute Gini index. {p_end}
 
-{p 2 4} {cmdab:sappr}        This option is for the Shapley approach. By default, when a component is missing from a set, we replace it by its mean value. To replace it by zero, select the option appr(zero). {p_end}
+{p 2 4} {cmdab:sappr}        This option is for the Shapley approach. By default, when a component is missing from a set, we replace it by its mean value. To replace it by zero, select the option sappr(zero). {p_end}
 
 {p 2 4} {cmdab:dec}          To set the number of decimals used in the display of results. {p_end}
 

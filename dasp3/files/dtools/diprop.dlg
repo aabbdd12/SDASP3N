@@ -23,7 +23,7 @@ POSITION . . 890 420
   
 
 
-DIALOG main, label("DASP 3.10 | Difference between mean indices --> diprop command") tabtitle("Main")
+DIALOG main, label("DASP 3.10 | Difference between proportions --> diprop command") tabtitle("Main")
 
 
 BEGIN

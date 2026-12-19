@@ -7,10 +7,8 @@ help for {hi:dentropyg }{right:Dialog box:  {bf:{dialog dentropyg}}}
 
 {title: Decomposition of generalised entropy index of inequality by groups} 
 
-{p 8 10}{cmd:dfgtg}  {it:varlist}  {cmd:,} [ 
-{cmd:HSize(}{it:varname}{cmd:)} {cmd:HGroup(}{it:varname}{cmd:)} {cmd:PLine(}{it:real}{cmd:)}  
-{cmd:THETA(}{it:real}{cmd:)} 
-{cmd:TYPE(}{it:string}{cmd:)} {cmd:INDex(}{it:string}{cmd:)} 
+{p 8 10}{cmd:dentropyg}  {it:varlist}  {cmd:,} [ 
+{cmd:HSize(}{it:varname}{cmd:)} {cmd:HGroup(}{it:varname}{cmd:)} {cmd:THETA(}{it:real}{cmd:)} 
 {cmd:XFIL(}{it:string}{cmd:)}
 {cmd:XSHE(}{it:string}{cmd:)}
 {cmd:MODREP(}{it:string}{cmd:)}
@@ -24,10 +22,10 @@ help for {hi:dentropyg }{right:Dialog box:  {bf:{dialog dentropyg}}}
 {title:Version} 15.0 and higher.
 
 {title:Description}
-  {cmd:dentropyg} decomposes the generalised entropy index of inequality by groups and provides standard errors on elements of the decompositions.
+  {cmd:dentropyg} decomposes the generalised entropy index of inequality by groups and provides standard errors on the elements of the decomposition.
 
 {title:Remark}
-{p}Users should set their surveys' sampling design before using this module  (and then save their data files). If the sampling design is not set, simple-random sampling (SRS) will be automatically assigned  by default. {p_end}
+{p}Users should set their surveys' sampling design before using this module  (and then save their data files). If the sampling design is not set, simple random sampling (SRS) will be automatically assigned  by default. {p_end}
 
 
 {title:Options}
@@ -36,13 +34,13 @@ help for {hi:dentropyg }{right:Dialog box:  {bf:{dialog dentropyg}}}
 
 {p 2 4} {cmdab:hgroup}       The variable that captures the socio-demographic group to be used in the decomposition. For example, for an urban-rural decomposition of poverty, this variable could equal 1 for rural households and 2 for urban ones. The associated varlist should contain only one variable. {p_end}
 
-{p 2 4} {cmdab:theta}         To set the inequality parameter (theta). By default, theta=1.   {p_end}
+{p 2 4} {cmdab:theta}         To set the inequality parameter (theta). By default, theta=0.   {p_end}
 
 {p 2 4} {cmdab:dec}          To set the number of decimals used in the display of results. {p_end}
 
 {p 2 4} {cmdab:dste}         If "0" is selected, standard errors are not displayed. {p_end}
 
-{p 2 8} {cmd:xfil}   To indicate the name of the Excel file, that will be used to save the results . {p_end}
+{p 2 8} {cmd:xfil}   To indicate the name of the Excel file that will be used to save the results. {p_end}
 
 {p 2 8} {cmd:xshe}   To indicate the name of the sheet of the Excel file. {p_end}
 
@@ -53,7 +51,7 @@ help for {hi:dentropyg }{right:Dialog box:  {bf:{dialog dentropyg}}}
 
 {title:Examples}
 sysuse bkf98I, replace
-dentropyg exppc, hgroup(gse) hsize(gse) theta(0)
+dentropyg exppc, hgroup(gse) hsize(size) theta(0)
 
 
 

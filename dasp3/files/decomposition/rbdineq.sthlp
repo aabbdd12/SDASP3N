@@ -56,13 +56,13 @@ The decomposition is performed using the Shapley value or the analytical approac
 {p 4 8}{inp:. ge  :  Generalized entropy}{p_end}
 
 
-{p 0 4} {cmdab:epsilon}    To set the Atkinson parameter (epsilon), if this index is selected. By default, theta=0.5.   {p_end}
+{p 0 4} {cmdab:epsilon}    To set the Atkinson parameter (epsilon), if this index is selected. By default, epsilon=0.5.   {p_end}
 
-{p 0 4} {cmdab:theta}      To set the generalized entropy parameter (theta), if this index is selected. By default, alhpha=0.5.   {p_end}
+{p 0 4} {cmdab:theta}      To set the generalized entropy parameter (theta), if this index is selected. By default, theta=0.5.   {p_end}
 
-{p 0 4} {cmdab:model}       By default, the linear model specification is used. Select the option model(semilog) for a log linear specification. {p_end}
+{p 0 4} {cmdab:model}       By default, the linear model specification is used. Select the option model(semilog) for a log-linear specification. {p_end}
 
-{p 0 4} {cmdab:noconstant}       Add this option to supress the constant term. {p_end}
+{p 0 4} {cmdab:noconstant}       Add this option to suppress the constant term. {p_end}
 
 {p 0 4} {cmdab:dregres}       Add the option dregres(1) to display the regression results. {p_end}
 

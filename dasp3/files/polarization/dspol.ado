@@ -492,7 +492,7 @@ if ("`xlan'"=="fr")  local cnam `"`cnam' "Inter-group""';
 global cnam `"`cnam'"';
 
                      local xtit = "Table ##: Decomposition of social polarization index by...";
-if ("`xlan'"=="fr")  local xtit = "Tableau ##: Dcomposition de l'indice de polarisation sociale selon...";
+if ("`xlan'"=="fr")  local xtit = "Tableau ##: Décomposition de l'indice de polarisation sociale selon...";
 if ("`xtit'"~="")    local xtit = "`xtit'";
 if ("`xfil'" ~="") {;
 mk_xtab_m1 `1' ,  matn(`zz') dec(`dec') xfil(`xfil') xshe(`xshe') xtit(`xtit') xlan(`xlan') dste(`dste');

@@ -27,7 +27,7 @@ BEGIN
            
   
   TEXT     tx_var111     20    +25    150      .,                 ///
-           label("Welafre variable(s):   ")  
+           label("Welfare variable(s):   ")  
   
   VARLIST  vl_var 150     @   280   .,                   ///
            label("Variables")

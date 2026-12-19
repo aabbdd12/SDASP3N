@@ -26,7 +26,7 @@ INCLUDE header
   DEFINE vposds 340
 
 
-DIALOG main, label("DASP 3.10 | DASP| Pro-poor curves (dual approach) --> cpropoord command") tabtitle("Main")
+DIALOG main, label("DASP 3.10 | Pro-poor curves (dual approach) --> cpropoord command") tabtitle("Main")
 
 
 

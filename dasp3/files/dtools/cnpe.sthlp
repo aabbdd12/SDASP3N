@@ -42,11 +42,11 @@ help for {hi:cnpe }{right:Dialog box:  {bf:{dialog cnpe}}}
 
 {title:Options}
 
-{p 0 4} {cmdab:xvar} to indicate the X-axis variable (required option). {p_end}
+{p 0 4} {cmdab:xvar} To indicate the X-axis variable (required option). {p_end}
 
 {p 0 4} {cmdab:hsize}   Household size. {p_end}
   
-{p 0 4} {cmdab:hgroup}   Variable which conditions the analysis on a socio-demographic group. For example, this variable could equal 1 for rural households and 2 for urban ones. When this option is used, the associated varlist should contain only one variable. {p_end}
+{p 0 4} {cmdab:hgroup}   Variable that conditions the analysis on a socio-demographic group. For example, this variable could equal 1 for rural households and 2 for urban ones. When this option is used, the associated varlist should contain only one variable. {p_end}
  
 {p 0 4} {cmdab:band}    To indicate the desired bandwidth (by default, an "optimal" bandwidth is used). {p_end}
 
@@ -58,10 +58,8 @@ help for {hi:cnpe }{right:Dialog box:  {bf:{dialog cnpe}}}
  
 {p 0 4} {cmdab:max}    To indicate the maximum range of the X-axis. {p_end}
 
-{p 0 4} {cmdab:rtype}    Select the option "prc" to draw curves according to percentiles of X variable. {p_end}
+{p 0 4} {cmdab:rtype}    Select the option "prc" to draw curves according to percentiles of the variable X. {p_end}
 
-{p 0 4} {cmdab:dif}     If option "c1" is selected, the differences between the first and the othercurves are displayed.{p_end}
- 
 {p 0 4} {cmdab:lres}    If option "1" is selected, the (x,y) coordinates of the curves are listed. {p_end}
 
 {p 0 4} {cmdab:sres}    To save the coordinates of the curves in a Stata file, indicate the name of that file using this option. {p_end}
@@ -76,7 +74,7 @@ help for {hi:cnpe }{right:Dialog box:  {bf:{dialog cnpe}}}
 
 {p 0 4} {cmdab:level}    To set the confidence level of the confidence interval to be produced. {p_end}
 
-{p 0 4} {cmdab:conf}     To set the type of confidence interval desired: "ts" for two-sided, "lb" for lower-bounded and "up" for upper-bounded.{p_end}
+{p 0 4} {cmdab:conf}     To set the type of confidence interval desired: "ts" for two-sided, "lb" for lower-bounded and "ub" for upper-bounded.{p_end}
  
 
 
@@ -95,8 +93,6 @@ sysuse can6.dta, replace
 cnpe T B1 B2 B3, xvar(X) min(0) max(30000) 
 cnpe T B1 B2 B3, xvar(X) min(0) max(30000) dci(yes)
 
-{p 4 8}{inp:. cnpe pccons, xvar(ytot)}{p_end}
-{p 4 8}{inp:. cnpe pccons pcy, xvar(ytot) hsize(hhsize) }{p_end}
 
 {title:Authors}
 Abdelkrim Araar

@@ -23,15 +23,15 @@ help for {hi:cdf }{right:Dialog box:  {bf:{dialog cdf}}}
 
 {title:Description}
  
- {p}{cmd:cdf} Cumulative Distribution Function curves:{p_end}
+ {p}{cmd:cdf} produces cumulative distribution function curves.{p_end}
  
 
  
 
 {title:Notes:}
 
-{p 0 4} {cmdab:hweight} Users should set their surveys' sampling design {help svyset} before using this module 
- (and save their data files). If the sampling design is not set, simple-random sampling (SRS) will be automatically assigned 
+{p 0 4} Users should set their surveys' sampling design {help svyset} before using this module 
+ (and save their data files). If the sampling design is not set, simple random sampling (SRS) will be automatically assigned 
 by default. {p_end}
  
  
@@ -45,7 +45,7 @@ by default. {p_end}
  
 {p 0 4} {cmdab:max}    To set the maximum value for the range of the horizontal (poverty line) axis. {p_end}
  
-{p 0 4} {cmdab:dif}     If option "c1" is selected, the differences between the first and the othercurves are displayed.{p_end}
+{p 0 4} {cmdab:dif}     If option "c1" is selected, the differences between the first curve and the others are displayed.{p_end}
  
 {p 0 4} {cmdab:lres}    If option "1" is selected, the (x,y) coordinates of the curves are listed. {p_end}
 

@@ -46,7 +46,7 @@ help for {hi:cpoverty}{right:Dialog box:  {bf:{dialog cpoverty}}}
  
 {p 0 4} {cmdab:pline}    To indicate the level of the poverty line. {p_end} 
  
-{p 0 4} {cmdab:type}    By default, poverty gap curves are estimated. Select the option "cpg" for estimating cumulative poverty gap curves. {p_end}
+{p 0 4} {cmdab:curve}   By default, poverty gap curves are estimated. Select the option "cpg" for estimating cumulative poverty gap curves. {p_end}
 
 {p 0 4} {cmdab:min}    To indicate the minimum value of the range for percentiles (by default, this is equal to 0). {p_end}
  

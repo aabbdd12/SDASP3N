@@ -532,7 +532,7 @@ if ("`sgemf'"~="" & `"`sgra'"'=="") {;
  local sgra `"`sgemf'"';
  dis as txt "(sgemf(): the EMF or GIF picture is no longer produced; the page of the figure is saved instead.)";
 };
-if (`dgra'==1) {;
+if (`dgra'==1 | `"`sgra'"'~="") {;
  if ("`lab1'"=="") local  lab1 = "Dimension 1";
  if ("`lab2'"=="") local  lab2 = "Dimension 2";
  if ("`title'"=="") local title = "Bi-dimensional poverty dominance";
@@ -546,7 +546,7 @@ if (`dgra'==1) {;
  if (`"`cut'"'~="") local cutopt "cut(`cut')";
  _dasp_3d __xx __yy __zz __lb __ub in 1/`kk', names("Difference (P2 - P1)|Lower bound|Upper bound") title(`"`title'"')
   xtitle(`"`lab1'"') ytitle(`"`lab2'"') ztitle("P2 - P1") tgr(`tgr') `wire' `mesh' diverging show(`shw') `cutopt'
-  colors(black red blue) saving(`"`sgra'"') cmd(dombdpov);
+  colors(black red blue) saving(`"`sgra'"') cmd(dombdpov) view(`dgra');
 };
    
 

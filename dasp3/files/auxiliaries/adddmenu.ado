@@ -15,7 +15,7 @@ program adddmenu2
                         local linenum = `linenum' + 1
                         if (`"`macval(line)'"'=="`lcom'") {
 						local stopa = 1
-						dis "The Stata command line `lcom' aready exists in the profile.do file."
+						dis "The Stata command line `lcom' already exists in the profile.do file."
 						}
 						
                         file read `fh' line
@@ -63,7 +63,7 @@ qui file write myfile `"`lcom'"' _n
 qui file close  myfile
 cap findfile `fl'
 if  "`r(fn)'"!=""  {
-dis "The file `fl' was added succefully."
+dis "The file `fl' was added successfully."
 }
 }
 

@@ -142,7 +142,7 @@ GROUPBOX intvar       10     50    430  90,                      ///
   
 
    TEXT     tx_in4     col4      @         @         .,           ///
-        label("Atribut weight(s)")
+        label("Attribute weight(s)")
   
       
    TEXT     tx_in5     col4      @         @         .,           ///
@@ -470,7 +470,7 @@ END
 
 LIST ini_contents
 BEGIN
-        Paramater values
+        Parameter values
         Variables
 END
 

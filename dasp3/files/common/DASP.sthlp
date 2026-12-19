@@ -11,8 +11,8 @@ help for {hi:DASP 3.10 }{right:Help:  {bf:{helpb DASP}}}
 {p 4 8}{cmd:- Poverty indices}{p_end}
 {p2col :{helpb ipov:ipov}}Poverty indices{p_end}
 {p2col :{helpb dipov:dipov}}Difference between poverty indices{p_end}
-{p2col :{helpb cfgt:cfgt}}FGT CURVES{p_end}
-{p2col :{helpb dicfgt:dicfgt}}Difference between FGT CURVES with confidence interval (dicfgt){p_end}
+{p2col :{helpb cfgt:cfgt}}FGT curves{p_end}
+{p2col :{helpb dicfgt:dicfgt}}Difference between FGT curves with confidence interval (dicfgt){p_end}
 {p2col :{helpb cpoverty:cpoverty}}Poverty curves (cpoverty){p_end}
 
 {p 4 8}{cmd:- Multidimensional poverty indices}{p_end}
@@ -26,17 +26,17 @@ help for {hi:DASP 3.10 }{right:Help:  {bf:{helpb DASP}}}
 {p2col :{helpb itargetc:itargetc}}Poverty and targeting by income components{p_end}
 
 {p 4 8}{cmd:- Marginal poverty impacts and poverty elasticities}{p_end}
-{p2col :{helpb efgtgr:efgtgr}}FGT elasticity’s with respect to the average income growth (efgtgr).{p_end}
+{p2col :{helpb efgtgr:efgtgr}}FGT elasticities with respect to average income growth (efgtgr).{p_end}
 {p2col :{helpb efgtgro:efgtgro}}FGT elasticities with respect to average income growth with different approaches (efgtgro).{p_end}
 {p2col :{helpb efgtineq:efgtineq}}FGT elasticity with respect to Gini inequality (efgtineq).{p_end}
-{p2col :{helpb efgtine:efgtine}}FGT elasticity with respect to Gini-inequality with different approaches (efgtine).{p_end}
+{p2col :{helpb efgtine:efgtine}}FGT elasticity with respect to Gini inequality with different approaches (efgtine).{p_end}
 {p2col :{helpb efgtg:efgtg}}FGT elasticities with respect to within/between group components of inequality (efgtg).{p_end}
 {p2col :{helpb efgtc:efgtc}}FGT elasticities with respect to within/between income components of inequality (efgtc).{p_end}
 
 {p 4 8}{cmd:- Inequality indices}{p_end}
 {p2col :{helpb ineq:ineq}}Inequality indices (ineq){p_end}
 {p2col :{helpb dineq:dineq}}Difference between inequality indices (dineq){p_end}
-{p2col :{helpb clorenz:clorenz}}Lorenz and concentration CURVES (clorenz).{p_end}
+{p2col :{helpb clorenz:clorenz}}Lorenz and concentration curves (clorenz).{p_end}
 {p2col :{helpb diclorenz:diclorenz}}Differences between Lorenz/concentration curves with confidence interval (diclorenz){p_end}
 
 {p 4 8}{cmd:- Multidimensional inequality indices}{p_end}
@@ -52,7 +52,7 @@ help for {hi:DASP 3.10 }{right:Help:  {bf:{helpb DASP}}}
 {p2col :{helpb dmdafg:dmdafg}}Alkire and Foster (2011) MD index: decomposition by population subgroups (dmdafg){p_end}
 {p2col :{helpb dmdafs:dmdafs}}Alkire and Foster (2011) MD index: decomposition by dimensions using the Shapley value (dmdafs){p_end}
 {p2col :{helpb dfgtgr:dfgtgr}}Decomposition of the variation in FGT indices into growth and redistribution components (dfgtgr){p_end}
-{p2col :{helpb dfgtg2d:dfgtg2d}}Decomposition of change in FGT poverty by poverty and population group components –sectoral decomposition- (dfgtg2d).{p_end}
+{p2col :{helpb dfgtg2d:dfgtg2d}}Decomposition of change in FGT poverty by poverty and population group components: sectoral decomposition (dfgtg2d){p_end}
 {p2col :{helpb dtcpov:dtcpov}}Decomposition of FGT poverty by transient and chronic poverty components (dtcpov){p_end}
 {p2col :{helpb diginis:diginis}}Inequality: decomposition by income sources (diginis){p_end}
 {p2col :{helpb rbdineq:rbdineq}}Regression-based decomposition of inequality by income sources{p_end}
@@ -73,9 +73,9 @@ help for {hi:DASP 3.10 }{right:Help:  {bf:{helpb DASP}}}
 {p2col :{helpb domineq:domineq}}Inequality dominance (domineq){p_end}
 {p2col :{helpb cdomc:cdomc}}Consumption dominance curves (cdomc){p_end}
 {p2col :{helpb cdomc2d:cdomc2d}}Difference/Ratio between consumption dominance curves (cdomc2d){p_end}
-{p2col :{helpb dombdpov:dombdpov}}DASP and bi-dimensional poverty dominance (dombdpov){p_end}
+{p2col :{helpb dombdpov:dombdpov}}Bi-dimensional poverty dominance (dombdpov){p_end}
 
-{p 4 8}{cmd:- Propoor indices and curves}{p_end}
+{p 4 8}{cmd:- Pro-poor indices and curves}{p_end}
 {p2col :{helpb ipropoor:ipropoor}}Pro-poor indices{p_end}
 {p2col :{helpb gicur:gicur}}Growth incidence curve (gicur){p_end}
 {p2col :{helpb cpropoorp:cpropoorp}}Primal pro-poor curves{p_end}

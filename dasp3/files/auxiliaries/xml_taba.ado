@@ -780,7 +780,7 @@ program define Mkemat, rclass;
 				capture confirm matrix e(b) e(V);
 				if _rc {;
 					display as error "`name' estimation result does not have e(b) and/or e(V)";
-					display as error "cannot report unadjasted t-statistics";
+					display as error "cannot report unadjusted t-statistics";
 					if ("`name'" != ".") est_hold `name' `esample';
 					else 		   		_est hold `hcurrent', restore nullok estsystem;
 					exit 111;

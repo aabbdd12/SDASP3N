@@ -11,7 +11,7 @@ The module {cmd:efgtgr} estimates FGT elasticities with respect to average incom
 
 {title:Syntax}
 
-{p 8 10}{cmd:efgtg}  {it:varlist}  {cmd:,} [ 
+{p 8 10}{cmd:efgtgr}  {it:varlist}  {cmd:,} [ 
 {cmd:HSize(}{it:varname}{cmd:)} {cmd:HGroup(}{it:varname}{cmd:)} {cmd:PLine(}{it:real}{cmd:)}  
 {cmd:ALpha(}{it:real}{cmd:)}  ]
  
@@ -24,7 +24,7 @@ The module {cmd:efgtgr} estimates FGT elasticities with respect to average incom
 
 {title:Remark}
  {p} Users should set their surveys' sampling design before using this module 
- (and save their data files). If the sampling design is not set, simple-random sampling (SRS) will be automatically assigned 
+ (and save their data files). If the sampling design is not set, simple random sampling (SRS) will be automatically assigned 
 by default.
 {p_end}
 
@@ -44,7 +44,7 @@ by default.
 {title:Reference(s)}
 
 {p 4 4 2} Araar Abdelkrim and Jean-Yves Duclos (2007). {browse "https://ideas.repec.org/p/lvl/lacicr/0735.html":Poverty and Inequality Components: a Micro Framework}, W.P. 35-07 CIRPEE, Université Laval. {p_end}
-{p 4 4 2} Kakwani, N. (1993) "Poverty and economic growth with application to Côte D’Ivoire", Review of Income and Wealth, 39(2): 121:139. {p_end}
+{p 4 4 2} Kakwani, N. (1993) "Poverty and economic growth with application to Côte d’Ivoire", Review of Income and Wealth, 39(2): 121-139. {p_end}
 
 
 {title:Examples}

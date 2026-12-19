@@ -35,7 +35,7 @@ The module {cmd:dtcpov} decomposes total poverty into transient and chronic comp
 
 {title:Remark}
  {p} Users should set their surveys' sampling design before using this module 
- (and save their data files). If the sampling design is not set, simple-random sampling (SRS) will be automatically assigned 
+ (and save their data files). If the sampling design is not set, simple random sampling (SRS) will be automatically assigned 
 by default.
 {p_end}
 
@@ -53,18 +53,18 @@ by default.
 
 {p 0 4} {cmdab:nrep}    The number of draws of each person, with cbias(boot) and more than 8 periods (100 by default). Up to 8 periods, all the possible draws of the periods are used, with their probabilities: nothing is drawn at random, and the results are the same at each run. {p_end}
 
-{p 0 4} {cmdab:cens}    If option yes is chosen, censored incomes are used. {p_end}
+{p 0 4} {cmdab:cens}    If option "yes" is chosen, censored incomes are used. {p_end}
 
 {title:Examples}
-sysuse China_rur, replace
+sysuse china_rur, replace
 dtcpov pccon87 pccon89 pccon91 pccon93 , pline(1.0) alpha(2.0) hsize(hs) dec(6)
 dtcpov pccon87 pccon89 pccon91 pccon93 , pline(1.0) alpha(2.0) hsize(hs) dec(6) cbias(anal)
 dtcpov pccon87 pccon89 pccon91 pccon93 , pline(1.0) alpha(2.0) hsize(hs) dec(6) cbias(boot) cens(yes) nrep(100)
 
 {title:Reference(s)}
-{p 4 8} Jalan,Jyotsna, and Martin Ravallion. (1998) "Transient Poverty in Postreform Rural China" Journal of Comparative Economics, 26(2), pp. 338:57{p_end}
-{p 4 8} Jalan, Jyotsna and Martin Ravallion. (2000) "Is Transient Poverty Different? Evidence for Rural China," Journal of Development Studies, Vol. 36(6), August 2000, pp. 82:99{p_end}
-{p 4 8} Duclos Jean-Yves, Abdeklrim Araar, and John Gilles (2006). {browse "https://ideas.repec.org/p/lvl/lacicr/0611.html":Chronic and Transient Poverty: Measurement and Estimation, with evidence from China}, CIRPEE WP-11-06, Universite Laval.{p_end}
+{p 4 8} Jalan, Jyotsna, and Martin Ravallion. (1998) "Transient Poverty in Postreform Rural China" Journal of Comparative Economics, 26(2), pp. 338-57{p_end}
+{p 4 8} Jalan, Jyotsna and Martin Ravallion. (2000) "Is Transient Poverty Different? Evidence for Rural China," Journal of Development Studies, Vol. 36(6), August 2000, pp. 82-99{p_end}
+{p 4 8} Duclos Jean-Yves, Abdelkrim Araar, and John Giles (2006). {browse "https://ideas.repec.org/p/lvl/lacicr/0611.html":Chronic and Transient Poverty: Measurement and Estimation, with evidence from China}, CIRPEE WP-11-06, Universite Laval.{p_end}
 
 
 {title:Authors}

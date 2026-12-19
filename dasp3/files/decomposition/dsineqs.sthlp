@@ -42,18 +42,18 @@ The decomposition is performed using the Shapley value. The user can select amon
 {p 4 8}{inp:. cvar:  Coefficient of variation}{p_end}
 {p 4 8}{inp:. ge  :  Generalised entropy}{p_end}
 
-{p 0 4} {cmdab:epsilon}    To set the Atkinson parameter (epsilon), if this index is selected. By default, theta=0.5.   {p_end}
+{p 0 4} {cmdab:epsilon}    To set the Atkinson parameter (epsilon), if this index is selected. By default, epsilon=0.5.   {p_end}
 
-{p 0 4} {cmdab:theta}    To set the generalised entropy parameter (theta), if this index is selected. By default, alhpha=0.5.   {p_end}
+{p 0 4} {cmdab:theta}    To set the generalised entropy parameter (theta), if this index is selected. By default, theta=0.5.   {p_end}
 
 {p 0 4} {cmdab:dec}            To set the number of decimals used in the display of results. {p_end}
 
 {title:Examples}
 sysuse Nigeria_2004I.dta, replace
-dsineqs source1 source2, hsize(size)
+dsineqs source1 source2, hsize(hhsize)
 
 {title:Reference(s)}
-{p 4 4 2} Abdelkrim Araar and Jean-Yves Duclos (2008), {browse "https://dad.ecn.ulaval.ca/pdf_files/shap_dec_aj.pdf":An algorithm for computing the Shapley Value}, Mimeo, PEP and CIRPE, Univert Laval. {p_end} 
+{p 4 4 2} Abdelkrim Araar and Jean-Yves Duclos (2008), {browse "https://dad.ecn.ulaval.ca/pdf_files/shap_dec_aj.pdf":An algorithm for computing the Shapley Value}, Mimeo, PEP and CIRPEE, Universite Laval. {p_end} 
 An algorithm for computing the Shapley Value
 
 {title:Authors}

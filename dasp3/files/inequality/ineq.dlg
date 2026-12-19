@@ -93,7 +93,7 @@ BEGIN
               option(p4)  default(0.9)  		
  
  GROUPBOX intvar       col10     _lineD1    430  120,                      ///
-           label("Variables of ineterst: ")
+           label("Variables of interest: ")
            
 
 

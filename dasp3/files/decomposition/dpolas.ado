@@ -234,7 +234,7 @@ local ll=`ll'+10;
 	.`table'.strcolor . . . yellow .  ;
 	.`table'.numcolor yellow yellow yellow . yellow ;
 	.`table'.numfmt %16.0g  %16.`dec'f  %16.`dec'f %16.`dec'f %16.`dec'f ;
-	di _n as text "{col 4} Decomposition of the DER Index of polarization by Incomes Sources: Araar's (2008) Approach.";
+	di _n as text "{col 4} Decomposition of the DER Index of polarization by Income Sources: Araar's (2008) Approach.";
        if ("`hsize'"!="")   di as text     "{col 5}Household size  :  `hsize'";
        if ("`hweight'"!="") di as text     "{col 5}Sampling weight :  `hweight'";
 	.`table'.sep, top;

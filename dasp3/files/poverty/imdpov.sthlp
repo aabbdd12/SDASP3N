@@ -2,7 +2,7 @@
 {* August 2021}{...}
 {hline}
 {hi:DASP 3.10 : Distributive Analysis Stata Package}{right:{bf:PEP}}
-help for {hi:imdp_cmr }{right:Dialog box:  {bf:{dialog imdpov}}}
+help for {hi:imdpov }{right:Dialog box:  {bf:{dialog imdpov}}}
 {hline}
 
 {title:Multidimensional poverty index} 
@@ -33,14 +33,14 @@ help for {hi:imdp_cmr }{right:Dialog box:  {bf:{dialog imdpov}}}
 
  
 {p}where {p_end}
-{p 8 8} {cmd:varlist} can be is a list of variables (dimensional welfares). {p_end}
+{p 8 8} {cmd:varlist} is a list of variables (dimensional welfares). {p_end}
 
 
 {title:Version} 15.0 and higher.
 
 {title:Description}
  {p}{imdpov:Multidimensional Poverty Indices}  Users should set their surveys' sampling design before using this module 
- (and save their data files). If the sampling design is not set, simple-random sampling (SRS) will be automatically assigned 
+ (and save their data files). If the sampling design is not set, simple random sampling (SRS) will be automatically assigned 
 by default.  {p_end} 
 
 {title:Description} 
@@ -49,10 +49,10 @@ by default.  {p_end}
 {p 4 8}{inp:- Chakravarty, Mukherjee, and Ranade (1998) multidimensional poverty index.}{p_end}
 {p 4 8}{inp:- Extended Watts Multidimensional Poverty Index.}{p_end}
 {p 4 8}{inp:- Multiplicative FGT index.}{p_end}
-{p 4 8}{inp:- Tsui_2002 index.}{p_end}
+{p 4 8}{inp:- Tsui (2002) index.}{p_end}
 {p 4 8}{inp:- Intersection Multidimensional Poverty Index.}{p_end}
 {p 4 8}{inp:- Union Headcount Multidimensional Poverty Index.}{p_end}
-{p 4 8}{inp:- Bourguignon and Chakravarty_2003 Multidimensional Poverty Index.}{p_end}
+{p 4 8}{inp:- Bourguignon and Chakravarty (2003) Multidimensional Poverty Index.}{p_end}
 {p 4 8}{inp:- Alkire and Foster (2011) Multidimensional Poverty Index.}{p_end} 
 
 
@@ -66,33 +66,33 @@ by default.  {p_end}
 
 {p 0 4} {cmdab:index}  To indicate the number of the desired MD poverty index: {p_end}
 
-{p 3 4} {cmdab:1: } Chakravarty, Mukherjee, and Ranade (1998) multidimensional poverty index.}{p_end}
-{p 3 4} {cmdab:2: } Extended Watts Multidimensional Poverty Index.}{p_end}
-{p 3 4} {cmdab:3: } Multiplicative FGT index.}{p_end}
-{p 3 4} {cmdab:4: } Tsui_2002 index.}{p_end}
-{p 3 4} {cmdab:5: } Intersection Multidimensional Poverty Index.}{p_end}
-{p 3 4} {cmdab:6: } Union Headcount Multidimensional Poverty Index.}{p_end}
-{p 3 4} {cmdab:7: } Bourguignon and Chakravarty_2003 Multidimensional Poverty Index.}{p_end}
-{p 3 4} {cmdab:8: } Alkire and Foster (2011) Multidimensional Poverty Index.}{p_end} 
-{p 0 4} {cmd:poinf: } To indicate the form of information about welfare dimensions (name of variables of dimensions on items, their corresponding parameters, etc). When variables are used to initialise the information, the value must add the option pinfo(vars). {p_end}
+{p 3 4} {cmdab:1: } Chakravarty, Mukherjee, and Ranade (1998) multidimensional poverty index.{p_end}
+{p 3 4} {cmdab:2: } Extended Watts Multidimensional Poverty Index.{p_end}
+{p 3 4} {cmdab:3: } Multiplicative FGT index.{p_end}
+{p 3 4} {cmdab:4: } Tsui (2002) index.{p_end}
+{p 3 4} {cmdab:5: } Intersection Multidimensional Poverty Index.{p_end}
+{p 3 4} {cmdab:6: } Union Headcount Multidimensional Poverty Index.{p_end}
+{p 3 4} {cmdab:7: } Bourguignon and Chakravarty (2003) Multidimensional Poverty Index.{p_end}
+{p 3 4} {cmdab:8: } Alkire and Foster (2011) Multidimensional Poverty Index.{p_end} 
+{p 0 4} {cmd:pinfo: } To indicate the form of information about welfare dimensions (name of variables of dimensions on items, their corresponding parameters, etc). When variables are used to initialise the information, the user must add the option pinfo(vars). {p_end}
 {p 4 4} {cmd:NOTES:}   {p_end}
 {p 6 9} {cmd:1-}    If the option pinfo(vars) is added, the varlist of the command will contain a string variable. The first value of this variable is the varname of the welfare variable of dimension 1, the second is varname of the welfare variable of dimension 2, and so on. {p_end}
 {p 6 9} {cmd:2-}   Also, the parameters of dimensions are indicated by variables: {p_end}
 {p 10 4} {cmd:}    - The option plv(varname) instead of pl1() pl2()...pl10(). {p_end}
 {p 10 4} {cmd:}    - The option av(varname) instead of a1() a2()...a10().  {p_end}
 {p 10 4} {cmd:}    - The option alv(varname) instead of al1() al2()...al10().  {p_end}
-{p 10 4} {cmd:}    - The option bv(varname) instead of b1() pl2()...b10().  {p_end}
-{p 6 9} {cmd:}         Note that the imdpov supports more that 10 dimensions when the option pinfo(vars) is used. {p_end}
+{p 10 4} {cmd:}    - The option bv(varname) instead of b1() b2()...b10().  {p_end}
+{p 6 9} {cmd:}         Note that the imdpov supports more than 10 dimensions when the option pinfo(vars) is used. {p_end}
  
 
 {title:Specific options:}
-{p 2 4} {cmdab: - Chakravarty, Mukherjee, and Ranade (1998)Index} {p_end}
-{p 4 4} {cmdab:a"j"}    Parameters used to estimate the index (see the detailed description below). By default, these parameters are set to 1.  (j is between 2 and 10). {p_end}
-{p 4 4} {cmdab:alpha}   Parameter used to  estimate the index   (see the detailed description below).  By default, this parameter is set to 0.   {p_end}
+{p 2 4} {cmdab: - Chakravarty, Mukherjee, and Ranade (1998) index} {p_end}
+{p 4 4} {cmdab:a"j"}    Parameters used to estimate the index (see the detailed description below). By default, these parameters are set to 1.  (j is between 1 and 10). {p_end}
+{p 4 4} {cmdab:alpha}   Parameter used to  estimate the index   (see the detailed description below).  By default, this parameter is set to 1. {p_end}
 {p 4 4} {cmdab:pl"j"}     Poverty line for the attribute j (j is between 1 and 10). {p_end}
 
 {p 2 4} {cmdab: - Extended Watts index} {p_end}
-{p 4 4} {cmdab:a"j"}    Parameters used to estimate the index (see the detailed description below). By default, these parameters are set to 1.  (j is between 2 and 10). {p_end}
+{p 4 4} {cmdab:a"j"}    Parameters used to estimate the index (see the detailed description below). By default, these parameters are set to 1.  (j is between 1 and 10). {p_end}
 {p 4 4} {cmdab:pl"j"}     Poverty line for the attribute j (j is between 1 and 10). {p_end}
 
 {p 2 4} {cmdab: - Multiplicative FGT Index} {p_end}
@@ -100,45 +100,45 @@ by default.  {p_end}
 {p 4 4} {cmdab:pl"j"}     Poverty line for the attribute j (j is between 1 and 10). {p_end}
 
 {p 2 4} {cmdab: - Tsui (2002) Index} {p_end}
-{p 4 4} {cmdab:b"j"}     Parameters used to this index (see the detailed description below). By default, these parameters are set to 1.  (j is between 1 and 10). {p_end}
+{p 4 4} {cmdab:b"j"}     Parameters used to estimate the index (see the detailed description below). By default, these parameters are set to 1.  (j is between 1 and 10). {p_end}
 {p 4 4} {cmdab:pl"j"}     Poverty line for the attribute j (j is between 1 and 10). {p_end}
 
 {p 2 4} {cmdab: - Intersection Headcount Index} {p_end}
-{p 4 4} {cmdab:alpha}   Parameter used to estimate the index (see the detailed description below).  By default, this parameter is set to 0.   {p_end}
+{p 4 4} {cmdab:alpha}   Parameter used to estimate the index (see the detailed description below).  By default, this parameter is set to 1. {p_end}
 {p 4 4} {cmdab:pl"j"}     Poverty line for the attribute j (j is between 1 and 6). {p_end}
 
 {p 2 4} {cmdab: - Union Headcount Index} {p_end}
-{p 4 4} {cmdab:alpha}   Parameter used to estimate the index (see the detailed description below).  By default, this parameter is set to 0.   {p_end}
+{p 4 4} {cmdab:alpha}   Parameter used to estimate the index (see the detailed description below).  By default, this parameter is set to 1. {p_end}
 {p 4 4} {cmdab:pl"j"}     Poverty line for the attribute j (j is between 1 and 6). {p_end}
 
 
-{p 2 4} {cmdab: - Bourguignon and Chakravarty_2003 Index} {p_end}
-{p 4 4} {cmdab:alpha}   Parameter used to estimate the index (see the detailed description below).  By default, this parameter is set to 0.   {p_end}
+{p 2 4} {cmdab: - Bourguignon and Chakravarty (2003) Index} {p_end}
+{p 4 4} {cmdab:alpha}   Parameter used to estimate the index (see the detailed description below).  By default, this parameter is set to 1. {p_end}
 {p 4 4} {cmdab:gamma}   Parameter used to estimate  the index  (see the detailed description below).  By default, this parameter is set to 1.   {p_end}
 {p 4 4} {cmdab:pl"j"}     Poverty line for the attribute j (j is between 1 and 10). {p_end}
-{p 4 4} {cmdab:b"j"}     the parameter beta of the dimension j (j is between 1 and 10). {p_end}
+{p 4 4} {cmdab:b"j"}     The parameter beta of the dimension j (j is between 1 and 10). {p_end}
 
 
 {p 2 4} {cmdab: -  Alkire and Foster (2011)  Index} {p_end}
-{p 4 4} {cmdab:w"j"}    Weight parameters used to estimate the index [8] (see the detailed description below). By default, these parameters are set to 1.  (j is between 1 and 6). {p_end}
-{p 4 4} {cmdab:dcut}    Parameter used to estimate index [8] (see the detailed description below).  By default, this parameter is set to 0.5.   {p_end}
+{p 4 4} {cmdab:w"j"}    Weight parameters used to estimate the index (see the detailed description below). By default, these parameters are set to 1.  (j is between 1 and 6). {p_end}
+{p 4 4} {cmdab:dcut}    Parameter used to estimate the index (see the detailed description below).  By default, this parameter is set to 0.5.   {p_end}
 {p 4 4} {cmdab:pl"j"}     Poverty line for the attribute j (j is between 1 and 6). {p_end}
 
 {title:Detailed description:}
-Consider a population of individuals , i = 1,...,n, 
+Consider a population of individuals, i = 1,...,n, 
 with income y_i, and sampling weight w_i. Let f_i = w_i/N, where 
     i=n
 N = SUM(w_i). When the data are unweighted, w_i = 1 and N = n. 
     i=1
 
-Suppose that j = 1,...,K, denotes the j_ith dimension of poverty 
+Suppose that j = 1,...,K, denotes the j-th dimension of poverty 
 and z_j denotes the poverty line for dimension j. A general form 
 for additive multidimensional poverty indices can be written as: 
                 	                            
         	                          
-	             1    i=n            
-	P(X,z)  =   ---   SUM (f_i)  p(X_i, z) 
-	             n    i=1           
+	           i=n
+	P(X,z)  =  SUM (f_i)  p(X_i, z)
+	           i=1
         	                     
 p(X_i, z) is the individual poverty function that determines the contribution of individual i to total poverty P.  
 
@@ -190,7 +190,7 @@ p(X_i, z) is the individual poverty function that determines the contribution of
 
 	                        K                                         
 
-	p(X_i, z) =1 - PRO  I( z_j<x_i,j))
+	p(X_i, z) =1 - PRO  I( z_j<=x_i,j)
 
 	                       j=1
 					
@@ -218,6 +218,10 @@ where:
 
         I(i is poor) = 1 if SUM_j w_j I(z_j > x_i,j)   >= dcut and zero otherwise; dcut refers to a dimensional cutoff. 	   
 	   
+
+{title:Example}
+sysuse targeting.dta, replace
+imdpov tot98eq haz, index(8) pl1(1790) pl2(8) dcut(0.5)
 
 {title:Authors}
 Abdelkrim Araar

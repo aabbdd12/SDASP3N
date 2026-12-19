@@ -93,7 +93,7 @@ window menu append item "Progressivity" /*
 		
 window menu append separator "Progressivity"
 window menu append item "Progressivity" "Progressivity curve(s): Taxes or transfers" "db cprog"
-window menu append item "Progressivity" "Progressivity curve   : Transfer vs tax" "db cprogtb"
+window menu append item "Progressivity" "Progressivity curve: transfer vs tax" "db cprogtb"
 		
 				
 		
@@ -124,9 +124,9 @@ window menu append item "Decomposition" /*
 window menu append separator "Decomposition" 
 
 window menu append item "Decomposition" /* 
-        */   "Foster and Alkire (2007) index: by groups"                                   "db dmdafg"
+        */   "Alkire and Foster (2011) index: by groups"                                   "db dmdafg"
 window menu append item "Decomposition" /* 
-        */   "Foster and Alkire (2007) index: by dimensions using the Shapley approach"     "db dmdafs"
+        */   "Alkire and Foster (2011) index: by dimensions using the Shapley approach"     "db dmdafs"
 		
 		window menu append separator "Decomposition" 
 

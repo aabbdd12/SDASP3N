@@ -184,7 +184,7 @@ BEGIN
            label("# of partitions:   ")                                 ///                     
 
    TEXT    tx_alp   470    @    100      .,                    ///
-           label("Paremeter alpha(*)") 
+           label("Parameter alpha(*)") 
 
    TEXT    tx_lab   590    @    150      .,                    ///
            label("Graph labels") 

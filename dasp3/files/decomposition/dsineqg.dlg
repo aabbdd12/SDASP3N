@@ -226,7 +226,7 @@ END
 
 
 
-HELP hlp1,   view("help dsineqs")
+HELP hlp1,   view("help dsineqg")
 RESET res1
 
 

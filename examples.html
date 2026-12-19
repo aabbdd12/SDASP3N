@@ -1,434 +1,340 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Examples - DASP Examples</title>
-  <link href="https://fonts.googleapis.com/css?family=Open+Sans:400,600&display=swap" rel="stylesheet">
-  <style>
-    /* Reset and Base Styles */
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-    body {
-      font-family: 'Open Sans', sans-serif;
-      line-height: 1.6;
-      background: #f4f4f4;
-      color: #333;
-    }
-    a {
-      text-decoration: none;
-    }
-    ul {
-      list-style: none;
-    }
-    
-    /* Container for consistent width */
-    .container {
-      width: 90%;
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 0 15px;
-    }
-    
-    /* Header & Navigation */
-    header {
-      background: #007BFF;
-      color: #fff;
-    }
-    nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 1rem 0;
-    }
-    .logo h1 {
-      font-size: 1.8rem;
-    }
-    nav ul {
-      display: flex;
-      flex-wrap: wrap;
-    }
-    nav ul li {
-      margin-left: 1.5rem;
-    }
-    nav ul li a {
-      font-weight: 600;
-      transition: color 0.3s ease;
-      color: #fff; /* Force white menu links */
-    }
-    nav ul li a:hover {
-      color: #e0e0e0;
-    }
-    
-    /* Hero Section */
-    .hero {
-      background: linear-gradient(rgba(0,123,255,0.5), rgba(0,123,255,0.5)),
-                  #cccccc;   /* the same blue as before, without the template's placeholder picture */
-      height: 150px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #fff;
-      text-align: center;
-      margin-bottom: 1rem;
-    }
-    .hero h1 {
-      font-size: 2.8rem;
-      margin-bottom: 0.5rem;
-    }
-    .hero p {
-      font-size: 1.2rem;
-    }
-    
-    /* Two-Column Layout */
-    .main-container {
-      display: flex;
-      width: 90%;
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 0 15px;
-    }
-    /* Left Column: Examples Menu */
-    .toc-container {
-      flex: 0 0 28%;
-      background: #fff;
-      padding: 1.5rem;
-      border: 1px solid #ddd;
-      border-radius: 4px;
-      margin-right: 1rem;
-      min-height: 500px;
-    }
-    .toc-container h2 {
-      color: #007BFF;
-      font-size: 1.6rem;
-      margin-bottom: 1rem;
-      border-bottom: 2px solid #007BFF;
-      padding-bottom: 0.3rem;
-    }
-    .toc-container ul li {
-      padding: 0.5rem;
-      margin-bottom: 0.5rem;
-      cursor: pointer;
-      border-radius: 4px;
-      transition: background 0.3s;
-    }
-    .toc-container ul li:hover,
-    .toc-container ul li.active {
-      background: #e0f0ff;
-    }
-    
-    /* Right Column: Content */
-    .content-container {
-      flex: 1 1 70%;
-      background: #fff;
-      padding: 1.5rem;
-      border: 1px solid #ddd;
-      border-radius: 4px;
-      min-height: 500px;
-    }
-    .example-content {
-      display: none;
-    }
-    .example-content.active {
-      display: block;
-    }
-    .example-content h2 {
-      color: #007BFF;
-      font-size: 1.8rem;
-      margin-bottom: 1rem;
-      border-bottom: 2px solid #007BFF;
-      padding-bottom: 0.3rem;
-    }
-    .example-content h3 {
-      color: #007BFF;
-      font-size: 1.4rem;
-      margin-top: 1.5rem;
-    }
-    .example-content p {
-      margin-bottom: 1rem;
-    }
-    .example-content code {
-      background: #f0f0f0;
-      padding: 0.2rem 0.4rem;
-    }
-    .example-content ol {
-      margin-left: 1.5rem;
-      margin-bottom: 1rem;
-    }
-    .example-content li {
-      margin-bottom: 0.5rem;
-    }
-    /* Responsive Images */
-    .content-container img {
-      display: block;
-      max-width: 100%;
-      height: auto;
-      margin: 1rem 0;
-    }
-    
-    /* Footer */
-    footer {
-      background: #007BFF;
-      color: #fff;
-      text-align: center;
-      padding: 1rem 0;
-      margin-top: 2rem;
-    }
-    
-    @media (max-width: 768px) {
-      .main-container {
-        flex-direction: column;
-      }
-      .toc-container,
-      .content-container {
-        margin: 0 0 1rem 0;
-      }
-      .hero {
-        height: 150px;
-      }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Examples | DASP</title>
+<meta name="description" content="Exercises with DASP and their answers.">
+<link rel="icon" href="assets/dasp.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Source+Code+Pro:wght@400;500&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/dasp.css">
 </head>
 <body>
-  <!-- Header & Navigation (wrapped in a container for consistent width) -->
-</head>
-<body>
-  <!-- Header & Navigation -->
-  <header>
-    <div class="container">
-      <nav>
-        <div class="logo"><h1>DASP</h1></div>
-        <ul>
-          <li><a href="index.html">Home</a></li>
-          <li><a href="about.html">About DASP</a></li>
-          <li><a href="manuals.html">DASP Manuals</a></li>
-          <li><a href="modules.html">DASP Modules</a></li>
-          <li><a href="examples.html">Examples</a></li>
-          <li><a href="faqs.html">FAQs</a></li>
-          <li><a href="install.html">Install DASP</a></li>
-          <li><a href="contact.html">Contact Us</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
-  
-  <!-- Hero Section -->
-  <section class="hero">
-    <div class="container">
-      <h1>Examples</h1>
-      <p>Select an example from the menu on the left</p>
-    </div>
-  </section>
-  
-  <!-- Two-Column Layout -->
-  <div class="main-container">
-    <!-- Left Column: Examples Menu -->
-    <div class="toc-container">
-      <h2>Examples Menu</h2>
-      <ul>
-        <li data-target="example1" class="active">Example 1: FGT Poverty Estimation</li>
-        <li data-target="example2">Example 2: FGT Poverty Curves</li>
-      </ul>
-    </div>
-    
-    <!-- Right Column: Example Content -->
-    <div class="content-container">
-      <!-- Example 1 Content (unchanged) -->
-      <div id="example1" class="example-content active">
-        <h2>Estimation of FGT Poverty Indices</h2>
-        <p><strong>Question:</strong> How poor was Burkina Faso in 1994?</p>
-        <ol>
-          <li>
-            <p>
-              Open the <strong><em><a href="modules/DASP_V2.1/data/bkf94.dta">bkf94.dta</a></em></strong> file and label variables and values using the do file 
-              <a href="modules/DASP_V2.1/do_files/lab_bkf94.do"><em>lab_bkf94.do</em></a>. Type the <code>describe</code> command and then <code>label list</code> to list labels.
-            </p>
-          </li>
-          <li>
-            <p>
-              Set the sampling design and then save the file (use variables <em>strata, psu,</em> and <em>weight</em>).
-            </p>
-          </li>
-          <li>
-            <p>
-              Estimate the headcount index using variables of interest <em>expcc</em> and <em>expeq</em>:
-            </p>
-            <ol type="a">
-              <li>
-                <p>
-                  Set <strong>Size</strong> to household size to estimate poverty over the population of individuals.
-                </p>
-              </li>
-              <li>
-                <p>
-                  Use the so‑called 1994 official poverty line of 41,099 Francs CFA per year.
-                </p>
-              </li>
-            </ol>
-          </li>
-          <li>
-            <p>
-              Estimate the headcount index using the same procedure as above except that the poverty line is now set to 60% of the median.
-            </p>
-          </li>
-          <li>
-            <p>
-              Using the official poverty line, how does the headcount index for male‑ and female‑headed households compare?
-            </p>
-          </li>
-          <li>
-            <p>
-              Can you draw a 99% confidence interval around the previous comparison? Also, set the number of decimals to 4.
-            </p>
-          </li>
-        </ol>
-        <h3>Answers &amp; Commands</h3>
-        <p>
-          <strong>Q.1:</strong> If <a href="modules/DASP_V2.1/data/bkf94.dta"><em>bkf94.dta</em></a> is saved in the directory <code>c:/data</code>, type the following command to open it:
-        </p>
-        <p><code>use "C:\data\bkf94.dta", clear</code></p>
-        <p>Typing the command describe, we obtain:</p>
-        <p><em>Dialog box screenshot:</em></p>
-        <img src="images/ex1/img34.gif" width="627" >
-        <p>
-        <p>
-           If <a href="modules/DASP_V2.1/do_files/lab_bkf94.do"><em>lab_bkf94.do</em></a> is saved in the directory <code>c:/do_files</code>, type the following command to label variables and values:
-        </p>
-        <p><code>do "C:\do_files\lab_bkf94.do"</code></p>
-        <p>
-          <strong>Q.2:</strong> Set the sampling design by typing:
-        </p>
-        <p><code>svyset psu [pweight=weight], strata(strata) vce(linearized) singleunit(missing)</code></p>
-        <p> Typing svydes, we obtain:</p>
-        <img src="images/ex1/img37.gif" width="627" >
-        <p>
-        <p>
-          <strong>Q.3:</strong> Type <code>bd ipov</code> to open the dialog box for poverty indices and choose variables and parameters as indicated. Then click on <strong>Submit</strong>.
-        </p>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 3v26h26" fill="none" stroke="#25282b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 29 29 3" stroke="#9aa7b2" stroke-width="1.6"/><path d="M3 29C17 27.5 26 20 29 3" fill="none" stroke="#ef5713" stroke-width="2.8" stroke-linecap="round"/></svg>DASP</a>
+  <button class="burger" type="button" aria-expanded="false">Menu</button>
+  <nav aria-label="Main" style="display:contents"><ul class="menu"><li><a href="index.html">Home</a></li><li><a href="modules.html">Modules</a></li><li><a href="manuals.html">Manuals</a></li><li><a href="examples.html" aria-current="page">Examples</a></li><li><a href="faqs.html">FAQs</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li class="go"><a href="install.html">Install DASP</a></li></ul></nav>
+</div></header>
+<main id="main">
+<div class="pagehead"><div class="wrap"><h1>Examples</h1><p class="lead">Two exercises with the 1994 survey of Burkina Faso, with their answers in DASP 3.10.</p></div></div>
 
-        <img src="images/ex1/img3A.jpg" alt="Dialog box for ipov">
-           <p>After SUBMIT, the following results should then be displayed:</p>
-        <img src="images/ex1/ex1im3.jpg" alt="Dialog box for bd ipov">
-        <p>
+<div class="wrap side">
+  <nav class="toc" aria-label="Examples"><ul><li><a href="#example1">Example 1: FGT poverty indices</a></li><li><a href="#example2">Example 2: FGT poverty curves</a></li></ul></nav>
+  <div><section class="entry flow" id="example1">
+<h2>Estimation of FGT poverty indices</h2>
+<p><b>Question:</b> How poor was Burkina Faso in 1994?</p>
+<ol>
+  <li>Open the file <a href="modules/DASP_V2.1/data/bkf94.dta">bkf94.dta</a> and label its variables and values with the do-file <a href="modules/DASP_V2.1/do_files/lab_bkf94.do">lab_bkf94.do</a>. Then type <code>describe</code> and <code>label list</code>.</li>
+  <li>Set the sampling design (variables <code>strata</code>, <code>psu</code> and <code>weight</code>), then save the file.</li>
+  <li>Estimate the headcount index with the variables of interest <code>exppc</code> and <code>expeq</code>:
+    <ol type="a"><li>set <b>Size</b> to household size, to estimate poverty over the population of individuals;</li><li>use the official poverty line of 1994: 41,099 francs CFA per year.</li></ol></li>
+  <li>Estimate the headcount index again, with a poverty line of 60% of the median.</li>
+  <li>With the official poverty line, how does the headcount index of male- and female-headed households compare?</li>
+  <li>Can you draw a 99% confidence interval around the previous comparison? Also, set the number of decimals to 3.</li>
+</ol>
+<h2 class="ans">Answers</h2>
+<h3><span class="q">Q.1</span> Open and label the data</h3>
+<p>The two files are read from this site:</p>
+<div class="copy"><pre>use https://aabbdd12.github.io/SDASP3N/modules/DASP_V2.1/data/bkf94.dta, clear
+do https://aabbdd12.github.io/SDASP3N/modules/DASP_V2.1/do_files/lab_bkf94.do
+describe
+label list</pre></div>
+<p>The command <code>describe</code> shows 8,625 households and 10 variables:</p>
+<div class="out " tabindex="0"><pre><b>. describe</b>
 
-          <p>
-            <strong>Q.4:</strong> Select Relative for the poverty line and set the other parameters as above.
-          </p>
-          <img src="images/ex1/img3C.jpg" alt="Dialog box for ipov">
-          <p>After SUBMIT, the following results should then be displayed:</p>
-       <img src="images/ex1/image003.png" alt="Dialog box for bd ipov">
+Contains data from https://aabbdd12.github.io/SDASP3N/modules/DASP_V2.1/data/bkf94.dta
+ Observations:         8,625                  
+    Variables:            10                  2 Nov 2006 15:50
+────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Variable      Storage   Display    Value
+    name         type    format    label      Variable label
+────────────────────────────────────────────────────────────────────────────────────────────────────────────
+weight          float   %9.0g                 Sampling weight
+size            byte    %8.0g                 Household size
+strata          byte    %8.0g                 Stratum in which a household lives
+psu             int     %8.0g                 Primary sampling unit
+gse             byte    %28.0g     lvgse      Socio-economic group of the household head
+sex             byte    %8.0g      lvsex      Sex of household head
+zone            byte    %8.0g      lvzone     Residential area
+exppc           double  %10.0g                Total household expenditures per capita
+totexp          double  %10.0g                Total household expenditures
+expeq           double  %10.0g                Total household expenditures per adult equivalent
+────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Sorted by: 
+     Note: Dataset has changed since last saved.</pre></div>
+<h3><span class="q">Q.2</span> Set the sampling design</h3>
+<div class="copy"><pre>svyset psu [pweight=weight], strata(strata) vce(linearized) singleunit(missing)
+svydes
+save bkf94I, replace</pre></div>
+<p>The survey has 7 strata and 436 primary sampling units:</p>
+<div class="out " tabindex="0"><pre><b>. svydes</b>
 
-          <strong>Q.5:</strong> Set the group variable to <em>sex</em>.
-        </p>
-        <img src="images/ex1/img3D.jpg" alt="Setting group variable to sex">
-        <p>
-          <p>Clicking on Submit, the following should appear:</p>
-        </p>
-        <img src="images/ex1/image007.png">
-        <p>
+Survey: Describing stage 1 sampling units
 
-          <strong>Q.6:</strong> Using the Confidence Interval panel, set the confidence level to 99% and the number of decimals to 4 in the Results panel.
-        </p>
-        <img src="images/ex1/image009.png" alt="Results with 99% confidence interval">
-      </div>
-      
-      <!-- Example 2 Content: FGT Poverty Curves with Detailed Answers -->
-      <div id="example2" class="example-content">
-        <h2>Estimation of FGT Poverty Curves</h2>
-        <p><strong>Question:</strong> How sensitive to the choice of a poverty line is the rural–urban difference in poverty?</p>
-        <ol>
-          <li>
-            <p>Open the <strong>bkf94I.dta</strong> file.</p>
-          </li>
-          <li>
-            <p>Open the FGT curves dialog box.</p>
-          </li>
-          <li>
-            <p>Draw FGT curves for variables of interest <em>exppc</em> and <em>expeq</em> with:</p>
-            <ol type="a">
-              <li><p>Parameter <code>α = 0</code>.</p></li>
-              <li><p>Poverty line between 0 and 100,000 Franc CFA.</p></li>
-              <li><p>Size variable set to <em>size</em>.</p></li>
-              <li><p>Subtitle of the figure set to “Burkina 1994”.</p></li>
-            </ol>
-          </li>
-          <li>
-            <p>Draw the 95% confidence interval FGT curves for urban and rural residents with:</p>
-            <ol type="a">
-              <li><p>Variable of interest set to <em>expcap</em>.</p></li>
-              <li><p>Parameter <code>α = 0</code>.</p></li>
-              <li><p>Poverty line between 0 and 100,000 Franc CFA.</p></li>
-              <li><p>Size variable set to <em>size</em>.</p></li>
-            </ol>
-          </li>
-          <li>
-            <p>Draw the difference between these two curves and:</p>
-            <ol type="a">
-              <li><p>Save the graph in <code>*.gph</code> format (for Stata) and in <code>*.wmf</code> format (for Word).</p></li>
-              <li><p>List the coordinates of the graph.</p></li>
-            </ol>
-          </li>
-          <li>
-            <p>Redo the last graph with parameter <code>α = 1</code>.</p>
-          </li>
-        </ol>
-        <h3>Answers &amp; Detailed Commands</h3>
-        <p><strong>Q.1:</strong> Open the file by typing:</p>
-        <p><code>sysuse bkf94I.dta, clear</code></p>
-        <p><strong>Q.2:</strong> Open the dialog box by typing:</p>
-        <p><code>db cfgt</code></p>
-        <p><strong>Q.3:</strong> Choose variables and parameters as indicated in the dialog box. (To change the subtitle, select the Title panel and write the subtitle.)</p>
-        <p><em>Screenshot of the dialog box:</em></p>
-        <img src="images/clip_image006.jpg" alt="FGT Curves Dialog Box" width="627">
-        <p>To change the subtitle, select the Title panel and write the subtitle.</p>
-        <img src="images/clip_image008.jpg" alt="FGT Curves Dialog Box" width="627">
-        <p><strong>Q.4:</strong> After clicking <em>Submit</em>, the following graph appears:</p>
-        <img src="images/clip_image010.png" alt="Graph: FGT Curves" width="627">
-        <p><strong>Q.5:</strong> For the difference graph, perform the following steps:</p>
-        <ul style="list-style-type: square;">
-          <li>Choose the option <em>Difference – With the first curve</em>.</li>
-          <li>Indicate that the group variable is <em>zone</em>.</li>
-          <li>Select the Results panel and choose the option <em>List</em> in the Coordinates quadrant.</li>
-          <li>In the Graph quadrant, select the directory to save the graph in <code>.gph</code> format and to export the graph in <code>.wmf</code> format.</li>
-        </ul>
-        <p>Then, after clicking <em>Submit</em> again, the following graph is displayed:</p>
-        <img src="images/clip_image012.jpg" alt="Dialog Box Details" width="627">
-        <img src="images/clip_image014.png" alt="FGT curve with 95% CI" width="627">
-        <p>After clicking <em>Submit</em>, the following appears:</p>
-        <img src="images/clip_image020.png" alt="Detailed Graph for Q6" width="627">
-        <p><strong>Q.6:</strong> For <code>α = 1</code>:</p>
-        <img src="images/clip_image022.png" alt="Graph with α = 1" width="627">
-      </div>
-    </div>
-  </div>
-  
-  <!-- Footer -->
-  <footer>
-    <div class="container">
-      <p>&copy; 2006-2026 DASP</p>
-    </div>
-  </footer>
-  
-  <!-- JavaScript for Dynamic Content Switching -->
-  <script>
-    const tocItems = document.querySelectorAll('.toc-container ul li');
-    const exampleContents = document.querySelectorAll('.example-content');
-    
-    tocItems.forEach(item => {
-      item.addEventListener('click', function() {
-        tocItems.forEach(i => i.classList.remove('active'));
-        this.classList.add('active');
-        
-        const targetId = this.getAttribute('data-target');
-        exampleContents.forEach(content => {
-          content.classList.remove('active');
-        });
-        document.getElementById(targetId).classList.add('active');
-      });
-    });
-  </script>
+Sampling weights: weight
+             VCE: linearized
+     Single unit: missing
+        Strata 1: strata
+ Sampling unit 1: psu
+           FPC 1: &lt;zero&gt;
+
+                                    Number of obs per unit
+ Stratum   # units     # obs       Min      Mean       Max
+──────────────────────────────────────────────────────────
+       1        42       838        19      20.0        20
+       2        37       733        17      19.8        20
+       3        98     1,959        19      20.0        20
+       4        55     1,093        19      19.9        20
+       5        66     1,286        13      19.5        20
+       6        41       779         1      19.0        20
+       7        97     1,937        19      20.0        20
+──────────────────────────────────────────────────────────
+       7       436     8,625         1      19.8        20</pre></div>
+<h3><span class="q">Q.3</span> The official poverty line</h3>
+<p>Type <code>db ipov</code> to open the dialog box, or choose <b>User &gt; DASP &gt; Poverty &gt; Poverty indices</b>. Fill it as below, then click on <b>Submit</b>.</p>
+<img class="dlg" src="assets/examples/ipov1.png" width="1366" height="773" alt="Dialog box of ipov: welfare variables exppc and expeq, size variable size, absolute poverty line 41099" loading="lazy">
+<p>The dialog box writes the command and Stata shows the results:</p>
+<div class="out " tabindex="0"><pre><b>. ipov exppc expeq, hsize(size) pline(41099) alpha(0)</b>
+
+    Index            :  FGT index
+    Household size   :  size
+    Sampling weight  :  weight
+────────────────────────────────────────────────────────────────────────────────────────────────
+                │   Estimate     Std. Err.   t       P&gt;|t|       [95% Conf. Interval]   P.Line
+────────────────┼───────────────────────────────────────────────────────────────────────────────
+          exppc │     0.4446     0.0161   27.57212   0.0000         0.4129     0.4763   41099.00
+          expeq │     0.2554     0.0133   19.16559   0.0000         0.2292     0.2816   41099.00
+────────────────────────────────────────────────────────────────────────────────────────────────</pre></div>
+<p>In 1994, 44.5% of the population lived below the official line with per capita expenditures, and 25.5% with expenditures per adult equivalent.</p>
+<h3><span class="q">Q.4</span> A poverty line of 60% of the median</h3>
+<p>Choose <b>Relative</b> for the poverty line, 60% of the <b>Median</b>.</p>
+<img class="dlg" src="assets/examples/ipov2.png" width="1366" height="773" alt="Dialog box of ipov: relative poverty line, 60 percent of the median of the population" loading="lazy">
+<div class="out " tabindex="0"><pre><b>. ipov exppc, hsize(size) opl(median) prop(60) alpha(0)</b>
+
+    Index            :  FGT index
+    Household size   :  size
+    Sampling weight  :  weight
+────────────────────────────────────────────────────────────────────────────────────────────────
+                │   Estimate     Std. Err.   t       P&gt;|t|       [95% Conf. Interval]   P.Line
+────────────────┼───────────────────────────────────────────────────────────────────────────────
+     Population │     0.1852     0.0086   21.59999   0.0000         0.1684     0.2021   27046.71
+────────────────────────────────────────────────────────────────────────────────────────────────</pre></div>
+<p>This line is 27,047 francs CFA, much lower than the official one: 18.5% of the population is below it.</p>
+<h3><span class="q">Q.5</span> Male- and female-headed households</h3>
+<p>Come back to the absolute line, and set the group variable to <code>sex</code>.</p>
+<img class="dlg" src="assets/examples/ipov3.png" width="1366" height="773" alt="Dialog box of ipov: group variable sex, absolute poverty line 41099" loading="lazy">
+<div class="out " tabindex="0"><pre><b>. ipov exppc, hsize(size) hgroup(sex) pline(41099) alpha(0)</b>
+
+    Index            :  FGT index
+    Household size   :  size
+    Sampling weight  :  weight
+    Group variable(s):  sex
+──────────────────────────────────────────────────────────────────────────────────────────────────────────
+Population groups         │   Estimate     Std. Err.   t       P&gt;|t|       [95% Conf. Interval]   P.Line
+──────────────────────────┼───────────────────────────────────────────────────────────────────────────────
+    Sex of household head │
+        - Male            │     0.4522     0.0166   27.18607   0.0000         0.4195     0.4849   41099.00
+        - Female          │     0.2819     0.0282   9.992528   0.0000         0.2264     0.3373   41099.00
+──────────────────────────┼───────────────────────────────────────────────────────────────────────────────
+               Population │     0.4446     0.0161   27.57212   0.0000         0.4129     0.4763   41099.00
+──────────────────────────────────────────────────────────────────────────────────────────────────────────</pre></div>
+<p>Poverty is higher in male-headed households: 45.2% of their members are poor, against 28.2% in female-headed households.</p>
+<h3><span class="q">Q.6</span> A confidence interval of 99%</h3>
+<p>Set the confidence level to 99 in the tab <b>Confidence Interval</b>, and the number of decimals to 3 in the tab <b>Results</b>.</p>
+<img class="dlg" src="assets/examples/ipov4.png" width="1366" height="773" alt="Dialog box of ipov, tab Confidence Interval: confidence level 99 percent" loading="lazy">
+<img class="dlg" src="assets/examples/ipov5.png" width="1366" height="773" alt="Dialog box of ipov, tab Results: three decimals" loading="lazy">
+<div class="out " tabindex="0"><pre><b>. ipov exppc, hsize(size) hgroup(sex) pline(41099) alpha(0) level(99) dec1(3) dec2(3)</b>
+
+    Index            :  FGT index
+    Household size   :  size
+    Sampling weight  :  weight
+    Group variable(s):  sex
+──────────────────────────────────────────────────────────────────────────────────────────────────────────
+Population groups         │   Estimate     Std. Err.   t       P&gt;|t|       [99% Conf. Interval]   P.Line
+──────────────────────────┼───────────────────────────────────────────────────────────────────────────────
+    Sex of household head │
+        - Male            │      0.452      0.017   27.18607   0.0000          0.409      0.495   41099.00
+        - Female          │      0.282      0.028   9.992528   0.0000          0.209      0.355   41099.00
+──────────────────────────┼───────────────────────────────────────────────────────────────────────────────
+               Population │      0.445      0.016   27.57212   0.0000          0.403      0.486   41099.00
+──────────────────────────────────────────────────────────────────────────────────────────────────────────</pre></div>
+<p>The two intervals, 40.9% to 49.5% and 20.9% to 35.5%, do not overlap: the difference is significant, even at this level.</p>
+</section><section class="entry flow" id="example2">
+<h2>Estimation of FGT poverty curves</h2>
+<p><b>Question:</b> How sensitive to the choice of a poverty line is the rural&ndash;urban difference in poverty?</p>
+<ol>
+  <li>Open the file <b>bkf94I.dta</b>.</li>
+  <li>Open the dialog box of the FGT curves.</li>
+  <li>Draw the FGT curves of <code>exppc</code> and <code>expeq</code>, with the parameter &alpha; = 0, a poverty line between 0 and 100,000 francs CFA, the size variable <code>size</code>, and the subtitle &ldquo;Burkina 1994&rdquo;.</li>
+  <li>Draw the 95% confidence intervals of the FGT curves of rural and urban residents, with the variable <code>exppc</code> and the same parameters.</li>
+  <li>Draw the difference between these two curves, list the coordinates of the graph, and save the graph in the formats <code>*.gph</code> (for Stata) and <code>*.wmf</code> (for Word).</li>
+  <li>Draw the last graph again with the parameter &alpha; = 1.</li>
+</ol>
+<h2 class="ans">Answers</h2>
+<h3><span class="q">Q.1</span> Open the data</h3>
+<p>Use the file saved in Example 1, or the same file in the data of the examples (the last line of the <a href="install.html">installation</a> copies them):</p>
+<div class="copy"><pre>sysuse bkf94I, clear
+svyset psu [pweight=weight], strata(strata) vce(linearized) singleunit(missing)</pre></div>
+<h3><span class="q">Q.2</span> Open the dialog box</h3>
+<div class="copy"><pre>db cfgt</pre></div>
+<h3><span class="q">Q.3</span> The FGT curves</h3>
+<p>Fill the tab <b>Main</b>, write the subtitle in the tab <b>Titles</b>, then click on <b>Submit</b>.</p>
+<img class="dlg" src="assets/examples/cfgt1.png" width="1351" height="788" alt="Dialog box of cfgt: welfare variables exppc and expeq, size variable size, poverty line from 0 to 100000" loading="lazy">
+<img class="dlg" src="assets/examples/cfgt2.png" width="1351" height="788" alt="Dialog box of cfgt, tab Titles: subtitle Burkina 1994" loading="lazy">
+<div class="copy"><pre>cfgt exppc expeq, hsize(size) alpha(0) min(0) max(100000) subtitle("Burkina 1994")</pre></div>
+<img class="graph" src="assets/examples/cfgt1.svg" width="792" height="576" alt="FGT curves of exppc and expeq, Burkina Faso 1994: the curve of exppc is above at every poverty line" loading="lazy">
+<p>With &alpha; = 0, the curve gives the share of poor persons for each poverty line. At 41,099 francs CFA, it gives the results of Example 1.</p>
+<h3><span class="q">Q.4</span> Rural and urban areas, with their confidence intervals</h3>
+<p>Keep <code>exppc</code> only, set the group variable to <code>zone</code>, and choose <b>Confidence intervals</b> in the list <b>Draw</b>.</p>
+<img class="dlg" src="assets/examples/cfgt3.png" width="1351" height="788" alt="Dialog box of cfgt: variable exppc, group variable zone, confidence intervals of 95 percent" loading="lazy">
+<div class="copy"><pre>cfgt exppc, hsize(size) hgroup(zone) alpha(0) min(0) max(100000) dci(yes) subtitle("Burkina 1994")</pre></div>
+<img class="graph" src="assets/examples/cfgt3.svg" width="792" height="576" alt="Confidence intervals of the FGT curves, rural and urban areas: the rural band is above the urban band" loading="lazy">
+<h3><span class="q">Q.5</span> The difference between the two curves</h3>
+<p>Choose <b>Curves</b> again in the list <b>Draw</b>, tick <b>Difference</b> and choose <b>With the first curve</b>. In the tab <b>Graphical Results</b>, tick <b>List</b> and write the names of the two files.</p>
+<img class="dlg" src="assets/examples/cfgt4.png" width="1351" height="788" alt="Dialog box of cfgt: difference with the first curve" loading="lazy">
+<img class="dlg" src="assets/examples/cfgt5.png" width="1351" height="788" alt="Dialog box of cfgt, tab Graphical Results: list of the coordinates, names of the two files of the graph" loading="lazy">
+<div class="copy"><pre>cfgt exppc, hsize(size) hgroup(zone) alpha(0) min(0) max(100000) dif(c1) ///
+     lres(1) sgra(C:/data/fgt_dif.gph) egra(C:/data/fgt_dif.wmf) subtitle("Burkina 1994")</pre></div>
+<img class="graph" src="assets/examples/cfgt4.svg" width="792" height="576" alt="Difference between the urban and the rural FGT curves, alpha 0: below zero at every poverty line" loading="lazy">
+<details><summary>Show the coordinates</summary><div class="out tall" tabindex="0"><pre><b>. cfgt exppc, hsize(size) hgroup(zone) alpha(0) min(0) max(100000) dif(c1) lres(1) subtitle("Burkina 1994")</b>
+
+     ┌─────────────────────────────┐
+     │  _corx   _cory1      _cory2 │
+     ├─────────────────────────────┤
+  1. │      0        0           0 │
+  2. │   1000        0           0 │
+  3. │   2000        0           0 │
+  4. │   3000        0           0 │
+  5. │   4000        0   -.0000296 │
+     ├─────────────────────────────┤
+  6. │   5000        0   -.0004843 │
+  7. │   6000        0   -.0023189 │
+  8. │   7000        0   -.0025005 │
+  9. │   8000        0   -.0035845 │
+ 10. │   9000        0   -.0043573 │
+     ├─────────────────────────────┤
+ 11. │  10000        0   -.0054311 │
+ 12. │  11000        0   -.0077844 │
+ 13. │  12000        0   -.0113106 │
+ 14. │  13000        0   -.0167867 │
+ 15. │  14000        0   -.0209403 │
+     ├─────────────────────────────┤
+ 16. │  15000        0    -.027468 │
+ 17. │  16000        0   -.0359657 │
+ 18. │  17000        0   -.0485265 │
+ 19. │  18000        0   -.0563527 │
+ 20. │  19000        0   -.0687646 │
+     ├─────────────────────────────┤
+ 21. │  20000        0    -.078886 │
+ 22. │  21000        0   -.0914286 │
+ 23. │  22000        0   -.1017854 │
+ 24. │  23000        0   -.1165132 │
+ 25. │  24000        0   -.1365674 │
+     ├─────────────────────────────┤
+ 26. │  25000        0   -.1462368 │
+ 27. │  26000        0   -.1644285 │
+ 28. │  27000        0   -.1856284 │
+ 29. │  28000        0    -.205507 │
+ 30. │  29000        0   -.2266975 │
+     ├─────────────────────────────┤
+ 31. │  30000        0   -.2495027 │
+ 32. │  31000        0   -.2685722 │
+ 33. │  32000        0   -.2811386 │
+ 34. │  33000        0   -.2946226 │
+ 35. │  34000        0   -.3164006 │
+     ├─────────────────────────────┤
+ 36. │  35000        0   -.3315475 │
+ 37. │  36000        0   -.3472334 │
+ 38. │  37000        0   -.3560214 │
+ 39. │  38000        0   -.3637601 │
+ 40. │  39000        0    -.376272 │
+     ├─────────────────────────────┤
+ 41. │  40000        0   -.3887209 │
+ 42. │  41000        0   -.4047363 │
+ 43. │  42000        0   -.4117941 │
+ 44. │  43000        0   -.4218776 │
+ 45. │  44000        0   -.4324169 │
+     ├─────────────────────────────┤
+ 46. │  45000        0   -.4387334 │
+ 47. │  46000        0    -.443919 │
+ 48. │  47000        0    -.452959 │
+ 49. │  48000        0   -.4637471 │
+ 50. │  49000        0   -.4689097 │
+     ├─────────────────────────────┤
+ 51. │  50000        0   -.4768566 │
+ 52. │  51000        0     -.48343 │
+ 53. │  52000        0   -.4903382 │
+ 54. │  53000        0   -.4874682 │
+ 55. │  54000        0   -.4875673 │
+     ├─────────────────────────────┤
+ 56. │  55000        0    -.489464 │
+ 57. │  56000        0   -.4945544 │
+ 58. │  57000        0   -.4973488 │
+ 59. │  58000        0   -.5060732 │
+ 60. │  59000        0   -.5073696 │
+     ├─────────────────────────────┤
+ 61. │  60000        0   -.5063982 │
+ 62. │  61000        0   -.5041617 │
+ 63. │  62000        0   -.5056791 │
+ 64. │  63000        0   -.5070165 │
+ 65. │  64000        0   -.5100104 │
+     ├─────────────────────────────┤
+ 66. │  65000        0   -.5105169 │
+ 67. │  66000        0   -.5099877 │
+ 68. │  67000        0   -.5086921 │
+ 69. │  68000        0    -.509642 │
+ 70. │  69000        0   -.5115975 │
+     ├─────────────────────────────┤
+ 71. │  70000        0   -.5066427 │
+ 72. │  71000        0    -.505918 │
+ 73. │  72000        0   -.5050306 │
+ 74. │  73000        0   -.5025438 │
+ 75. │  74000        0   -.4981309 │
+     ├─────────────────────────────┤
+ 76. │  75000        0   -.5007797 │
+ 77. │  76000        0   -.5052584 │
+ 78. │  77000        0   -.5067559 │
+ 79. │  78000        0   -.5052164 │
+ 80. │  79000        0    -.503498 │
+     ├─────────────────────────────┤
+ 81. │  80000        0   -.5007575 │
+ 82. │  81000        0   -.4982126 │
+ 83. │  82000        0   -.4942771 │
+ 84. │  83000        0    -.493729 │
+ 85. │  84000        0    -.487725 │
+     ├─────────────────────────────┤
+ 86. │  85000        0   -.4864509 │
+ 87. │  86000        0   -.4870261 │
+ 88. │  87000        0   -.4876001 │
+ 89. │  88000        0   -.4852183 │
+ 90. │  89000        0   -.4819194 │
+     ├─────────────────────────────┤
+ 91. │  90000        0   -.4805955 │
+ 92. │  91000        0   -.4758545 │
+ 93. │  92000        0   -.4708568 │
+ 94. │  93000        0   -.4742448 │
+ 95. │  94000        0   -.4752989 │
+     ├─────────────────────────────┤
+ 96. │  95000        0    -.473659 │
+ 97. │  96000        0   -.4730985 │
+ 98. │  97000        0   -.4672813 │
+ 99. │  98000        0   -.4620394 │
+100. │  99000        0   -.4606677 │
+     ├─────────────────────────────┤
+101. │ 100000        0    -.456102 │
+     └─────────────────────────────┘</pre></div></details>
+<p>The urban curve is below the rural curve at every line: rural areas are poorer whatever the poverty line chosen. The difference is the largest at 69,000 francs CFA: 51 percentage points.</p>
+<h3><span class="q">Q.6</span> The same graph with &alpha; = 1</h3>
+<p>Write 1 for the parameter alpha in the tab <b>Main</b>.</p>
+<div class="copy"><pre>cfgt exppc, hsize(size) hgroup(zone) alpha(1) min(0) max(100000) dif(c1) subtitle("Burkina 1994")</pre></div>
+<img class="graph" src="assets/examples/cfgt6.svg" width="792" height="576" alt="Difference between the urban and the rural FGT curves, alpha 1: below zero at every poverty line" loading="lazy">
+<p>With &alpha; = 1, the index also counts how far the poor are from the line. The conclusion is the same.</p>
+</section></div>
+</div>
+</main>
+<footer><div class="wrap"><strong>DASP</strong><span>&copy; 2006&ndash;2026 DASP</span><ul><li><a href="modules.html">Modules</a></li><li><a href="manuals.html">Manuals</a></li><li><a href="examples.html">Examples</a></li><li><a href="faqs.html">FAQs</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="install.html">Install</a></li></ul></div></footer>
+<script src="assets/dasp.js"></script>
 </body>
 </html>

@@ -184,7 +184,7 @@ BEGIN
            label("# of partitions:   ")                                 ///                     
 
    TEXT    tx_alp   470    @    100      .,                    ///
-           label("Paremeter alpha(*)") 
+           label("Parameter alpha(*)") 
 
    TEXT    tx_lab   590    @    150      .,                    ///
            label("Graph labels") 
@@ -486,7 +486,7 @@ DIALOG res,  tabtitle("Graphical Results")
     
     
     TEXT  txt2     80    +35    280      .,                 ///  
-                   label("To save coordinates in GnuPolt-ASCII format")   
+                   label("To save coordinates in Gnuplot-ASCII format")   
     
     TEXT  txt3     20    +20    40      .,                 ///  
                    label("Save:")                                 
@@ -496,7 +496,7 @@ DIALOG res,  tabtitle("Graphical Results")
     filter("DAT (*.dat)|*.dat|TXT (*.txt)|*.txt")
 
     TEXT  txt4     20    +35    280      .,                 ///  
-                   label("To save graph in *.emf/gif format (for World doc.)")   
+                   label("To save graph in *.emf/gif format (for Word doc.)")   
     
     TEXT  txt5     20    +20    180      .,                 ///  
                    label("Name of file (without extension)")                                 

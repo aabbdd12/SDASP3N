@@ -27,6 +27,7 @@ dec2(int 2)
 dislink(int 1)
 perclast(int 1)
 ];
+if "`esheet'" == "" local esheet "Table 01" ;
 
 
 tokenize `namelist';

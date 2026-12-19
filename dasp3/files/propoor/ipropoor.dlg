@@ -196,7 +196,7 @@ END
 
 LIST cb_ci
 BEGIN
-  Two-sideded
+  Two-sided
   Lower-bounded
   Upper-bounded
 END

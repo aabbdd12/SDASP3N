@@ -12,7 +12,7 @@ help for {hi:dfgts }{right:Dialog box:  {bf:{dialog dfgts}}}
 {cmd:PLine(}{it:real}{cmd:)}  
 {cmd:ALpha(}{it:real}{cmd:)}
 {cmd:DEC(}{it:string}{cmd:)}
-{cmd:STE(}{it:real}{cmd:)}  
+{cmd:DSTE(}{it:int}{cmd:)}  
 {cmd:ALpha(}{it:real}{cmd:)}
 {cmd:XFIL(}{it:string}{cmd:)}
 {cmd:XSHE(}{it:string}{cmd:)}
@@ -27,11 +27,11 @@ help for {hi:dfgts }{right:Dialog box:  {bf:{dialog dfgts}}}
 {title:Version} 15.0 and higher.
 
 {title:Description}
-{p} The command {cmd:dfgts} decomposes the allevation of FGT poverty by income components and provides standard errors on elements of the decompositions. 
+{p} The command {cmd:dfgts} decomposes the alleviation of FGT poverty by income components and provides standard errors on the elements of the decomposition. 
 Without any source, the FGT index is equal to 1. The decomposition is performed using the Shapley value. {p_end}
 
 {title:Remark}
-{p}Users should set their surveys' sampling design before using this module  (and save their data files). If the sampling design is not set, simple-random sampling (SRS) will be automatically assigned  by default. {p_end}
+{p}Users should set their surveys' sampling design before using this module  (and save their data files). If the sampling design is not set, simple random sampling (SRS) will be automatically assigned  by default. {p_end}
 
 
 {title:Options}
@@ -44,9 +44,9 @@ Without any source, the FGT index is equal to 1. The decomposition is performed 
 
 {p 2 4} {cmdab:dec}          To set the number of decimals used in the display of results. {p_end}
 
-{p 2 4} {cmdab:ste}          If "yes" is selected, standard errors are displayed. {p_end} 
+{p 2 4} {cmdab:dste}          If "0" is selected, standard errors are not displayed. {p_end} 
 
-{p 2 8} {cmd:xfil}   To indicate the name of the Excel file, that will be used to save the results . {p_end}
+{p 2 8} {cmd:xfil}   To indicate the name of the Excel file that will be used to save the results. {p_end}
 
 {p 2 8} {cmd:xshe}   To indicate the name of the sheet of the Excel file. {p_end}
 

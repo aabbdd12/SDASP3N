@@ -17,7 +17,7 @@ BEGIN
 
    
  GROUPBOX intvar       10     10    430  260,                      ///
-           label("Variable(s) of ineterst: ")
+           label("Variable(s) of interest: ")
            
   TEXT     tx_var111     20    +35    150      .,                 ///
            label("Y:   ")  

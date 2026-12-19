@@ -12,7 +12,7 @@ The module {cmd:efgtc} estimates FGT poverty elasticities with respect to total 
 {title:Syntax}
 
 {p 8 10}{cmd:efgtc}  {it:varlist}  {cmd:,} [ 
-{cmd:HSize(}{it:varname}{cmd:)} {cmd:INC(}{it:varname}{cmd:)} {cmd:PLine(}{it:real}{cmd:)}  
+{cmd:HSize(}{it:varname}{cmd:)} {cmd:TOT(}{it:varname}{cmd:)} {cmd:PLine(}{it:real}{cmd:)}  
 {cmd:ALpha(}{it:real}{cmd:)} 
 {cmd:PRC(}{it:real}{cmd:)} {cmd:INDex(}{it:string}{cmd:)} ]
  
@@ -25,7 +25,7 @@ The module {cmd:efgtc} estimates FGT poverty elasticities with respect to total 
 
 {title:Remark}
  {p} Users should set their surveys' sampling design before using this module 
- (and save their data files). If the sampling design is not set, simple-random sampling (SRS) will be automatically assigned 
+ (and save their data files). If the sampling design is not set, simple random sampling (SRS) will be automatically assigned 
 by default.
 {p_end}
 
@@ -38,9 +38,9 @@ by default.
 
 {p 0 4} {cmdab:pline}        To set the poverty line. {p_end}
 
-{p 0 4} {cmdab:appr}         By default, no income sources are included in the estimation. To use a truncated approach, choose the option appr(trn). See reference [1]. {p_end}
+{p 0 4} {cmdab:appr}         By default, the income components are not truncated. To use the truncated approach, choose the option appr(trn). See reference [1]. {p_end}
 
-{p 0 4} {cmdab:prc}          Proportional change in total inequality (ex. prc=0.01). {p_end}
+{p 0 4} {cmdab:prc}          Percentage of change in total inequality (by default 1%). {p_end}
 
 {p 0 4} {cmdab:dec}          To set the number of decimals used in the display of results. {p_end}
 

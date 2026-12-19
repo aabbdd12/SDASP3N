@@ -2,12 +2,12 @@
 {* August 2021}{...}
 {hline}
 {hi:DASP 3.10 : Distributive Analysis Stata Package}{right:{bf:PEP}}
-help for {hi:difgt }{right:Dialog box:  {bf:{dialog dfgtg2d}}}
+help for {hi:dfgtg2d }{right:Dialog box:  {bf:{dialog dfgtg2d}}}
 {hline}
 
 {title: The sectoral decomposition of the differences between FGT poverty indices} 
 
-{p 8 10}{cmd:difgt}  {it:varlist}  {cmd:,} [ 
+{p 8 10}{cmd:dfgtg2d}  {it:varlist}  {cmd:,} [ 
 {cmd:FILE1(}{it:string}{cmd:)}  
 {cmd:FILE2(}{it:string}{cmd:)} 
 {cmd:HSIZE1(}{it:string}{cmd:)}  
@@ -25,14 +25,14 @@ help for {hi:difgt }{right:Dialog box:  {bf:{dialog dfgtg2d}}}
 {title:Version} 15.0 and higher.
 
 {title:Description}
- {p}{cmd:difgt}: To estimate: {p_end}
+ {p}{cmd:dfgtg2d}: To estimate: {p_end}
  
-{p 4 8}{inp:. The the sectoral decomposition components of the difference between FGT poverty indices.}{p_end}
+{p 4 8}{inp:. The sectoral decomposition components of the difference between FGT poverty indices.}{p_end}
 {p 4 8}{inp:. The standard errors taking full account of survey design}{p_end}
  
 
 {title:Remarks:}
-{p 4 6}{inp:1-  Users should set their surveys' sampling design before using this module (and to save their data files). If the sampling design is not set, simple-random sampling (SRS) will be automatically assigned  by default.} {p_end}
+{p 4 6}{inp:1-  Users should set their surveys' sampling design before using this module (and save their data files). If the sampling design is not set, simple random sampling (SRS) will be automatically assigned  by default.} {p_end}
 {p 4 6}{inp:2-  For each of the two distributions, users can use the data file currently in memory or a stored data file.} {p_end}
 
 {title:Options}
@@ -48,13 +48,13 @@ help for {hi:difgt }{right:Dialog box:  {bf:{dialog dfgtg2d}}}
 
 {p 0 4} {cmdab:hgroup}    Variable that captures a socio-demographic group. For example, this variable could equal 1 for rural households and 2 for urban ones. When this option is used, the associated varlist should contain only one variable. {p_end}
 
-{p 0 8} {cmdab: Note you must have same name for group variable with the same modalities for the two distributions.} 
+{p 0 8} {cmdab: The variable must have the same name and the same categories in the two distributions.} 
 
 {p 0 4} {cmdab:alpha}    To set the FGT parameter (alpha). By default, alpha=0.   {p_end}
 
 {p 0 4} {cmdab:pline}    To set the poverty line. {p_end}
 
-{p 0 4} {cmdab:ref}     To set the reference period of the decomposition (1=intial=1, 2=final). Further, the user can set its value to zero (ref(0)) in order to perform the decomposition with the Shapley approach. {p_end}
+{p 0 4} {cmdab:ref}     To set the reference period of the decomposition (1=initial, 2=final). Further, the user can set its value to zero (ref(0)) in order to perform the decomposition with the Shapley approach. {p_end}
 
 
 {title:Examples}
@@ -62,7 +62,7 @@ sysuse bkf94I,  replace
 save file_1994, replace
 sysuse bkf98I,  replace
 save file_1998, replace
-dfgtg2d exppc expeqz, file1(file_1994.dta) hsize1(size) file2(file_1998.dta) hsize2(size) alpha(0) pline(40000) hgroup(sex) ref(0)
+dfgtg2d exppc exppcz, file1(file_1994.dta) hsize1(size) file2(file_1998.dta) hsize2(size) alpha(0) pline(40000) hgroup(sex) ref(0)
 
 {title:Authors}
 Abdelkrim Araar
