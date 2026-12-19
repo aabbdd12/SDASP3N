@@ -32,7 +32,7 @@ pinfo(string) PLV(varname) ALV(varname) AV(varname)  BV(varname)
 PL1(real 0)  PL2(real 0) PL3(real 0) PL4(real 0) PL5(real 0) PL6(real 0) PL7(real 0)  PL8(real 0) PL9(real 0) PL10(real 0) 
 AL1(real 0)  AL2(real 0) AL3(real 0) AL4(real 0) AL5(real 0) AL6(real 0) AL7(real 0)  AL8(real 0) AL9(real 0) AL10(real 0)
 A1(real 1)   A2(real 1)  A3(real 1)  A4(real 1)  A5(real 1)  A6(real 1) A7(real 1)   A8(real 1)  A9(real 1)  A10(real 1) 
-B1(real 0)   B2(real 0)  B3(real 0)  B4(real 0)  B5(real 0)  B6(real 0) B7(real 0)   B8(real 0)  B9(real 0)  B10(real 0)  
+B1(real 1)   B2(real 1)  B3(real 1)  B4(real 1)  B5(real 1)  B6(real 1) B7(real 1)   B8(real 1)  B9(real 1)  B10(real 1)  
 CONF(string)
 LEVEL(real 95) 
 ];
@@ -46,7 +46,7 @@ local mylist  pl al a b ;
 if "`pinfo'" == "vars" {;
 foreach lname of local mylist   {;
 	forvalues i=1/`nembarg' {;
-		local `lname'`i' = ``lname'v'[`i'] ;
+		if ("``lname'v'"!="") local `lname'`i' = ``lname'v'[`i'] ;
 	};
 }; 		
 };
@@ -164,7 +164,7 @@ local mylist pl w ;
 if "`pinfo'" == "vars" {;
 foreach lname of local mylist   {;
 	forvalues i=1/`nembarg' {;
-		local `lname'`i' = ``lname'v'[`i'] ;
+		if ("``lname'v'"!="") local `lname'`i' = ``lname'v'[`i'] ;
 	};
 }; 		
 };
@@ -181,7 +181,7 @@ qui gen   `pnum1'    = 0;
 qui gen   `pnum2'    = 0;
 
 qui gen   `indp'  = 0;
-qui gen   `indt0' = 0;
+qui gen double `indt0' = 0;
 qui gen   `indt1' = 0;
 qui gen   `indt2' = 0;
 
@@ -204,7 +204,7 @@ qui replace    `indt2' = `indt2'+ `w`i''*((`pl`i''-``i'')/`pl`i'')^2  if (`pl`i'
 };
 
 
-qui replace    `indp' = (`indt0'>= `dcut'/`swat');
+qui replace    `indp' = (`indt0'>= `dcut'/`swat' - 1e-9);
 
 cap drop _poor;
 gen _poor = `indp';
@@ -412,10 +412,33 @@ PL1(real 0)  PL2(real 0) PL3(real 0) PL4(real 0) PL5(real 0) PL6(real 0) PL7(rea
 AL1(real 0)  AL2(real 0) AL3(real 0) AL4(real 0) AL5(real 0) AL6(real 0) AL7(real 0)  AL8(real 0) AL9(real 0) AL10(real 0)
 A1(real 1)   A2(real 1)  A3(real 1)  A4(real 1)  A5(real 1)  A6(real 1) A7(real 1)   A8(real 1)  A9(real 1)  A10(real 1)  
 W1(real 1)   W2(real 1)  W3(real 1)  W4(real 1)  W5(real 1)  W6(real 1) W7(real 1)   W8(real 1)  W9(real 1)  W10(real 1) 
-B1(real 0)   B2(real 0)  B3(real 0)  B4(real 0)  B5(real 0)  B6(real 0) B7(real 0)   B8(real 0)  B9(real 0)  B10(real 0)  
+B1(real 1)   B2(real 1)  B3(real 1)  B4(real 1)  B5(real 1)  B6(real 1) B7(real 1)   B8(real 1)  B9(real 1)  B10(real 1)  
 CONF(string) LEVEL(real 95) DSTE(int 1)
 ];
 if ("`hgroup'"!="") _dasp_hgnum `hgroup';
+if ("`conf'"=="") local conf="ts";
+if (!inlist(`index',1,2,3,4,5,6,7,8)) {;
+dis as error "index(`index') is not an index of imdpov: a number from 1 to 8";
+exit 198;
+};
+local _opt = lower(`"`0'"');
+if ("`pinfo'"!="vars") {;
+local _nd : word count `varlist';
+if (`_nd'>10) {;
+dis as error "more than 10 dimensions: give them with pinfo(vars)";
+exit 198;
+};
+forvalues i=1/`_nd' {;
+if (!regexm(`"`_opt'"', "[ ,)]pl`i' *[(]")) {;
+dis as error "give the poverty line of dimension `i': pl`i'(...)";
+exit 198;
+};
+};
+};
+if ("`pinfo'"=="vars" & "`plv'"=="") {;
+dis as error "with pinfo(vars), give the poverty lines: plv(varname)";
+exit 198;
+};
 
 
 qui svyset ;
@@ -709,7 +732,7 @@ if `index'!=8 {;
   tempname table;
 	.`table'  = ._tab.new, col(5)  separator(0) lmargin(0);
 
-	.`table'.width  `ll' | 16 16 16 16 |;
+	.`table'.width  `ll' | 16 16 16 16 ;
 
 	.`table'.strcolor . . yellow . .  ;
 

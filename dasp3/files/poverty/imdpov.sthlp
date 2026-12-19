@@ -198,7 +198,7 @@ p(X_i, z) is the individual poverty function that determines the contribution of
 
                       _           _ 
                 
-  p(X_i, z)  = SUM_j |  b_j* C_j,i | ^[alpha/gamma]
+  p(X_i, z)  = | SUM_j  b_j* C_j,i  | ^[alpha/gamma]
 
                       -           - 
 where:
