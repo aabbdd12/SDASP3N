@@ -19,6 +19,7 @@ syntax varlist(min=1)[, HWeight(varname) HSize(varname) HGroup(varname)
  RANK(varname) MIN(real 0) MAX(real 1) type(string) DIF(string)
  LRES(int 0)  SRES(string) DGRA(int 1) SGRA(string) EGRA(string) POP(string) 
  CONF(string) LEVEL(real 95) LEVEL(real 95) DCI(string) *];
+if ("`hgroup'"!="") _dasp_hgnum `hgroup';
  
  if  "`dci'" ~= "yes"  {;
 clorenzl   `0';

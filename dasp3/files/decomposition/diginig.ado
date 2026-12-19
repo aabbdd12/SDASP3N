@@ -360,6 +360,7 @@ syntax varlist (min=1 max=1) [,
 HGroup(varname) HSize(varname)  STE(string) dec(int 4)
 LEVEL(real 95) DSTE(int 1) TYPE(string)
 XFIL(string) XSHE(string) XLAN(string) XTIT(string) MODREP(string)];
+if ("`hgroup'"!="") _dasp_hgnum `hgroup';
 
 #delim cr;
 version 9.2
@@ -397,12 +398,12 @@ preserve
 
 global indica=r(r)
 
-cap svy: total `1'
+_dasp_wvar
 if ( "`r(settings)'"==", clear") qui svyset _n, vce(linearized)
 local ll=length("`1': `grlab`1''")
 
 local hweight=""
-cap qui svy: total `1' set more off
+_dasp_wvar
 local hweight=`"`e(wvar)'"'
 cap ereturn clear
 tempvar fw
@@ -519,7 +520,7 @@ qui replace `EST5'      = `acon'/`gini' in `kk1';
 qui digini2 `_muk', hw(`hweight') hs(`hsize') hgroup(`hgroup') gnumber(1) type(`type');
 local betw=`r(gini)';
 
-qui replace `Variable' = "Beetwin"  in `kk3';
+qui replace `Variable' = "Between"  in `kk3';
 
 
 qui replace `EST4'      = `betw' 	in `kk3';
@@ -572,7 +573,7 @@ if ("`type'"=="abs")   local tind ="Absolute ";
      
 	.`table'.sep, top;
 	.`table'.titles "            " "Gini     "  "Population" "Income " "Absolute  " "Relative  " ;
-	.`table'.titles "Group       " "index    "  "Shere     " "Share  " "Contrib.  " "Contrib.  " ;
+	.`table'.titles "Group       " "index    "  "Share     " "Share  " "Contrib.  " "Contrib.  " ;
 	.`table'.sep, mid;
 	local nalt = "ddd";
 	forvalues i=1/`k2'{;

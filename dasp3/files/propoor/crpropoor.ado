@@ -138,7 +138,7 @@ qui gen `num22'   =`pprmua'*`hs1'*(`1'-`mua');
 
 
 
-qui svydes;
+qui _dasp_df;
 local fr=`r(N_units)'-`r(N_strata)';
 local lvl=(100-`level')/100;
 
@@ -207,7 +207,7 @@ local est = el(_aa,1,1);
 cap drop matrix _vv;
 matrix _vv=e(V);
 local std = el(_vv,1,1)^0.5;
-qui svydes;
+qui _dasp_df;
 local fr=`r(N_units)'-`r(N_strata)';
 local lvl=(100-`level')/100;
 
@@ -242,7 +242,7 @@ qui gen `hsy' = `hsize'*`1';
 
 
 
-qui svydes;
+qui _dasp_df;
 local fr=`r(N_units)'-`r(N_strata)';
 local lvl=(100-`level')/100;
 
@@ -349,7 +349,7 @@ local stdn=el(_vv,1,1)^0.5;
 local var=el(_vv,1,1)+(`pprmua')^2*`vmua';
 local std = `var'^0.5;
 
-qui svydes;
+qui _dasp_df;
 local fr=`r(N_units)'-`r(N_strata)';
 local lvl=(100-`level')/100;
 if ("`conf'"=="ts") local lvl=`lvl'/2;
@@ -371,6 +371,17 @@ version 9.0;
 syntax  namelist(min=2 max=2) [, FILE1(string) FILE2(string) HSize1(string) 
 HSize2(string) ALpha(real 0) min(real 0)  max(real 10000) COND1(string) COND2(string) 
 type(string) LEVEL(real 95) CONF(string) DEC(int 6) boot(string)];
+/* One file only: the other distribution is the data in memory, kept in a temporary file before any use of the
+   file given (DASP 3.10; before, with file1() alone, the data in memory were replaced by file1 and the command
+   compared file1 with itself). */
+tempfile _dasp_mem;
+if ((`"`file1'"'=="") + (`"`file2'"'=="") == 1) {;
+ cap qui save `_dasp_mem';
+ if _rc {; di as err "One distribution is the data in memory, but they cannot be kept (no data in memory?)."; exit 459; };
+ if (`"`file1'"'=="") local file1 `"`_dasp_mem'"';
+ if (`"`file2'"'=="") local file2 `"`_dasp_mem'"';
+};
+
 set more off;
 global indica=3;
 tokenize `namelist';
@@ -415,7 +426,7 @@ exit;
 
 local wname="";
 qui gen _fw=_ths2;
-cap svy: total `2';
+_dasp_wvar;
 if ( "`r(settings)'"==", clear") qui svyset _n, vce(linearized);
 cap estat svyset;
 cap local wname=`"`e(wvar)'"';
@@ -461,7 +472,7 @@ exit;
 };
 };
 
-cap svy: total `1';
+_dasp_wvar;
 if ( "`r(settings)'"==", clear") qui svyset _n, vce(linearized);
 
 cap drop __est1;
@@ -510,7 +521,7 @@ exit;
 };
 
 qui gen _fw=_ths2;
-cap svy: total `2';
+_dasp_wvar;
 if ( "`r(settings)'"==", clear") qui svyset _n, vce(linearized);
 cap estat svyset;
 cap local wname=`"`e(wvar)'"';
@@ -573,7 +584,7 @@ dis "STEP 3/3";
 forvalues i=1/101 {;
 local pl=(`i'-1)*`_step';
 
-cap svy: total `1';
+_dasp_wvar;
 if ( "`r(settings)'"==", clear") qui svyset _n, vce(linearized);
 local pprmua=el(MTB,`i',3);
 icrpoor2_A_PING `1' ,  hsize(_ths1 ) pl(`pl') al(`alpha') type(`type')  conf(`conf') level(`level')

@@ -1,7 +1,7 @@
 {smcl}
 {* August 2021}{...}
 {hline}
-{hi:DASP 3.0 : Distributive Analysis Stata Package}{right:{bf:PEP}}
+{hi:DASP 3.10 : Distributive Analysis Stata Package}{right:{bf:PEP}}
 help for {hi:sjdensity}{right:Dialog box:  {bf:{dialog sjdensity}}}
 {hline}
 
@@ -22,10 +22,16 @@ help for {hi:sjdensity}{right:Dialog box:  {bf:{dialog sjdensity}}}
 {cmd:LRES(}{it:int}{cmd:)} 
 {cmd:SRES(}{it:string}{cmd:)} 
 {cmd:SRESG(}{it:string}{cmd:)} 
-{cmd:LAB1(}{it:real}{cmd:)}
-{cmd:LAB2(}{it:real}{cmd:)}
-{cmd:TITLE(}{it:real}{cmd:)}
-{cmd:SGEMF(}{it:real}{cmd:)}
+{cmd:LAB1(}{it:string}{cmd:)}
+{cmd:LAB2(}{it:string}{cmd:)}
+{cmd:TITLE(}{it:string}{cmd:)}
+{cmd:TGR(}{it:int}{cmd:)}
+{cmd:WIRE}
+{cmd:MESH}
+{cmd:CUT(}{it:real}{cmd:)}
+{cmd:DGRA(}{it:int}{cmd:)}
+{cmd:SGRA(}{it:string}{cmd:)}
+{cmd:DEC(}{it:int}{cmd:)}
 ]
  
  
@@ -73,7 +79,31 @@ help for {hi:sjdensity}{right:Dialog box:  {bf:{dialog sjdensity}}}
 
 {p 0 4} {cmdab:sresg}    To save the coordinates of the curves in a GnuPlot-ASCII file, indicate the name of that file using this option. {p_end}
 
-{p 0 4} {cmdab:sgemf}    To save the graph in *.emf format. This format can be easily inserted in Word documents. To do this, select in Word the mainmenu Insert->Picture-> From file. {p_end}
+{p 0 4} {cmdab:tgr}      The type of graph: 1 for a surface in 3-D (the default), 2 for a map seen from above, in 2-D. {p_end}
+
+{p 0 4} {cmdab:wire}     To draw the surface as a wire-frame grid instead of a solid surface. {p_end}
+
+{p 0 4} {cmdab:mesh}     To draw the solid surface with the lines of its mesh. {p_end}
+
+{p 0 4} {cmdab:cut}      To cut the surface at a level: a plane at that level and the line where the surface crosses it (in 2-D, that line on the map; where the surface stays exactly at the level over an area, the map draws both edges of that area). With the cut, the colours follow the level: red below it, light grey at it, blue above it. {p_end}
+
+{p 0 4} {cmdab:dgra}     Set dgra(0) to not display the graph. {p_end}
+
+{p 0 4} {cmdab:sgra}     To save the page of the graph (a *.html file), indicate the name of that file using this option. {p_end}
+
+{p 0 4} {cmdab:dec}      The number of decimals of the coordinates listed with lres(1) (default: 15). {p_end}
+
+{p 0 4} {cmdab:sgemf}    The option of the earlier versions, kept for their do-files: it now saves the page of the graph, as sgra() does. {p_end}
+
+{title:The graph}
+
+{p}The graph is drawn by the web browser: Stata writes a page with the surface (a *.html file that holds the
+library plotly.js) and opens it. Turn the surface with the mouse, zoom with the wheel, read the values under the
+pointer, and save a picture with the camera button. The bar at the top of the page changes the view
+(Surface, Surface + mesh, Wire-frame, 2-D map of the levels by colours) and cuts the surface at the level typed in
+its field; the options wire, mesh, tgr(2) and cut() only choose what the page shows first. The page needs no internet connection and can be sent to someone
+else. Without sgra(), the page is written in the temporary folder of Stata. Before version 3.10, the graph was drawn
+by the program gnuplot.{p_end}
 
 {title:Remark}
 
@@ -82,6 +112,8 @@ The user has to initialise the sampling weight with the command {help svyset} be
 {title:Examples}
 sysuse can6, replace 
 sjdensity X N, max1(40000) par1(40) max2(40000) par2(40)
+sjdensity X N, max1(40000) par1(40) max2(40000) par2(40) wire
+sjdensity X N, max1(40000) par1(40) max2(40000) par2(40) tgr(2)
 
 
 {title:Authors}

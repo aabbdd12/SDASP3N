@@ -164,11 +164,10 @@
   <!-- Main Content -->
   <div class="container">
     <div class="main-content">
-      <h2>To install DASP 3.0, execute the following:</h2>
-      <h3>Server 1</h3>
+      <h2>To install DASP 3.10, execute the following:</h2>
       <pre>
         set more off
-        net from https://ndasp3.vercel.app/dasp3
+        net from https://aabbdd12.github.io/SDASP3N/dasp3
         net install dasp_p1, force
         net install dasp_p2, force
         net install dasp_p3, force
@@ -178,14 +177,31 @@
         cap adddmenu profile.do _daspmenu
         cap add_data_examples
       </pre>
+      <p>The same commands update an earlier version of <i>DASP</i> 3: the option <code>force</code> replaces the files
+      already installed. The last command copies the data used in the examples of the help files.</p>
+
+      <h2>Without an internet connection in Stata</h2>
+      <p>Download the folder <a href="dasp31.rar">dasp31.rar</a> and unzip it in a folder such as <code>c:/temp</code>;
+      this gives the folder <code>c:/temp/dasp31</code>. Then execute:</p>
+      <pre>
+        set more off
+        net from c:/temp/dasp31
+        net install dasp_p1, force
+        net install dasp_p2, force
+        net install dasp_p3, force
+        net install dasp_p4, force
+        net install dasp_p5, force
+        net install dasp_p6, force
+        cap adddmenu profile.do _daspmenu
+      </pre>
+      <p>The data of the examples are in the folder <code>c:/temp/dasp31/examples/data</code>.</p>
 
 
       
       <h2>To install DASP 2.3, execute the following:</h2>
-      <h3>Server 1</h3>
       <pre>
         set more off
-        net from http://dasp-two.vercel.app/modules/DASP_V2.3/dasp
+        net from https://aabbdd12.github.io/SDASP3N/modules/DASP_V2.3/dasp
         net install dasp_p1, force
         net install dasp_p2, force
         net install dasp_p3, force
@@ -195,7 +211,7 @@
       
 
       
-      <p>Data of examples: <a href="../modules/Data_of_Examples.rar" target="_blank">download the data</a></p>
+      <p>Data of the examples of <i>DASP</i> 2.3: <a href="modules/Data_of_Examples.rar" target="_blank">download the data</a></p>
     </div>
   </div>
   

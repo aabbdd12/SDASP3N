@@ -212,7 +212,7 @@ capture program drop gcdomc2dc2;
 program define gcdomc2dc2, rclass;
 version 9.2;
 syntax varlist(min=1)[,  HWEIGHT(string) HSize(string) HGroup(varname) NGroup(int 1)
- prc(real 1)  component1(string) component2(string) ALpha(real 1) 
+ prc(real 1)  component1(string) component2(string) ALpha(real 1)
 MIN(real 0) MAX(real 10000)
 cnor(string)
 est(string)
@@ -222,324 +222,71 @@ level(real 95)
 conf(string)
 label(string)
 ];
+/* DASP 3.10: the whole curve in one pass of Mata (_dasp_kern), with the standard errors of svy: ratio */
+_dasp_kern;
 preserve;
 tokenize `varlist';
-tempvar hs1 hsr1 hsy1   hs2 hsr2 hsy2;
-if ("`hsize'"~="") {;
-gen `hs1' =`hsize';
-gen `hsr1'=`hsize';
-
-gen `hs2' =`hsize';
-gen `hsr2'=`hsize';
-};
-
-if ("`hsize'"=="") {;
-gen `hs1' =1;
-gen `hsr1'=1;
-
-gen `hs2' =1;
-gen `hsr2'=1;
-};
-
+tempvar hs1 hsr hsy1 hs2 hsy2;
+if ("`hsize'"~="") qui gen double `hsr'=`hsize';
+if ("`hsize'"=="") qui gen double `hsr'=1;
+qui gen double `hs1'=`hsr';
 local prc = `prc'/100;
 if ("`est'"=="rat" )     local prc=1;
-
-if ("`hgroup'"~="")                            qui replace `hs1'  =`hs1'*(`hgroup'==`ngroup');
+if ("`hgroup'"~="")      qui replace `hs1'  =`hs1'*(`hgroup'==`ngroup');
+qui gen double `hs2'=`hs1';
 if ("`cnor'" ~= "yes" & "`component1'"~="")    qui replace `hs1'  =`hs1'*(`component1'!=0);
-
-if ("`hgroup'"~="")                            qui replace `hs2'  =`hs2'*(`hgroup'==`ngroup');
 if ("`cnor'" ~= "yes" & "`component2'"~="")    qui replace `hs2'  =`hs2'*(`component2'!=0);
-
 if ("`hweight'"=="")   {;
 tempvar hweight;
-gen `hweight' = 1;
+qui gen `hweight' = 1;
 };
-
-
-local al1 = `alpha' - 1;
-
-gen `hsy1'=`hs1'*`component1';
-
-gen `hsy2'=`hs2'*`component2';
-
+qui gen double `hsy1'=`hs1'*`component1';
+qui gen double `hsy2'=`hs2'*`component2';
 cap drop if `1'>=.;
-
-cap drop `num1' `numi1';
-tempvar   num1 denum1 numi1;
-qui gen    `num1' = 0;
-qui gen    `numi1'= 0;
-
-cap drop `num2' `numi2';
-tempvar   num2 denum2 numi2;
-qui gen    `num2' = 0;
-qui gen    `numi2'= 0;
-
-
-
-
-if ("`dci'"=="no") {;
-qui replace `hs1' = `hs1'*`hweight';
-qui replace `hsr1'=`hsr1'*`hweight';
-qui replace `hsy1'=`hsy1'*`hweight';
-
-qui replace `hs2' = `hs2'*`hweight';
-qui replace `hsr2'=`hsr2'*`hweight';
-qui replace `hsy2'=`hsy2'*`hweight';
-};
-
-
-
-tempvar ra vimpp svimpp _limpp _uimpp;
-
-gen  `svimpp'=0;
-gen  `vimpp'=0;
-gen `_limpp'=0;
-gen `_uimpp'=0;
-
-
+local ci = ("`dci'"=="yes");
+local tt = 0;
 if ("`dci'"=="yes"){;
-qui svydes;
+qui _dasp_df;
 local fr=`r(N_units)'-`r(N_strata)';
 local lvl=(100-`level')/100;
 if ("`conf'"=="ts") local lvl=`lvl'/2;
 local tt=invttail(`fr',`lvl');
 };
-
-
-gen `ra'=0;
-local pas = (`max'-`min')/100;
 if (_N<101) qui set obs 101;
-
 dis "Estimation for: `label'";
-
-forvalues j=1/101 {;
-
-qui replace `ra'=`min'+(`j'-1)*`pas' in `j';
-local pline = `min'+(`j'-1)*`pas';
-
-				    
-if (`alpha' == 0 )                        qui replace    `num1' = `hs1'*(`pline'> `1');
-if (`alpha' ~= 0 & `pline' ~=0)           qui replace    `num1' = `hs1'*((`pline'-`1')/`pline')^`alpha'  if (`pline'>`1');
-
-if ("`cnor'" ~= "yes") {;
-if (`alpha' > 0) {;
-if (`al1'   == 0 & `pline' ~=0)              qui replace    `numi1' = `alpha'/`pline'*`hs1'*(`pline'> `1');
-if (`alpha' ~= 0 & `pline' ~=0)             qui replace    `numi1' = `alpha'/`pline'*`hs1'*((`pline'-`1')/`pline')^`al1'*`component1'  if (`pline'>`1');
-							 
-};
-
-};
-
-if ("`cnor'" == "yes") {;
-if (`alpha' > 0) {;
-if (`al1' == 0 & `pline' ~=0)             qui replace    `numi1' = `alpha'/`pline'*`hs1'*(`pline'> `1');
-if (`al1' ~= 0 & `pline' ~=0 )            qui replace    `numi1' = `alpha'/`pline'*`hs1'*((`pline'-`1')/`pline')^`al1'  if (`pline'>`1');
-						                  qui replace    `numi1' = `numi1'*`component1';
-};
-
-};
-
+local h1 = .;
 if (`alpha' == 0) {;
-tempvar fw1;
-qui gen `fw1' =`hs1'*`hweight';
-qui su `1' [aw=`fw1'], detail;           
-local tmp = (`r(p75)'-`r(p25)')/1.34;                          
-local tmp = (`tmp'<`r(sd)')*`tmp'+(`tmp'>=`r(sd)')*`r(sd)' ;    
-local h   = 0.9*`tmp'*_N^(-1.0/5.0);  
-qui replace `numi1' =  `hs1' *exp(-0.5* ( ((`pline'-`1')/`h')^2  )  )/( `h'* sqrt(2*c(pi)));  
-qui replace `numi1' = `numi1'*`component1';
+tempvar fw_h1;
+qui gen double `fw_h1' =`hs1'*`hweight';
+mata: st_local("h1", strofreal(_dk_band("`1'", "`fw_h1'", st_nobs()), "%21.0g"));
 };
-
-
-
-				    
-if (`alpha' == 0 )                        qui replace    `num2' = `hs2'*(`pline'> `1');
-if (`alpha' ~= 0 & `pline' ~=0)           qui replace    `num2' = `hs2'*((`pline'-`1')/`pline')^`alpha'  if (`pline'>`1');
-
-if ("`cnor'" ~= "yes") {;
-
-if (`alpha' > 0) {;
-if (`al1'   == 0 & `pline' ~=0)              qui replace    `numi2' = `alpha'/`pline'*`hs2'*(`pline'> `1');
-if (`alpha' ~= 0 & `pline' ~=0)              qui replace    `numi2' = `alpha'/`pline'*`hs2'*((`pline'-`1')/`pline')^`al1'*`component2'  if (`pline'>`1');
-							 
-};
-};
-
-if ("`cnor'" == "yes") {;
-if (`alpha' > 0) {;
-if (`al1' == 0 & `pline' ~=0)             qui replace    `numi2' = `alpha'/`pline'*`hs2'*(`pline'> `1');
-if (`al1' ~= 0 & `pline' ~=0 )            qui replace    `numi2' = `alpha'/`pline'*`hs2'*((`pline'-`1')/`pline')^`al1'  if (`pline'>`1');
-						      qui replace    `numi2' = `numi2'*`component2';
-};
-
-};
-
-
+local h2 = .;
 if (`alpha' == 0) {;
-tempvar fw2;
-qui gen `fw2' =`hs2'*`hweight';
-qui su `1' [aw=`fw2'], detail;           
-local tmp = (`r(p75)'-`r(p25)')/1.34;                          
-local tmp = (`tmp'<`r(sd)')*`tmp'+(`tmp'>=`r(sd)')*`r(sd)' ;    
-local h   = 0.9*`tmp'*_N^(-1.0/5.0);  
-qui replace `numi2' =  `hs2' *exp(-0.5* ( ((`pline'-`1')/`h')^2  )  )/( `h'* sqrt(2*c(pi)));  
-qui replace `numi2' = `numi2'*`component2';
+tempvar fw_h2;
+qui gen double `fw_h2' =`hs2'*`hweight';
+mata: st_local("h2", strofreal(_dk_band("`1'", "`fw_h2'", st_nobs()), "%21.0g"));
 };
-
-
-qui sum `numi1'; local snumi1    = `r(sum)';
-qui sum `hs1';   local shs1      = `r(sum)';
-qui sum `hsr1';  local shsr1     = `r(sum)';
-qui sum `hsy1';  local shsy1     = `r(sum)';
-
-qui sum `numi2'; local snumi2    = `r(sum)';
-qui sum `hs2';   local shs2      = `r(sum)';
-qui sum `hsr2';  local shsr2     = `r(sum)';
-qui sum `hsy2';  local shsy2     = `r(sum)';
-
-qui sum `1' ;
-local crmin = r(min) ;
-
-qui sum `numi1' ,meanonly ;  local mmu = r(mean);
-
-if ("`cnor'"=="no"){;
-
+local den1 "`hsr'";
+local den2 "`hsr'";
+if ("`cnor'"=="yes") {;
+local den1 "`hsy1'";
+local den2 "`hsy2'";
+};
+mata: _dk_svcd("`1'", "`hs1'", "`component1'", "`den1'", `h1', "`hs2'", "`component2'", "`den2'", `h2', "`est'", 1, 0, `min', `max', `alpha', 1, `ci', `tt', "_xx");
+matrix _xx = _xx*`prc';
+/* the gamma critical value: the minimum of the curve (of its lower bound with dci(yes)); from order(2), over the lines
+   above 0, since at the line 0 the two impacts are nil whatever the goods */
+tempname gam;
 if ("`dci'"=="no") {;
-if ("`est'"=="dif")  local impp = `snumi2'/`shsr2' - `snumi1'/`shsr1' ; 
-if ("`est'"=="rat")  local impp = `snumi2'/`shsr2' / `snumi1'/`shsr1' ;
+mata: st_numscalar("`gam'", min(select(st_matrix("_xx")[., 1], (`min' :+ (0::100) :* ((`max' - `min') / 100)) :> (`alpha' > 0 ? 0 : -1e300))));
+dis "The gamma critical value is : " scalar(`gam');
+matrix _xx = _xx[1..., 1..2];
 };
-
-if ("`dci'"=="yes"){;
-if ("`est'"=="dif") {;
-qui svy: mean `numi1' `hsr1' `numi2' `hsr2' ; 
-qui nlcom _b[`numi2']/_b[`hsr2']   -  _b[`numi1']/_b[`hsr1'], iterate(50000) ;
-matrix _aa=r(b);
-local impp = el(_aa,1,1);
-cap drop matrix _vv;
-matrix _vv=r(V);
-local simpp = el(_vv,1,1)^0.5;
-local limpp   = `impp' - `tt'*`simpp';
-local uimpp   = `impp' + `tt'*`simpp';
-};
-
-
-if ("`est'"=="rat") {;
-	qui svy: mean `numi1' `hsr1' `numi2' `hsr2' ; 
-	if (`mmu'!=0) {;
-	qui nlcom (_b[`numi2']/_b[`hsr2']) / (_b[`numi1']/_b[`hsr1']), iterate(50000) ;
-	matrix _aa=r(b);
-	local impp = el(_aa,1,1);
-	cap drop matrix _vv;
-	matrix _vv=r(V);
-	local simpp = el(_vv,1,1)^0.5;
-	local limpp   = `impp' - `tt'*`simpp';
-	local uimpp   = `impp' + `tt'*`simpp';
-	};
-	
-	if (`mmu'==0) {;
-	
-    local impp = 0;
-	local simpp = 0;
-	local limpp   = 0;
-	local uimpp   = 0;
-	
-	};
-	
-};
-
-
-};
-
-};
-
-
-
-if ("`cnor'"=="yes"){;
-
-if ("`dci'"=="no"){;
-qui svy: mean `numi1' `hsy1' `numi2' `hsy2' ; 
-if ("`est'"=="dif")  local impp = `snumi2'/`shsy2' - `snumi1'/`shsy1' ; 
-if ("`est'"=="rat")  local impp = (`snumi2'/`shsy2') / (`snumi1'/`shsy1') ;
-};
-
-if ("`dci'"=="yes"){;
-if ("`est'"=="dif") {;
-
- if   `mmu' !=0 {;
-qui svy: mean `numi1' `hsy1' `numi2' `hsy2' ; 
-qui nlcom _b[`numi2']/_b[`hsy2']   -  _b[`numi1']/_b[`hsy1'], iterate(50000) ;
-matrix _aa=r(b);
-local impp = el(_aa,1,1);
-cap drop matrix _vv;
-matrix _vv=r(V);
-local simpp = el(_vv,1,1)^0.5;
-local limpp   = `impp' - `tt'*`simpp';
-local uimpp   = `impp' + `tt'*`simpp';
- };
- 
-  if `mmu' ==0 {;
-local impp = 0;
-local simpp = 0;
-local limpp   = 0;
-local uimpp   = 0;
-};
- 
-};
-if ("`est'"=="rat")  {;
- qui svy: mean `numi1' `hsy1' `numi2' `hsy2' ; 
- if _b[`numi1'] !=0 {;
-qui nlcom  (_b[`numi2']/_b[`hsy2'])/(_b[`numi1']/_b[`hsy1']), iterate(50000) ;
-
-matrix _aa=r(b);
-local impp = el(_aa,1,1);
-cap drop matrix _vv;
-matrix _vv=r(V);
-local simpp = el(_vv,1,1)^0.5;
-local limpp   = `impp' - `tt'*`simpp';
-local uimpp   = `impp' + `tt'*`simpp';
-};
-
- if _b[`numi1'] ==0 {;
-local impp = 0;
-local simpp = 0;
-local limpp   = 0;
-local uimpp   = 0;
-};
-
-};
-
-
-};
-
-};
-
-
-if ("`dci'"=="no") {;
-qui replace `vimpp'=`prc'*`impp' in `j';
-};
-
 if ("`dci'"=="yes") {;
- qui replace `vimpp'=`prc'*`impp' in `j';
- qui replace `svimpp'=`prc'*`simpp' in `j';
- qui replace `_limpp'=`prc'*`limpp' in `j';
- qui replace `_uimpp'=`prc'*`uimpp' in `j';
+mata: st_numscalar("`gam'", min(select(st_matrix("_xx")[., 3], (`min' :+ (0::100) :* ((`max' - `min') / 100)) :> (`alpha' > 0 ? 0 : -1e300))));
+dis "The gamma critical value with the statistical robustness is : " scalar(`gam');
+matrix _xx = (_xx[1..., 3..4], _xx[1..., 1..2]);
 };
-
-
-if (`j'!=101 & `j'==round(`j'))  dis "." ,  _continue;
-if (`j'/10==round(`j'/10)) dis " "  %4.2f `j' " %";
-
-};
-
-qui keep in 1/101;
-qui sum `vimpp';
-if ("`dci'"=="no") dis "The gamma critical value is : `r(min)'";
-set matsize 101;
-cap matrix drop _xx;
-if ("`dci'"=="no")  mkmat `vimpp' `svimpp' , matrix (_xx);
-if ("`dci'"=="yes") mkmat `_limpp' `_uimpp' `vimpp' `svimpp'  , matrix (_xx);
-qui sum `_limpp';
-if ("`dci'"=="yes") dis "The gamma critical value with the statistical robustness is : `r(min)'";
 restore;
 end;
 
@@ -557,6 +304,7 @@ DEC(int 9)
 DSTE(int 1)
   LRES(int 0) SRES(string) DCI(string) LEVEL(real 95)
 CONF(string) DIF(string) MIN(string) MAX(string) DGRA(int 1) SGRA(string) EGRA(string) *];
+if ("`hgroup'"!="") _dasp_hgnum `hgroup';
 
 _get_gropts , graphopts(`options') ;
 	local options `"`s(graphopts)'"';
@@ -608,16 +356,16 @@ global indica=1;
 qui svyset ;
 if ( "`r(settings)'"==", clear") qui svyset _n, vce(linearized);
 local hweight=""; 
-cap qui svy: total `1'; 
+_dasp_wvar; 
 local hweight=`"`e(wvar)'"';
 cap ereturn clear; 
 
 tokenize `varlist';
 
 local hweight=""; 
-cap qui svy: total `1'; 
+_dasp_wvar; 
 
-cap if (`e(wvar)') local hweight=`"`e(wvar)'"';
+local hweight=`"`e(wvar)'"';
 if ("`e(wvar)'"~="`hweight'") dis as txt in blue " Warning: sampling weight is initialized but not found.";
 
 
@@ -815,7 +563,7 @@ cnor(`cnor') dci(`dci') level(`level') conf(`conf') est(`est') label(Population)
 };
 
 
-svmat float _xx;
+svmat double _xx;
 cap matrix drop _xx;
 if ("`dci'"=="no") rename _xx1 _cory`k';
 

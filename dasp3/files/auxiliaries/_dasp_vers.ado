@@ -1,11 +1,11 @@
 capture program drop _dasp_vers
 program define       _dasp_vers
 
-local  inst_ver   3.04
-local  inst_dat  "14February2024"
+local  inst_ver   3.10
+local  inst_dat  "18December2026"
 
 dis _n
-qui include https://ndasp3.vercel.app/dasp3/version
+qui include https://aabbdd12.github.io/SDASP3N/dasp3/version
 dis _col(5) "- Installed DASP"_col(33) ": Version `inst_ver'"         _col(50)  "| Date: `inst_dat'  "
 dis _col(5) "- Available updated DASP" _col(33) ": Version $srv_ver " _col(50)  "| Date: $srv_dat  "
 

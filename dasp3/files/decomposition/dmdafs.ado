@@ -111,7 +111,7 @@ qui svyset ;
 if ( "`r(settings)'"==", clear") qui svyset _n, vce(linearized);
 
 local hweight=""; 
-cap qui svy: total `1'; 
+_dasp_wvar; 
 local hweight=`"`e(wvar)'"';
 cap ereturn clear; 
 

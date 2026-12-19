@@ -1,0 +1,188 @@
+/*************************************************************************/
+/* DASP  : Distributive Analysis Stata Package                           */
+/*************************************************************************/
+/* Conceived and programmed by Dr. Araar Abdelkrim  (2006-26)            */
+/* Universite Laval, Quebec, Canada                                      */
+/*************************************************************************/
+/* povsp: poverty over time, counted by periods (the spells approach)    */
+
+VERSION 15.0
+
+INCLUDE _std_xlarge
+DEFINE  _dlght 300
+DEFINE  _dlgwd 890
+INCLUDE header
+
+DIALOG main, label("DASP 3.10 | Poverty over time: the spells approach --> povsp command") tabtitle("Main")
+
+BEGIN
+  GROUPBOX gb_var     10     10    430  150,                       ///
+           label("Variables of interest: ")
+
+  TEXT     tx_var     20    +25    130      .,                     ///
+           label("Welfare, one per period:")
+  VARLIST  vl_var    +130     @    280      .,                     ///
+           label("Welfare, one per period")
+
+  TEXT     tx_hhs     20    +25    130      .,                     ///
+           label("Size variable:")
+  VARNAME  vn_hhs    +130     @    280      .,                     ///
+           option(hsize)
+
+  TEXT     tx_hgr     20    +25    130      .,                     ///
+           label("Group variable:")
+  VARNAME  vn_hgr    +130     @    280      .,                     ///
+           option(hgroup)
+
+  TEXT     tx_note    20    +30    410      .,                     ///
+           label("Give the periods in their order: one row per household.")
+
+  GROUPBOX gb_par    450     10    430   55,                       ///
+           label("Parameters: ")
+  TEXT     tx_pl     460    +25    120      .,                     ///
+           label("Poverty line (z):")
+  EDIT     ed_pl    +120      @    280      .,                     ///
+           option(pline)
+
+  GROUPBOX gb_rule   450     75    430   85,                       ///
+           label("Chronic poverty by a rule: ")
+  TEXT     tx_rule   460    +25    120      .,                     ///
+           label("Rule:")
+  COMBOBOX cb_rule  +120      @    280      .,                     ///
+           dropdownlist contents(rule_l) values(rule_v) default(count)
+  TEXT     tx_rn     460    +25    120      .,                     ///
+           label("Number of periods:")
+  EDIT     ed_rn    +120      @     60      .,                     ///
+           label("Number of periods")
+  TEXT     tx_rd     +70      @    210      .,                     ///
+           label("(empty: more than half of them)")
+
+  CHECKBOX ck_haz     10    175    430      .,                     ///
+           label("Chances to leave and to enter poverty, by duration")  ///
+           default(0)
+
+  CHECKBOX ck_tr     450    175    430   80,                       ///
+           label("Moves between two periods")                       ///
+           groupbox                                                 ///
+           onclickoff(script tr_off)                                ///
+           onclickon(script tr_on)                                  ///
+           default(0)
+  TEXT     tx_ta     460    +25    120      .,                     ///
+           label("Periods (their place):")
+  EDIT     ed_ta    +120      @     60      .,                     ///
+           label("First period")
+  EDIT     ed_tb     +70      @     60      .,                     ///
+           label("Second period")
+  TEXT     tx_nq     460    +25    120      .,                     ///
+           label("Quantile groups:")
+  SPINNER  sp_nq    +120      @     60      .,                     ///
+           min(2) max(20) default(4) option(nq)
+
+  DEFINE _x 700
+  DEFINE _y 265
+  INCLUDE _bu_svyset
+END
+
+SCRIPT tr_off
+BEGIN
+  main.tx_ta.disable
+  main.ed_ta.disable
+  main.ed_tb.disable
+  main.tx_nq.disable
+  main.sp_nq.disable
+END
+
+SCRIPT tr_on
+BEGIN
+  main.tx_ta.enable
+  main.ed_ta.enable
+  main.ed_tb.enable
+  main.tx_nq.enable
+  main.sp_nq.enable
+END
+
+LIST rule_l
+BEGIN
+  Count: poor in # periods or more
+  Spell: # periods in a row or more
+END
+
+LIST rule_v
+BEGIN
+  count
+  spell
+END
+
+DIALOG grop, tabtitle("Graphs")
+BEGIN
+  GROUPBOX gb_gr     10     10    600  135,                       ///
+           label("Graphs to draw: ")
+  CHECKBOX ck_g1     20    +25    560      .,                     ///
+           label("1. How many times poor: the proportion, for 0 to T periods in poverty") default(0)
+  CHECKBOX ck_g2     20    +25    560      .,                     ///
+           label("2. The longest spell: the maximum number of successive periods in poverty") default(0)
+  CHECKBOX ck_g3     20    +25    560      .,                     ///
+           label("3. The chances to leave and to enter poverty, by duration") default(0)
+  CHECKBOX ck_g4     20    +25    560      .,                     ///
+           label("4. The poverty rate at each visit, with its confidence interval") default(0)
+END
+
+DIALOG resop, tabtitle("Results")
+BEGIN
+  SPINNER  sp_dec    10     25     50      .,                     ///
+           label("Decimals") min(0) default(4) max(12) option(dec)
+  TEXT     sp_txt    70     25    160      .,                     ///
+           label("Number of decimals")
+END
+
+HELP hlp1, view("help povsp")
+RESET res1
+
+PROGRAM command
+BEGIN
+  put "povsp "
+  require main.vl_var
+  varlist [main.vl_var]
+  beginoptions
+    require main.ed_pl
+    optionarg main.ed_pl
+    optionarg main.vn_hhs
+    optionarg main.vn_hgr
+    if main.cb_rule.iseq("spell") {
+      require main.ed_rn
+    }
+    if main.ed_rn {
+      put "rule(" main.cb_rule " " main.ed_rn ") "
+    }
+    if main.ck_haz {
+      put "hazard "
+    }
+    if main.ck_tr {
+      require main.ed_ta
+      require main.ed_tb
+      put "trans(" main.ed_ta " " main.ed_tb ") "
+      if !main.sp_nq.isdefault() {
+        optionarg main.sp_nq
+      }
+    }
+    if grop.ck_g1 | grop.ck_g2 | grop.ck_g3 | grop.ck_g4 {
+      put "graph("
+      if grop.ck_g1 {
+        put "1 "
+      }
+      if grop.ck_g2 {
+        put "2 "
+      }
+      if grop.ck_g3 {
+        put "3 "
+      }
+      if grop.ck_g4 {
+        put "4"
+      }
+      put ") "
+    }
+    if !resop.sp_dec.isdefault() {
+      optionarg resop.sp_dec
+    }
+  endoptions
+END

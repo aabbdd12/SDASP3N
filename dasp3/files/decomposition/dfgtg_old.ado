@@ -126,7 +126,7 @@ qui gen `STE4'=0;
 tempvar _ths;
 qui gen `_ths'=1;
 if ( "`hsize'"!="") qui replace `_ths'=`hsize';
-cap svy: total;
+_dasp_wvar;
 if ( "`r(settings)'"==", clear") qui svyset _n, vce(linearized);
 local ll=length("`1': `grlab`1''");
 forvalues k = 1/$indica {;
@@ -182,7 +182,7 @@ qui replace `EST4'      = 0 in `kk2';
 
 if ("`type'"=="not")  local norm = "Not normalized ";
 local hweight=""; 
-cap qui svy: total `1'; 
+_dasp_wvar; 
 local hweight=`"`e(wvar)'"';
 cap ereturn clear; 
 

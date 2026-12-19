@@ -15,7 +15,7 @@ VERSION 15.0
 POSITION . . 760 300
 
 
-DIALOG main, label("DASP 3.0 | Difference between Sen-Shorrocks-Thon indices --> disst command") tabtitle("Main")
+DIALOG main, label("DASP 3.10 | Difference between Sen-Shorrocks-Thon indices --> disst command") tabtitle("Main")
 
 
 BEGIN

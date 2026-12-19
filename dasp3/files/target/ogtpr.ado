@@ -2,6 +2,7 @@
 /*Optimal Group Trageting & Poverty Reduction                            */
 /*************************************************************************/
 /* Conceived and programmed by Dr. Araar Abdelkrim  02-2017              */
+/* Vectorised in Mata: 05-2026; whole sequence in Mata, adaptive partition: 12-2026 (DASP 3.10) */
 /* Universite Laval , Quebec, Canada                                     */
 /* email : aabd@ecn.ulaval.ca                                            */
 /* Phone : 1 418 656 7507                                                */
@@ -13,129 +14,25 @@ set more off
 
 #delim ;
 
-capture program drop tgpr22;
-program define tgpr22, rclass;
-version 9.2;
-args www yyy al type pline min max gr preci;
-local maxa = `max' ;
-forvalues i=1/$indica {;
-local max = `maxa' ;
-preserve;
-qui sum `www' ; 
-local s1=r(sum);
-qui sum `www' if (`gr'==gn1[`i']);  
-local s2=r(sum);
-local phig= `s2'/`s1' ;
-if ("`gr'" ~="") qui keep if (`gr'==gn1[`i']);
-cap drop if `yyy'>=.;
-cap drop if `www'>=.;
-tempvar ww wy ra rp ftgpr gap;
-gen double  `gap' = 0;
-qui replace `gap' = ((`pline'-`yyy')) if (`pline'>`yyy');
-qui sum `gap';
-local  mgap`ng' = `r(max)' ;
-global mgap`ng' = `r(max)' ;
-gen double `ftgpr'=0;
-gen double `ra'=0;
-local max = min(`max'/`phig' , `mgap`ng'');
-local pas = (`max'-`min')/(`preci');
-local tmp =  `preci' ;
-if (_N<`tmp') qui cap set obs `tmp';
-forvalues j=1/`tmp' {;
-qui replace `ra'=`min'+(`j'-1)*`pas' in `j' ;
-cap drop `rp';
-tempvar rp;
-gen `rp' = 0;
-if (`al'== 0) qui replace `rp' = (`pline'>`yyy')*((`yyy'+`ra'[`j']/`phig')>`pline') ;
-if (`al'== 1) qui replace `rp' = min(`ra'[`j']/`phig', (`pline'-`yyy'))/`pline' if (`pline'>`yyy');
-if (`al' != 0 &  `al' != 1 ) qui replace `rp' = ((`pline'-`yyy')/`pline')^`al' -((`pline'-min(`yyy'+`ra'[`j']/`phig',`pline'))/`pline')^`al'   if (`pline'>`yyy');
-qui sum `rp' [aweight= `www'] ;
-qui replace `ftgpr'= `phig'*`r(mean)'  in `j' ;
-};
-qui replace `ftgpr' =  `ftgpr'/(`ra') in 2/`tmp';
-qui replace `ftgpr' =  0 in 1;
-qui keep in 1/`tmp'; 
-gsort - `ftgpr'     `ra'  ; 
-local gtrans`i' = `ra'[1];
-local dcp`i'    = `ftgpr'[1];
-local max`i'  = `max' ;
-restore;
-};
-
-
-
-local v = 1;
-local mv = `v';
-local   maxdcp = `dcp1' ;
-local   gtrans = `gtrans1'  ;
-
-forvalues v=2/$indica       {;
-if ( `dcp`v'' > `maxdcp' )  {;
-local mv = `v';
-local  maxdcp = `dcp`mv'' ;
-local  gtrans = `gtrans`mv'' ;
-};
-};
-
-return scalar gtrans = `gtrans' ; 
-return scalar ogr = `mv' ; 
-end;
-
-
-
-
-
 /***************************************/
 /*  perfect-reduc                      */
 /***************************************/
 capture program drop perfectred;
 program define perfectred, rclass;
+version 9.2;
 syntax varlist(min=1 max=1) [, FWeight(string)  PLINE(string) ALpha(real 0) TRANS(real 100000)];
-
+/* DASP 3.10: in Mata. For alpha above 1, the best use of the budget raises the poorest to a common level; the earlier
+   version filled the whole gap of the poorest first, which reduces poverty less */
+_dasp_kern;
 tokenize `varlist';
-tempvar fw ga hy;
-gen `hy' = `1';
-gen `fw'=   1;
-if ("`fweight'"~="")    qui replace `fw'=`fw'*`fweight';
-qui sum `fw'; local suma = `r(sum)' ;
-
+tempvar fw;
+tempname pr;
+qui gen double `fw'=1;
+if ("`fweight'"~="")    qui replace `fw'=`fweight';
 cap drop ptrans;
-gen ptrans=0;
- 
-tempvar     ga  ga1 ga2    ;
-gen `ga1' = 0;
-gen `ga2' = 0;
-gen double  `ga' = 0       if `pline'<=`hy'  ;
-qui replace `ga' = ((`pline'-`hy')) if (`pline'>`hy');
-*set trace on ;
-
-
-*keep if     `ga'!=0  ;
-tempvar npoor tvar;
-gen `tvar' = 0 ;
-gen `npoor' = (`pline'>`hy' );
-if (`alpha' == 0)  gsort    `ga'   `npoor'  ;
-if (`alpha' >= 1)  gsort   -`ga'   `npoor'  ;
-local pos = 1;
-local rem= `trans'*`suma';
-while `rem' > 0  {;
-qui replace `tvar' = min(`ga'[`pos'], `rem'/`fw'[`pos']) in `pos';
-local rem = `rem'-`tvar'[`pos']*`fw'[`pos'] ;
-local pos =`pos' + 1 ; 
-};
-cap drop ptrans;
-gen ptrans = `tvar';
-
-tempvar thy;
-gen `thy' = `hy'+ `tvar' ;
- qui replace `ga1' = ((`pline'-`hy')/`pline')^`alpha'  if  (`pline'>`hy');
- qui replace `ga2' = ((`pline'-`thy')/`pline')^`alpha' if  (`pline'>`thy');
- qui sum `ga1' [aw=`fw'];  local rs1 = r(mean); 
- qui sum `ga2' [aw=`fw'];  local rs2 = r(mean); 
- return scalar pr = `rs2' - `rs1'; 
-
-
-
+qui gen double ptrans=0;
+mata: _dk_ogt_perfect("`1'", "`fw'", `alpha', `pline', `trans', "ptrans", "`pr'");
+return scalar pr = scalar(`pr');
 end;
 
 
@@ -167,7 +64,21 @@ end;
 capture program drop ogtpr;
 program define ogtpr, rclass;
 version 9.2;
-syntax varlist(min=1)[,  HSize(varname) HGroup(varname) ALpha(real 0)  PLine(real 100000)  TRANS(real 100000)  PART(int 400) DEC(int 3) ered(real 0)];
+syntax varlist(min=1)[,  HSize(varname) HGroup(varname) ALpha(real 0)  PLine(real 100000)  TRANS(real 100000)  PART(int 0) PARTItion(string) DEC(int 3) ered(real 0)];
+/* without partition(): adaptive, as in DAAP; a part() given asks for the grid */
+if ("`partition'"=="" & `part'==0) local partition "adaptive";
+if ("`partition'"=="" & `part'!=0) local partition "fixed";
+if (`part'==0) local part = 400;
+if !inlist("`partition'", "fixed", "adaptive") {;
+ di as err "partition() must be fixed or adaptive"; exit 198;
+};
+if ("`partition'"=="adaptive" & `alpha'>0 & `alpha'<1) {;
+ di as text "(partition(adaptive) is for alpha = 0 or alpha >= 1: the fixed partition is used)";
+ local partition "fixed";
+};
+_dasp_kern;
+
+if ("`hgroup'"!="") _dasp_hgnum `hgroup';
 
 
 if ("`hgroup'"!="") {;
@@ -198,9 +109,9 @@ _nargs    `varlist';
 };
 
 local hweight=""; 
-cap qui svy: total `1'; 
+_dasp_wvar; 
 
-cap if (`e(wvar)') local hweight=`"`e(wvar)'"';
+local hweight=`"`e(wvar)'"';
 if ("`e(wvar)'"~="`hweight'") dis as txt in blue " Warning: sampling weight is initialized but not found.";
 timer clear 1;
 timer on 1;
@@ -218,7 +129,7 @@ tempvar fw;
 local _cory  = "";
 local label = "";
 quietly{;
-gen `fw'=1;
+gen double `fw'=1;
 if ("`hsize'"  ~="")      replace `fw'=`fw'*`hsize';
 if ("`hweight'"~="")      replace `fw'=`fw'*`hweight';
 };
@@ -277,89 +188,10 @@ local  comp_`k' =1;
 
 
 
-tgpr22 `fw' `1' `alpha' `type'  `pline' 0 `trans' `hgroup' `part';
-
-
-local tmp = `r(ogr)' ;
-local mv = `tmp'; 
-
-local dcost = `trans'; 
-local costag = `r(gtrans)' ;
-
-local  cost_`mv' = min(`costag', `dcost');
-local  ocost_`mv' = `cost_`mv'' ; 
-local tcost= 0;
-forvalues z=1/$indica {;
-local tcost=  `tcost'+(`cost_`z''); 
-};
-
-local dcost = `trans'-`tcost';
-
-
-local h = 1 ;
-
-qui sum `fw'; 
-local s2=r(sum);
-
-forvalues k = 1/$indica {;
-local f=`k';
-local label`f'  =  "``k''";
-qui sum `fw' if `hgroup' ==  gn1[`f']; 
-local s1_`k' =r(sum);
-local phi_`k' = `s1_`k'' / `s2' ;
-qui replace `EST2'      = `phi_`k''*100 in `k';
-};
-
-dis "Sequence ..." 1  ":   Remaining p.c. budget " %10.3f `dcost'  " over " %10.3f  `trans' ;
-
-local loop = 1;
-while `dcost' > 0  & `loop' == 1 {;
-
-tempvar ytr;
-qui gen `ytr' = `1' ;
-forvalues g=1/$indica {;
-local tmp = gn1[`g'] ;
-qui replace `ytr' = `ytr' +  (`cost_`g'' / `phi_`g'') * (`hgroup'==`tmp') ;
-};
-
-                   local npart = `part';
-if (`alpha' != 0) local npart = max(2,int((`dcost'/`trans')*`part'));
-tgpr22 `fw' `ytr' `alpha' `type'  `pline' 0 `dcost' `hgroup' `npart' ;
-
-local tmp = `r(ogr)' ;
-local mv = `tmp'; 
-local omv=`mv' ;
-local costag = `r(gtrans)' ;
-if `r(gtrans)' == 0 {;
-local loop = 0 ;
-};
-
-local  cost_`mv' =  `cost_`mv'' + min(`costag' , `dcost'   ); 
-
-local tcost= 0;
-forvalues z=1/$indica {;
-local tcost=  `tcost'+(`cost_`z''); 
-};
-
-local dcost = `trans'-`tcost';
-
-if `dcost' <=`trans'/10000 {;
-local cost_`mv' = `cost_`mv'' +`dcost';
-local dcost = 0;
-};
-
-if  ( `cost_`mv''  == $mgap`mv' ) local comp_`mv' = 0;
-
-
-local h = `h'+1; 
-
-
- 
-dis "Sequence ..." `h'  ":   Remaining p.c. budget " %10.3f `dcost'  " over " %10.3f  `trans' ;
-
-};
+/* the transfers: cost_1, cost_2... per head of the population, and what remains of the budget (dcost) */
+mata: _dk_ogt("`1'", "`fw'", "`hgroup'", "gn", `alpha', `pline', `trans', `part', "`partition'");
 cap drop `1'_tr;
-qui gen `1'_tr = `1';
+qui gen double `1'_tr = `1';
 forvalues v=1/$indica {;
 local gk = gn1[`v'] ;
 qui replace `EST3'      = `cost_`v''/`phi_`v'' in `v' ;
@@ -387,6 +219,7 @@ tempname table;
        if ("`hweight'"!="") di as text     "{col 5}Sampling weight :  `hweight'";
        if ("`hgroup'"!="")  di as text     "{col 5}Group variable  :  `hgroup'";
                             di  as text "{col 5}Parameter alpha : "  %5.2f `alpha'       ;
+                            di  as text "{col 5}Partition       :  `partition'";
     
 	.`table'.sep, top;
 	.`table'.titles "Group  " "Fgt Index"  "Population "  "  Optimal G.P.C. "  " Optimal P.C."  ;
@@ -404,7 +237,7 @@ tempname table;
 
 
 tempvar trs ;
-gen `trs'= 0;
+qui gen double `trs'= 0;
 forvalues v=1/$indica {;
 local kk = gn1[`v'];
 qui replace `trs' = `cost_`v''/`phi_`v'' if   (`hgroup'==`kk');
@@ -414,14 +247,14 @@ if (`ered' == 1) {;
             capture findfile difgt.ado ;
             local filelist `"`r(fn)'"';
 			if "`filelist'"=="" {;
-            di in r "The DASP difgt.ado not found (to estimate the change in poverty): Install DASP package from: https://www.dasp.cstip.ulaval.ca";
+            di in r "The DASP difgt.ado not found (to estimate the change in poverty): Install DASP package from: https://aabbdd12.github.io/SDASP3N";
             exit 198;
 
 			};
 
 
 cap drop `1'_tr;
-qui gen `1'_tr  = `1' + `trs' ;
+qui gen double `1'_tr  = `1' + `trs' ;
 di _n as text "{col 1} Total Poverty Reduction";
 difgt  `1' `1'_tr , pline1(`pline')  pline2(`pline') hsize1(`hsize') hsize2(`hsize') alpha(`alpha') ;
 cap drop matrix aa;
@@ -430,11 +263,11 @@ matrix aa=e(di);
 
 qui perfectred `1' , fweight(`fw')  pline(`pline') alpha(`alpha') trans(`trans');
 if `alpha'==0 | `alpha'>=1 {;
-dis _n _col(5) "- Redution with imperfect targeting (in %)      :" _col(52) %9.3f (el(aa,1,1)*100)  ;
+dis _n _col(5) "- Reduction with imperfect targeting (in %)      :" _col(52) %9.3f (el(aa,1,1)*100)  ;
 return scalar r1 = (el(aa,1,1)*100);
 return scalar r2 = -(r(pr)*100);
 return scalar r3 = `ptime' / 60;
-dis _col(5)    "- Redution with  perfect targeting (in %)      :" _col(52) %9.3f (r(pr)*100)  ;
+dis _col(5)    "- Reduction with  perfect targeting (in %)      :" _col(52) %9.3f (r(pr)*100)  ;
 dis _col(5)    "- The quality of the targeting indicator (in %):" _col(52) %9.3f abs((el(aa,1,1)/r(pr))*100)  ;
 };
 }; 

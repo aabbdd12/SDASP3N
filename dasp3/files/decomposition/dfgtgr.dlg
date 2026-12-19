@@ -23,7 +23,7 @@ POSITION . . 890 420
   
 
 
-DIALOG main, label("DASP 3.0 | Decomposition of variation in poverty into growth and redistribution --> dfgtgr command") tabtitle("Main")
+DIALOG main, label("DASP 3.10 | Decomposition of variation in poverty into growth and redistribution --> dfgtgr command") tabtitle("Main")
 
 
 BEGIN

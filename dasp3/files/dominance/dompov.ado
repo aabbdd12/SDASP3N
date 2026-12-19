@@ -5,7 +5,7 @@
 /* Conceived and programmed by Dr. Araar Abdelkrim                       */
 /* Universite Laval, Quebec, Canada                                       */
 /* email : aabd@ecn.ulaval.ca                                            */
-/* Web   : www.dasp-two.vercel.app                                        */
+/* Web   : aabbdd12.github.io/SDASP3N/                        */
 /* Phone : 1 418 656 7507                                                */
 /*************************************************************************/
 /* module  : dompov                                                      */
@@ -32,6 +32,17 @@ step(string)
 ORDER(int 1)
 DEC(int 3)
 ];
+/* One file only: the other distribution is the data in memory, kept in a temporary file before any use of the
+   file given (DASP 3.10; before, with file1() alone, the data in memory were replaced by file1 and the command
+   compared file1 with itself). */
+tempfile _dasp_mem;
+if ((`"`file1'"'=="") + (`"`file2'"'=="") == 1) {;
+ cap qui save `_dasp_mem';
+ if _rc {; di as err "One distribution is the data in memory, but they cannot be kept (no data in memory?)."; exit 459; };
+ if (`"`file1'"'=="") local file1 `"`_dasp_mem'"';
+ if (`"`file2'"'=="") local file2 `"`_dasp_mem'"';
+};
+
 
 tokenize `namelist';
 local alpha = `order' - 1;
@@ -41,22 +52,21 @@ local bool2=(`"`file1'"'!=`"`file2'"');
 
 preserve;
 if (`"`file1'"'!="") use `"`file1'"', replace;
-cap qui svy: total;
+qui svyset;
 local srt ="`r(settings)'";
 
 local wname1="";
 if ( "`srt'"==", clear")   qui svyset _n, vce(linearized);
 if ( "`srt'"~=", clear") {;
-qui svy: total `1';
-qui estat svyset;
+_dasp_wvar;
 local wname1=`"`e(wvar)'"';
 };
 
 tempvar y w1;
 cap drop `w1';
 cap drop `y';
-if ( "`wname1'" == "" )    qui gen `w1' = 1;
-if ( "`wname1'" ~= "" )    qui gen `w1' =`wname1';
+if ( "`wname1'" == "" )    qui gen double `w1' = 1;
+if ( "`wname1'" ~= "" )    qui gen double `w1' =`wname1';
 if ("`hsize1'" ~= "")    qui replace `w1' =  `w1'*`hsize1';
 qui gen _cd1=1;
 if ("`cond1'" ~= "")  qui replace _cd1=`cond1';
@@ -68,18 +78,18 @@ qui save `mas1', replace;
 restore;
 preserve;
 if (`"`file2'"'!="") use `"`file2'"', replace;
-cap qui svy: total;
+qui svyset;
+local srt ="`r(settings)'";
 local wname2="";
 if ( "`srt'"==", clear")   qui svyset _n, vce(linearized);
 if ( "`srt'"~=", clear") {;
-qui svy: total `2';
-qui estat svyset;
+_dasp_wvar;
 local wname2=`"`e(wvar)'"';
 };
 cap drop `y';
 tempvar `y' w2;
-if ( "`wname2'" == "" )    qui gen `w2' = 1;
-if ("`wname2'"~="")        qui gen `w2' =`wname2';
+if ( "`wname2'" == "" )    qui gen double `w2' = 1;
+if ("`wname2'"~="")        qui gen double `w2' =`wname2';
 if ("`hsize2'" ~= "")      qui replace `w2' =  `w2'*`hsize2';
 qui gen _cd2=1;
 if ("`cond2'" ~= "")       qui replace _cd2=`cond2';
@@ -95,32 +105,32 @@ qui sort `y', stable;
 
 collapse (sum) `w1' `w2', by(`y');
 tempvar _sw1 _sy1 _s2y1 _szs1;
-qui gen     `_sw1'  = sum(`w1');
+qui gen double     `_sw1'  = sum(`w1');
 local sw1=`_sw1'[_N];
 qui replace `_sw1'  = `_sw1'/`sw1';
-if (`alpha' >=1 ) qui gen   `_sy1'    = sum(`w1'*`y')/`sw1';
+if (`alpha' >=1 ) qui gen double   `_sy1'    = sum(`w1'*`y')/`sw1';
 
 if (`alpha' == 2 ){;
-qui gen   `_s2y1'   =  sum(`w1'*`y'^2)/`sw1';
-qui gen   `_szs1'   = `_sw1'*`y'^2;
+qui gen double   `_s2y1'   =  sum(`w1'*`y'^2)/`sw1';
+qui gen double   `_szs1'   = `_sw1'*`y'^2;
 };
 
 tempvar _sw2 _sy2 _s2y2 _szs2;
-qui gen     `_sw2'        = sum(`w2');
+qui gen double     `_sw2'        = sum(`w2');
 local sw2=`_sw2'[_N];
 qui replace `_sw2'      = `_sw2'/`sw2';
-if (`alpha' >=1 ) qui gen `_sy2'    = sum(`w2'*`y')/`sw2';
+if (`alpha' >=1 ) qui gen double `_sy2'    = sum(`w2'*`y')/`sw2';
 if (`alpha' ==2 ){;
-qui gen `_s2y2'   = sum(`w2'*`y'^2)/`sw2';
-qui gen `_szs2'   = `_sw2'*`y'^2;
+qui gen double `_s2y2'   = sum(`w2'*`y'^2)/`sw2';
+qui gen double `_szs2'   = `_sw2'*`y'^2;
 };
 
 local ninter=0;
 qui gen _case="";
-qui gen _num=0;
-qui gen _pline=0;
-qui gen _irange_pline=.;
-qui gen _arange_pline=.;
+qui gen double _num=0;
+qui gen double _pline=0;
+qui gen double _irange_pline=.;
+qui gen double _arange_pline=.;
 
 local bnodif=1;
 local strr1=`y'[1];
@@ -129,9 +139,9 @@ if (`alpha'==0) {; /* BEGIN ALPHA=0*/
 
 
 tempvar p1_0 p2_0 dif_0;
-qui gen `p1_0'  = `_sw1';
-qui gen `p2_0'  = `_sw2';
-qui gen `dif_0' = `p2_0'-`p1_0';
+qui gen double `p1_0'  = `_sw1';
+qui gen double `p2_0'  = `_sw2';
+qui gen double `dif_0' = `p2_0'-`p1_0';
 qui count;
 local chk=`r(N)'-1;
 
@@ -205,9 +215,9 @@ local eran=0;
 if (`alpha'==1) {; /* BEG ALPHA==1 */
 
 tempvar p1_1 p2_1 dif_1;
-qui gen `p1_1'=(`_sw1'*`y'-`_sy1');
-qui gen `p2_1'=(`_sw2'*`y'-`_sy2');
-qui gen `dif_1'=`p2_1'-`p1_1';
+qui gen double `p1_1'=(`_sw1'*`y'-`_sy1');
+qui gen double `p2_1'=(`_sw2'*`y'-`_sy2');
+qui gen double `dif_1'=`p2_1'-`p1_1';
 qui drop if `dif_1'>=. | `p1_1'==0 | `p2_1'==0  ; 
 qui count;
 local chk=`r(N)'-1;
@@ -296,13 +306,13 @@ if (`alpha'==2) {;
 
 tempvar p1_1 p2_1 dif_1;
 tempvar p1_2 p2_2 dif_2;
-qui gen `p1_2'=(`_szs1'-2.0*`_sy1'*`y'+`_s2y1');
-qui gen `p2_2'=(`_szs2'-2.0*`_sy2'*`y'+`_s2y2');
-qui gen `dif_2'=`p2_2'-`p1_2';
+qui gen double `p1_2'=(`_szs1'-2.0*`_sy1'*`y'+`_s2y1');
+qui gen double `p2_2'=(`_szs2'-2.0*`_sy2'*`y'+`_s2y2');
+qui gen double `dif_2'=`p2_2'-`p1_2';
 
-qui gen `p1_1'=(`_sw1'*`y'-`_sy1');
-qui gen `p2_1'=(`_sw2'*`y'-`_sy2');
-qui gen `dif_1'=`p2_1'-`p1_1';
+qui gen double `p1_1'=(`_sw1'*`y'-`_sy1');
+qui gen double `p2_1'=(`_sw2'*`y'-`_sy2');
+qui gen double `dif_1'=`p2_1'-`p1_1';
 qui drop if `dif_1'>=. | `p1_1'==0 | `p2_1'==0  ; 
 
 qui drop if `dif_2'>=. | `p1_2'==0 | `p2_2'==0  ; 

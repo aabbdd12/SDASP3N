@@ -409,7 +409,7 @@ if ("`test'" ~= "") {;
         local se = `sdif';
 
         local p = tprob(`df',`t');
-        if `t' > 0 { ;
+        if `t' < 0 { ;
                 local pl = `p'/2;
                 local pr = 1 - `pl';
         };
@@ -449,13 +449,13 @@ di in smcl in gr "{hline 9}{hline 72}";
 /* Display Ha. */
 
         local tt : di %8.4f `t';
-        local p1 : di %6.4f `pl';
+        local p1 : di %6.4f `pr';
         local p2 : di %6.4f `p';
-        local p3 : di %6.4f `pr';
+        local p3 : di %6.4f `pl';
 
-		        _ttest center2 " H0: est.(diff) <  `test'"  /*
+		        _ttest center2 " H0: est.(diff) <= `test'"  /*
         */             " H0: est.(diff) == `test'" /*
-        */             " H0: est.(diff) >  `test'";
+        */             " H0: est.(diff) >= `test'";
 
 		
 				        _ttest center2 " Against"  /*
@@ -463,15 +463,15 @@ di in smcl in gr "{hline 9}{hline 72}";
         */                     " Against" ;
 
         
-        _ttest center2 " H1: est.(diff) >= `test'"  /*
+        _ttest center2 " H1: est.(diff) >  `test'"  /*
         */             " H1: est.(diff) != `test'" /*
-        */             " H1: est.(diff) <= `test'";
+        */             " H1: est.(diff) <  `test'";
 
 
    di;
-        _ttest center2 "Pr(T < t) = @`p1'@"   /*
+        _ttest center2 "Pr(T > t) = @`p1'@"   /*
         */             "Pr(|T| > |t|) = @`p2'@" /*
-        */             "Pr(T > t) = @`p3'@";
+        */             "Pr(T < t) = @`p3'@";
 		
 		          forvalues i=1/3{;
                  if (`slevel'/100 < `p`i'') {;

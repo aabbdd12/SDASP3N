@@ -1,9 +1,9 @@
-* Februrary2022 - v3.03
-  DASP 3.0         : Distributive Analysis Stata Package
+* December2026 - v3.10
+  DASP 3.10        : Distributive Analysis Stata Package
                        
 d ===================================================
-d Version       : Version    3.04  
-d Date          : Februrary  2024
+d Version       : Version    3.10  
+d Date          : December 2026
 d Stata Version : Required  15.0 and higher
 d
 d ===================================================
@@ -55,6 +55,7 @@ f files/dtools/sjdensity.dlg
 f files/dtools/sjdensity.sthlp
 f files/dtools/sjdistrub.ado
 f files/dtools/sjdistrub.dlg
+f files/dtools/sjdistrub.sthlp
 
 
 f files/inequality/clorenz.ado

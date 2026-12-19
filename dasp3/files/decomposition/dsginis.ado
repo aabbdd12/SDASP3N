@@ -19,7 +19,7 @@ preserve;
 local rho=2;
 tempvar fw;
 qui gen `fw'=`fweight';
-gsort -`1';
+_dasp_gsort `1';
 cap drop if `1' >=.; 
 cap drop if `fw'>=.;
 gen vr = sum(`fw')^`rho'; gen p = vr  - vr[_n-1];
@@ -59,7 +59,7 @@ qui svyset ;
 if ( "`r(settings)'"==", clear") qui svyset _n, vce(linearized);
 
 local hweight=""; 
-cap qui svy: total `1'; 
+_dasp_wvar; 
 local hweight=`"`e(wvar)'"';
 cap ereturn clear; 
 

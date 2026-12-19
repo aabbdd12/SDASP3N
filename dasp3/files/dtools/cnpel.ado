@@ -33,7 +33,7 @@ version 9.2;
 args www yyy min max gr ng;
 preserve;
 if ("`gr'" ~="") qui keep if (`gr'==gn1[`ng']);
-sort `yyy';
+sort `yyy', stable;
 cap drop if `yyy'>=.;
 cap drop if `www'>=.;
 if (_N<101) qui set obs 101;
@@ -77,136 +77,17 @@ capture program drop gcnpe2;
 program define gcnpe2, rclass;
 version 9.2;
 args ww xxx yyy min max rtype band approach vgen  gr ng;
-preserve;
+/* DASP 3.10: the curve in one pass of Mata (_dasp_kern). Each point uses all the observations (the earlier loop
+   of nw left out the observation that had the number of the point) */
+_dasp_kern;
 tempvar www;
-if ("`gr'" ~="") qui gen `www'=`ww'*(`gr'== _gn1[`ng']);
-if ("`gr'" =="") qui gen `www'=`ww';
-cap drop if `yyy'>=.;
-cap drop if `www'>=.;
-cap drop if `xxx'>=.;
-
-
-
-tempvar _ra _npe  _t1 _t2  _kt5 _vy _vx _vx2 _vx3 _vx4;
-
-cap drop `_ra' `_npe' ;
-qui gen `_npe' =0;
-qui gen `_ra'  =0;
-local pas = (`max'-`min')/100;
-if (_N<101) qui set obs 101; 
-
-forvalues j=1/101 {;
-qui replace `_ra'=`min'+(`j'-1)*`pas' in `j';
-};
-                  
-
-if ("`rtype'"=="prc") {;
-gcnpquantile2l `www' `xxx'   `min' `max' ;
-svmat float _xx;
-cap matrix drop _xx;
-qui replace `_ra'=_xx1; drop _xx1;
-};
-
-forvalues j=1/101 {;
-if ("`approach'"=="nw") {;
-cap drop `_t1' `_t2' ; 
-qui gen `_t1'=`www'*exp(-0.5* ( ((`_ra'[`j']-`xxx')/`band')^2  )  )*`yyy';
-qui replace `_t1'=0  in `j';
-qui gen `_t2' =`www'*exp(-0.5* ( ((`_ra'[`j']-`xxx')/`band')^2  )  );
-qui replace `_t2' =0  in `j';
-qui sum  `_t1',  meanonly ;
-local su1 =  `r(sum)';
-qui  sum `_t2' ,  meanonly ;
-local su2 =  `r(sum)';
-local temp = `su1'/`su2';
-qui replace `_npe'  = `temp' in `j';
-};
-
-if ("`approach'"=="lle") {;
-
-cap drop `_kt5' `_vy' `_vx' `_vx2';
-qui gen `_kt5' = (exp(-0.5* ( ((`_ra'[`j']-`xxx')/`band')^2  )  )   )^0.5;
-qui gen `_vy'=`_kt5'*`yyy';
-qui gen `_vx'=`_kt5'*(`xxx'-`_ra'[`j']);
-qui gen `_vx2'=0.5*`_kt5'*(`xxx'-`_ra'[`j'])^2;
-qui regress `_vy'  `_kt5' `_vx' `_vx2'  [aw = `www'],noconstant;
-cap matrix drop _cc;
-matrix _cc = e(b);
-qui replace `_npe'  = el(_cc,1,1) in `j';
-
-};
-
-};
-qui keep in 1/101;
-set matsize 101;
-cap matrix drop _xx;
-mkmat `_npe' , matrix (_xx);
-restore;
-
-if ("`vgen'"=="yes") {; 
-qui count;
-local NN=`r(N)';
-local stp0=`NN'/100;
-set more off;
-if (`NN'>100) dis "WAIT: Estimation of in progress: ==>>";
-local stp=`stp0';
-local jj=0;
-local pr=10;
-local sym = ":";
-
-if ("`gr'" ~="") qui gen `www'=`ww'*(`gr'== _gn1[`ng']);
-if ("`gr'" =="") qui gen `www'=`ww';
-
-
-tempvar  _npe  _t1 _t2  _kt5 _vy _vx _vx2 _vx3 _vx4;
-cap drop `_npe' ;
-qui gen `_npe' = 0;
-qui count;                   
-forvalues j=1/`r(N)' {;
-
-if ("`approach'"=="nw") {;
-cap drop `_t1' `_t2' ; 
-qui gen `_t1'=`www'*exp(-0.5* ( ((`xxx'[`j']-`xxx')/`band')^2  )  )*`yyy';
-qui replace `_t1'=0  in `j';
-qui gen `_t2' =`www'*exp(-0.5* ( ((`xxx'[`j']-`xxx')/`band')^2  )  );
-qui replace `_t2' =0  in `j';
-qui sum  `_t1',  meanonly ;
-local su1 =  `r(sum)';
-qui  sum `_t2' ,  meanonly ;
-local su2 =  `r(sum)';
-local temp = `su1'/`su2';
-qui replace `_npe'  = `temp' in `j';
-};
-
-if ("`approach'"=="lle") {;
-
-cap drop `_kt5' `_vy' `_vx' `_vx2';
-qui gen `_kt5' = (exp(-0.5* ( ((`xxx'[`j']-`xxx')/`band')^2  )  )   )^0.5;
-qui gen `_vy'=`_kt5'*`yyy';
-qui gen `_vx'=`_kt5'*(`xxx'-`xxx'[`j']);
-qui gen `_vx2'=0.5*`_kt5'*(`xxx'-`xxx'[`j'])^2;
-qui regress `_vy'  `_kt5' `_vx' `_vx2'  [aw = `www'], noconstant;
-cap matrix drop _cc;
-matrix _cc = e(b);
-qui replace `_npe'  = el(_cc,1,1) in `j';
-};
-
-if (`j'>=`stp' & (`NN'>=100)) {;
-dis "`sym'", _continue ;
-local stp = `stp'+`stp0';
-local jj=`jj' + 1;
-if (`jj'/2 == round(`jj'/2)) local sym = ":";
-if (`jj'/2 != round(`jj'/2)) local sym = ".";
-};
-if (`jj'==10 ) {;
-if (`NN'>=100) dis "`pr'%";
-local jj=0;
-local pr=`pr'+10;
-};
-};
-if (`NN'>=100)  dis "<== END";
+if ("`gr'" ~="") qui gen double `www'=`ww'*(`gr'== _gn1[`ng']);
+if ("`gr'" =="") qui gen double `www'=`ww';
+mata: _dk_curve("`xxx'", "`yyy'", "`www'", `min', `max', "`rtype'", `band', "`approach'", "npr", 0, 0, "_xx");
+if ("`vgen'"=="yes") {;
 cap drop _npe;
-gen _npe = `_npe';
+qui gen double _npe = .;
+mata: _dk_vgen("`xxx'", "`yyy'", "`www'", `band', "`approach'", "npr", ("`approach'"=="nw"), "_npe");
 };
 end;
 
@@ -217,156 +98,18 @@ end;
 capture program drop gnpde2;
 program define gnpde2, rclass;
 version 9.2;
-args ww xxx yyy min max rtype band approach vgen gr ng;
-
-preserve;
+args ww xxx yyy min max rtype band approach vgen  gr ng;
+/* DASP 3.10: the curve in one pass of Mata (_dasp_kern). Each point uses all the observations (the earlier loop
+   of nw left out the observation that had the number of the point) */
+_dasp_kern;
 tempvar www;
-if ("`gr'" ~="") qui gen `www'=`ww'*(`gr'== _gn1[`ng']);
-if ("`gr'" =="") qui gen `www'=`ww';
-cap drop if `yyy'>=.;
-cap drop if `www'>=.;
-cap drop if `xxx'>=.;
-
-
-tempvar _ra  _nped  pasA pasA1 pasB pasC pasC1 pasD _kt5 _vy _vx _vx2 _vx3 _vx4;
-
-cap drop `_ra'  `_nped' ;
-gen `_nped' =0;
-gen `_ra' =0;
-
-
-local pas = (`max'-`min')/100;
-if (_N<101) qui set obs 101;                   
-gen _s2 = sum( `www' ); 
-
-forvalues j=1/101 {;
-qui replace `_ra'=`min'+(`j'-1)*`pas' in `j';
-};
-                  
-
-if ("`rtype'"=="prc") {;
-gcnpquantile2l `www' `xxx'   `min' `max' ;
-svmat float _xx;
-cap matrix drop _xx;
-qui replace `_ra'=_xx1; drop _xx1;
-};
-forvalues j=1/101 {;
-if ("`approach'"=="nw") {;
-            qui gen `pasA'=`www'*((`xxx'-`_ra' [`j'])/(`band'^2)*exp(-0.5*((`_ra' [`j']-`xxx')/`band')^2))*(`yyy');
-            qui sum `pasA', meanonly;
-            local supA=`r(mean)';
-            
-            qui gen `pasA1'=`www'*exp(-0.5*((`_ra' [`j']-`xxx')/`band')^2)*`yyy';
-            qui sum `pasA1', meanonly;
-            local supA1=`r(mean)';
-            
-            qui gen `pasB'=`www'*exp(-0.5*((`_ra' [`j']-`xxx')/`band')^2);
-             qui sum `pasB', meanonly;
-            local supB=`r(mean)';
-        
-            qui gen `pasC'=`www'*((`xxx'-`_ra' [`j'])/(`band'^2)*exp(-0.5*((`_ra' [`j']-`xxx')/`band')^2));
-            qui sum `pasC', meanonly;
-            local supC=`r(mean)';
-     
-            qui gen `pasC1'=`www'*exp(-0.5*((`_ra' [`j']-`xxx')/`band')^2);
-             qui sum `pasC1', meanonly;
-            local supC1=`r(mean)';
-           
-            qui gen `pasD'=`www'*exp(-0.5*((`_ra' [`j']-`xxx')/`band')^2)*`yyy';
-            qui sum `pasD', meanonly;
-            local supD=`r(mean)';
-            
-            local val=((`supA1'+`supA')/`supB')-((`supC1'+`supC')*`supD')/`supB'^2;
-            qui replace `_nped'  = `val' in `j';
-cap drop `pasA' `pasA1' `pasB' `pasC' `pasC1' `pasD' ;
-};
-
-
-if ("`approach'"=="lle") {;
-
-
-cap drop `_kt5' `_vy' `_vx' `_vx2';
-qui gen `_kt5' = (exp(-0.5* ( ((`_ra' [`j']-`xxx')/`band')^2  )  )   )^0.5;
-qui gen `_vy' =`_kt5'*`yyy';
-qui gen `_vx' =`_kt5'*(`xxx'-`_ra' [`j']);
-qui gen `_vx2'=0.5*`_kt5'*(`xxx'-`_ra' [`j'])^2 ;
-qui regress `_vy'   `_kt5' `_vx' `_vx2'  [aw=`www'], noconstant;
-cap matrix drop cc;
-matrix cc = e(b);
-qui replace `_nped'  = el(cc,1,2) in `j';
-};
-
-};
-
-
-
-qui keep in 1/101;
-set matsize 101;
-cap matrix drop _xx;
-mkmat `_nped', matrix (_xx);
-restore;
-
-if ("`vgen'"=="yes") {; 
-
-
-if ("`gr'" ~="") qui gen `www'=`ww'*(`gr'== _gn1[`ng']);
-if ("`gr'" =="") qui gen `www'=`ww';
-
-
-tempvar  _npe  _t1 _t2  _kt5 _vy _vx _vx2 _vx3 _vx4;
-cap drop `_npe' ;
-qui gen `_npe' = 0;
-qui count;                   
-forvalues j=1/`r(N)' {;
-
-if ("`approach'"=="nw") {;
-		            qui gen `pasA'=`www'*((`xxx'-`xxx' [`j'])/(`band'^2)*exp(-0.5*((`xxx' [`j']-`xxx')/`band')^2))*(`yyy');
-            qui sum `pasA', meanonly;
-            local supA=`r(mean)';
-            
-            qui gen `pasA1'=`www'*exp(-0.5*((`xxx' [`j']-`xxx')/`band')^2)*`yyy';
-            qui sum `pasA1', meanonly;
-            local supA1=`r(mean)';
-            
-            qui gen `pasB'=`www'*exp(-0.5*((`xxx' [`j']-`xxx')/`band')^2);
-             qui sum `pasB', meanonly;
-            local supB=`r(mean)';
-        
-            qui gen `pasC'=`www'*((`xxx'-`xxx' [`j'])/(`band'^2)*exp(-0.5*((`xxx' [`j']-`xxx')/`band')^2));
-            qui sum `pasC', meanonly;
-            local supC=`r(mean)';
-     
-            qui gen `pasC1'=`www'*exp(-0.5*((`xxx' [`j']-`xxx')/`band')^2);
-             qui sum `pasC1', meanonly;
-            local supC1=`r(mean)';
-           
-            qui gen `pasD'=`www'*exp(-0.5*((`xxx' [`j']-`xxx')/`band')^2)*`yyy';
-            qui sum `pasD', meanonly;
-            local supD=`r(mean)';
-            
-            local val=((`supA1'+`supA')/`supB')-((`supC1'+`supC')*`supD')/`supB'^2;
-            qui replace `_nped'  = `val' in `j';
-		cap drop `pasA' `pasA1' `pasB' `pasC' `pasC1' `pasD' ;
-
-};
-
-if ("`approach'"=="lle") {;
-
-cap drop `_kt5' `_vy' `_vx' `_vx2';
-qui gen `_kt5' = (exp(-0.5* ( ((`xxx' [`j']-`xxx')/`band')^2  )  )   )^0.5;
-qui gen `_vy' =`_kt5'*`yyy';
-qui gen `_vx' =`_kt5'*(`xxx'-`xxx' [`j']);
-qui gen `_vx2'=0.5*`_kt5'*(`xxx'-`xxx' [`j'])^2 ;
-qui regress `_vy'   `_kt5' `_vx' `_vx2'  [aw=`www'], noconstant;
-cap matrix drop cc;
-matrix cc = e(b);
-qui replace `_nped'  = el(cc,1,2) in `j';
-};
-
-
-};
+if ("`gr'" ~="") qui gen double `www'=`ww'*(`gr'== _gn1[`ng']);
+if ("`gr'" =="") qui gen double `www'=`ww';
+mata: _dk_curve("`xxx'", "`yyy'", "`www'", `min', `max', "`rtype'", `band', "`approach'", "dnp", 0, 0, "_xx");
+if ("`vgen'"=="yes") {;
 cap drop _nped;
-gen _nped = `_nped';
+qui gen double _nped = .;
+mata: _dk_vgen("`xxx'", "`yyy'", "`www'", `band', "`approach'", "dnp", 0, "_nped");
 };
 end;
 
@@ -382,7 +125,7 @@ args www yyy val gr ng;
 local min=0;
 preserve;
 if ("`gr'" ~="") qui keep if (`gr'==gn1[`ng']);
-sort `yyy';
+sort `yyy', stable;
 cap drop if `yyy'>=.;
 cap drop if `www'>=.;
 
@@ -417,58 +160,14 @@ capture program drop cnpe2;
 program define cnpe2, rclass;
 version 9.2;
 args ww xxx yyy xval rtype band approach vgen  gr ng;
-preserve;
+/* DASP 3.10: in Mata (_dasp_kern) */
+_dasp_kern;
 tempvar www;
-if ("`gr'" ~="") qui gen `www'=`ww'*(`gr'== _gn1[`ng']);
-if ("`gr'" =="") qui gen `www'=`ww';
-cap drop if `yyy'>=.;
-cap drop if `www'>=.;
-cap drop if `xxx'>=.;
-
-
-
-tempvar _ra _npe  _t1 _t2  _kt5 _vy _vx _vx2 _vx3 _vx4;
-
-cap drop  `_npe' ;
-qui gen   `_npe' =0;
-
-         
-
-if ("`rtype'"=="prc") {;
-cnpquantile2l `www' `xxx' `xval'  ;
-local xval = `r(lqi)';
-};
-
-
-if ("`approach'"=="nw") {;
-cap drop `_t1' `_t2' ; 
-qui gen `_t1'=`www'*exp(-0.5* ( ((`xval'-`xxx')/`band')^2  )  )*`yyy';
-qui replace `_t1'=0  in `j';
-qui gen `_t2' =`www'*exp(-0.5* ( ((`xval'-`xxx')/`band')^2  )  );
-qui replace `_t2' =0  in `j';
-qui sum  `_t1',  meanonly ;
-local su1 =  `r(sum)';
-qui  sum `_t2' ,  meanonly ;
-local su2 =  `r(sum)';
-local _npe = `su1'/`su2';
-};
-
-if ("`approach'"=="lle") {;
-
-cap drop `_kt5' `_vy' `_vx' `_vx2';
-qui gen `_kt5' = (exp(-0.5* ( ((`xval'-`xxx')/`band')^2  )  )   )^0.5;
-qui gen `_vy'=`_kt5'*`yyy';
-qui gen `_vx'=`_kt5'*(`xxx'-`xval');
-qui gen `_vx2'=0.5*`_kt5'*(`xxx'-`xval')^2;
-qui regress `_vy'  `_kt5' `_vx' `_vx2'  [aw = `www'],noconstant;
-cap matrix drop _cc;
-matrix _cc = e(b);
-local _npe = el(_cc,1,1);
-};
-
-return scalar npe = `_npe';
-restore;
-
+tempname est;
+if ("`gr'" ~="") qui gen double `www'=`ww'*(`gr'== _gn1[`ng']);
+if ("`gr'" =="") qui gen double `www'=`ww';
+mata: _dk_point("`xxx'", "`yyy'", "`www'", `xval', "`rtype'", `band', "`approach'", "npr", 0, "`est'", "");
+return scalar npe = scalar(`est');
 end;
 
 
@@ -477,78 +176,15 @@ end;
 capture program drop npde2;
 program define npde2, rclass;
 version 9.2;
-args ww xxx yyy xval rtype band approach vgen gr ng;
-
-preserve;
+args ww xxx yyy xval rtype band approach vgen  gr ng;
+/* DASP 3.10: in Mata (_dasp_kern) */
+_dasp_kern;
 tempvar www;
-if ("`gr'" ~="") qui gen `www'=`ww'*(`gr'== _gn1[`ng']);
-if ("`gr'" =="") qui gen `www'=`ww';
-cap drop if `yyy'>=.;
-cap drop if `www'>=.;
-cap drop if `xxx'>=.;
-
-
-tempvar   _nped  pasA pasA1 pasB pasC pasC1 pasD _kt5 _vy _vx _vx2 _vx3 _vx4;
-
-                 
-gen _s2 = sum( `www' ); 
-
-              
-
-if ("`rtype'"=="prc") {;
-gcnpquantile2l `www' `xxx'   `xval' ;
-local xval = r(lqi);
-};
-
-if ("`approach'"=="nw") {;
-            qui gen `pasA'=`www'*((`xxx'-`xval')/(`band'^2)*exp(-0.5*((`xval'-`xxx')/`band')^2))*(`yyy');
-            qui sum `pasA', meanonly;
-            local supA=`r(mean)';
-            
-            qui gen `pasA1'=`www'*exp(-0.5*((`xval'-`xxx')/`band')^2)*`yyy';
-            qui sum `pasA1', meanonly;
-            local supA1=`r(mean)';
-            
-            qui gen `pasB'=`www'*exp(-0.5*((`xval'-`xxx')/`band')^2);
-             qui sum `pasB', meanonly;
-            local supB=`r(mean)';
-        
-            qui gen `pasC'=`www'*((`xxx'-`xval')/(`band'^2)*exp(-0.5*((`xval'-`xxx')/`band')^2));
-            qui sum `pasC', meanonly;
-            local supC=`r(mean)';
-     
-            qui gen `pasC1'=`www'*exp(-0.5*((`xval'-`xxx')/`band')^2);
-             qui sum `pasC1', meanonly;
-            local supC1=`r(mean)';
-           
-            qui gen `pasD'=`www'*exp(-0.5*((`xval'-`xxx')/`band')^2)*`yyy';
-            qui sum `pasD', meanonly;
-            local supD=`r(mean)';
-            
-            local val=((`supA1'+`supA')/`supB')-((`supC1'+`supC')*`supD')/`supB'^2;
-            local _npe  = `val';
-cap drop `pasA' `pasA1' `pasB' `pasC' `pasC1' `pasD' ;
-};
-
-
-if ("`approach'"=="lle") {;
-cap drop `_kt5' `_vy' `_vx' `_vx2';
-qui gen `_kt5' = (exp(-0.5* ( ((`xval'-`xxx')/`band')^2  )  )   )^0.5;
-qui gen `_vy' =`_kt5'*`yyy';
-qui gen `_vx' =`_kt5'*(`xxx'-`xval');
-qui gen `_vx2'=0.5*`_kt5'*(`xxx'-`xval')^2 ;
-qui regress `_vy'   `_kt5' `_vx' `_vx2'  [aw=`www'], noconstant;
-cap matrix drop cc;
-matrix cc = e(b);
-local _npe  = el(cc,1,2);
-};
-
-
-return scalar npe = `_npe';
-restore;
-
-
-
+tempname est;
+if ("`gr'" ~="") qui gen double `www'=`ww'*(`gr'== _gn1[`ng']);
+if ("`gr'" =="") qui gen double `www'=`ww';
+mata: _dk_point("`xxx'", "`yyy'", "`www'", `xval', "`rtype'", `band', "`approach'", "dnp", 0, "`est'", "");
+return scalar npe = scalar(`est');
 end;
 
 
@@ -618,7 +254,7 @@ if ("`appr'"=="")  local appr = "lle";
 qui svyset ;
 if ( "`r(settings)'"==", clear") qui svyset _n, vce(linearized);
 local hweight=""; 
-cap qui svy: total `1'; 
+_dasp_wvar; 
 local hweight=`"`e(wvar)'"';
 cap ereturn clear; 
 
@@ -631,7 +267,7 @@ if ("`max'" ~= "" ) local dgr = "yes";
 tempvar fw;
 local _cory  = "";
 local label = "";
-qui gen `fw'=1;
+qui gen double `fw'=1;
 
 
 
@@ -785,7 +421,7 @@ if ("`hgroup'"=="") {;
 local label`f'  =  "``k''";
 if ("`type'"=="npr") {;
 gcnpe2 `fw' `xvar' ``k'' `min' `max'  `rtype' `band'  `approach' `vgen' ;
-qui svmat float _xx;
+qui svmat double _xx;
 cap matrix drop _xx;
 rename _xx1 _cory`k';
 
@@ -796,7 +432,7 @@ qui gen _npe_``k''=_npe  ;
 };
 if ("`type'"=="dnp") {;
  gnpde2 `fw' `xvar' ``k'' `min' `max'  `rtype' `band' `approach' `vgen';
-qui svmat float _xx;
+qui svmat double _xx;
 cap matrix drop _xx;
 rename _xx1 _cory`k';
 
@@ -814,7 +450,7 @@ local label`f'  : label (`hgroup') `kk';
 if ( "`label`f''" == "") local label`f'   = "Group: `kk'";
 if ("`type'"=="npr") {;
 gcnpe2 `fw' `xvar'  `1' `min' `max'  `rtype' `band' `approach' `vgen'  `hgroup' `k';
-qui svmat float _xx;
+qui svmat double _xx;
 cap matrix drop _xx;
 rename _xx1 _cory`k';
 
@@ -825,7 +461,7 @@ qui gen _npe_`label`f''=_npe;
 };
 if ("`type'"=="dnp") {;
 gnpde2 `fw' `xvar'  `1' `min' `max'  `rtype' `band' `approach' `vgen'  `hgroup' `k';
-qui svmat float _xx;
+qui svmat double _xx;
 cap matrix drop _xx;
 rename _xx1 _cory`k';
 

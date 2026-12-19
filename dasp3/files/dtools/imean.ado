@@ -38,7 +38,7 @@ local est  =  el(_aa,1,1);
 matrix _vv=e(V);
 local std= el(_vv,1,1)^0.5;  
 
-qui svydes;
+qui _dasp_df;
 local fr=`r(N_units)'-`r(N_strata)';
 local lvl=(100-`level')/100;
 if ("`conf'"=="ts") local lvl=`lvl'/2;
@@ -62,6 +62,7 @@ program define imean, eclass;
 version 9.2;
 syntax varlist(min=1)[, HSize(varname) HGroup(varname)  CONF(string)
 LEVEL(real 95) DEC(int 6)];
+if ("`hgroup'"!="") _dasp_hgnum `hgroup';
 
 
 if ("`conf'"=="")          local conf="ts";
@@ -72,7 +73,7 @@ if ( "`r(settings)'"==", clear") qui svyset _n, vce(linearized);
 
 
 local hweight=""; 
-cap qui svy: total `1'; 
+_dasp_wvar; 
 local hweight=`"`e(wvar)'"';
 cap ereturn clear; 
 

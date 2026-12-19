@@ -1,9 +1,9 @@
-* Februrary2022 - v3.03
-  DASP 3.0         : Distributive Analysis Stata Package
+* December2026 - v3.10
+  DASP 3.10        : Distributive Analysis Stata Package
                        
 d ===================================================
-d Version       : Version   3.03   
-d Date          : Februrary  2022
+d Version       : Version    3.10   
+d Date          : December 2026
 d Stata Version : Required  15.0 and higher
 d
 d ===================================================
@@ -37,6 +37,5 @@ f files/data/perede94I.dta
 f files/data/peru94_A_I.dta
 f files/data/targeting.dta
 f files/data/vat_source_mx_2012.dta
-f files/auxiliaries/wgnuplot.exe
 f files/auxiliaries/xml_taba_options.txt
 f files/auxiliaries/xml_tab_options.txt

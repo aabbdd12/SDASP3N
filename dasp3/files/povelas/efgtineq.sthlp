@@ -42,7 +42,7 @@ by default.
 
 {title:Reference(s)}
 
-{p 4 4 2} Araar Abdelkrim and Jean-Yves Duclos (2007). {browse "http://132.203.59.36/CIRPEE/cahierscirpee/2007/description/descrip0735.htm":Poverty and Inequality Components: a Micro Framework}, W.P. 35-07 CIRPEE, Université Laval. {p_end}
+{p 4 4 2} Araar Abdelkrim and Jean-Yves Duclos (2007). {browse "https://ideas.repec.org/p/lvl/lacicr/0735.html":Poverty and Inequality Components: a Micro Framework}, W.P. 35-07 CIRPEE, Université Laval. {p_end}
 {p 4 4 2} Kakwani, N. (1993) "Poverty and economic growth with application to Côte D’Ivoire", Review of Income and Wealth, 39(2): 121:139. {p_end}
 
 

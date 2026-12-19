@@ -65,7 +65,7 @@ if ("`cnor'" ~= "yes") {;
 
 if (`alpha' > 0) {;
 if (`al1' == 0 & `pline' ~=0 & "`fnor'" == "yes")               qui replace    `numi' = `hs'/`pline'*(`pline'> `1')*`component'  ;
-if (`al1' == 0 & `pline' ~=0 & "`fnor'" ~= "yes")               qui replace    `numi' = `alpha'*`hs'*(`pline'> `1') if (`pline'>`1')*`component' ;
+if (`al1' == 0 & `pline' ~=0 & "`fnor'" ~= "yes")               qui replace    `numi' = `alpha'*`hs'*(`pline'> `1')*`component' ;
 if (`al1' ~= 0 & `pline' ~=0 & "`fnor'" == "yes")               qui replace    `numi' = `alpha'/`pline'*`hs'*((`pline'-`1')/`pline')^`al1'*`component'  if (`pline'>`1');
 if (`al1' ~= 0 & `pline' ~=0 & "`fnor'" ~= "yes" )              qui replace    `numi' = `alpha'*`hs'*((`pline'-`1'))^`al1'*`component'  if (`pline'>`1');
 							 
@@ -165,7 +165,7 @@ end;
 capture program drop gcdomcc2;
 program define gcdomcc2, rclass;
 version 9.2;
-syntax varlist(min=1)[,  HWEIGHT(string) HSize(string) HGroup(varname) NGroup(int 1) prc(real 100) COMPonent(string) ALpha(real 1) 
+syntax varlist(min=1)[,  HWEIGHT(string) HSize(string) HGroup(varname) NGroup(int 1) prc(real 100) COMPonent(string) ALpha(real 1)
 MIN(real 0) MAX(real 10000)
 cnor(string)
 fnor(string)
@@ -175,196 +175,52 @@ level(real 95)
 conf(string)
 label(string)
 ];
+/* DASP 3.10: the whole curve in one pass of Mata (_dasp_kern), with the standard errors of svy: ratio */
+_dasp_kern;
 preserve;
 tokenize `varlist';
 tempvar hs hsr hsy;
 if ("`hsize'"~="") {;
-gen `hs' =`hsize';
-gen `hsr'=`hsize';
+qui gen double `hs' =`hsize';
+qui gen double `hsr'=`hsize';
 };
-
 if ("`hsize'"=="") {;
-gen `hs' =1;
-gen `hsr'=1;
+qui gen double `hs' =1;
+qui gen double `hsr'=1;
 };
-
 local prc = `prc'/100;
-
 if ("`hgroup'"~="")    qui replace `hs'  =`hs'*(`hgroup'==`ngroup');
-
 if ("`hweight'"=="")   {;
 tempvar hweight;
-gen `hweight' = 1;
+qui gen `hweight' = 1;
 };
-
-gen `hsy'=`hs'*`component';
-
+qui gen double `hsy'=`hs'*`component';
 cap drop if `1'>=.;
-
-cap drop `num' `denum';
-tempvar num denum numi;
-qui gen    `num' = 0;
-qui gen    `numi'= 0;
-
-
-local al1 = `alpha' - 1;
-
 if ("`cnor'" ~= "yes" & "`component'"~="")    qui replace `hs'  =`hs'*(`component'!=0);
-
-if ("`hweight'"=="")   {;
-tempvar hweight;
-gen `hweight' = 1;
-};
-
-
-if ("`dci'"=="no") {;
-qui replace `hs' = `hs'*`hweight';
-qui replace `hsr'=`hsr'*`hweight';
-qui replace `hsy'=`hsy'*`hweight';
-};
-
-
-
-tempvar ra vimpp _limpp _uimpp;
-
-gen  `vimpp'=0;
-gen `_limpp'=0;
-gen `_uimpp'=0;
-
-
+local ci = ("`dci'"=="yes");
+local tt = 0;
 if ("`dci'"=="yes"){;
-qui svydes;
+qui _dasp_df;
 local fr=`r(N_units)'-`r(N_strata)';
 local lvl=(100-`level')/100;
 if ("`conf'"=="ts") local lvl=`lvl'/2;
 local tt=invttail(`fr',`lvl');
 };
-
-
-
-
-
-
-gen `ra'=0;
-local pas = (`max'-`min')/100;
 if (_N<101) qui set obs 101;
-
 dis "Estimation for component: `label'";
-
-forvalues j=1/101 {;
-
-qui replace `ra'=`min'+(`j'-1)*`pas' in `j';
-local pline = `min'+(`j'-1)*`pas';
-
-
-cap drop `num' `numi';
-tempvar   num denum numi;
-qui gen    `num' = 0;
-qui gen    `numi'= 0;
-	
-				    
-if (`alpha' == 0 )                                            qui replace    `num' = `hs'*(`pline'> `1');
-if (`alpha' ~= 0 & `pline' ~=0 & "`fnor'" == "yes")           qui replace    `num' = `hs'*((`pline'-`1')/`pline')^`alpha'  if (`pline'>`1');
-if (`alpha' ~= 0 & `pline' ~=0 & "`fnor'" ~= "yes")           qui replace    `num' = `hs'*((`pline'-`1'))^`alpha'          if (`pline'>`1');
-
-if ("`cnor'" ~= "yes") {;
-
-if (`alpha' > 0) {;
-if (`al1' == 0 & `pline' ~=0 & "`fnor'" == "yes")               qui replace    `numi' = `hs'/`pline'*(`pline'> `1')*`component'  ;
-if (`al1' == 0 & `pline' ~=0 & "`fnor'" ~= "yes")               qui replace    `numi' = `alpha'*`hs'*(`pline'> `1') if (`pline'>`1')*`component' ;
-if (`al1' ~= 0 & `pline' ~=0 & "`fnor'" == "yes")               qui replace    `numi' = `alpha'/`pline'*`hs'*((`pline'-`1')/`pline')^`al1'*`component'  if (`pline'>`1');
-if (`al1' ~= 0 & `pline' ~=0 & "`fnor'" ~= "yes" )              qui replace    `numi' = `alpha'*`hs'*((`pline'-`1'))^`al1'*`component'  if (`pline'>`1');
-							 
-};
-};
-
-if ("`cnor'" == "yes") {;
-if (`alpha' > 0) {;
-if (`al1' == 0 & `pline' ~=0 & "`fnor'" == "yes")            qui replace    `numi' = `alpha'/`pline'*`hs'*(`pline'> `1')*`component' ;
-if (`al1' == 0 & `pline' ~=0 & "`fnor'" ~= "yes")            qui replace    `numi' = `alpha'*`hs'*(`pline'> `1')*`component' ;
-if (`al1' ~= 0 & `pline' ~=0 & "`fnor'" == "yes")            qui replace    `numi' = `alpha'/`pline'*`hs'*((`pline'-`1')/`pline')^`al1'*`component'   if (`pline'>`1');
-if (`al1' ~= 0 & `pline' ~=0 & "`fnor'" ~= "yes")            qui replace    `numi' = `alpha'*`hs'*((`pline'-`1'))^`al1'*`component'   if (`pline'>`1');
-						     
-};
-
-};
-
-
+local h = .;
 if (`alpha' == 0) {;
-tempvar fw;
-qui gen `fw' =`hs'*`hweight';
-qui su `1' [aw=`fw'], detail;           
-local tmp = (`r(p75)'-`r(p25)')/1.34;                          
-local tmp = (`tmp'<`r(sd)')*`tmp'+(`tmp'>=`r(sd)')*`r(sd)' ;    
-local h   = 0.9*`tmp'*_N^(-1.0/5.0);  
-qui replace `numi' =  `hs' *exp(-0.5* ( ((`pline'-`1')/`h')^2  )  )/( `h'* sqrt(2*c(pi)));  
-qui replace `numi' = `numi'*`component';
+tempvar fw_h;
+qui gen double `fw_h' =`hs'*`hweight';
+mata: st_local("h", strofreal(_dk_band("`1'", "`fw_h'", st_nobs()), "%21.0g"));
 };
-
-
-
-qui sum `numi'; local snumi    = `r(sum)';
-qui sum `hs';   local shs      = `r(sum)';
-qui sum `hsr';  local shsr     = `r(sum)';
-qui sum `hsy';  local shsy     = `r(sum)';
-
-if ("`cnor'"=="no"){;
-
-
-if ("`dci'"=="no") {;
-local impp = `snumi'/`shsr'; 
-};
-
-if ("`dci'"=="yes"){;
-
-qui svy: ratio `numi'/`hsr';
-matrix _aa=e(b);
-local impp = el(_aa,1,1);
-cap drop matrix _vv;
-matrix _vv=e(V);
-local simpp = el(_vv,1,1)^0.5;
-local limpp   = `impp' - `tt'*`simpp';
-local uimpp   = `impp' + `tt'*`simpp';
-
-};
-
-};
-
-
-if ("`cnor'"=="yes"){;
-
-if ("`dci'"=="no"){;
-local impp    = `snumi'/`shsy'; 
-};
-
-if ("`dci'"=="yes"){;
-qui svy: ratio `numi'/`hsy';
-matrix _aa=e(b);
-local impp = el(_aa,1,1);
-cap drop matrix _vv;
-matrix _vv=e(V);
-local simpp = el(_vv,1,1)^0.5;
-local limpp   = `impp' - `tt'*`simpp';
-local uimpp   = `impp' + `tt'*`simpp';
-};
-
-};
-
-if ("`dci'"=="no") qui replace `vimpp'=`prc'*`impp' in `j';
-if ("`dci'"=="yes") {;
- qui replace `_limpp'=`prc'*`limpp' in `j';
- qui replace `_uimpp'=`prc'*`uimpp' in `j';
-};
-
-if (`j'!=101)  dis "." ,  _continue;
-if (`j'/10==round(`j'/10)) dis " "  %4.2f `j' " %";
-
-};
-qui keep in 1/101;
-set matsize 101;
-cap matrix drop _xx;
-if ("`dci'"=="no")  mkmat `vimpp', matrix (_xx);
-if ("`dci'"=="yes") mkmat `_limpp' `_uimpp', matrix (_xx);
+                         local den "`hsr'";
+if ("`cnor'"=="yes")     local den "`hsy'";
+local nor = ("`fnor'"=="yes");
+mata: _dk_svcd("`1'", "`hs'", "`component'", "`den'", `h', "", "", "", ., "one", 1, 0, `min', `max', `alpha', `nor', `ci', `tt', "_xx");
+matrix _xx = _xx*`prc';
+if ("`dci'"=="no")  matrix _xx = _xx[1..., 1];
+if ("`dci'"=="yes") matrix _xx = _xx[1..., 3..4];
 restore;
 end;
 
@@ -380,10 +236,11 @@ HSize(varname)  HGroup(varname)  inc(varname)  ORDER(real 1) PLINE(real 10000)
 PRC(real 1)
 cnor(string)
 fnor(string)
-DEC(int 9)
+DEC(int 6)
 DSTE(int 1)
 LRES(int 0) SRES(string) DCI(string) LEVEL(real 95)
 CONF(string) DIF(string) MIN(string) MAX(string) DGRA(int 1) SGRA(string) EGRA(string) *];
+if ("`hgroup'"!="") _dasp_hgnum `hgroup';
 
 _get_gropts , graphopts(`options') ;
 	local options `"`s(graphopts)'"';
@@ -429,16 +286,16 @@ preserve;
 qui svyset ;
 if ( "`r(settings)'"==", clear") qui svyset _n, vce(linearized);
 local hweight=""; 
-cap qui svy: total `1'; 
+_dasp_wvar; 
 local hweight=`"`e(wvar)'"';
 cap ereturn clear; 
 
 
 
 local hweight=""; 
-cap qui svy: total `1'; 
+_dasp_wvar; 
 
-cap if (`e(wvar)') local hweight=`"`e(wvar)'"';
+local hweight=`"`e(wvar)'"';
 if ("`e(wvar)'"~="`hweight'") dis as txt in blue " Warning: sampling weight is initialized but not found.";
 
 
@@ -513,7 +370,7 @@ local kk2 = `k2'+2;
 /*****RESULTS*****/
 
 local targetg = "Whole population";
-local dec = 6;
+/* the number of decimals is the one asked by dec() (DASP 3.10) */
 if ("`hgroup'"!="") {;
        tempname table;
 	.`table'  = ._tab.new, col(4);
@@ -530,8 +387,8 @@ if ("`hgroup'"!="") {;
      			            di as text     "{col 4}Poverty line       : "  %5.2f `pline'       ;
 						    di as text     "{col 4}Component          : "  %5.2f "`com1'"      ;	  						  		
 	.`table'.sep, top;
-	.`table'.titles "Groups)  " "Population  " "FGT index"  "CD: Impact on "          ;
-	.`table'.titles "         " "  Share    " "         "           "Group   "   ;
+	.`table'.titles "Groups   " "Population  " "FGT index"  "  CD(z)  "          ;
+	.`table'.titles "         " "  Share    " "         "           "        "   ;
 	.`table'.sep, mid;
 	local nalt = "ddd";
 	forvalues i=1/`k2'{;
@@ -562,11 +419,11 @@ if ("`hgroup'"=="") {;
 	.`table'.strcolor . .  ;
 	.`table'.numcolor yellow yellow  ;
 	.`table'.numfmt %16.`dec'f  %16.`dec'f  ;
-	di _n as text "{col 1} targeting population groups and poverty";
+	di _n as text "{col 1} Consumption dominance curve at the poverty line z (second line: its standard error)";
          
 	.`table'.sep, top;
-	.`table'.titles  "Component(s)"  " CD: Impact on "   ;
-	.`table'.titles  "         "     " Group   "  ;
+	.`table'.titles  "Component(s)"  " CD(z)  "   ;
+	.`table'.titles  "         "     "         "  ;
 	.`table'.numcolor yellow yellow  ;
 	.`table'.sep,mid;
      forvalues i=1/`k2'{;
@@ -680,7 +537,7 @@ cnor(`cnor') fnor(`fnor') dci(`dci') level(`level') conf(`conf');
 };
 
 
-svmat float _xx;
+svmat double _xx;
 cap matrix drop _xx;
 if ("`dci'"=="no") rename _xx1 _cory`k';
 

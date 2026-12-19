@@ -1,7 +1,7 @@
 {smcl}
 {* August 2021}{...}
 {hline}
-{hi:DASP 3.0 : Distributive Analysis Stata Package}{right:{bf:PEP}}
+{hi:DASP 3.10 : Distributive Analysis Stata Package}{right:{bf:PEP}}
 help for {hi:dombdpov }{right:Dialog box:  {bf:{dialog dombdpov}}}
 {hline}
 
@@ -30,10 +30,16 @@ help for {hi:dombdpov }{right:Dialog box:  {bf:{dialog dombdpov}}}
 {cmd:LRES(}{it:int}{cmd:)} 
 {cmd:SRES(}{it:string}{cmd:)} 
 {cmd:SRESG(}{it:string}{cmd:)} 
-{cmd:LAB1(}{it:real}{cmd:)}
-{cmd:LAB2(}{it:real}{cmd:)}
-{cmd:TITLE(}{it:real}{cmd:)}
-{cmd:SGEMF(}{it:real}{cmd:)}
+{cmd:LAB1(}{it:string}{cmd:)}
+{cmd:LAB2(}{it:string}{cmd:)}
+{cmd:TITLE(}{it:string}{cmd:)}
+{cmd:TGR(}{it:int}{cmd:)}
+{cmd:WIRE}
+{cmd:MESH}
+{cmd:CUT(}{it:real}{cmd:)}
+{cmd:DGRA(}{it:int}{cmd:)}
+{cmd:SGRA(}{it:string}{cmd:)}
+{cmd:DEC(}{it:int}{cmd:)}
 
 ]
 
@@ -102,6 +108,35 @@ by default. {p_end}
 
 {p 0 4} {cmdab:ub}    Select 1 if you like to plot the surface upper bound of the confidence interval.{p_end}
 
+{p 0 4} {cmdab:tgr}      The type of graph: 1 for the surfaces in 3-D (the default), 2 for the maps seen from above, in 2-D: the difference, the lower bound and the upper bound, one after the other, each with its own scale of colours, from red (negative) to blue (positive), grey around zero. {p_end}
+
+{p 0 4} {cmdab:wire}     To draw the surface as a wire-frame grid instead of a solid surface. {p_end}
+
+{p 0 4} {cmdab:mesh}     To draw the solid surface with the lines of its mesh. {p_end}
+
+{p 0 4} {cmdab:cut}      To cut the surfaces at a level: a plane at that level and the line where each surface crosses it (in 2-D, that line on each map; where a surface stays exactly at the level over an area, as the difference does where no one is poor in either distribution, the map draws both edges of that area). With the cut, the colours of each surface follow the level: red below it, light grey at it, blue above it. The field of the page is filled with 0, where the difference changes sign; cut(0) shows the cut at once. {p_end}
+
+{p 0 4} {cmdab:dgra}     Set dgra(0) to not display the graph. {p_end}
+
+{p 0 4} {cmdab:sgra}     To save the page of the graph (a *.html file), indicate the name of that file using this option. {p_end}
+
+{p 0 4} {cmdab:dec}      The number of decimals of the coordinates listed with lres(1) (default: 6). {p_end}
+
+{p 0 4} {cmdab:sgemf}    The option of the earlier versions, kept for their do-files: it now saves the page of the graph, as sgra() does. {p_end}
+
+{p 0 4} The page holds the three surfaces: the 3-D views show first those chosen with dif(), lb() and ub(); the others are in the legend, a click shows them. {p_end}
+
+{title:The graph}
+
+{p}The graph is drawn by the web browser: Stata writes a page with the surfaces (a *.html file that holds the
+library plotly.js) and opens it. Turn the surfaces with the mouse, zoom with the wheel, read the values under the
+pointer, and save a picture with the camera button. The bar at the top of the page changes the view
+(Surface, Surface + mesh, Wire-frame, 2-D map of the levels by colours) and cuts the surface at the level typed in
+its field; the options wire, mesh, tgr(2) and cut() only choose what the page shows first. The page needs no internet connection and can be sent to someone
+else. Without sgra(), the page is written in the temporary folder of Stata. Before version 3.10, the graph was drawn
+by the program gnuplot.{p_end}
+
+
 
 {title:Examples}
 
@@ -110,7 +145,7 @@ sysuse bkf94I,  replace
 save file_1994, replace
 sysuse bkf98I,  replace
 save file_1998, replace
-dombdpov exppc gse exppcz gse, alpha1(0) alpha2(0) max1(100000) max2(4) file1(file_1994.dta) hsize1(size) title(romario 1) file2(file_1998.dta) hsize2(size)
+dombdpov exppc gse exppcz gse, alpha1(0) alpha2(0) max1(100000) max2(4) file1(file_1994.dta) hsize1(size) file2(file_1998.dta) hsize2(size)
 
 {title:Authors}
 Abdelkrim Araar

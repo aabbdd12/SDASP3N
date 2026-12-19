@@ -17,7 +17,7 @@ VERSION 15.0
 POSITION . . 890 420
 
 
-DIALOG main, label("DASP 3.0 | Multidimensional inequality indices (Araar 2009) --> imdi command") tabtitle("Main")
+DIALOG main, label("DASP 3.10 | Multidimensional inequality indices (Araar 2009) --> imdi command") tabtitle("Main")
 BEGIN
   DEFINE col0  20
   DEFINE col1 150

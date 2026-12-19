@@ -21,7 +21,7 @@ INCLUDE header
 
 
 
-DIALOG main, label("DASP 3.0 | Decomposition of total poverty into transient and chronic poverty --> dtcpov command") tabtitle("Main")
+DIALOG main, label("DASP 3.10 | Decomposition of total poverty into transient and chronic poverty --> dtcpov command") tabtitle("Main")
 
 
 

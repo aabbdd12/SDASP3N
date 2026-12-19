@@ -234,7 +234,7 @@ gen `_uimpp'=0;
 
 
 if ("`dci'"=="yes"){;
-qui svydes;
+qui _dasp_df;
 local fr=`r(N_units)'-`r(N_strata)';
 local lvl=(100-`level')/100;
 if ("`conf'"=="ts") local lvl=`lvl'/2;
@@ -398,9 +398,9 @@ _nargs      `clist';
 };
 
 local hweight=""; 
-cap qui svy: total `1'; 
+_dasp_wvar; 
 
-cap if (`e(wvar)') local hweight=`"`e(wvar)'"';
+local hweight=`"`e(wvar)'"';
 if ("`e(wvar)'"~="`hweight'") dis as txt in blue " Warning: sampling weight is initialized but not found.";
 
 
@@ -428,7 +428,7 @@ local est`i' = `r(est`i')';
 local sest`i' = `r(sest`i')';
 };
 
-qui svydes;
+qui _dasp_df;
 local df=`r(N_units)'-`r(N_strata)';
 
 local cilc = 59;

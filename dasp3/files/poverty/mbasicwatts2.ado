@@ -104,7 +104,7 @@ tokenize `varlist';
 tempvar fw1 fw2;
 version 15.0;
 local hweight=""; 
-cap qui svy: total `1'; 
+_dasp_wvar; 
 local hweight=`"`e(wvar)'"';
 cap ereturn clear; 
 qui gen `fw1'=`hsize1';

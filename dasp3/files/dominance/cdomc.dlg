@@ -17,7 +17,7 @@ DEFINE  _dlght 400
 DEFINE  _dlgwd 890
 INCLUDE header
 
-DIALOG main, label("DASP 3.0 | Consumption Dominance Curves --> cdomc command") tabtitle("Main")
+DIALOG main, label("DASP 3.10 | Consumption Dominance Curves --> cdomc command") tabtitle("Main")
 
 
 

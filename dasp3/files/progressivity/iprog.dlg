@@ -18,7 +18,7 @@ POSITION . . 900 420
 
 
 
-DIALOG main, label("DASP 3.0 |Progressivity indices --> iprog command")  tabtitle("Main")
+DIALOG main, label("DASP 3.10 | Progressivity indices --> iprog command")  tabtitle("Main")
 
 
 BEGIN

@@ -11,6 +11,77 @@ set more off
 `EXAMPLE'
 end
 
+/* POVERTY DYNAMICS EXAMPLES (DASP 3.10) */
+
+cap program drop ex_povsp_01
+program ex_povsp_01
+sysuse china_rur, clear
+povsp pccon87 pccon89 pccon91 pccon93 pccon95 pccon97 pccon99 pccon01, pline(1) hsize(hs)
+end
+
+cap program drop ex_povsp_02
+program ex_povsp_02
+sysuse china_rur, clear
+povsp pccon87 pccon89 pccon91 pccon93 pccon95 pccon97 pccon99 pccon01, pline(1) hsize(hs) rule(spell 3)
+end
+
+cap program drop ex_povsp_03
+program ex_povsp_03
+sysuse china_rur, clear
+povsp pccon87 pccon89 pccon91 pccon93 pccon95 pccon97 pccon99 pccon01, pline(1) hsize(hs) hazard graph(3)
+end
+
+cap program drop ex_povsp_04
+program ex_povsp_04
+sysuse china_rur, clear
+povsp pccon87 pccon89 pccon91 pccon93 pccon95 pccon97 pccon99 pccon01, pline(1) hsize(hs) trans(3 5)
+end
+
+cap program drop ex_povsp_db_01
+program ex_povsp_db_01
+sysuse china_rur, clear
+discard
+db povsp
+.povsp_dlg.main.vl_var.setvalue "pccon87 pccon89 pccon91 pccon93 pccon95 pccon97 pccon99 pccon01"
+.povsp_dlg.main.vn_hhs.setvalue hs
+.povsp_dlg.main.ed_pl.setvalue 1
+end
+
+cap program drop ex_povul_01
+program ex_povul_01
+sysuse bkf98I, clear
+povul exppc size i.sex i.zone i.gse, pline(80000) hsize(size)
+end
+
+cap program drop ex_povul_02
+program ex_povul_02
+sysuse bkf98I, clear
+povul exppc size i.sex i.zone i.gse, pline(80000) hsize(size) hgroup(zone) twostage
+end
+
+cap program drop ex_povul_03
+program ex_povul_03
+sysuse china_rur, clear
+povul pccon99 hs i.strata, pline(1) hsize(hs) test(pccon01)
+end
+
+cap program drop ex_povul_04
+program ex_povul_04
+sysuse bkf98I, clear
+povul exppc size i.sex i.zone i.gse, pline(80000) hsize(size) vmodel(kernel)
+end
+
+cap program drop ex_povul_db_01
+program ex_povul_db_01
+sysuse bkf98I, clear
+discard
+db povul
+.povul_dlg.main.vn_y.setvalue exppc
+.povul_dlg.main.vl_x.setvalue "size i.sex i.zone i.gse"
+.povul_dlg.main.vn_hhs.setvalue size
+.povul_dlg.main.ed_pl.setvalue 80000
+end
+
 /* POVERTY EXAMPLES */
 
 cap program drop ex_ipov_01

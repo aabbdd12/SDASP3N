@@ -243,9 +243,7 @@ qui gen `l1smwy'=0;
 local mu=`smwy'[_N]/`smw'[_N];
 local suma=`smw'[_N];
 qui count;
-forvalues i=2/`r(N)' { ;
-qui replace `l1smwy'=`smwy'[`i'-1]  in `i';
-};
+qui replace `l1smwy' = `smwy'[_n-1] if _n >= 2;
 
 qui gen `ca'=`mu'+`1'*((1.0/`smw'[_N])*(2.0*`smw'-`fw')-1.0) - (1.0/`smw'[_N])*(2.0*`l1smwy'+`fw'*`1'); 
 qui sum `ca' [aw=`fw'], meanonly; 
@@ -264,17 +262,15 @@ qui count;
             qui replace `v1'=`sv1'[`r(N)']   in 1;
 		qui replace `v2'=`sv2'[`r(N)']   in 1;
 
-            forvalues i=2/`r(N)'  {;
-            qui replace `v1'=`sv1'[`r(N)']-`sv1'[`i'-1]   in `i';
-		qui replace `v2'=`sv2'[`r(N)']-`sv2'[`i'-1]   in `i';
-            } ;
+            qui replace `v1' = `sv1'[`r(N)']-`sv1'[_n-1] if _n >= 2;
+qui replace `v2' = `sv2'[`r(N)']-`sv2'[_n-1] if _n >= 2;
            
             gen `theta'=`v1'-`v2'*`1';
 
-           forvalues i=1/`r(N)' {;
-                qui replace `theta'=`theta'[`i']*(2.0/`suma')  in `i';
-                local fx=`fx'+`fw'[`i']*`1'[`i'];
-            };            
+           qui replace `theta' = `theta'*(2.0/`suma') in 1/l;
+tempvar _cum;
+qui gen double `_cum' = sum(`fw'*`1');
+local fx = `fx' + `_cum'[_N];            
             local fx=`fx'/`suma';
             gen `vec_aa' = `hs'*((1.0)*`ca'+(`1'-`fx')+`theta'-(1.0)*(`xi'));
             if ("`type'" == "")    gen `vec_bb' =  2*`hs'*`1';
@@ -330,7 +326,7 @@ if ( "`r(settings)'"==", clear") qui svyset _n, vce(linearized);
 if ("`appr'"=="") local appr="rao";
 
 local hweight=""; 
-cap qui svy: total `1'; 
+_dasp_wvar; 
 local hweight=`"`e(wvar)'"';
 cap ereturn clear; 
 
@@ -383,7 +379,7 @@ qui gen `COEF'=0;
 
 qui count;
 local minobs=$indica+2;
-if (`r(N)'<`minobs') qui set obs `minobs'; 
+/* the rows of the table are added below, after the computed variables (DASP 3.10) */
 
 tempvar totinc totince;
 qui gen `totinc'=0;
@@ -395,12 +391,12 @@ tempvar mina s`k';
 egen `mina'= min(``k'');
 qui gen `s`k''= ``k''-`mina';
 qui replace `totince' = `totince' + `s`k'';
-qui replace `MINS'         = `mina'[1]   in `k';
+local mins`k' = `mina'[1];
 };
 
-qui sum `MINS';
+local smin = 0;
+forvalues k = 1/$indica {; local smin = `smin' + `mins`k''; };
 local k1=$indica+1;
-local smin  = `r(sum)';
 
 tempvar _ths;
 
@@ -419,6 +415,7 @@ local component = "Variable";
 qui count;
 local mobs = 2*$indica+2;
 if (`r(N)'< `mobs' ) qui set obs `mobs';
+forvalues k = 1/$indica {; qui replace `MINS' = `mins`k'' in `k'; };
 
 
 

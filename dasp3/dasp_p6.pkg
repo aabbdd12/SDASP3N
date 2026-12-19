@@ -1,9 +1,9 @@
-* Februrary2022 - v3.03
-  DASP 3.0         : Distributive Analysis Stata Package
+* December2026 - v3.10
+  DASP 3.10        : Distributive Analysis Stata Package
                        
 d ===================================================
-d Version       : Version    3.04 
-d Date          : Februrary  2024
+d Version       : Version    3.10 
+d Date          : December 2026
 d Stata Version : Required  15.0 and higher
 d
 d ===================================================
@@ -22,6 +22,9 @@ f files/progressivity/cprog.sthlp
 f files/progressivity/cprogtb.ado
 f files/progressivity/cprogtb.dlg
 f files/progressivity/cprogtb.sthlp
+f files/progressivity/hidja.ado
+f files/progressivity/hidja.dlg
+f files/progressivity/hidja.sthlp
 f files/progressivity/iprog.ado
 f files/progressivity/iprog.dlg
 f files/progressivity/iprog.sthlp

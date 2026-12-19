@@ -25,7 +25,7 @@ POSITION . . 900 420
   
 
 
-DIALOG main, label("DASP 3.0 | Difference between multiplicative FGT indices --> dombdpov command") tabtitle("Main")
+DIALOG main, label("DASP 3.10 | Difference between multiplicative FGT indices --> dombdpov command") tabtitle("Main")
 
 
 BEGIN
@@ -452,62 +452,45 @@ END
 DIALOG res,  tabtitle("Graphical Results")
   BEGIN
 
-    GROUPBOX gbop 10     10    360  140,                      ///
+    GROUPBOX gbop 10     10    360  170,                      ///
              label("Graphical options: ")
-             
-    CHECKBOX   gra_op1        20    +25    150    .,                   ///
+    CHECKBOX   gra_op1        20    +25    300    .,                   ///
              label("Draw the difference")  default(1)
-    CHECKBOX   gra_op2        20    +25    150    .,                   ///
-             label("Draw the lower bound")   
-    CHECKBOX   gra_op3        20    +25    150    .,                   ///
-             label("Draw the upper bound") 
-			 
-    
-	TEXT   txt_tgr        20    +25    80    .,                   ///
-             label("Type of graph") 
-	COMBOBOX cb_tgra        100    @   150      .,                 ///
-           contents(cb_tgr) values(cb_tgr_val)   dropdownlist 	 ///
-		   default(1) option(tgr)
-  
-    GROUPBOX gb1 10     +60    360  240,                      ///
+    CHECKBOX   gra_op2        20    +25    300    .,                   ///
+             label("Draw the lower bound")
+    CHECKBOX   gra_op3        20    +25    300    .,                   ///
+             label("Draw the upper bound")
+    TEXT   txt_tgr        20    +25    80    .,                   ///
+             label("Type of graph")
+    COMBOBOX cb_tgra        100    @   250      .,                 ///
+           contents(cb_tgr) values(cb_tgr_val)   dropdownlist         ///
+           default(1)
+    CHECKBOX   chk_dgra        20    +30    300    .,                   ///
+             label("Display the graph") default(1)
+
+    GROUPBOX gb1 380     10    500  240,                      ///
              label("Coordinates: ")
-             
-    CHECKBOX   chk_op1        20    +25    60    .,                   ///
-             label("List:")      
-             
-   TEXT  txt0     80    +35    280      .,                 ///  
-                   label("To save coordinates in Stata format") 
-                   
-   TEXT  txt1     20    +20    40      .,                 ///  
-               label("Save:")                                 
-    
-    FILE  fnamec      80    @     280      .,                 ///
-    label ("Browse...")    save option(sres)  
-    
-    
-    TEXT  txt2     80    +35    280      .,                 ///  
-                   label("To save coordinates in GnuPolt-ASCII format")   
-    
-    TEXT  txt3     20    +20    40      .,                 ///  
-                   label("Save:")                                 
-        
-    FILE  fnamecg      80    @     280      .,                 ///
+    CHECKBOX   chk_op1        390    +25    60    .,                   ///
+             label("List:")
+    TEXT  txt0     450    +35    400      .,                 ///
+                   label("To save coordinates in Stata format")
+    TEXT  txt1     390    +20    50      .,                 ///
+               label("Save:")
+    FILE  fnamec      450    @     420      .,                 ///
+    label ("Browse...")    save option(sres)
+    TEXT  txt2     450    +35    400      .,                 ///
+                   label("To save coordinates in Gnuplot-ASCII format")
+    TEXT  txt3     390    +20    50      .,                 ///
+                   label("Save:")
+    FILE  fnamecg      450    @     420      .,                 ///
     label ("Browse...")    save option(sresg)                  ///
     filter("DAT (*.dat)|*.dat|TXT (*.txt)|*.txt")
-
-    TEXT  txt4     20    +35    280      .,                 ///  
-                   label("To save graph in *.emf/gif format (for World doc.)")   
-    
-    TEXT  txt5     20    +20    180      .,                 ///  
-                   label("Name of file (without extension)")                                 
-        
-    EDIT  fnamemf      190    @     160      .,                 ///
-    label ("")   option(sgemf)                  
-
-    
-    
-    
-    
+    TEXT  txt4     450    +35    420      .,                 ///
+                   label("To save the page of the graph (*.html; it opens in a web browser)")
+    TEXT  txt5     390    +20    50      .,                 ///
+                   label("Save:")
+    FILE  fnamemf      450    @     420      .,                 ///
+    label ("Browse...")    save option(sgra)  filter("HTML (*.html)|*.html")
 END
 
 LIST yes_no
@@ -524,6 +507,8 @@ LIST cb_tgr
 BEGIN
   Surface 3D
   MapView 2D
+  Wire-frame 3D
+  Surface 3D with mesh
 END
 
 
@@ -533,6 +518,8 @@ LIST cb_tgr_val
 BEGIN
   1
   2
+  3
+  4
 END
 
 
@@ -721,9 +708,18 @@ beginoptions
                                                                         put res.gra_op3
                                                                         put ")"
                                        }
-			    if !res.cb_tgra.isdefault()    {
-                                                         optionarg res.cb_tgra
-                                                        } 						   
+			    if res.cb_tgra.iseq("2") {
+				put " tgr(2)"
+			}
+			if res.cb_tgra.iseq("3") {
+				put " wire"
+			}
+			if res.cb_tgra.iseq("4") {
+				put " mesh"
+			}
+			if !res.chk_dgra {
+				put " dgra(0)"
+			} 						   
                         if !confop.cb_ci.isdefault()    {
                                                          optionarg confop.cb_ci
                                                         } 

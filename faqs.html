@@ -190,7 +190,7 @@
       
       <h2>What Stata version is required?</h2>
       <p>
-        <i>DASP</i> 3.0 requires STATA version 15.0 or higher.<br>
+        <i>DASP</i> 3.10 requires Stata version 15.0 or higher.<br>
         <i>DASP</i> 2.3 requires STATA version 10.0 or higher.
       </p>
       
@@ -222,7 +222,7 @@
         <tr>
           <td>4</td>
           <td>PLUS:</td>
-          <td>..</td>
+          <td>Packages installed with <code>net install</code> or <code>ssc install</code> (<i>DASP</i> is installed here)</td>
         </tr>
         <tr>
           <td>5</td>
@@ -231,39 +231,43 @@
         </tr>
       </table>
       
-      <h2>Method 1: Installing <i>DASP</i> modules in PLUS directory (recommended)</h2>
+      <p>
+        With an internet connection in Stata, execute the commands of the page
+        <a href="install.html">Install DASP</a>: <i>DASP</i> is installed in the PLUS directory.
+      </p>
+
+      <h2>Installing <i>DASP</i> from a downloaded folder</h2>
       <ol type="a">
         <li>
-          After downloading the DASP package and unzipping it, copy the folder <strong>dasp</strong> in the directory <code>c:/temp</code>.
+          Download the folder <a href="dasp31.rar">dasp31.rar</a> and unzip it in the directory <code>c:/temp</code>.
         </li>
         <li>
           Make sure that you have the following files:
           <ul style="list-style-type: square;">
-            <li><em>c:/temp/dasp3/dasp1.pkg</em></li>
-            <li><em>c:/temp/dasp3/dasp2.pkg</em></li>
-            <li><em>c:/temp/dasp3/dasp3.pkg</em></li>
-            <li><em>c:/temp/dasp3/dasp4.pkg</em></li>
-            <li><em>c:/temp/dasp3/dasp5.pkg</em></li>
-            <li><em>c:/temp/dasp3/dasp6.pkg</em></li>
+            <li><em>c:/temp/dasp31/stata.toc</em></li>
+            <li><em>c:/temp/dasp31/dasp_p1.pkg</em> to <em>c:/temp/dasp31/dasp_p6.pkg</em></li>
           </ul>
         </li>
         <li>
-          In the Stata command window, type the following syntax:
-          <p><code>net from <strong>c:/temp/dasp3</strong>,</code></p>
-          <p style="text-align: left; margin-top: 1rem;">
-            <img src="images/img5D.gif" width="627;">
-          </p>
-          <p>Then, type the following commands:</p>
-          <p><code>net install dasp_1.pkg, force</code></p>
-          <p><code>net install dasp_2.pkg, force</code></p>
-          <p><code>net install dasp_3.pkg, force</code></p>
-          <p><code>net install dasp_4.pkg, force</code></p>
-          <p><code>net install dasp_5.pkg, force</code></p>
-          <p><code>net get dasp_6.pkg, force</code></p>
-          <p>Finally, type:</p>
-          <p><code>adddmenu _daspmenu</code></p>
+          In the Stata command window, type:
+          <p><code>net from c:/temp/dasp31</code></p>
+          <p><code>net install dasp_p1, force</code></p>
+          <p><code>net install dasp_p2, force</code></p>
+          <p><code>net install dasp_p3, force</code></p>
+          <p><code>net install dasp_p4, force</code></p>
+          <p><code>net install dasp_p5, force</code></p>
+          <p><code>net install dasp_p6, force</code></p>
+          <p>Finally, to add the <i>DASP</i> menu, type:</p>
+          <p><code>cap adddmenu profile.do _daspmenu</code></p>
         </li>
       </ol>
+
+      <h2>How to know the installed version and update <i>DASP</i></h2>
+      <p>
+        Open the <i>DASP</i> Package Manager: the last item of the <i>DASP</i> menu, or type <code>db dasp</code>.
+        The button <strong>Check for Updates</strong> shows the installed version and the version available on this site;
+        the button <strong>Install/Update DASP Package</strong> installs the version of this site.
+      </p>
       
      
     </div>

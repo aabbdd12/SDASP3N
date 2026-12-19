@@ -1,7 +1,7 @@
 ﻿{smcl}
 {* January 2007}{...}
 {hline}
-{hi:DASP 3.0 : Distributive Analysis Stata Package}{right:{bf:PEP}}
+{hi:DASP 3.10 : Distributive Analysis Stata Package}{right:{bf:PEP}}
 help for {hi:dineq }{right:Dialog box:  {bf:{dialog dineq}}}
 {hline}
 {title: Difference between inequality indices} 

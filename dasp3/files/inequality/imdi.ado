@@ -22,8 +22,8 @@ local rho=2;
 tempvar fw;
 qui gen `fw'=`fweight';
 sum `fw';
-if ("`rank'"=="") gsort -`1';
-if ("`rank'"!="") gsort -`rank';
+if ("`rank'"=="") _dasp_gsort `1';
+if ("`rank'"!="") _dasp_gsort `rank';
 cap drop if `1' >=.; 
 cap drop if `fw'>=.;
 qui gen vr = sum(`fw')^`rho'; gen p = vr  - vr[_n-1];
@@ -97,6 +97,7 @@ lam11(real 0.5) lam12(real 0.5)
 lambda(real 0.5) ishare(string)
 TYPE(string) HGroup(varname)  
 DEC(int 6)];
+if ("`hgroup'"!="") _dasp_hgnum `hgroup';
 
 
 
@@ -119,7 +120,7 @@ if ("`lam`i''"=="") local lam`i' = `lambda';
 };
 
 local hweight=""; 
-cap qui svy: total `1'; 
+_dasp_wvar; 
 local hweight=`"`e(wvar)'"';
 cap ereturn clear; 
 

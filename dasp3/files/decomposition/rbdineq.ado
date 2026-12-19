@@ -19,8 +19,8 @@ preserve;
 local rho=2;
 tempvar fw;
 qui gen `fw'=`fweight';
-if ("`rank'"=="")  gsort -`1';
-if ("`rank'"~="")  gsort -`rank';
+if ("`rank'"=="")  _dasp_gsort `1';
+if ("`rank'"~="")  _dasp_gsort `rank';
 cap drop if `1' >=.; 
 cap drop if `fw'>=.;
 count;
@@ -180,6 +180,7 @@ MODEL(string)
 NOCONSTANT
 DREGRES(int 0)
 ];
+if ("`hgroup'"!="") _dasp_hgnum `hgroup';
 
 timer clear 1;
 timer on 1;
@@ -252,7 +253,7 @@ qui svyset ;
 if ( "`r(settings)'"==", clear") qui svyset _n, vce(linearized);
 
 local hweight=""; 
-cap qui svy: total `1'; 
+_dasp_wvar; 
 local hweight=`"`e(wvar)'"';
 cap ereturn clear; 
 tempvar hw; qui gen `hw'=1; if ("`hweight'"~="") qui replace `hw'=`hweight';
@@ -386,34 +387,11 @@ if ("`appr'"=="shapley") {;
 shapar $indica;
 cap drop _shav;
 qui gen  _shav=0;
-dis "Required number of computations :" $shasize _n;
-
-forvalues i=1/$shasize {;
-if (`i'!=$shasize & `i'/10==round(`i'/10) )  dis "." ,  _continue;
-if (`i'/100==round(`i'/100)) dis " "  %6.0f `i' "/" $shasize ;
-cap drop `sub_xb' ;
-tempvar sub_xb;
-qui gen `sub_xb'=0;
-forvalues j=1/$indica {;
-qui replace `sub_xb' = `sub_xb' + ``j'' *(_o`j'[`i'] != .);
-};
-
-qui sum `sub_xb' [aw=`fw'], meanonly; 
-local mup=`r(mean)';
-
-
-if ("`method'"=="mean")   qui replace `sub_xb'=`sub_xb' + `mu_xb' - `mup';
-tempvar inco; cap drop `inco';
-qui gen `inco' = `sub_xb';
-if ("`model'"=="semilog") qui replace `inco' =exp(`sub_xb');
-if ("`index'"=="gini") qui rbdineq2_gini `inco', fweight(`fw');
-if ("`index'"=="cvar") qui rbdineq2_cvar `inco', fweight(`fw');
-if ("`index'"=="atk")  qui rbdineq2_atk  `inco', fweight(`fw') epsilon(`epsilon');
-if ("`index'"=="ge")   qui rbdineq2_ge   `inco', fweight(`fw') theta(`theta');
-
-qui replace _shav = `r(ineq)' in `i';
-                                             
-};
+_dasp_kern;
+local _par = cond("`index'"=="ge", `theta', cond("`index'"=="atk", `epsilon', 0));
+local _cmp "";
+forvalues j=1/$indica {; local _cmp `_cmp' ``j''; };
+mata: _dk_shvineq("`_cmp'", "`fw'", "`index'", `_par', ("`method'"=="mean"), `mu_xb', ("`model'"=="semilog"));
 
 
 forvalues l=1/$indica {;

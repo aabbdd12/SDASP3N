@@ -1,11 +1,11 @@
 {smcl}
 {* August 2021}{...}
 {hline}
-{hi:DASP 3.0 : Distributive Analysis Stata Package}{right:{bf:PEP}}
-help for {hi:DASP 3.0 }{right:Help:  {bf:{helpb DASP}}}
+{hi:DASP 3.10 : Distributive Analysis Stata Package}{right:{bf:PEP}}
+help for {hi:DASP 3.10 }{right:Help:  {bf:{helpb DASP}}}
 {hline}
 
-{title:Contents of DASP 3.01 package} 
+{title:Contents of DASP 3.10 package} 
 {p2colset 10 25 27 2}{...}
 
 {p 4 8}{cmd:- Poverty indices}{p_end}
@@ -63,6 +63,8 @@ help for {hi:DASP 3.0 }{right:Help:  {bf:{helpb DASP}}}
 
 {p 4 8}{cmd:- Progressivity of taxes and benefits}{p_end}
 {p2col :{helpb iprog:iprog}}Progressivity indices{p_end}
+{p2col :{helpb hidja:hidja}}Horizontal inequity and reranking (Duclos, Jalbert and Araar 2003){p_end}
+{p2col :{helpb hidja:hidja}}Horizontal inequity and reranking (Duclos, Jalbert and Araar 2003){p_end}
 {p2col :{helpb cprog:cprog}}Checking the progressivity of taxes or transfers{p_end}
 {p2col :{helpb cprogtb:cprogtb}}Checking the progressivity of transfer vs tax{p_end}
 

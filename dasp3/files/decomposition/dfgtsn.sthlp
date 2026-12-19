@@ -1,5 +1,5 @@
 /*************************************************************************/
-/* DASP  : Distributive Analysis Stata Package  (version 3.01)            */
+/* DASP  : Distributive Analysis Stata Package  (version 3.10)            */
 /*************************************************************************/
 /* Conceived and programmed by Dr. Araar Abdelkrim   (2006-2026)          */
 /* Universite Laval, Quebec, Canada                                      */

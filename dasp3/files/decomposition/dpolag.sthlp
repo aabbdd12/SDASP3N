@@ -1,7 +1,7 @@
 {smcl}
 {* August 2021}{...}
 {hline}
-{hi:DASP 3.0 : Distributive Analysis Stata Package}{right:{bf:PEP}}
+{hi:DASP 3.10 : Distributive Analysis Stata Package}{right:{bf:PEP}}
 help for {hi:dpolag }{right:Dialog box:  {bf:{dialog dpolag}}}
 {hline}
 
@@ -36,20 +36,20 @@ help for {hi:dpolag }{right:Dialog box:  {bf:{dialog dpolag}}}
 
 {p 0 4} {cmdab:alpha}   The parameter alpha (see references). {p_end}
 
-{p 0 4} {cmdab:fast}    Option for computing the kernel density function. If "1" is chosen, CF-Kernel is used (see Ref_2) . {p_end}
+{p 0 4} {cmdab:fast}    Kept for the programs written for earlier versions. The density at every observation is now computed exactly and quickly, even with large data sets: fast(1) and fast(0) give the same results. {p_end}
 
 {p 0 4} {cmdab:dec}    To set the number of decimals used in the display of results. {p_end}
 
 
 
 {title:Reference(s)}
-{p 4 4 2} 1_ Araar Abdelkrim (2008) {browse "http://www.ecineq.org/ecineq_ba/papers/Araar.pdf":On the Decomposition of Polarization Indices: Illustrations with Chinese and Nigerian Household Surveys.}, CIRPEE W.P. 08-06 {p_end}
-{p 4 4 2} 2_ Duclos, Esteban and Ray (2003)  {browse "http://dad.ecn.ulaval.ca/features/files/DuclosEstebanRay-sept03.pdf":Polarization Concepts, Measurement, Estimation.}, CIRPEE W.P. 01-03{p_end}
+{p 4 4 2} 1_ Araar Abdelkrim (2008) {browse "https://ideas.repec.org/p/lvl/lacicr/0806.html":On the Decomposition of Polarization Indices: Illustrations with Chinese and Nigerian Household Surveys.}, CIRPEE W.P. 08-06 {p_end}
+{p 4 4 2} 2_ Duclos, Esteban and Ray (2004)  {browse "https://ideas.repec.org/a/ecm/emetrp/v72y2004i6p1737-1772.html":Polarization Concepts, Measurement, Estimation.}, Econometrica 72(6), 1737-1772 (2004){p_end}
 
 
 {title:Examples}
 sysuse bkf98I.dta, replace
-dpolag exppcz, hgroup(gse) hsize(size) fast(1)
+dpolag exppcz, hgroup(gse) hsize(size)
 
 
 

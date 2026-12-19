@@ -43,167 +43,18 @@ return scalar h = `h'
 end
 
 
-cap program drop fkerv                    
-program define fkerv, rclass  sortpreserve
-version 9.2
-args w y h alpha dname   
-            
+cap program drop fkerv
+program define fkerv, rclass
+args w y h alpha dname
 cap drop _fker
-gen _fker=0
-if (`alpha'==0) qui replace _fker=1
-
-local condfk=1
-
-qui sum `y' if `w' != 0
-if ( `r(N)'==1 | `r(min)'==`r(max)') {
-qui sum `w' 
-qui replace _fker=1/`r(sum)'
-local condfk=0
+qui gen double _fker = 1
+if (`alpha'>0) {
+_dasp_kern
+mata: _dk_fker("`y'", "`w'", `h', `alpha', "_fker")
 }
-
-if (`alpha'>0 & `condfk'==1) {
-tempvar s1 s2
-gen `s2' = sum( `w' )
-local pi=3.141592653589793100
-qui count
-if (`r(N)'>100) dis "WAIT: Estimation of density (`dname') ==>>"
-
-local stp0=`r(N)'/100
-local stp=`stp0'
-local j=0
-local pr=10
-local sym = ":"
-forvalues i=1/`r(N)' {
-cap drop `s1'
-gen `s1' = sum( `w' *exp(-0.5* ( ((`y'[`i']-`y')/`h')^2  )  ))
-qui replace _fker = (`s1'[_N]/( `h'* sqrt(2*`pi') * `s2'[_N] ))^(`alpha') in `i'
-if (`i'>=`stp') {
-if `r(N)'>=100 dis    "`sym'", _continue 
- local stp = `stp'+`stp0'
-local j=`j' + 1
-if (`j'/2 == round(`j'/2)) local sym = ":"
-if (`j'/2 != round(`j'/2)) local sym = "."
-}
-if (`j'==10 ) {
-if `r(N)'>=100 dis "`pr'%"
-local j=0
-local pr=`pr'+10
-}
-}
-if (`r(N)'>=100) dis "<== END"
-}
-
-
 end
 
 
-cap program drop ckfkerv                    
-program define ckfkerv, rclass   sortpreserve   
-version 9.2        
-syntax varlist(min=1 max=1) [, wgt(varname) band(real -1) h(real -1) alpha(real 0) dname(string)]
-tokenize `varlist'
-cap drop _fker
-qui gen _fker=0.0
-
-qui replace _fker = 1 if `alpha'==0
-local condfk=1
-
-qui sum `1' if `wgt' != 0
-if ( `r(N)'==1 | `r(min)'==`r(max)') {
-qui sum `wgt' 
-qui replace _fker=1/`r(sum)'
-local condfk=0
-}
-dis "`dname'"
-if (`alpha'>0 & `condfk'==1) {
-qui drop if `1'>=. 
-tempvar mrk
-    qui gen `mrk' = 2
-qui replace `mrk' = 1 if `wgt' != 0
-qui count if `wgt'!=0
-local NB=`r(N)'
-sort `mrk'
-tempvar fwe
-gen `fwe' = 1
-if ("`wgt'"!="") qui replace `fwe'=`wgt'
-opth `fwe' `1'
-if (`band'==-1) {
-local band=r(h)/2
-}
-if (`h'==-1) {
-local h=r(h)
-}
-local prc = 2
-tempvar group
-gen `group'=round(`1'/(`prc'*`band'))+1
-
-qui tab `group' in 1/`NB'
-local ng=r(r) 
-tempvar mu gr std pshare
-sort `group' in 1/`NB'
-qui tabstat `1' [aw=`fwe' ], statistics( mean sd ) by(`group') columns(variables) save
-cap drop `mu' 
-cap drop `gr'
-cap drop `std'
-cap drop `pshare'
-gen `mu'  = 0
-gen `gr' = 0
-gen `std' = 0
-gen `pshare'=0
-forvalues i=1/`ng' {
-if `i'<=`NB' {
-qui replace `gr'=`r(name`i')' in `i'
-matrix _re = r(Stat`i')
-qui replace `mu'  =el(_re, 1, 1) in `i'
-qui replace `std' =el(_re, 2, 1) in `i'
-qui replace `std' = 0 in `i' if `std'[`i']>=.
-cap _drop _matrix _re
-}
-}
-
-qui sum `fwe' 
-local suma = r(sum)
-qui tabstat `fwe' in 1/`NB', statistics(sum) by(`group') columns(variables) save
-forvalues i=1/`ng' {
-matrix _re = r(Stat`i')
-qui replace `pshare'=el(_re, 1, 1)/`suma' in `i'
-cap drop matrix _re
-}
-local pi=3.141592653589793100
-
-
-local stp0=`NB'/100
-set more off
-if (`NB'>100) dis "WAIT: Estimation of density (`dname') ==>>"
-tempvar ck
-
-local stp=`stp0'
-local j=0
-local pr=10
-local sym = ":"
-forvalues i=1/`NB' {
-
-qui gen `ck' = sum( `pshare'/((2*`pi')^0.5*(`std'^2+`h'^2)^0.5)*exp((-(`1'[`i']-`mu')^2)/(2*(`std'^2+`h'^2))) ) in 1/`ng'
-qui replace _fker=`ck'[`ng']^`alpha' in `i'
-cap drop `ck'
-if (`i'>=`stp' & (`NB'>=100)) {
-dis "`sym'", _continue 
-local stp = `stp'+`stp0'
-local j=`j' + 1
-if (`j'/2 == round(`j'/2)) local sym = ":"
-if (`j'/2 != round(`j'/2)) local sym = "."
-
-}
-if (`j'==10 ) {
-if (`NB'>=100) dis "`pr'%"
-local j=0
-local pr=`pr'+10
-}
-}
-if (`NB'>=100)  dis "<== END"
-}
-qui replace _fker = 0 if `wgt'>=. | `wgt'==0
-end
 
 
 #delim ;
@@ -249,17 +100,14 @@ qui gen `l1smwy'=0;
 local mu=`smwy'[_N]/`smw'[_N];
 local suma=`smw'[_N];
 qui count;
-forvalues i=2/`r(N)' { ;
-qui replace `l1smwy'=`smwy'[`i'-1]  in `i';
-};
+qui replace `l1smwy' = `smwy'[_n-1] if _n >= 2;
 
 qui gen `aa'=`mu'+`1'*((1.0/`smw'[_N])*(2.0*`smw'-`fw')-1.0) - (1.0/`smw'[_N])*(2.0*`l1smwy'+`fw'*`1'); 
 oph `fw' `1' 1 `alpha';
 local h = `r(h)';
 if ("`band'"!="")  local h = `band';
 
-if (`fast'!=1)  fkerv `fw' `1' `h' `alpha' "`dname'";
-if (`fast'==1)  ckfkerv  `1' , wgt(`fw') h(`h') alpha(`alpha') dname(`dname');
+fkerv `fw' `1' `h' `alpha' "`dname'";
 
 qui gen `ca' = _fker*`aa';  
 
@@ -442,7 +290,7 @@ qui svyset ;
 if ( "`r(settings)'"==", clear") qui svyset _n, vce(linearized);
 
 local hweight=""; 
-cap qui svy: total `1'; 
+_dasp_wvar; 
 local hweight=`"`e(wvar)'"';
 cap ereturn clear; 
 

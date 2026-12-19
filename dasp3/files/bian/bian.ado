@@ -15,7 +15,7 @@ program define quantind, rclass sortpreserve;
 version 9.2;
 syntax varlist(min=1)[,  fw(varname) quant_rep(int 4)];
 tokenize `varlist';
-qui sort `1';
+qui sort `1', stable;
 tempvar perc;
 qui     gen `perc' =  sum(`fw');
 qui replace `perc' = `perc'/`perc'[_N];
@@ -51,7 +51,7 @@ frq3(varname) sz3(varname) in3(varname) din3(varname) lbs3(string)
 frq4(varname) sz4(varname) in4(varname) din4(varname) lbs4(string)
 frq5(varname) sz5(varname) in5(varname) din5(varname) lbs5(string)
 frq6(varname) sz6(varname) in6(varname) din6(varname) lbs6(string)
-*
+NBSEC(int 1)
 ];
 
 
@@ -70,8 +70,8 @@ local grlab`i' = label[`i'];
 };
 };
 restore;
-preserve;
 qui tabulate `hgroup', matrow(gn);
+cap drop gn1;
 svmat int gn;
 global indica=r(r);
 local
@@ -117,7 +117,7 @@ local nbsec=`i';
 
 tempvar fw;
 local hweight=""; 
-cap qui svy: total `1'; 
+_dasp_wvar; 
 local hweight=`"`e(wvar)'"';
 cap ereturn clear;
 qui gen `fw'=1;
@@ -350,6 +350,7 @@ tvar(`prop_tben')
 };
 cap drop _qgr*;
 cap drop _group;
+if ("`hgroup'"!="") cap drop gn1;
 
 
 end;

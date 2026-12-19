@@ -1,5 +1,5 @@
 /*************************************************************************/
-/* DASP  : Distributive Analysis Stata Package  (version 3.0)          */
+/* DASP  : Distributive Analysis Stata Package  (version 3.10)          */
 /*************************************************************************/
 /* Conceived and programmed by Dr. Araar Abdelkrim  (2021)               */
 /* Universite Laval, Quebec, Canada                                    */
@@ -19,7 +19,7 @@ POSITION . . 900 420
   DEFINE vposds 340
   
 
-DIALOG main, label("DASP 3.0 | Difference Between ipolauality Indices --> dipola command") tabtitle("Main")
+DIALOG main, label("DASP 3.10 | Difference Between ipolauality Indices --> dipola command") tabtitle("Main")
 
 
 BEGIN
@@ -51,9 +51,6 @@ BEGIN
     EDIT      ed_al1    160    @     240      .,                 ///
               option(alpha)    default(0.5)    
            
-    CHECKBOX   chk_fast1  20    +30    260      ., ///
-    label("Use a fast approach for density estimation")  ///
-    option(fast)  
 	
 	
    CHECKBOX ck_width1  20    +25   260 . ,                                  ///
@@ -122,9 +119,6 @@ BEGIN
            
 
 	
-	 CHECKBOX   chk_fast4  20    +30    260      ., ///
-    label("Use a fast approach for density estimation")  ///
-    option(fast)  
 	
 	
    CHECKBOX ck_width4  20    +25   260 . ,                                  ///
@@ -244,7 +238,6 @@ BEGIN
 if  has_index1  {
 call main.txt_al1.show 
 call main.ed_al1.show  
-call main.chk_fast1.show
 call main.chk_per2.show
 call main.ck_width1.show
 if main.ck_width1 {
@@ -263,7 +256,6 @@ if has_index2  {
 
 call main.txt_al1.hide 
 call main.ed_al1.hide  
-call main.chk_fast1.hide
 call main.chk_per2.hide
 call main.ck_width1.hide
 call main.tx_width1.hide
@@ -517,7 +509,6 @@ INCLUDE comon1
 
 			if  has_index1  {
 						optionarg main.ed_al1  
-						optionarg main.chk_fast1
 						optionarg main.en_width1
 						}
 

@@ -20,6 +20,7 @@ syntax varlist(min=1)[, HSize(varname)  HGroup(varname) PLine(string) ALpha(real
 LEVEL(real 95) DEC(int 6) DSTE(int 1) 
 XFIL(string) XSHE(string) XLAN(string) XTIT(string) MODREP(string)
 ];
+if ("`hgroup'"!="") _dasp_hgnum `hgroup';
 
 timer clear 1;
 timer on 1;
@@ -35,7 +36,7 @@ if ( "`r(settings)'"==", clear") qui svyset _n, vce(linearized);
 _nargs    `varlist';
 
 local hweight=""; 
-qui svy: total `1'; 
+_dasp_wvar; 
 cap local hweight=`"`e(wvar)'"';
 cap ereturn clear; 
 tempvar fw;
@@ -107,34 +108,12 @@ qui gen  _vega`j'=0;
 
 
 
-forvalues i=1/$shasize {;
-cap drop `inco';
-tempvar inco;
-gen `inco'=0;
-forvalues j=1/$indica {;
-qui replace `inco' = `inco' + ``j'' *(_o`j'[`i'] != .);
-};
-
-cap drop `num';
-tempvar   num; 
-qui gen  `num'=0;
-if (`dste'~=1) {;
-if (`alpha' == 0)           qui replace    `num'= (`pline'> `inco');
-if (`alpha' ~= 0)           qui replace    `num'= ((`pline'-`inco')/`pline')^`alpha'  if (`pline'>`inco');
-qui sum `num' [aw=`fw'], meanonly;
-qui replace _shav = `r(mean)' in `i';
-};
-                                                 
-if (`dste'==1) {;
-if (`alpha' == 0)           qui replace    `num' = `hs'*(`pline'> `inco');
-if (`alpha' ~= 0)           qui replace    `num' = `hs'*((`pline'-`inco')/`pline')^`alpha'  if (`pline'>`inco');
-forvalues j=1/$indica {;
-qui replace _vega`j' = _vega`j'+_shapwe`j'[`i']*`num';
-};
-};
-
-};
-
+_dasp_kern;
+local _cmp "";
+forvalues j=1/$indica {; local _cmp `_cmp' ``j''; };
+tempvar _plv;
+qui gen double `_plv' = `pline';
+mata: _dk_shvfgt("`_cmp'", "`fw'", "`hs'", `alpha', "`_plv'", (`dste'==1));
 
 
 /******************/

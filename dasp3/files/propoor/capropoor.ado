@@ -39,7 +39,7 @@ if (`al' == 0) qui replace                      `num2' = `hs2'*(`pl2'> `2') ;
 if (`al' ~= 0  & "`type'"~="nor" )  qui replace `num2' = `hs2'*(`pl2'-`2')^`al'          if (`pl2'>`2');
 if (`al' ~= 0  & "`type'"=="nor" )  qui replace `num2' = `hs2'*((pl2'-`2')/`pl2')^`al'  if (`pl2'>`2' & `pl2'!=0);
 
-qui svydes;
+qui _dasp_df;
 local fr=`r(N_units)'-`r(N_strata)';
 local lvl=(100-`level')/100;
 
@@ -107,7 +107,7 @@ local est = el(_aa,1,1);
 cap drop matrix _vv;
 matrix _vv=e(V);
 local std = el(_vv,1,1)^0.5;
-qui svydes;
+qui _dasp_df;
 local fr=`r(N_units)'-`r(N_strata)';
 local lvl=(100-`level')/100;
 
@@ -131,6 +131,17 @@ version 9.0;
 syntax  namelist(min=2 max=2) [, FILE1(string) FILE2(string) HSize1(string) 
 HSize2(string) ALpha(real 0) MIN(real 0) MAX(real 10000)  COND1(string) COND2(string) 
 cons(real 0) type(string) CONF(string) LEVEL(real 95) DEC(int 6) boot(string)];
+/* One file only: the other distribution is the data in memory, kept in a temporary file before any use of the
+   file given (DASP 3.10; before, with file1() alone, the data in memory were replaced by file1 and the command
+   compared file1 with itself). */
+tempfile _dasp_mem;
+if ((`"`file1'"'=="") + (`"`file2'"'=="") == 1) {;
+ cap qui save `_dasp_mem';
+ if _rc {; di as err "One distribution is the data in memory, but they cannot be kept (no data in memory?)."; exit 459; };
+ if (`"`file1'"'=="") local file1 `"`_dasp_mem'"';
+ if (`"`file2'"'=="") local file2 `"`_dasp_mem'"';
+};
+
 global indica=3;
 tokenize `namelist';
 if ("`conf'"=="") local conf = "ts";
@@ -172,7 +183,7 @@ exit;
 
 
 qui gen _fw=_ths2;
-cap svy: total `2';
+_dasp_wvar;
 if ( "`r(settings)'"==", clear") qui svyset _n, vce(linearized);
 
 
@@ -217,7 +228,7 @@ exit;
 };
 };
 
-cap svy: total `1';
+_dasp_wvar;
 if ( "`r(settings)'"==", clear") qui svyset _n, vce(linearized);
 
 
@@ -269,7 +280,7 @@ exit;
 };
 };
 
-cap svy: total `2';
+_dasp_wvar;
 if ( "`r(settings)'"==", clear") qui svyset _n, vce(linearized);
 
 

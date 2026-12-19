@@ -21,7 +21,7 @@ INCLUDE header
 
 
 
-DIALOG main, label("DASP 3.0 |Poverty gap and cumulative poverty gap curves --> cpoverty command")  tabtitle("Main")
+DIALOG main, label("DASP 3.10 | Poverty gap and cumulative poverty gap curves --> cpoverty command")  tabtitle("Main")
 
 
 BEGIN

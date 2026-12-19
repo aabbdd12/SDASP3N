@@ -1,7 +1,7 @@
 {smcl}
 {* August 2021}{...}
 {hline}
-{hi:DASP 3.0 : Distributive Analysis Stata Package}{right:{bf:PEP}}
+{hi:DASP 3.10 : Distributive Analysis Stata Package}{right:{bf:PEP}}
 help for {hi:dipov }{right:Dialog box:  {bf:{dialog dipov}}}
 {hline}
 
@@ -123,7 +123,7 @@ dipov exppc exppc, hsize1(size) cond1(sex==1) hsize2(size) cond2(sex==2) pline1(
 {p 0 4}  {cmd :Example 2:}  Estimating the difference in FGT indices across population groups,  and where the poverty line is the average per capita expenditures at population level. {p_end}
 
 sysuse bkf98I.dta , replace
-dipov exppc exppc, file1(https://www.dasp.cstip.ulaval.ca/dasp3/examples/data/bkf94I.dta) hsize1(size) hsize2(size) pline1(60000) pline2(pline) alpha(0) inisave(myexample) index(fgt)
+dipov exppc exppc, file1(https://aabbdd12.github.io/SDASP3N/dasp3/examples/data/bkf94I.dta) hsize1(size) hsize2(size) pline1(60000) pline2(pline) alpha(0) inisave(myexample) index(fgt)
 {txt}      ({stata "dasp_examples ex_dipov_02"    :example 2: click to run in command window})
 {txt}      ({stata "dasp_examples ex_dipov_db_02 ":example 2: click to run in dialog box})
 

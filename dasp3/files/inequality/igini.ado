@@ -94,7 +94,7 @@ cap drop matrix _vv;
 matrix _vv=e(V);
 local std = el(_vv,1,1)^0.5;
 
-qui svydes;
+qui _dasp_df;
 local fr=`r(N_units)'-`r(N_strata)';
 local lvl=(100-`level')/100;
 if ("`conf'"=="ts") local lvl=`lvl'/2;
@@ -132,7 +132,7 @@ if ( "`r(settings)'"==", clear") qui svyset _n, vce(linearized);
 
 
 local hweight=""; 
-cap qui svy: total `1'; 
+_dasp_wvar; 
 local hweight=`"`e(wvar)'"';
 cap ereturn clear; 
 

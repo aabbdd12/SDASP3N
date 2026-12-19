@@ -5,7 +5,7 @@
 /* Conceived and programmed by Dr. Araar Abdelkrim   (2006-2012)          */
 /* Universite Laval, Quebec, Canada                                       */
 /* email : aabd@ecn.ulaval.ca                                            */
-/* Web   : www.dasp-two.vercel.app                                        */
+/* Web   : aabbdd12.github.io/SDASP3N/                        */
 /* Phone : 1 418 656 7507                                                */
 /*************************************************************************/
 /* module  : domineq                                                     */
@@ -35,6 +35,17 @@ zmax(string)
 step(string)  
 DEC(int 3)
 ];
+/* One file only: the other distribution is the data in memory, kept in a temporary file before any use of the
+   file given (DASP 3.10; before, with file1() alone, the data in memory were replaced by file1 and the command
+   compared file1 with itself). */
+tempfile _dasp_mem;
+if ((`"`file1'"'=="") + (`"`file2'"'=="") == 1) {;
+ cap qui save `_dasp_mem';
+ if _rc {; di as err "One distribution is the data in memory, but they cannot be kept (no data in memory?)."; exit 459; };
+ if (`"`file1'"'=="") local file1 `"`_dasp_mem'"';
+ if (`"`file2'"'=="") local file2 `"`_dasp_mem'"';
+};
+
 
 tokenize `namelist';
 
@@ -44,14 +55,13 @@ local bool2=(`"`file1'"'!=`"`file2'"');
 
 preserve;
 if (`"`file1'"'!="") use `"`file1'"', replace;
-cap qui svy: total;
+qui svyset;
 local srt ="`r(settings)'";
 
 local wname1="";
 if ( "`srt'"==", clear")   qui svyset _n, vce(linearized);
 if ( "`srt'"~=", clear") {;
-qui svy: total `1';
-qui estat svyset;
+_dasp_wvar;
 local wname1=`"`e(wvar)'"';
 };
 
@@ -95,12 +105,12 @@ restore;
 
 preserve;
 if (`"`file2'"'!="") use `"`file2'"', replace;
-cap qui svy: total `2';
+qui svyset;
+local srt ="`r(settings)'";
 local wname2="";
 if ( "`srt'"==", clear")   qui svyset _n, vce(linearized);
 if ( "`srt'"~=", clear") {;
-qui svy: total `2';
-qui estat svyset;
+_dasp_wvar;
 local wname2=`"`e(wvar)'"';
 };
 
@@ -154,57 +164,21 @@ qui set obs `obs1';
 gen double _fp=0;
 qui count;
 local chk = `r(N)' - 1;
-forvalues i=2/`r(N)' {;
-qui replace _fp = _p[`i'-1] in `i';
-};
+qui replace _fp = _p[_n-1] if _n >= 2;
 
 keep _fp;
 
 
 merge using `mas1';
 qui gen _flp1=0;
-qui count; 
-local i = 1;
-local aa=`r(N)'-1;
-forvalues j=0/`aa' {;
-local pcf=_fp[`j'+1];
-local av=`j'+1;
-
-while (`pcf' > _p[`i']) {;
-local i=`i'+1;
-};
-local ar=`i'-1;
-if (`i'> 1) local lpi=_lp1[`ar']+((_lp1[`i']-_lp1[`ar'])/(_p[`i']-_p[`ar']))*(`pcf'-_p[`ar']);
-if (`i'==1) local lpi=0+((_lp1[`i'])/(_p[`i']))*(`pcf');
-qui replace _flp1= `lpi' in `av';
-
-};
+_dasp_kern;
+mata: _dk_lerp("_fp", "_p", "_lp1", "_flp1");
 
 cap drop _p _lp1;
 drop _merge;
 merge using `mas2';
 gen _flp2=0;
-qui count; 
-local i = 1;
-local aa=`r(N)'-1;
-
-
-
-forvalues j=0/`aa' {;
-local pcf=_fp[`j'+1];
-local av=`j'+1;
-
-while (`pcf' > _p[`i']) {;
-local i=`i'+1;
-};
-local ar=`i'-1;
-if (`i'> 1) local lpi=_lp2[`ar']+((_lp2[`i']-_lp2[`ar'])/(_p[`i']-_p[`ar']))*(`pcf'-_p[`ar']);
-if (`i'==1) local lpi=0+((_lp2[`i'])/(_p[`i']))*(`pcf');
-qui replace _flp2= `lpi' in `av';
-};
-
-
-
+mata: _dk_lerp("_fp", "_p", "_lp2", "_flp2");
 
 /* list _*; */
 qui gen double dif = _flp2-_flp1;
@@ -225,11 +199,19 @@ local   ran=0;
 local   eran=0;
 local   strr1=0;
 
-forvalues i=2/`chk' {;
-
+qui gen double _evp = .;
+mata: _dk_events("dif", `chk', "_evp");
+local _case="C";
+/* only the points where the difference is nil, or changes its sign at the next point */
+forvalues _ie=1/`_nev' {;
+local i=_evp[`_ie'];
+if (`i'>2) {;
+if (dif[`i'-1]>0)  local _case="A";
+if (dif[`i'-1]<0)  local _case="B";
+};
 if (dif[`i']>0)  local _case="A";
 if (dif[`i']<0)  local _case="B";
-local bnodif =`bnodif'*(dif[`i']==0);
+local bnodif = (`i' < `_nz1');
 if (`bnodif'==1)  local _case="C";
 
 if ((dif[`i']>0 & dif[`i'+1]<0) | (dif[`i']<0 & dif[`i'+1]>0)) {;
@@ -307,6 +289,11 @@ local ran=0;
 
 
 
+local bnodif = (`_nz1' > `chk');
+if (`chk'>=2) {;
+if (dif[`chk']>0)  local _case="A";
+if (dif[`chk']<0)  local _case="B";
+};
 if (`bnodif' == 0 & `ninter'>=1) {;
 tempname table;
 	.`table'  = ._tab.new, col(5)  separator(0) lmargin(0);

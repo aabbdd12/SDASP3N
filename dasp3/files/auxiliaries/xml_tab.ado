@@ -212,7 +212,7 @@ quietly {;
 	capture confirm matrix `M'_STARS;
 	if _rc local starnote;
 
-	sort id;
+	sort id, stable;
 	if ~missing(`"`rblanks'"') {;
 		local add = 0;
 		while (~missing(`"`rblanks'"')) {;
@@ -252,7 +252,7 @@ quietly {;
 				if `isname' local s "`s' `=`rm'/10'";
 			};
  			local rblanks : subinstr local rblanks "," "";
-			sort id;
+			sort id, stable;
 		};
 	}; // rblanks
 

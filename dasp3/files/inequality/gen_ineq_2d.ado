@@ -56,7 +56,7 @@ if ( "`r(settings)'"==", clear") qui svyset _n, vce(linearized);
 
 
 local hweight=""; 
-cap qui svy: total `1'; 
+_dasp_wvar; 
 local hweight=`"`e(wvar)'"';
 if "`hweight'"~="" {;
 	local hweighta1= "`hweight'"; 
@@ -187,7 +187,7 @@ matrix _ms_pop = e(mmss)'
 local tmatna  `tmatna'  _ms_pop
 
 
-qui svydes
+qui _dasp_df
 local fr=`r(N_units)'-`r(N_strata)'
 
 
@@ -208,7 +208,7 @@ qui use "`file`dd''", replace;
 qui svyset ;
 if ( "`r(settings)'"==", clear") qui svyset _n, vce(linearized);
 local hweight1=""; 
-cap qui svy: total ``dd''; 
+_dasp_wvar; 
 local hweight`dd' =`"`e(wvar)'"';
 
 local hweighta`dd' = "`hweight`dd''" ;
@@ -241,7 +241,7 @@ qui levelsof(``i'') , local(level_``i''_`dd');
 };
 };
 
-if (`dd' == 2 ) {;
+if (`dd' == 2 & "`hgroup'" ~= "") {;
 forvalues i=1/$indica {;
 local nfals = 0;
 foreach g1 of local level_``i''_1 {;
@@ -335,7 +335,7 @@ mbasicine ``dd'',   hsize(`_ths`dd'') p1(`p1') p2(`p2') p3(`p3') p4(`p4')   inde
 #delimit cr
 matrix _ms_`dd'_pop = e(mmss)'
 
-qui svydes
+qui _dasp_df
 local fr_`dd'=`r(N_units)'-`r(N_strata)'
 
 }
@@ -375,7 +375,7 @@ matrix _ms_`dd'_pop = e(mmss)'
 
 
 
-qui svydes
+qui _dasp_df
 local fr_`dd'=`r(N_units)'-`r(N_strata)'
 
 

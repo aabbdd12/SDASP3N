@@ -7,8 +7,13 @@ EPSIlon(real 0.5) THETA(real 1)  p1(real 0.1) p2(real 0.2) p3(real 0.8) p4(real 
 HGroup(varlist)  GNumber(int -1) CI(real 5)  CONF(string) LEVEL(real 95)  DEC1(int 6)  DEC2(int 6)  TYPE(string) INISAVE(string)
 XFIL(string) XSHE(string)  XLAN(string) XTIT(string) MODREP(string)
 ];
+if ("`hgroup'"!="") _dasp_hgnum `hgroup';
 
  if "`index'" == ""  local index = "gini" ;
+ if !inlist("`index'", "gini", "agini", "conc", "aconc", "atk", "entropy", "covar", "qr", "sr") {;
+  di as err "index(`index') is not an index of ineq: write gini, agini, conc, aconc, atk, entropy, covar, qr or sr.";
+  exit 198;
+ };
  if ("`inisave'" ~="") {;
   qui asdbsave_dasp `0' diabox(ineq);
   };

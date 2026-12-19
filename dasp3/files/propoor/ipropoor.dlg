@@ -23,7 +23,7 @@ POSITION . . 890 420
   
 
 
-DIALOG main, label("DASP 3.0 | Pro-poor indices --> ipropoor command") tabtitle("Main")
+DIALOG main, label("DASP 3.10 | Pro-poor indices --> ipropoor command") tabtitle("Main")
 
 
 BEGIN

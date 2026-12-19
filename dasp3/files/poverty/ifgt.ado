@@ -53,7 +53,7 @@ cap program drop ifgt_qua;
 program define ifgt_qua, rclass;
 args fw yyy xval;
 preserve;
-sort `yyy';
+sort `yyy', stable;
 qui cap drop if `yyy'>=. | `fw'>=.;
 tempvar ww qp pc;
 qui gen `ww'=sum(`fw');
@@ -189,7 +189,7 @@ local est = `est'^(1/`al');
 };
 
 
-qui svydes;
+qui _dasp_df;
 local fr=`r(N_units)'-`r(N_strata)';
 local lvl=(100-`level')/100;
 if ("`conf'"=="ts") local lvl=`lvl'/2;
@@ -236,7 +236,7 @@ if ( "`r(settings)'"==", clear") qui svyset _n, vce(linearized);
 
 
 local hweight=""; 
-cap qui svy: total `1'; 
+_dasp_wvar; 
 local hweight=`"`e(wvar)'"';
 cap ereturn clear; 
 

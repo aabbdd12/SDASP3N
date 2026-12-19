@@ -359,6 +359,18 @@ program define dfgtg2d, eclass;
 version 9.2;
 syntax  namelist(min=2 max=2) [, FILE1(string) FILE2(string) HSize1(string) HSize2(string) HGroup(string)
 ALpha(real 0)  PLINE(real 10000)  type(string) DEC(int 6) DSTE(int 1) REF(int 1)];
+if ("`hgroup'"!="") _dasp_hgnum `hgroup';
+/* One file only: the other distribution is the data in memory, kept in a temporary file before any use of the
+   file given (DASP 3.10; before, with file1() alone, the data in memory were replaced by file1 and the command
+   compared file1 with itself). */
+tempfile _dasp_mem;
+if ((`"`file1'"'=="") + (`"`file2'"'=="") == 1) {;
+ cap qui save `_dasp_mem';
+ if _rc {; di as err "One distribution is the data in memory, but they cannot be kept (no data in memory?)."; exit 459; };
+ if (`"`file1'"'=="") local file1 `"`_dasp_mem'"';
+ if (`"`file2'"'=="") local file2 `"`_dasp_mem'"';
+};
+
 
 
 
@@ -658,7 +670,7 @@ qui svyset ;
 if ( "`r(settings)'"==", clear") qui svyset _n, vce(linearized);
 
 local hweight1=""; 
-cap qui svy: total `1'; 
+_dasp_wvar; 
 local hweight1=`"`e(wvar)'"';
 cap ereturn clear; 
 
@@ -751,7 +763,7 @@ qui svyset ;
 if ( "`r(settings)'"==", clear") qui svyset _n, vce(linearized);
 
 local hweight2=""; 
-cap qui svy: total `1'; 
+_dasp_wvar; 
 local hweight2=`"`e(wvar)'"';
 cap ereturn clear; 
 

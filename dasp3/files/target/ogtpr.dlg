@@ -1,5 +1,5 @@
 /*************************************************************************/
-/* DASP  : Distributive Analysis Stata Package  (version 3.01)            */
+/* DASP  : Distributive Analysis Stata Package  (version 3.10)            */
 /*************************************************************************/
 /* Conceived and programmed by Dr. Araar Abdelkrim   (2006-2026)          */
 /* Universite Laval, Quebec, Canada                                      */
@@ -18,12 +18,12 @@ DEFINE  _dlgwd 890
 INCLUDE header
 
 
-DIALOG main, label("DASP 3.0 | OGTPR: Poverty and optimal targeting by groups --> ogtpr command") tabtitle("Main")
+DIALOG main, label("DASP 3.10 | OGTPR: Poverty and optimal targeting by groups --> ogtpr command") tabtitle("Main")
 
 BEGIN
   
    
- GROUPBOX intvar       10     10    430  150,                      ///
+ GROUPBOX intvar       10     10    430  165,                      ///
            label("Variables of interest: ")
            
 
@@ -53,7 +53,7 @@ BEGIN
  
 
            
-  GROUPBOX chk_per  450    10  430 150,                         ///
+  GROUPBOX chk_per  450    10  430 165,                         ///
            label("Options and parameters: ")
 
 
@@ -87,6 +87,13 @@ BEGIN
    
    EDIT    ed_par   +130    @     260      .,                 ///
            default(100) option(part)	
+
+   TEXT txt_pti     460     +25    130      .,                 ///
+                  label("Partition:   ")
+
+   COMBOBOX cb_pti   +130    @     260      .,  dropdownlist     ///
+           contents(cb_pti) values(cb_pti_val) option(partition) default(adaptive) ///
+           onselchangelist(pti_change)
    
    DEFINE _x _xsetbu
      DEFINE _y 240
@@ -117,6 +124,36 @@ CHECKBOX   chk_dif     10    +35    250    .,                   ///
 
 END
 
+
+LIST cb_pti
+BEGIN
+  Adaptive (without a grid)
+  Fixed grid
+END
+
+LIST cb_pti_val
+BEGIN
+  adaptive
+  fixed
+END
+
+LIST pti_change
+BEGIN
+  script pti_adaptive
+  script pti_fixed
+END
+
+SCRIPT pti_adaptive
+BEGIN
+  main.txt_par.disable
+  main.ed_par.disable
+END
+
+SCRIPT pti_fixed
+BEGIN
+  main.txt_par.enable
+  main.ed_par.enable
+END
 
 LIST cb_lan
 BEGIN
@@ -224,7 +261,10 @@ BEGIN
 			optionarg main.ed_al
 			optionarg main.ed_pl
 			optionarg main.ed_tr
+			if !main.cb_pti.isdefault() {
+			optionarg main.cb_pti
 			optionarg main.ed_par
+			}
 
 	
 			

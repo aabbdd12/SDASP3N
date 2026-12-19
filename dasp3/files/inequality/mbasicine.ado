@@ -80,7 +80,7 @@ if ("`hweight'"!="")   qui replace `sw'=`hweight';
 
 
 local hweight=""; 
-cap qui svy: total `1'; 
+_dasp_wvar; 
 local hweight=`"`e(wvar)'"';
 cap ereturn clear; 
 tempvar fw;
@@ -159,7 +159,7 @@ if "`hgroup'" == "" local popa = 1;
 tempvar fw;
 version 15.0;
 local hweight=""; 
-cap qui svy: total `1'; 
+_dasp_wvar; 
 local hweight=`"`e(wvar)'"';
 cap ereturn clear; 
 qui gen `fw'=`hsize';

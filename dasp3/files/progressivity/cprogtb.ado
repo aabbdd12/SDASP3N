@@ -20,7 +20,7 @@ args www bbb ttt rank appr min max gr ng;
 quietly {;
 preserve;
 if ("`gr'" ~="") qui keep if (`gr'==gn1[`ng']);
- sort `rank';
+ sort `rank', stable;
 cap drop if `yyy'>=.;
 cap drop if `www'>=.;
 if (_N<101) qui set obs 101;
@@ -145,6 +145,7 @@ version 9.2;
 syntax varlist(min=2 max=2)[, HWeight(varname) HSize(varname) HGroup(varname)
  RANK(varname) MIN(real 0) MAX(real 1) APPR(string)
  LRES(int 0)  SRES(string) DGRA(int 1) SGRA(string) EGRA(string) *];
+if ("`hgroup'"!="") _dasp_hgnum `hgroup';
 
 if (`min' < 0) {;
  di as err "min should be >=0"; exit;
@@ -191,7 +192,7 @@ preserve;
 qui svyset ;
 if ( "`r(settings)'"==", clear") qui svyset _n, vce(linearized);
 local hweight=""; 
-cap qui svy: total `1'; 
+_dasp_wvar; 
 local hweight=`"`e(wvar)'"';
 cap ereturn clear; 
 

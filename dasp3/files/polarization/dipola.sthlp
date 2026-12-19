@@ -1,7 +1,7 @@
 {smcl}
 {* August 2021}{...}
 {hline}
-{hi:DASP 3.0 : Distributive Analysis Stata Package}{right:{bf:PEP}}
+{hi:DASP 3.10 : Distributive Analysis Stata Package}{right:{bf:PEP}}
 help for {hi:dipola }{right:Dialog box:  {bf:{dialog dipola}}}
 {hline}
 
@@ -69,7 +69,7 @@ help for {hi:dipola }{right:Dialog box:  {bf:{dialog dipola}}}
 {title:Specific options of indices:}
 {p 0 4} {cmdab:Duclos Esteban and Ray index of polarization (2004)} {p_end}
 {p 2 4} {cmdab:alpha}   The parameter alpha (see the main reference). {p_end}
-{p 2 4} {cmdab:fast}    Option for computing the kernel density function. If "1" is chosen, CF-Kernel is used (see Ref_2) . {p_end}
+{p 2 4} {cmdab:fast}    Kept for the programs written for earlier versions. The density at every observation is now computed exactly and quickly, even with large data sets: fast(1) and fast(0) give the same results. {p_end}
 {p 2 4} {cmdab:band}    To indicate the desired bandwidth.  (By default, an "optimal" bandwidth is used (see for instance Silverman (1986)). {p_end}
 
 
@@ -103,8 +103,7 @@ dipola exppc exppc, hsize1(size) cond1(sex==1) hsize2(size) cond2(sex==2)  test(
 {txt}      ({stata "dasp_examples ex_dipola_db_02 ":example 2: click to run in dialog box})
 
 
-{p 4 4 2} 1_ Duclos, Esteban and Ray (2003)  {browse "http://dad.ecn.ulaval.ca/features/files/DuclosEstebanRay-sept03.pdf":polarization Concepts, Measurement, Estimation.}, CIRPE W.P. 01-03{p_end}
-{p 4 4 2} 2_ Tian Z. & all (1999)  "Fast Density Estimation Using CF-kernel for Very Large Databases". {browse "http://portal.acm.org/citation.cfm?id=312266"}{p_end}
+{p 4 4 2} 1_ Duclos, Esteban and Ray (2004)  {browse "https://ideas.repec.org/a/ecm/emetrp/v72y2004i6p1737-1772.html":polarization Concepts, Measurement, Estimation.}, Econometrica 72(6), 1737-1772 (2004){p_end}
 
 
 {title:Authors}

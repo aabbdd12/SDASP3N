@@ -76,7 +76,7 @@ local est = `gini';
 cap drop matrix _vv;
 matrix _vv=e(V);
 local std = el(_vv,1,1)^0.5;
-qui svydes;
+qui _dasp_df;
 local fr=`r(N_units)'-`r(N_strata)';
 local lvl=(100-`level')/100;
 if ("`conf'"=="ts") local lvl=`lvl'/2;
@@ -107,6 +107,17 @@ HSize1(string) HSize2(string)
 Rank1(string) Rank2(string)
 COND1(string)  COND2(string)  
 TYPE(string) LEVEL(real 95) CONF(string) TEST(string) DEC(int 6) *];
+/* One file only: the other distribution is the data in memory, kept in a temporary file before any use of the
+   file given (DASP 3.10; before, with file1() alone, the data in memory were replaced by file1 and the command
+   compared file1 with itself). */
+tempfile _dasp_mem;
+if ((`"`file1'"'=="") + (`"`file2'"'=="") == 1) {;
+ cap qui save `_dasp_mem';
+ if _rc {; di as err "One distribution is the data in memory, but they cannot be kept (no data in memory?)."; exit 459; };
+ if (`"`file1'"'=="") local file1 `"`_dasp_mem'"';
+ if (`"`file2'"'=="") local file2 `"`_dasp_mem'"';
+};
+
 
 global indica=3;
 tokenize `namelist';
@@ -137,7 +148,7 @@ qui svyset ;
 if ( "`r(settings)'"==", clear") qui svyset _n, vce(linearized);
 
 local hweight1=""; 
-cap qui svy: total `1'; 
+_dasp_wvar; 
 local hweight1=`"`e(wvar)'"';
 cap ereturn clear; 
 
@@ -168,7 +179,7 @@ exit;
 qui svyset ;
 if ( "`r(settings)'"==", clear") qui svyset _n, vce(linearized);
 local hweight2=""; 
-cap qui svy: total `2'; 
+_dasp_wvar; 
 local hweight2=`"`e(wvar)'"';
 cap ereturn clear; 
 

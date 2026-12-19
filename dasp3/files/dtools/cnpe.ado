@@ -17,13 +17,18 @@ RTYPE(string)
 XVAL(string)
 CONF(string) LEVEL(real 95)  DCI(string) 
 LRES(int 0)  SRES(string) VGEN(string) DGRA(int 1) SGRA(string) EGRA(string) *];
+if ("`hgroup'"!="") _dasp_hgnum `hgroup';
 
 
  if  "`dci'" ~= "yes"  {;
 cnpel   `0';
 };
 
-if  "`dci'" == "yes" {;
+ if  "`dci'" == "yes" & "`type'" == "dnp" {;
+dis as text "(dci(yes): the confidence band is that of E[Y|X], not of its derivative; the derivative is drawn without it)";
+cnpel   `0';
+};
+ if  "`dci'" == "yes" & "`type'" != "dnp" {;
 cnpeci   `0';
 };
  

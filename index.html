@@ -92,6 +92,42 @@
   </section>
   
   <!-- Main Objective Section -->
+  <!-- What is new in DASP 3.10 -->
+  <section class="container features">
+    <h2>What Is New in <i>DASP</i> 3.10 (December 2026)</h2>
+    <ul>
+      <li>Two new modules on poverty over time, in the new menu <em>Poverty dynamics</em>:
+        <code>povsp</code> (poverty spells: periods in poverty, durations, entries and exits) and
+        <code>povul</code> (vulnerability to poverty, estimated from one survey).</li>
+      <li>A new module on taxes and transfers: <code>hidja</code>, the decomposition of the redistributive effect into
+        vertical equity, horizontal inequity and reranking (Duclos, Jalbert and Araar, 2003), with standard errors.</li>
+      <li>Much faster on large data sets: with about 85,000 households, the examples of the help files take 4 minutes instead
+        of 36. The curves with confidence intervals, the Shapley decompositions, the polarization indices and
+        <code>ogtpr</code> gain the most.</li>
+      <li>Corrections whose results change: the one-sided test probabilities printed under the difference
+        between two distributions (<code>dipov</code>, <code>dineq</code>, <code>dipola</code>, <code>dimean</code> and the other
+        difference commands); the Tsui and Bourguignon-Chakravarty indices of <code>imdpov</code>;
+        <code>ipropoor</code> with <code>alpha()</code> different from 1; the standard error and the sign of the bias
+        of <code>dtcpov</code>; the between-group component of <code>dentropyg</code> with <code>theta(0)</code> and
+        incomes that are not positive; the confidence intervals of <code>cnpe</code> and the corrections at the boundaries
+        of <code>cdensity</code>; <code>itargetc</code> with <code>type(prop)</code> and <code>alpha(1)</code> or more.</li>
+      <li>The same results at each run: observations with equal incomes keep their order in the file, and the options
+        <code>fast(1)</code> of the polarization commands, which gave approximate densities, now give the exact ones.</li>
+      <li><code>ogtpr</code> finds the best transfers without a grid; the former method is the option
+        <code>partition(fixed)</code>.</li>
+      <li>The 3-D figures of <code>sjdensity</code>, <code>sjdistrub</code> and <code>dombdpov</code> are drawn by the web
+        browser: turn them with the mouse, zoom, read the values, save a picture. New options: <code>wire</code>,
+        <code>tgr(2)</code> (a map seen from above), <code>dgra(0)</code>, <code>sgra()</code>. The program gnuplot is no
+        longer needed.</li>
+      <li><code>sjdistrub</code> draws the joint distribution of the two variables; before, it drew the product of the two
+        marginal distributions, the joint distribution only if the two variables are independent (now
+        <code>indep(1)</code>).</li>
+      <li>Commands that now run where they stopped: the difference commands when only one of the two distributions
+        is a file, <code>dmdafg</code> and <code>diginis</code> on small samples, <code>ogtpr</code> with a large budget.</li>
+      <li><i>DASP</i> is now installed and updated from this site: see <a href="install.html">Install DASP</a>.</li>
+    </ul>
+  </section>
+
   <section class="container">
     <h2>Main Objective of the DASP Project</h2>
     <p>The main purpose of this project is to produce a comprehensive package of Stata modules to help analyze the distribution of living standards. It is hoped that this will be useful for measurement as well as for policy purposes.</p>

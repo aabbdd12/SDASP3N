@@ -42,138 +42,18 @@ return scalar h = `h';
 end;
 
 
-cap program drop fkerv  ;                  
-program define fkerv, rclass  sortpreserve;
-version 9.2;
-args w y h alpha dname;                    
+cap program drop fkerv;
+program define fkerv, rclass;
+args w y h alpha dname;
 cap drop _fker;
-gen _fker=0;
-if (`alpha'==0) qui replace _fker=1;
-
+qui gen double _fker = 1;
 if (`alpha'>0) {;
-qui drop if `w' == 0;
-tempvar s1 s2;
-gen `s2' = sum( `w' );
-local pi=3.141592653589793100;
-qui count;
-if (`r(N)'>100) dis "WAIT: Estimation of density (`dname') ==>>";
-
-local stp0=`r(N)'/100;
-local stp=`stp0';
-local j=0;
-local pr=10;
-local sym = ":";
-forvalues i=1/`r(N)' {;
-cap drop `s1';
-gen `s1' = sum( `w' *exp(-0.5* ( ((`y'[`i']-`y')/`h')^2  )  ));
-qui replace _fker = (`s1'[_N]/( `h'* sqrt(2*`pi') * `s2'[_N] ))^(`alpha') in `i';
-if (`i'>=`stp') {;
-if `r(N)'>=100 dis    "`sym'", _continue ;
- local stp = `stp'+`stp0';
-local j=`j' + 1;
-if (`j'/2 == round(`j'/2)) local sym = ":";
-if (`j'/2 != round(`j'/2)) local sym = ".";
-
-};
-if (`j'==10 ) {;
-if `r(N)'>=100 dis "`pr'%";
-local j=0;
-local pr=`pr'+10;
-};
-};
-if (`r(N)'>=100) dis "<== END";
+_dasp_kern;
+mata: _dk_fker("`y'", "`w'", `h', `alpha', "_fker");
 };
 end;
 
 
-cap program drop ckfkerv  ;                  
-program define ckfkerv, rclass   sortpreserve  ; 
-version 9.2    ;    
-syntax varlist(min=1 max=1) [, weight(varname) band(real -1) h(real -1) alpha(real 0) dname(string)];
-tokenize `varlist';
-cap drop _fker;
-gen _fker=1.0;
-if (`alpha'>0) {;
-qui drop if `1'>=. ;
-if ("`weight'"~="" ) qui drop if `weight'>=. | `weight'==0;
-tempvar fw;
-gen `fw' = 1;
-if ("`weight'"!="") qui replace `fw'=`weight';
-opth `fw' `1' 1 `alpha';
-if (`band'==-1) {;
-local band=r(h)/2;
-};
-if (`h'==-1) {;
-local h=r(h);
-};
-local prc = 1;
-tempvar group;
-gen `group'=round(`1'/(`prc'*`band'))+1;
-qui tab `group';
-local ng=r(r) ;
-tempvar mu gr std pshare;
-sort `group';
-qui tabstat `1' [aweight=`fw' ], statistics( mean sd ) by(`group') columns(variables) save;
-cap drop `mu' ;
-cap drop `gr';
-cap drop `std';
-cap drop `pshare';
-gen `mu'  = 0;
-gen `gr' = 0;
-gen `std' = 0;
-gen `pshare'=0;
-forvalues i=1/`ng' {;
-qui replace `gr'=`r(name`i')' in `i';
-matrix _re = r(Stat`i');
-qui replace `mu'=el(_re, 1, 1) in `i';
-qui replace `std' =el(_re, 2, 1) in `i';
-qui replace `std' = 0 in `i' if `std'[`i']>=.;
-cap _drop _matrix _re;
-};
-
-qui sum `fw';
-local suma = r(sum);
-qui tabstat `fw', statistics(sum) by(`group') columns(variables) save;
-forvalues i=1/`ng' {;
-matrix _re = r(Stat`i');
-qui replace `pshare'=el(_re, 1, 1)/`suma' in `i';
-cap drop matrix _re;
-};
-local pi=3.141592653589793100;
-qui count;
-local NN=`r(N)';
-local stp0=`NN'/100;
-set more off;
-if (`NN'>100) dis "WAIT: Estimation of density (`dname') ==>>";
-tempvar ck;
-
-local stp=`stp0';
-local j=0;
-local pr=10;
-local sym = ":";
-forvalues i=1/`NN' {;
-
-qui gen `ck' = sum( `pshare'/((2*`pi')^0.5*(`std'^2+`h'^2)^0.5)*exp((-(`1'[`i']-`mu')^2)/(2*(`std'^2+`h'^2))) ) in 1/`ng';
-qui replace _fker=`ck'[`ng']^`alpha' in `i';
-cap drop `ck';
-
-if (`i'>=`stp' & (`NN'>=100)) {;
-dis "`sym'", _continue ;
-local stp = `stp'+`stp0';
-local j=`j' + 1;
-if (`j'/2 == round(`j'/2)) local sym = ":";
-if (`j'/2 != round(`j'/2)) local sym = ".";
-};
-if (`j'==10 ) {;
-if (`NN'>=100) dis "`pr'%";
-local j=0;
-local pr=`pr'+10;
-};
-};
-if (`NN'>=100)  dis "<== END";
-
-};
-end;
 
 /***************************************/
 /* DER Index (Version 1.0)             */
@@ -184,9 +64,9 @@ version 9.2 ;
 program define pola, rclass ;             
 syntax varlist (min=1 max=1) [, HSize(varname) HWeight(varname) HGroup(varname) GNumber(int 1)  ALpha(real 0.5) FAst(int 0) OPtion(int 1) dname(string) ];
 preserve;
-sort `1';
-
 tokenize `varlist';
+sort `1', stable;
+
 qui drop if `1'>=.;
 if ("`hsize'"!="")   qui drop if `hsize'>=.;
 if ("`hweight'"!="") qui drop if `hweight'>=.;
@@ -220,16 +100,13 @@ gen `l1smwy'=0;
 local mu=`smwy'[_N]/`smw'[_N];
 local suma=`smw'[_N];
 qui count;
-forvalues i=2/`r(N)' { ;
-qui replace `l1smwy'=`smwy'[`i'-1]  in `i';
-};
+qui replace `l1smwy' = `smwy'[_n-1] if _n >= 2;
 gen `a'=`mu'+`1'*((1.0/`smw'[_N])*(2.0*`smw'-`fw')-1.0) - (1.0/`smw'[_N])*(2.0*`l1smwy'+`fw'*`1') ;
 #delim ;
 opth `fw' `1' `option' `alpha';
 local h = `r(h)';
 
-if (`fast'!=1 & "`dname'" ~= "population" )  fkerv `fw' `1' `h' `alpha' "`dname'";
-if (`fast'==1 & "`dname'" ~= "population" )  ckfkerv  `1' , weight(`fw') h(`h') alpha(`alpha') dname(`dname');
+if ("`dname'" ~= "population" )  fkerv `fw' `1' `h' `alpha' "`dname'";
 
 if ( "`dname'" == "population" ) {;
 cap drop _fker; gen _fker=__fker;
@@ -279,7 +156,7 @@ if ("`hgroup'"~="")    qui  replace `fw'=`fw'*(`hgroup'==`ngroup');
 
 qui sum `1' [aw=`fw']; 
 local mu = `r(mean)';
-gsort `1';
+sort `1', stable;
 cap drop _ww;
 cap drop _wy;
 cap drop _dp;
@@ -324,13 +201,14 @@ cap program drop dpolag;
 program define dpolag, rclass sortpreserve;
 
 syntax varlist (min=1 max=1) [, HGroup(varname) HSize(varname) ALpha(real 0.5) FAst(int 0) DEC(int 3) OPtion(int 1)];
+if ("`hgroup'"!="") _dasp_hgnum `hgroup';
 version 9.2;
 if ("`hgroup'"=="")  {;
 disp as error " You need to specify the group variable with option hgroup(varname)";
 exit;
 };
 local hweight="";
-cap qui svy: total `1';
+_dasp_wvar;
 local hweight=`"`e(wvar)'"';
 cap ereturn clear;
 
@@ -373,8 +251,7 @@ if ("`hweight'"~="")    qui replace `fw'=`fw'*`hweight';
 tokenize `varlist';
 opth `fw' `1' `option' `alpha';
 local h = `r(h)';
-if (`fast'!=1)  fkerv `fw' `1' `h' `alpha' population;
-if (`fast'==1 )  ckfkerv  `1' , weight(`fw') h(`h') alpha(`alpha') dname(population);
+fkerv `fw' `1' `h' `alpha' population;
 cap drop __fker;
 qui gen __fker=_fker;
 

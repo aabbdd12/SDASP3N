@@ -95,7 +95,7 @@ dis "`rank'";
 cap drop if `yyy'>=.;
 cap drop if `www'>=.;
 cap drop if `rank'>=.;
-sort `rank';
+sort `rank', stable;
 if (_N<101) qui set obs 101;
 tempvar  _finqp _finglp _ww _qup  _glp _pc;
 qui gen `_ww'=sum(`www');
@@ -148,6 +148,17 @@ version 9.0;
 syntax  namelist(min=2 max=2) [, FILE1(string) FILE2(string) HSize1(string) 
 HSize2(string)  MIN(real 0) MAX(real 1)  COND1(string) COND2(string) 
 CRV(int 1) CONF(string) LEVEL(real 95) DEC(int 6) ORDER(int 1) BOOT(string) NONA(string) SMOOTH(string) BAND(string)];
+/* One file only: the other distribution is the data in memory, kept in a temporary file before any use of the
+   file given (DASP 3.10; before, with file1() alone, the data in memory were replaced by file1 and the command
+   compared file1 with itself). */
+tempfile _dasp_mem;
+if ((`"`file1'"'=="") + (`"`file2'"'=="") == 1) {;
+ cap qui save `_dasp_mem';
+ if _rc {; di as err "One distribution is the data in memory, but they cannot be kept (no data in memory?)."; exit 459; };
+ if (`"`file1'"'=="") local file1 `"`_dasp_mem'"';
+ if (`"`file2'"'=="") local file2 `"`_dasp_mem'"';
+};
+
 global indica=3;
 tokenize `namelist';
 
@@ -163,7 +174,7 @@ drop if `1'==. |`2'==0 ;
 if (`"`file1'"'~="") use `"`file1'"', replace;
 qui svyset ;
 if ( "`r(settings)'"==", clear") qui svyset _n, vce(linearized);
-qui svydes;
+qui _dasp_df;
 local fr=`r(N_units)'-`r(N_strata)';
 local lvl=(100-`level')/100;
 if ("`conf'"=="ts") local lvl=`lvl'/2;
@@ -202,7 +213,7 @@ exit;
 local wname="";
 qui gen _fw1=_ths1;
 qui gen _fw2=_ths2;
-cap svy: total;
+_dasp_wvar;
 if ( "`r(settings)'"==", clear") qui svyset _n, vce(linearized);
 cap estat svyset;
 cap local wname=`"`e(wvar)'"';
@@ -479,7 +490,7 @@ exit;
 
 local wname1="";
 qui gen _fw1=_ths1;
-cap qui svy: total `1';
+_dasp_wvar;
 if ( "`r(settings)'"==", clear") qui svyset _n, vce(linearized);
 cap estat svyset;
 cap local wname1=`"`e(wvar)'"';
@@ -575,7 +586,7 @@ exit;
 
 local wname2="";
 qui gen _fw2=_ths2;
-cap svy: total `2';
+_dasp_wvar;
 if ( "`r(settings)'"==", clear") qui svyset _n, vce(linearized);
 cap estat svyset;
 cap local wname2=`"`e(wvar)'"';

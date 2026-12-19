@@ -1,5 +1,5 @@
 /*************************************************************************/
-/* DASP  : Distributive Analysis Stata Package  (version 3.01)            */
+/* DASP  : Distributive Analysis Stata Package  (version 3.10)            */
 /*************************************************************************/
 /* Conceived and programmed by Dr. Araar Abdelkrim   (2006-2026)          */
 /* Universite Laval, Quebec, Canada                                      */
@@ -114,7 +114,7 @@ qui replace `num18' = `num3' - `num6' ;
 
 
 /*
-qui svydes;
+qui _dasp_df;
 local fr=`r(N_units)'-`r(N_strata)';
 local lvl=(100-`level')/100;
 if ("`conf'"=="ts") local lvl=`lvl'/2;
@@ -221,6 +221,7 @@ CONF(string)
 LEVEL(real 95) 
 detail(int 0)
 ];
+if ("`hgroup'"!="") _dasp_hgnum `hgroup';
 
 
 qui svyset ;
@@ -228,7 +229,7 @@ if ( "`r(settings)'"==", clear") qui svyset _n, vce(linearized);
 
 global indicag=0;
 local hweight=""; 
-cap qui svy: total `1'; 
+_dasp_wvar; 
 local hweight=`"`e(wvar)'"';
 cap ereturn clear; 
 

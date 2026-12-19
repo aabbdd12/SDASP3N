@@ -28,7 +28,7 @@ tokenize `varlist';
 
 tempvar sw;
 local hweight=""; 
-cap qui svy: total `1'; 
+_dasp_wvar; 
 local hweight=`"`e(wvar)'"';
 cap ereturn clear;
 qui gen `sw'=1;
@@ -36,15 +36,13 @@ if ("`hweight'"~="")       qui replace `sw'=`sw'*`hweight';
 
 cap drop quin;
 gen quin=0;
-forvalues r=1/`nreg' {;
-cap drop hs; 
+cap drop hs;
 cap drop qt;
-gen hs=(`hregion' == `r');
-/*qui quinsh `welfare', vname(qt) partition(5) hsize(hs); */
-xtile qt = `welfare' [aweight = hs*`sw']   if `hregion' == `r' , nquantiles(5);
-qui replace quin = qt if `hregion' == `r';
-*dis `r' ;
-};
+gen hs=1;
+qui gen qt=.;
+_dasp_kern;
+mata: _dk_xtileby("`welfare'", "`sw'", "`hregion'", `nreg', 5, "qt");
+qui replace quin = qt if inrange(`hregion',1,`nreg');
 cap label drop lequin;
 label define lequin  
 1 "Quintile_1" 
@@ -69,23 +67,8 @@ local b = (`j'-1)*`nreg'+1;
 local e = `j'*`nreg';
 local p = (`j'-1)*`nreg';
 qui replace alpha`j'=1 in `b'/`e';
-forvalues i=1/`nreg' {;
-local pos = `p'+`i';
-qui sum `1' [aw=`sw'] if `hregion'==`i' & quin==`j';
-local a = `r(mean)';
-qui sum `2' [aw=`sw'] if `hregion'==`i' & quin==`j';
-local b = `r(mean)';
-qui replace avr_`hregion'_q=`a'/`b' in `pos';
-qui sum `1' [aw=`sw'] if `hregion'==`i' & quin!=`j';
-local a = `r(mean)';
-qui sum `2' [aw=`sw'] if `hregion'==`i' & quin!=`j';
-local b = `r(mean)';
-qui replace avr_`hregion'_l`j'=`a'/`b' in `pos';
-qui sum `sw' if `hregion'==`i' & quin==`j';
-qui replace _ww=`r(sum)' in `pos';
 };
-
-};
+mata: _dk_imbi("`1'", "`2'", "`sw'", "`hregion'", "quin", `nreg', "avr_`hregion'_q", tokens("avr_`hregion'_l1 avr_`hregion'_l2 avr_`hregion'_l3 avr_`hregion'_l4 avr_`hregion'_l5"), "_ww");
 
 local dr;
 if (`drr'==0) local dr = "qui";

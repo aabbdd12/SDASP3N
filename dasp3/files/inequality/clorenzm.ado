@@ -11,222 +11,25 @@
 
 #delim ;
 
-
-capture program drop quantile2l;
-program define quantile2l, rclass sortpreserve;
-version 9.2;
-args www yyy min max gr ng;
-preserve;
-if ("`gr'" ~="") qui keep if (`gr'==gn1[`ng']);
-sort `yyy';
-cap drop if `yyy'>=.;
-cap drop if `www'>=.;
-if (_N<101) qui set obs 101;
-tempvar  _finqp _ww _qup _pc;
-qui gen `_ww'=sum(`www');
-qui gen `_pc'=`_ww'/`_ww'[_N];
-qui gen `_qup' = `yyy' ;
-qui sum `yyy' [aw=`www'];
-qui sum  [aw=`www'];
-local mina=`r(min)';
-local maxa=`r(max)';
-local ff=`mina';
-if(`min'==0 & `mina'>0) local ff=0;
-qui gen  `_finqp'=0;
-local step=(`max'-`min')/100;
-local i = 1;
-forvalues j=0/100 {;
-local pcf=`min'+`j' *`step';
-local av=`j'+1;
-while (`pcf' > `_pc'[`i']) {;
-local i=`i'+1;
-};
-local ar=`i'-1;
-if (`i'> 1) local lqi=`_qup'[`ar']+((`_qup'[`i']-`_qup'[`ar'])/(`_pc'[`i']-`_pc'[`ar']))*(`pcf'-`_pc'[`ar']);
-if (`i'==1) local lqi=`ff'+(max(0,`_qup'[`i'])/(`_pc'[`i']))*(`pcf');
-qui replace `_finqp'=`lqi' in `av';
-};
-
-if(`min'==0 & `mina'>0) qui replace `_finqp' = 0 in 1;
-qui keep in 1/101;
-set matsize 101;
-cap matrix drop _xx;
-mkmat `_finqp', matrix (_xx);
-restore;
-end;
-
-
-
-capture program drop npe2l;
-program define npe2l, rclass sortpreserve;
-version 9.2;
-args www xxx yyy;
-preserve;
-
-cap drop if `yyy'>=.;
-cap drop if `www'>=.;
-cap drop if `xxx'>=.;
-
-
-qui su `xxx' [aw=`www'], detail;            
-local tmp = (`r(p75)'-`r(p25)')/1.34;                           
-local tmp = (`tmp'<`r(sd)')*`tmp'+(`tmp'>=`r(sd)')*`r(sd)';     
-local band   = 0.9*`tmp'*_N^(-1.0/5.0); 
-tempvar _npe;
-qui gen `_npe'=0;
-if (_N<101) qui set obs 101;                   
-gen _s2 = sum( `www' ); 
-forvalues j=1/101 {;
-cap drop `_t1'' `_t2'; 
-tempvar _t1 _t2;
-qui gen `_t1'=`www'*exp(-0.5* ( ((_qp1[`j']-`xxx')/`band')^2  )  )*`yyy';
-qui replace `_t1'=0  in `j';
-qui gen `_t2'=`www'*exp(-0.5* ( ((_qp1[`j']-`xxx')/`band')^2  )  );
-qui replace `_t2'=0  in `j';
-qui sum  `_t1',  meanonly ;
-local su1 =  `r(sum)';
-qui  sum `_t2',  meanonly ;
-local su2 =  `r(sum)';
-local temp = `su1'/`su2';
-qui replace `_npe' = `temp' in `j';
-};
-qui keep in 1/101;
-set matsize 101;
-cap matrix drop _xx;
-mkmat `_npe', matrix (_xx);
-restore;
-end;
-
-capture program drop lorenz2l;
-program define lorenz2l, rclass sortpreserve;
-;
-version 9.2;
-args www yyy rank type min max gr ng;
-quietly {;
-preserve;
-if ("`gr'" ~="") qui keep if (`gr'==gn1[`ng']);
-sort `yyy';
-if ("`rank'" ~= "" & "`rank'" ~= "no") sort `rank';
-cap drop if `yyy'>=.;
-cap drop if `www'>=.;
-if (_N<101) qui set obs 101;
-cap drop _ww;
-cap drop _wy;
-cap drop _lp;
-qui gen _ww = sum(`www');
-qui gen _wy = sum(`www'*`yyy');
-local suma = _wy[_N];
-cap drop _pc;
-qui sum _ww;
-qui gen _pc=_ww/r(max);
-if ("`type'"~="gen" )  qui sum `yyy' [aw=`www'];
-if ("`type'"=="gen" | "`type'"=="abs"  )  qui sum `www';
-local suma = `suma'/`r(sum)';
-qui gen _lp=_wy/r(sum);
-if ("`type'"=="abs")  qui replace _lp = _lp - _pc*(_wy[_N]/_ww[_N]) ;
-cap drop _finlp;
-qui gen _finlp=0;
-local i = 1;
-local step=(`max'-`min')/100;
-local i = 1;
-forvalues j=0/100 {;
-local pcf=`min'+`j' *`step';
-local av=`j'+1;
-while (`pcf' > _pc[`i']) {;
-local i=`i'+1;
-};
-local ar=`i'-1;
-if (`i'> 1) local lpi=_lp[`ar']+((_lp[`i']-_lp[`ar'])/(_pc[`i']-_pc[`ar']))*(`pcf'-_pc[`ar']);
-if (`i'==1) local lpi=0+((_lp[`i'])/(_pc[`i']))*(`pcf');
-qui replace _finlp=`lpi' in `av';
-};
-qui keep in 1/101;
-set matsize 101;
-cap matrix drop _xx;
-mkmat _finlp, matrix (_xx);
-restore;
-};
-end;
-
-
 capture program drop clorenzsm2;
-program define clorenzsm2, rclass sortpreserve;
+program define clorenzsm2, rclass;
 version 9.2;
 syntax varlist(min=1)[,  RANK(varname) FW(string) HS(string) HGroup(varname) NG(int 1)   type(string)  MIN(real 0) MAX(real 1) CONF(string) LEVEL(real 95) ];
+/* DASP 3.10: the whole curve in one pass of Mata (_dasp_kern), with the standard errors of svy: ratio */
+_dasp_kern;
 preserve;
-tokenize `varlist'; 
-tempvar yyy; 
-gen `yyy'=`1';
+tokenize `varlist';
+tempvar yyy;
+gen double `yyy'=`1';
 if ("`hgroup'" ~="") qui keep if (`hgroup'==`ng');
 cap drop if `yyy'>=.;
 cap drop if `hs' >=.;
-tempvar ra ga est std lb ub;
-
-qui gen `est'=0; qui gen `std'=0; 
-qui gen `lb'=0; qui gen `ub'=0;
-
-qui gen `ra'=0;
-local pas = (`max'-`min')/100;
-if (_N<101) qui set obs 101;
-qui svydes;
+qui _dasp_df;
 local fr=`r(N_units)'-`r(N_strata)';
 local lvl=(100-`level')/100;
 if ("`conf'"=="ts") local lvl=`lvl'/2;
 local tt=invttail(`fr',`lvl');
-
-if ("`rank'"=="") quantile2l `fw' `yyy'   `min' `max' ;
-if ("`rank'"~="") quantile2l `fw' `rank'  `min' `max' ;
-svmat float _xx;
-cap matrix drop _xx;
-rename _xx1 _qp1;
-
-if ("`rank'"=="")     local rank="no";
-lorenz2l  `fw' `yyy' `rank' `type' `min' `max';
-svmat float _xx;
-cap matrix drop _xx;
-rename _xx1 _lp;
-qui replace `est'=_lp;
-
-if ("`rank'"~="no") {;
-npe2l `fw'  `rank'  `yyy';
-svmat float _xx;
-cap matrix drop _xx;
-rename _xx1 _enp1;
-};
-
-cap drop _denum;
-if ("`type'"=="nor") qui gen  _denum = `hs'*`yyy';
-if ("`type'"=="gen" | "`type'"=="abs") qui gen  _denum = `hs';
-
-
-forvalues j=1/101 {;
-qui replace `ra'=`min'+(`j'-1)*`pas' in `j';
-cap drop _num;
-qui gen _num=0;
-if ("`rank'"=="no") qui replace _num = `hs'*(`ra'[`j']*_qp1[`j']+(`yyy'-_qp1[`j'])*(`yyy'<_qp1[`j']));
-if ("`rank'"~="no") qui replace _num = `hs'*(`ra'[`j']*_enp1[`j']+(`yyy'-_enp1[`j'])*(`rank'<_qp1[`j']));
-
-if ("`type'"=="abs") {;
-	 qui replace _num =   _num -  `ra'[`j']*`hs'*`yyy' ;
-};
-
-qui svy: ratio _num/_denum; 
-matrix _vv=e(V);
-local stdev = el(_vv,1,1)^0.5;
-
-qui replace  `std'  = `stdev'             in `j';
-qui replace  `lb'   = `est' - `tt'*`std'  in `j';
-qui replace  `ub'   = `est' + `tt'*`std'  in `j';
-
-if (`j'!=101)  dis "." ,  _continue;
-if (`j'/10==round(`j'/10)) dis " "  %4.2f `j' " %";
-
-
-};
-qui keep in 1/101;
-set matsize 101;
-cap matrix drop _xx;
-mkmat `ra' `est' `std' `lb' `ub', matrix (_xx);
+mata: _dk_svlor("`yyy'", "`hs'", "`fw'", "`rank'", "", "", "", "", `min', `max', "`type'", `tt', "_xx");
 restore;
 end;
 
@@ -305,12 +108,12 @@ qui count;
 if (r(N)<101) qui set obs 101;
 
 local hweight=""; 
-cap qui svy: total `1'; 
+_dasp_wvar; 
 local hweight=`"`e(wvar)'"';
 cap ereturn clear; 
 
 tempvar fw;
-gen `fw'=`hs';
+qui gen double `fw'=`hs';
 if (`"`hweight'"'~="") qui replace `fw'=`fw'*`hweight';
 
 
@@ -347,7 +150,7 @@ clorenzsm2  `1', fw(`fw') hs(`hs') hgroup(`hgroup') ng(`kk') type(`type') min(`m
 max(`max') conf(`conf') level(`level') rank(`rank');
 };
 
-svmat float _xx;
+svmat double _xx;
 if ("`conf'"=="ts") {;
  rename _xx4 _coryl`k';
  rename _xx5 _coryu`k';

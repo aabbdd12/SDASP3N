@@ -1,7 +1,7 @@
 {smcl}
 {* August 2021}{...}
 {hline}
-{hi:DASP 3.0 : Distributive Analysis Stata Package}{right:{bf:PEP}}
+{hi:DASP 3.10 : Distributive Analysis Stata Package}{right:{bf:PEP}}
 help for {hi:efgtine }{right:Dialog box:  {bf:{dialog efgtine}}}
 {hline}
 
@@ -14,7 +14,7 @@ help for {hi:efgtine }{right:Dialog box:  {bf:{dialog efgtine}}}
 
 {p 4 8} For more details, consult the following reference: {p_end}
 
-{p 4 4 2} Araar Abdelkrim (2012). {browse "https://www.dasp.cstip.ulaval.ca/efgtgi/Elas_Paper_Araar.pdf":Expected poverty changes with economic growth and redistribution}, Mimeo, Université Laval. {p_end}
+{p 4 4 2} Araar Abdelkrim (2012). {browse "https://ideas.repec.org/p/lvl/lacicr/1222.html":Expected poverty changes with economic growth and redistribution}, CIRPEE W.P. 12-22, Université Laval. {p_end}
 
 
 {title:Syntax}

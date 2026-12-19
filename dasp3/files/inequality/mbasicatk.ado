@@ -18,11 +18,11 @@ tempvar hgroup; qui g `hgroup' = 1;
 };
 
 tokenize `varlist';
-local nvars = $indica ;
+local nvars = wordcount("`varlist'") ;
 tempvar fw;
 version 15.0;
 local hweight=""; 
-cap qui svy: total `1'; 
+_dasp_wvar; 
 local hweight=`"`e(wvar)'"';
 cap ereturn clear; 
 qui gen `fw'=`hsize';

@@ -415,7 +415,7 @@ if ( "`r(settings)'"==", clear") qui svyset _n, vce(linearized);
 
 
 local hweight=""; 
-cap qui svy: total `1'; 
+_dasp_wvar; 
 local hweight=`"`e(wvar)'"';
 cap ereturn clear; 
 
@@ -496,7 +496,7 @@ qui use "`file`dd''", replace;
 qui svyset ;
 if ( "`r(settings)'"==", clear") qui svyset _n, vce(linearized);
 local hweight1=""; 
-cap qui svy: total ``dd''; 
+_dasp_wvar; 
 local hweight`dd'=`"`e(wvar)'"';
 cap ereturn clear; 
 local rnam ;
@@ -548,7 +548,7 @@ mbasicgini ``dd'' ,  hsize(`_ths`dd'')    xrnames(`xrnames') rank(`rank`dd'')  t
 #delimit cr
 matrix _ms_`dd'_pop = e(mmss)'
 
-qui svydes
+qui _dasp_df
 local fr_`dd'=`r(N_units)'-`r(N_strata)'
 
 
@@ -650,21 +650,3 @@ if ("`hgroup'" ~= "" ) local gro = 1
 #delimit cr
 
 end
-
-
-/*
-  //set trace on
-  set tracedepth 2
-
-sysuse bkf94I,  replace
-save file_1994, replace
-sysuse bkf98I,  replace
-save file_1998, replace
-adopath ++ C:\Users\aabd\Desktop\dasp302
-	genjobgini_2d expeq totexp  ,   file1(file_1994) hsize1(size) file2(file_1998) hsize2(size)  ///
-    xrnames("Var 1" )     dec1(6)    ///
-	hgroup(sex gse) xtit() xshe(Table1)  ///
-	rank1(sex)  rank2(zone)   ///
-	xfil("xls_res")     type() ///
-	modrep(replace)  level(90)
-	*/

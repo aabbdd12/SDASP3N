@@ -5,13 +5,13 @@ program define mbasicent, eclass;
 syntax varlist(min=1 ) [, HSize(varname) theta(real 1.0) HGROUP(varname) XRNAMES(string)];
 
 tokenize `varlist';
-local nvars = $indica ;
+local nvars = wordcount("`varlist'") ;
                     local popa = 0;
 if "`hgroup'" == "" local popa = 1;
 tempvar fw;
 version 15.0;
 local hweight=""; 
-cap qui svy: total `1'; 
+_dasp_wvar; 
 local hweight=`"`e(wvar)'"';
 cap ereturn clear; 
 qui gen `fw'=`hsize';

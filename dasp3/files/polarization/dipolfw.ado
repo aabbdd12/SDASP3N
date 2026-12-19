@@ -67,9 +67,7 @@ gen `l1smwy'=0;
 local mu=`smwy'[_N]/`smw'[_N];
 local suma=`smw'[_N];
 qui count;
-forvalues i=2/`r(N)' { ;
-qui replace `l1smwy'=`smwy'[`i'-1]  in `i';
-};
+qui replace `l1smwy' = `smwy'[_n-1] if _n >= 2;
 
 gen `ca'=`mu'+`1'*((1.0/`smw'[_N])*(2.0*`smw'-`fw')-1.0) - (1.0/`smw'[_N])*(2.0*`l1smwy'+`fw'*`1'); 
 qui sum `ca' [aw=`fw'], meanonly; 
@@ -87,17 +85,15 @@ qui count;
             qui replace `v1'=`sv1'[`r(N)']   in 1;
 		qui replace `v2'=`sv2'[`r(N)']   in 1;
 
-            forvalues i=2/`r(N)'  {;
-            qui replace `v1'=`sv1'[`r(N)']-`sv1'[`i'-1]   in `i';
-		qui replace `v2'=`sv2'[`r(N)']-`sv2'[`i'-1]   in `i';
-            } ;
+            qui replace `v1' = `sv1'[`r(N)']-`sv1'[_n-1] if _n >= 2;
+qui replace `v2' = `sv2'[`r(N)']-`sv2'[_n-1] if _n >= 2;
            
             gen `theta'=`v1'-`v2'*`1';
 
-           forvalues i=1/`r(N)' {;
-                qui replace `theta'=`theta'[`i']*(2.0/`suma')  in `i';
-                local fx=`fx'+`fw'[`i']*`1'[`i'];
-            };            
+           qui replace `theta' = `theta'*(2.0/`suma') in 1/l;
+tempvar _cum;
+qui gen double `_cum' = sum(`fw'*`1');
+local fx = `fx' + `_cum'[_N];            
             local fx=`fx'/`suma';
             gen `vec_a' = 2*(`hs'*0.5*(2*`1'-`ca'-(`1'-`fx')-`theta'+(1.0)*(`xi')) - 2*`hs'*(0.5*`q50'+(`1'-`q50')*(`1'<`q50')));
             gen `vec_b' = `hs'*`q50'-`hs'*((`q50'>`1') - 0.50)/`fq50' ;
@@ -112,7 +108,7 @@ cap drop matrix _vv;
 matrix _vv=e(V);
 local std = el(_vv,1,1)^0.5;
 
-qui svydes;
+qui _dasp_df;
 local fr=`r(N_units)'-`r(N_strata)';
 local lvl=(100-`level')/100;
 if ("`conf'"=="ts") local lvl=`lvl'/2;
@@ -142,6 +138,17 @@ RANK1(string)  RANK2(string)
 HSize1(string) HSize2(string)
 COND1(string)  COND2(string)  
 type(string) LEVEL(real 95) CONF(string) TEST(string) DEC(int 6) *];
+/* One file only: the other distribution is the data in memory, kept in a temporary file before any use of the
+   file given (DASP 3.10; before, with file1() alone, the data in memory were replaced by file1 and the command
+   compared file1 with itself). */
+tempfile _dasp_mem;
+if ((`"`file1'"'=="") + (`"`file2'"'=="") == 1) {;
+ cap qui save `_dasp_mem';
+ if _rc {; di as err "One distribution is the data in memory, but they cannot be kept (no data in memory?)."; exit 459; };
+ if (`"`file1'"'=="") local file1 `"`_dasp_mem'"';
+ if (`"`file2'"'=="") local file2 `"`_dasp_mem'"';
+};
+
 
 global indica=3;
 tokenize `namelist';
@@ -172,7 +179,7 @@ qui svyset ;
 if ( "`r(settings)'"==", clear") qui svyset _n, vce(linearized);
 
 local hweight1=""; 
-cap qui svy: total `1'; 
+_dasp_wvar; 
 local hweight1=`"`e(wvar)'"';
 cap ereturn clear; 
 
@@ -204,7 +211,7 @@ exit;
 qui svyset ;
 if ( "`r(settings)'"==", clear") qui svyset _n, vce(linearized);
 local hweight2=""; 
-cap qui svy: total `2'; 
+_dasp_wvar; 
 local hweight2=`"`e(wvar)'"';
 cap ereturn clear; 
 

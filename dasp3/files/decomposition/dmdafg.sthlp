@@ -1,7 +1,7 @@
 {smcl}
 {* August 2021}{...}
 {hline}
-{hi:DASP 3.0 : Distributive Analysis Stata Package}{right:{bf:PEP}}
+{hi:DASP 3.10 : Distributive Analysis Stata Package}{right:{bf:PEP}}
 help for {hi:dmdafg }{right:Dialog box:  {bf:{dialog dmdafg}}}
 {hline}
 
@@ -10,9 +10,9 @@ help for {hi:dmdafg }{right:Dialog box:  {bf:{dialog dmdafg}}}
 {p 8 10}{cmd:dmdafg}  {it:varlist}  {cmd:,} [ 
 {cmd:HSize(}{it:varname}{cmd:)} 
 {cmd:HGroup(}{it:varname}{cmd:)} 
-{cmd:a1(}{it:real}{cmd:)}-{cmd:a6(}{it:real}{cmd:)}
-{cmd:al1(}{it:real}{cmd:)}-{cmd:al6(}{it:real}{cmd:)}
-{cmd:b1(}{it:real}{cmd:)}-{cmd:b6(}{it:real}{cmd:)}
+{cmd:w1(}{it:real}{cmd:)}-{cmd:w6(}{it:real}{cmd:)}
+{cmd:DCUT(}{it:real}{cmd:)}
+{cmd:dec(}{it:int}{cmd:)}
 {cmd:pl1(}{it:real}{cmd:)}-{cmd:pl6(}{it:real}{cmd:)}
 {cmd:LEVEL(}{it:real}{cmd:)}
 {cmd:CONF(}{it:string}{cmd:)} 

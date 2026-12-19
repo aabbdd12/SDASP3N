@@ -1,7 +1,7 @@
 {smcl}
 {* August 2021}{...}
 {hline}
-{hi:DASP 3.0 : Distributive Analysis Stata Package}{right:{bf:PEP}}
+{hi:DASP 3.10 : Distributive Analysis Stata Package}{right:{bf:PEP}}
 help for {hi:dginig }{right:Dialog box:  {bf:{dialog diginig}}}
 {hline}
 
@@ -56,7 +56,7 @@ sysuse bkf98I, replace
 diginig exppc, hgroup(gse) hsize(size) dec(4)
 
 {title:Reference(s)}
-{p 4 4 2} Araar Abdelkrim (2006). {browse "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=877147":On the Decomposition of the Gini Coefficient: an Exact Approach, with an Illustration Using Cameroonian Data}, W.P 02-06 CIRPEE, Universite Laval. {p_end}
+{p 4 4 2} Araar Abdelkrim (2006). {browse "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=877147":On the Decomposition of the Gini Coefficient: an Exact Approach, with an Illustration Using Cameroonian Data}, Mimeo, CIRPEE and PEP, Universite Laval. {p_end}
 
 {title:Authors}
 Abdelkrim Araar

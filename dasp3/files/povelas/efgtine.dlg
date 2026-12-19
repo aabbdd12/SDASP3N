@@ -17,7 +17,7 @@ DEFINE  _dlght 430
 DEFINE  _dlgwd 890
 INCLUDE header
 
-DIALOG main, label("DASP 3.0 | FGT: Poverty elasticities with respect to inequality --> efgtine command") tabtitle("Main")
+DIALOG main, label("DASP 3.10 | FGT: Poverty elasticities with respect to inequality --> efgtine command") tabtitle("Main")
 
 BEGIN
   

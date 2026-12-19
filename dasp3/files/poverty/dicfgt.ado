@@ -14,54 +14,19 @@ set more off;
 capture program drop cifgt2d;
 program define cifgt2d, rclass;
 version 9.2;
-syntax namelist [,  HSize1(string) HSize2(string) AL(real 0) MIN(string) 
+syntax namelist [,  HSize1(string) HSize2(string) AL(real 0) MIN(string)
 MAX(string) TYpe(string) LEVEL(real 95) CONF(string)];
-preserve;
+/* DASP 3.10: the whole curve in one pass of Mata (_dasp_kern), with the standard errors of svy: ratio */
+_dasp_kern;
 tokenize `namelist';
-tempvar num1 num2 xx yy st lb ub;
-gen `xx'=0; 
-gen `yy'=0; 
-gen `st'=0; 
-gen `lb'=0; 
-gen `ub'=0; 
-qui svydes;
+qui _dasp_df;
 local fr=`r(N_units)'-`r(N_strata)';
 local lvl=(100-`level')/100;
 if ("`conf'"=="ts") local lvl=`lvl'/2;
 local tt=invttail(`fr',`lvl');
-local step=(`max'-`min')/100;
+local nor = ("`type'"=="nor");
 dis "ESTIMATION IN PROGRESS";
-forvalues i=1/101{;
-local pl=`min'+ (`i'-1)*`step';
-cap drop `num1' `num2';
-qui gen  `num1'=0;
-qui gen  `num2'=0;
-if (`al' == 0) qui replace                      `num1' = `hsize1'*(`pl'> `1');
-if (`al' ~= 0  & "`type'"~="nor" )  qui replace `num1' = `hsize1'*(`pl'-`1')^`al'  if (`pl'>`1');
-if (`al' ~= 0  & "`type'"=="nor" )  qui replace `num1' = `hsize1'*((`pl'-`1')/`pl')^`al'  if (`pl'>`1');
-if (`al' == 0) qui replace                      `num2' = `hsize2'*(`pl'> `2');
-if (`al' ~= 0  & "`type'"~="nor" )  qui replace `num2' = `hsize2'*(`pl'-`2')^`al'  if (`pl'>`2');
-if (`al' ~= 0  & "`type'"=="nor" )  qui replace `num2' = `hsize2'*((`pl'-`2')/`pl')^`al'  if (`pl'>`2');
-
-qui svy: ratio (eq1: `num1'/`hsize1') (eq2:  `num2'/`hsize2'); 
-qui nlcom (_b[eq2])-(_b[eq1]);
-
-cap matrix drop _aa;
-matrix _aa=r(b);
-local est = el(_aa,1,1);
-matrix _vv=r(V);
-local std = el(_vv,1,1)^0.5;
-qui replace  `xx' = `pl'  in `i';
-qui replace  `yy' = `est' in `i';
-qui replace  `st' = `std' in `i';
-qui replace  `lb' = `est' - `tt'*`std' in `i';
-qui replace  `ub' = `est' + `tt'*`std' in `i';
-if (`i'!=101)  dis "." , _continue;
-if (`i'/10==round(`i'/10)) dis " "  %4.2f `i' " %";
-};
-qui keep in 1/101;
-
-mkmat `xx' `yy' `st' `lb' `ub', matrix(_res);
+mata: _dk_svfgt("`1'", "`hsize1'", "`2'", "`hsize2'", `min', `max', `al', `nor', `tt', "_res");
 end;
 
 
@@ -69,41 +34,15 @@ end;
 capture program drop cifgt2;
 program define cifgt2, rclass;
 version 9.2;
-syntax varlist [,  HSize(string)  AL(real 0) MIN(string) 
+syntax varlist [,  HSize(string)  AL(real 0) MIN(string)
 MAX(string) TYpe(string)];
+/* DASP 3.10: the whole curve in one pass of Mata (_dasp_kern), with the standard errors of svy: ratio */
+_dasp_kern;
 tokenize `varlist';
-
-
-tempvar num hs xx yy va;
-gen `xx'=0; 
-gen `yy'=0; 
-gen `va'=0; 
-local step=(`max'-`min')/100;
-qui gen `hs'=`hsize';
-forvalues i=1/101{;
-local pl=`min'+ (`i'-1)*`step';
-cap drop `num';
-qui gen  `num'=0;
-if (`al' == 0) qui replace                      `num' = `hs'*(`pl'> `1');
-if (`al' ~= 0  & "`type'"~="nor" )  qui replace `num' = `hs'*(`pl'-`1')^`al'  if (`pl'>`1');
-if (`al' ~= 0  & "`type'"=="nor" )  qui replace `num' = `hs'*((`pl'-`1')/`pl')^`al'  if (`pl'>`1');
-qui svy: ratio `num'/`hs';
-cap matrix drop _aa;
-matrix _aa=e(b);
-local est = el(_aa,1,1);
-cap matrix drop _vv;
-matrix _vv=e(V);
-local var = el(_vv,1,1);
-qui replace  `xx'  = `pl'   in `i';
-qui replace  `yy'  = `est'  in `i';
-qui replace  `va'  = `var'  in `i';
-
-cap  matrix drop _vv _aa;
-if (`i'!=101)  dis "." , _continue;
-if (`i'/10==round(`i'/10)) dis " "  %4.2f $counter+`i'/2 " %";
-};
-qui keep in 1/101;
-mkmat `xx' `yy' `va', matrix(_res);
+local nor = ("`type'"=="nor");
+/* the line, the estimate and its variance */
+mata: _dk_svfgt("`1'", "`hsize'", "", "", `min', `max', `al', `nor', 0, "_res");
+mata: st_matrix("_res", (st_matrix("_res")[., (1, 2)], st_matrix("_res")[., 3] :^ 2));
 end;
 
 capture program drop dicfgt;
@@ -115,6 +54,17 @@ HSize1(string) HSize2(string) ALpha(real 0)
  COND1(string) COND2(string) 
 type(string) LEVEL(real 95)  CONF(string) LRES(int 0) SRES(string) 
  MIN(string) MAX(string) DGRA(int 1) DHOL(int 1) SGRA(string) EGRA(string) *];
+/* One file only: the other distribution is the data in memory, kept in a temporary file before any use of the
+   file given (DASP 3.10; before, with file1() alone, the data in memory were replaced by file1 and the command
+   compared file1 with itself). */
+tempfile _dasp_mem;
+if ((`"`file1'"'=="") + (`"`file2'"'=="") == 1) {;
+ cap qui save `_dasp_mem';
+ if _rc {; di as err "One distribution is the data in memory, but they cannot be kept (no data in memory?)."; exit 459; };
+ if (`"`file1'"'=="") local file1 `"`_dasp_mem'"';
+ if (`"`file2'"'=="") local file2 `"`_dasp_mem'"';
+};
+
 
 
 if ("`type'"=="")  local type="nor";
@@ -159,7 +109,7 @@ if ( "`hsize2'"!="") qui replace _ths2=`hsize2';
 if ( "`cond2'"!="") {;
 gen `cd2'=`cond2';
 qui replace _ths2=_ths2*`cd2';
-qui sum `cd2i';
+qui sum `cd2';
 if (`r(sum)'==0) {;
 dis as error " With condition(s) of distribution_2, the number of observations is 0.";
 exit;
@@ -167,13 +117,13 @@ exit;
 };
 
 
-cap svy: total `1';
+_dasp_wvar;
 if ( "`r(settings)'"==", clear") qui svyset _n, vce(linearized);
 
 cifgt2d `1' `2' ,  hsize1(_ths1) hsize2(_ths2) min(`min') max(`max')
 al(`alpha') type(`type')  level(`level') conf(`conf');
 
-svmat float _res;
+svmat double _res;
 cap matrix drop _res;
 rename _res1 _pline;
 rename _res2 _dif;
@@ -205,7 +155,7 @@ exit;
 };
 };
 
-cap svy: total;
+_dasp_wvar;
 if ( "`r(settings)'"==", clear") qui svyset _n, vce(linearized);
 
 cifgt2 `1' ,  hsize(_ths1 ) min(`min') max(`max') al(`alpha') type(`type');
@@ -229,15 +179,15 @@ dis as error " With condition(s) of distribution_2 the number of observations is
 exit;
 };
 };
-cap svy: total `1';
+_dasp_wvar;
 if ( "`r(settings)'"==", clear") qui svyset _n, vce(linearized);
 cifgt2 `2' ,  hsize(_ths2 )  min(`min') max(`max') al(`alpha') type(`type');
 matrix _res_b=_res;
 matrix drop _res;
 
-svmat float _res_a;
+svmat double _res_a;
 matrix drop _res_a;
-svmat float _res_b;
+svmat double _res_b;
 matrix drop _res_b;
 rename _res_a1 _pline;
 gen _dif = _res_b2-_res_a2;

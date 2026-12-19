@@ -1,0 +1,196 @@
+/*************************************************************************/
+/* DASP  : Distributive Analysis Stata Package                           */
+/*************************************************************************/
+/* Conceived and programmed by Dr. Araar Abdelkrim  (2006-26)            */
+/* Universite Laval, Quebec, Canada                                      */
+/*************************************************************************/
+/* hidja: horizontal inequity (Duclos, Jalbert and Araar 2003)           */
+
+VERSION 15.0
+
+INCLUDE _std_xlarge
+DEFINE  _dlght 310
+DEFINE  _dlgwd 890
+INCLUDE header
+
+DIALOG main, label("DASP 3.10 | Horizontal inequity and reranking --> hidja command") tabtitle("Main")
+
+BEGIN
+  GROUPBOX gb_var     10     10    430  125,                       ///
+           label("Variables of interest: ")
+
+  TEXT     tx_x       20    +25    130      .,                     ///
+           label("Gross income (X):")
+  VARNAME  vn_x      +130     @    280      .,                     ///
+           label("Gross income")
+  TEXT     tx_n       20    +25    130      .,                     ///
+           label("Net income (N):")
+  VARNAME  vn_n      +130     @    280      .,                     ///
+           label("Net income")
+  TEXT     tx_hhs     20    +25    130      .,                     ///
+           label("Size variable:")
+  VARNAME  vn_hhs    +130     @    280      .,                     ///
+           option(hsize)
+  TEXT     tx_hgr     20    +25    130      .,                     ///
+           label("Group variable:")
+  VARNAME  vn_hgr    +130     @    280      .,                     ///
+           option(hgroup)
+
+  GROUPBOX gb_par    450     10    430   75,                       ///
+           label("Index of inequality (Gini-Atkinson): ")
+  TEXT     tx_rho    460    +25    320      .,                     ///
+           label("Aversion to the inequality of ranks (rho):")
+  EDIT     ed_rho   +340      @     60      .,                     ///
+           option(rho) numonly default(2)
+  TEXT     tx_eps    460    +25    320      .,                     ///
+           label("Aversion to the inequality of incomes (epsilon):")
+  EDIT     ed_eps   +340      @     60      .,                     ///
+           option(epsilon) numonly default(0.5)
+
+  GROUPBOX gb_exp    450     95    430  105,                       ///
+           label("Expected net income, given the gross income: ")
+  TEXT     tx_app    460    +25    120      .,                     ///
+           label("Estimation:")
+  COMBOBOX cb_app   +120      @    280      .,                     ///
+           dropdownlist contents(app_l) values(app_v) option(degree) default(3)
+  TEXT     tx_bw     460    +25    120      .,                     ///
+           label("Bandwidth:")
+  EDIT     ed_bw    +120      @     60      .,                     ///
+           option(bandwidth) numonly
+  TEXT     tx_bd     +70      @    210      .,                     ///
+           label("x mean of X (empty: Silverman's rule)")
+  TEXT     tx_rel    460    +25    320      .,                     ///
+           label("Legitimate share of the local differences (0 to 1):")
+  EDIT     ed_rel   +340      @     60      .,                     ///
+           option(relax) numonly default(0)
+
+  GROUPBOX gb_se      10    145    430  105,                       ///
+           label("Standard errors: ")
+  CHECKBOX ck_se      20    +25    400      .,                     ///
+           label("Bootstrap of the sampling design (Rao-Wu)") default(1)     ///
+           onclickon(program se_on) onclickoff(program se_off)
+  TEXT     tx_rep     20    +25    130      .,                     ///
+           label("Replications:")
+  EDIT     ed_rep   +130      @     60      .,                     ///
+           option(nrep) numonly default(200)
+  TEXT     tx_seed    20    +25    130      .,                     ///
+           label("Seed:")
+  EDIT     ed_seed  +130      @     60      .,                     ///
+           option(seed) numonly
+
+  DEFINE _x 700
+  DEFINE _y 265
+  INCLUDE _bu_svyset
+END
+
+PROGRAM se_on
+BEGIN
+  call main.tx_rep.enable
+  call main.ed_rep.enable
+  call main.tx_seed.enable
+  call main.ed_seed.enable
+END
+
+PROGRAM se_off
+BEGIN
+  call main.tx_rep.disable
+  call main.ed_rep.disable
+  call main.tx_seed.disable
+  call main.ed_seed.disable
+END
+
+LIST app_l
+BEGIN
+  Local polynomial of degree 3
+  Local polynomial of degree 2
+  Local polynomial of degree 1
+  Local mean (degree 0)
+END
+
+LIST app_v
+BEGIN
+  3
+  2
+  1
+  0
+END
+
+DIALOG confop, tabtitle("Confidence Interval")
+BEGIN
+  TEXT     cl_txt     10     25    150      .,                     ///
+           label("Confidence level in (%) : ")
+  SPINNER  sp_level  +160     @     50      .,                     ///
+           label("Confidence level") min(10) default(95) max(99) option(level)
+  TEXT     ci_txt     10    +25    150      .,                     ///
+           label("Confidence interval      : ")
+  COMBOBOX cb_ci     +160     @    200      .,                     ///
+           contents(ci_l) values(ci_v) dropdownlist default(ts) option(conf)
+END
+
+LIST ci_l
+BEGIN
+  Two-sided
+  Lower-bounded
+  Upper-bounded
+END
+
+LIST ci_v
+BEGIN
+  ts
+  lb
+  ub
+END
+
+DIALOG resop, tabtitle("Results")
+BEGIN
+  SPINNER  sp_dec    10     25     50      .,                     ///
+           label("Decimals") min(0) default(6) max(12) option(dec)
+  TEXT     sp_txt    70     25    160      .,                     ///
+           label("Number of decimals")
+END
+
+HELP hlp1, view("help hidja")
+RESET res1
+
+PROGRAM command
+BEGIN
+  put "hidja "
+  require main.vn_x
+  require main.vn_n
+  put main.vn_x " " main.vn_n
+  beginoptions
+    optionarg main.vn_hhs
+    optionarg main.vn_hgr
+    if !main.ed_rho.isdefault() {
+      optionarg main.ed_rho
+    }
+    if !main.ed_eps.isdefault() {
+      optionarg main.ed_eps
+    }
+    if !main.cb_app.isdefault() {
+      optionarg main.cb_app
+    }
+    optionarg main.ed_bw
+    if !main.ed_rel.isdefault() {
+      optionarg main.ed_rel
+    }
+    if !main.ck_se {
+      put "se(none) "
+    }
+    if main.ck_se {
+      if !main.ed_rep.isdefault() {
+        optionarg main.ed_rep
+      }
+      optionarg main.ed_seed
+    }
+    if !confop.sp_level.isdefault() {
+      optionarg confop.sp_level
+    }
+    if !confop.cb_ci.isdefault() {
+      optionarg confop.cb_ci
+    }
+    if !resop.sp_dec.isdefault() {
+      optionarg resop.sp_dec
+    }
+  endoptions
+END

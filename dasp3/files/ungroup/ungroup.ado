@@ -28,7 +28,7 @@ local ptop=`ptop'/100;
 /* We do not consider missing values and negative incomes*/
 qui drop if (`1'==. | `1' == 0  ); 
 qui drop if (`2'==. | `2' <= 0  );
-qui sort `1';
+qui sort `1', stable;
 qui count;  local nclass   = `r(N)';
 local nclass_1 = `nclass'-1;
 qui replace `2'=`2'/`2'[`nclass'];  

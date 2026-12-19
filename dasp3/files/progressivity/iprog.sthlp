@@ -1,11 +1,11 @@
 {smcl}
 {* August 2021}{...}
 {hline}
-{hi:DASP 3.0 : Distributive Analysis Stata Package}{right:{bf:PEP}}
+{hi:DASP 3.10 : Distributive Analysis Stata Package}{right:{bf:PEP}}
 help for {hi:iprog }{right:Dialog box:  {bf:{dialog iprog}}}
 {hline}
 
-{title:Lorenz and concentration curves}
+{title:Progressivity indices (Kakwani and Reynolds-Smolensky)}
 
 {p 8 12}{cmd:iprog}  {it:varlist}{cmd:,} [ 
 {cmd:HSize(}{it:varname}{cmd:)} 
@@ -28,13 +28,13 @@ help for {hi:iprog }{right:Dialog box:  {bf:{dialog iprog}}}
 {p 4 8}{inp:. KAK_T =  CONC_T - GINI_X  }{p_end}
 
 {p 4 8}{inp:. The Kakwani index for transfer B is: }{p_end}
-{p 4 8}{inp:. KAK_T =  GINI_X - CONC_B }{p_end}
+{p 4 8}{inp:. KAK_B =  GINI_X - CONC_B }{p_end}
 
-{p 4 8}{inp:. The Reunold and Smolensky index for tax T is: }{p_end}
-{p 4 8}{inp:. KAK_T =  GINI_X - CONC_X-T }{p_end}
+{p 4 8}{inp:. The Reynolds and Smolensky index for tax T is: }{p_end}
+{p 4 8}{inp:. RS_T =  GINI_X - CONC_X-T }{p_end}
 
-{p 4 8}{inp:. The Reunold and Smolensky index for transfer B is: }{p_end}
-{p 4 8}{inp:. KAK_T =   CONC_X+B -GINI_X }{p_end}
+{p 4 8}{inp:. The Reynolds and Smolensky index for transfer B is: }{p_end}
+{p 4 8}{inp:. RS_B =  GINI_X - CONC_X+B }{p_end}
 
 
 {title:Options}
@@ -48,7 +48,7 @@ help for {hi:iprog }{right:Dialog box:  {bf:{dialog iprog}}}
  
 {p 0 4} {cmdab:type}    By default is Tax. Select option "b" for transfer components. {p_end}
 
-{p 0 4} {cmdab:index}     By default is the Kakwani index. Select option "rs" for Reynold and Smolensky index. {p_end}
+{p 0 4} {cmdab:index}     By default is the Kakwani index. Select option "rs" for the Reynolds and Smolensky index. {p_end}
 
 {p 0 4} {cmdab:level}   To set the confidence level of the confidence interval to be produced. {p_end}
 

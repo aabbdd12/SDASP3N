@@ -1,7 +1,7 @@
 {smcl}
 {* August 2021}{...}
 {hline}
-{hi:DASP 3.0 : Distributive Analysis Stata Package}{right:{bf:PEP}}
+{hi:DASP 3.10 : Distributive Analysis Stata Package}{right:{bf:PEP}}
 help for {hi:rbdineq }{right:Dialog box:  {bf:{dialog rbdineq}}}
 {hline}
 
@@ -73,7 +73,7 @@ sysuse Nigeria_2004I, replace
 rbdineq income, indcat(zone sector) indcon(hhsize) model(semilog) hsize(hhsize) noconstant dregres(1)
 
 {title:Reference(s)}
-{p 4 4 2} Abdelkrim Araar and Jean-Yves Duclos (2008), {browse "http://dad.ecn.ulaval.ca/pdf_files/shap_dec_aj.pdf" :An algorithm for computing the Shapley Value}, Mimeo, PEP and CIRPEE, Universite Laval. {p_end} 
+{p 4 4 2} Abdelkrim Araar and Jean-Yves Duclos (2008), {browse "https://dad.ecn.ulaval.ca/pdf_files/shap_dec_aj.pdf" :An algorithm for computing the Shapley Value}, Mimeo, PEP and CIRPEE, Universite Laval. {p_end} 
 An algorithm for computing the Shapley Value
 
 

@@ -1,9 +1,9 @@
-* Februrary2022 - v3.03
-  DASP 3.0         : Distributive Analysis Stata Package
+* December2026 - v3.10
+  DASP 3.10        : Distributive Analysis Stata Package
                        
 d ===================================================
-d Version       : Version    3.04   
-d Date          : Februrary  2024
+d Version       : Version    3.10   
+d Date          : December 2026
 d Stata Version : Required  15.0 and higher
 d ===================================================
 d Author:
@@ -22,7 +22,6 @@ f files/auxiliaries/dasp_gr_res_opts.idlg
 f files/auxiliaries/dasp_line_opts1.idlg
 f files/auxiliaries/graph_header.idlg
 f files/auxiliaries/resop.idlg
-f files/auxiliaries/wgnuplot.exe
 f files/auxiliaries/xml_tab.ado
 f files/auxiliaries/xml_taba.ado
 f files/auxiliaries/xml_taba_options.txt
@@ -80,28 +79,11 @@ f files/common/_dis_dasp_table_2d.ado
 f files/common/_dis_dasp_table_pl.ado
 f files/common/DASP.sthlp
 f files/common/add_data_examples.ado
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+f files/auxiliaries/_dasp_hgnum.ado
+f files/auxiliaries/_dasp_3d.ado
+f files/auxiliaries/_dasp_kern.ado
+f files/auxiliaries/_dasp_kern.mata
+f files/auxiliaries/_dasp_wvar.ado
+f files/auxiliaries/_dasp_df.ado
+f files/auxiliaries/_dasp_gsort.ado
+f files/auxiliaries/_dasp_plotly.mata

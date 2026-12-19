@@ -17,7 +17,7 @@ DEFINE  _dlgwd 890
 INCLUDE header
 
 
-DIALOG main, label("DASP 3.0 | Disaggregation of aggregated data --> ungroup command") tabtitle("Main")
+DIALOG main, label("DASP 3.10 | Disaggregation of aggregated data --> ungroup command") tabtitle("Main")
 
 
 BEGIN

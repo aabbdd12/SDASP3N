@@ -117,49 +117,12 @@ set more off
 capture program drop biasjrv
 program define biasjrv
 syntax varlist(min=1) [, PLine(real 1) ALpha(real 1) NRep (int 100)]
-tokenize `varlist'
+/* DASP 3.10: in Mata; up to 8 periods, the mean over all the possible draws, with their probabilities */
+_dasp_kern
 capture drop sgap
-qui gen sgap=0
-
-
-tokenize `varlist'
-local bmui  = 0
-local bsgi  = 0
-local k=1
-forvalues i = 1/$obsa  {
-quietly{
-forvalues h = 1/`nrep' {
-local mui = 0
-local sgi = 0
-forvalues j = 1/$nper {
-                      local aa=uniform()
-			    local aa=int(`aa'*$nper+1)
-		          local pos=`aa'
-		          local mui =`mui'+``pos''[`i']  
-                      }
- local mui =`mui'/$nper
- local sgi = (`pline'>`mui')*((`pline' - `mui')/`pline')^`alpha'
- local bsgi = `bsgi'+`sgi'
- }
- local bsgi=`bsgi'/`nrep'
- qui replace sgap = `bsgi' in `i'
-}
-
-local j = round(`i'*100/$obsa)
-if (`j'==`k') {
-if (`j'==1) dis "ESTIMATION IN PROGRESS"
-if (`j'!=101)  dis "." ,  _continue
-if (`j'/10==round(`j'/10)) dis " "  %4.0f `j' " %"
-local k=`k'+1
-if (`j'==100) dis "END"
-}
-}
+qui gen double sgap = .
+mata: _dk_tpboot("`varlist'", `pline', `alpha', `nrep', 1, "sgap")
 end
-
-
-
-
-
 
 
 /************************************************************************/
@@ -179,10 +142,10 @@ tokenize `varlist'
 
 
 
-qui svydes 
+qui _dasp_df 
 if ( "`r(settings)'"==", clear") qui svyset _n, vce(linearized)
 local hweight=""
-cap qui svy: total `1'
+_dasp_wvar
 local hweight=`"`e(wvar)'"'
 cap ereturn clear
 tempvar pw si
@@ -307,8 +270,10 @@ matrix cc= e(V)
 local sbias  = (el(cc,1,1))^0.5
 local bcfgt  = max(0,`cfgt'+`bia')
 local btrfgt = max(0,`tfgt'-`bcfgt')
-qui replace `tga' =  max(0,`tga'-`np'*`bias')
-qui replace `ga'  = max(0,`ga'+`bias')
+* the bias shown: chronic poverty without correction minus with correction, as with cbias(boot) (DASP 3.10)
+local bia = -`bia'
+qui replace `tga' = `tga' - `np'*`bias'
+qui replace `ga' = `cga' + `bias'
 qui svy: ratio `tga'/`nsi'
 qui matrix cc= e(V)
 local sbtrfgt = (el(cc,1,1))^0.5
@@ -323,20 +288,24 @@ if ("`cbias'"=="boot") {
 biasjrv `varlist', pl(`pline') al(`alpha') nr(`nrep')
 
 quietly{
-tempvar finw bia
-qui gen `finw' = `si'*`pw'
-sum sgap [aweight=`finw']
-local bootcfgt=`r(mean)'
-local bia   = `bootcfgt'-`cfgt'
-local sbias = .
+/* the bias is the mean, over the persons, of sgap - the gap of the mean income: a ratio, with its standard error
+   for the sampling design, as with cbias(anal) */
+replace `bias' = `si'*sgap - `cga'
+svy: ratio `bias'/`si'
+matrix cc = e(b)
+local bia = el(cc,1,1)
+matrix cc = e(V)
+local sbias = (el(cc,1,1))^0.5
 local bcfgt  = `cfgt'-`bia'
-local sbcfgt  = .
 local btrfgt = `tfgt'-`bcfgt'
-local sbtrfgt = .
-
-
-
-
+replace `ga'  = `cga' - `bias'
+replace `tga' = `tga' + `np'*`bias'
+svy: ratio `tga'/`nsi'
+matrix cc = e(V)
+local sbtrfgt = (el(cc,1,1))^0.5
+svy: ratio `ga'/`si'
+matrix cc = e(V)
+local sbcfgt = (el(cc,1,1))^0.5
 }
 /*********************************************************/
 
@@ -419,7 +388,7 @@ return scalar tfgt  = `tfgt'
 return scalar cfgt  = `cfgt'
 return scalar trfgt = `trfgt'
 if ("`cbias'" != "") {
-return scalar bias   = `bias'
+return scalar bias   = `bia'
 return scalar btrfgt = `btrfgt'
 return scalar bcfgt  = `bcfgt'
 }
@@ -442,48 +411,12 @@ set more off
 capture program drop biasda
 program define biasda
 syntax varlist(min=1) [, PLine(real 1) ALpha(real 1) NRep (int 100)]
-tokenize `varlist'
+/* DASP 3.10: in Mata; up to 8 periods, the mean over all the possible draws, with their probabilities */
+_dasp_kern
 capture drop sgap
-qui gen sgap=0
-
-
-tokenize `varlist'
-local k=1
-
-forvalues i = 1/$obsa  {
-quietly{
-local bsgi  = 0
-forvalues h = 1/`nrep' {
-local s1 = 0
-forvalues j = 1/$nper  {
-                      local aa=uniform()
-			    local aa=int(`aa'*$nper+1)
-		          local pos=`aa'
-		          if(`pline'> ``pos''[`i'])  local s1 =`s1'+((`pline'-``pos''[`i'])/`pline')^`alpha'  
-			    }
- 
- local s1 =(`s1'/$nper)^(1/`alpha')
- local bsgi = `bsgi'+`s1'
- }
- local bsgi=`bsgi'/`nrep'
- qui replace sgap = `bsgi' in `i'
-
-}
-
-
-local j = round(`i'*100/$obsa)
-if (`j'==`k') {
-if (`j'==1) dis "ESTIMATION IN PROGRESS"
-if (`j'!=101)  dis "." ,  _continue
-if (`j'/10==round(`j'/10)) dis " "  %4.0f `j' " %"
-local k=`k'+1
-if (`j'==100) dis "END"
-}
-
-}
-
+qui gen double sgap = .
+mata: _dk_tpboot("`varlist'", `pline', `alpha', `nrep', 2, "sgap")
 end
-
 
 
 /************************************************************************/
@@ -501,7 +434,7 @@ quietly{
 tokenize `varlist'
 tempvar si
 
-cap svy: total `1'
+_dasp_wvar
 if ( "`r(settings)'"==", clear") svyset _n, vce(linearized)
 
 nargs `varlist' /* nombre de priode */
@@ -813,7 +746,7 @@ return scalar calpha =`calpha'
 return scalar cfgt  = `cfgt'
 return scalar trfgt = `trfgt'
 if ("`cbias'"=="anal") {
-return scalar bias   = `bias'
+return scalar bias   = `cfgt'-`ccfgt'
 return scalar ctfgt = `ctfgt'
 return scalar ccfgt  = `ccfgt'
 return scalar ctrfgt = `ctrfgt'

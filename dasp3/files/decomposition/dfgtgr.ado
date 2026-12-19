@@ -91,7 +91,7 @@ qui gen `fweight1' = `hs1';
 qui gen `fweight2' = `hs2';
 
 local wname="";
-cap svy: total `1';
+_dasp_wvar;
 if ( "`r(settings)'"==", clear") qui svyset _n, vce(linearized);
 cap estat svyset;
 cap local wname=`"`e(wvar)'"';
@@ -158,7 +158,7 @@ local pprmu22= `al'*`mu1'/(`mu2'^2)*`suma2';
 
 
 
-qui svydes;
+qui _dasp_df;
 local fr=`r(N_units)'-`r(N_strata)';
 local lvl=(100-`level')/100;
 if ("`conf'"=="ts") local lvl=`lvl'/2;
@@ -402,7 +402,7 @@ return scalar vmu=el(_mm,1,1);
 tempvar fweight;
 qui gen `fweight' = `hs';
 local wname="";
-cap svy: total `1';
+_dasp_wvar;
 if ( "`r(settings)'"==", clear") qui svyset _n, vce(linearized);
 cap estat svyset;
 cap local wname=`"`e(wvar)'"';
@@ -461,7 +461,7 @@ if ("`pprim'"~="") qui replace   `num12' = `num' - `pprim'*`hs'*(`1'-`mu1');
 
 
 
-qui svydes;
+qui _dasp_df;
 local fr=`r(N_units)'-`r(N_strata)';
 local lvl=(100-`level')/100;
 if ("`conf'"=="ts") local lvl=`lvl'/2;
@@ -583,6 +583,17 @@ program define dfgtgr, eclass;
 syntax  namelist(min=2 max=2) [, FILE1(string) FILE2(string) HSize1(string) 
 HSize2(string) ALpha(real 0) PLINE(real 0)  COND1(string) COND2(string) 
  type(string) CONF(string) LEVEL(real 95) DEC(int 6) boot(string)];
+/* One file only: the other distribution is the data in memory, kept in a temporary file before any use of the
+   file given (DASP 3.10; before, with file1() alone, the data in memory were replaced by file1 and the command
+   compared file1 with itself). */
+tempfile _dasp_mem;
+if ((`"`file1'"'=="") + (`"`file2'"'=="") == 1) {;
+ cap qui save `_dasp_mem';
+ if _rc {; di as err "One distribution is the data in memory, but they cannot be kept (no data in memory?)."; exit 459; };
+ if (`"`file1'"'=="") local file1 `"`_dasp_mem'"';
+ if (`"`file2'"'=="") local file2 `"`_dasp_mem'"';
+};
+
 
 global indica=3;
 tokenize `namelist';
@@ -662,7 +673,7 @@ exit;
 tempvar fw2;
 qui gen `fw2' = _ths2;
 local wname="";
-cap svy: total `2';
+_dasp_wvar;
 if ( "`r(settings)'"==", clear") qui svyset _n, vce(linearized);
 cap estat svyset;
 cap local wname=`"`e(wvar)'"';
@@ -695,12 +706,12 @@ exit;
 };
 };
 
-cap svy: total `1';
+_dasp_wvar;
 if ( "`r(settings)'"==", clear") qui svyset _n, vce(linearized);
 tempvar fw1;
 qui gen `fw1' = _ths1;
 local wname="";
-cap svy: total `1';
+_dasp_wvar;
 if ( "`r(settings)'"==", clear") qui svyset _n, vce(linearized);
 cap ereturn clear;
 cap estat svyset;
@@ -744,7 +755,7 @@ exit;
 tempvar fw2;
 qui gen `fw2' = _ths2;
 local wname="";
-cap svy: total `2';
+_dasp_wvar;
 if ( "`r(settings)'"==", clear") qui svyset _n, vce(linearized);
 cap estat svyset;
 cap local wname=`"`e(wvar)'"';
@@ -812,7 +823,7 @@ dis as error "With the condition(s) of distribution_1, the number of observation
 exit;
 };
 };
-cap svy: total `1';
+_dasp_wvar;
 if ( "`r(settings)'"==", clear") qui svyset _n, vce(linearized);
 
 
@@ -820,7 +831,7 @@ if ( "`r(settings)'"==", clear") qui svyset _n, vce(linearized);
 tempvar fw1;
 qui gen `fw1' = _ths1;
 local wname="";
-cap svy: total `1';
+_dasp_wvar;
 if ( "`r(settings)'"==", clear") qui svyset _n, vce(linearized);
 cap estat svyset;
 cap local wname=`"`e(wvar)'"';

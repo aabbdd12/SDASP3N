@@ -35,7 +35,7 @@ qui gen  `denum'=0;
 local al1=`al'-1;
 
 if (`al' == 0)         {;
-                        local hweight="";  cap qui svy: total `1'; 
+                        local hweight="";  _dasp_wvar; 
                         local hweight=`"`e(wvar)'"'; cap ereturn clear; 
 		       	tempvar fw;
 				qui gen `fw' =`hs';
@@ -82,7 +82,7 @@ local std= el(_zz,1,1)^0.5;
 
 
 
-qui svydes;
+qui _dasp_df;
 local fr=`r(N_units)'-`r(N_strata)';
 local lvl=(100-`level')/100;
 if ("`conf'"=="ts") local lvl=`lvl'/2;
@@ -103,6 +103,7 @@ syntax varlist(min=1)[, HSize(varname) HGroup(varname)
 ALpha(real 0) PLine(real 0) 
 CONF(string)
 LEVEL(real 95) DEC(int 6)];
+if ("`hgroup'"!="") _dasp_hgnum `hgroup';
 
 
 
@@ -223,7 +224,8 @@ tempname table;
 	.`table'.strcolor . . yellow . .  ;
 	.`table'.numcolor yellow yellow . yellow yellow  ;
 	.`table'.numfmt %16.0g  %16.`dec'f  %16.`dec'f %16.`dec'f %16.`dec'f;
-	                      di _n as text in white "{col 5}Elasticity of total poverty with respect to average income growth.";
+	                      if ("`hgroup'"=="") di _n as text in white "{col 5}Elasticity of total poverty with respect to average income growth.";
+if ("`hgroup'"!="") di _n as text in white "{col 5}Elasticity of the poverty of each group with respect to the growth of its average income." _n "{col 5}Last line: the elasticity of total poverty with respect to the growth of the average income.";
        if ("`hsize'"!="")   di as text     "{col 5}Household size  :  `hsize'";
        if ("`hweight'"!="") di as text     "{col 5}Sampling weight :  `hweight'";
        if ("`hgroup'"!="")  di as text     "{col 5}Group variable  :  `hgroup'";

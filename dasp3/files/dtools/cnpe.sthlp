@@ -2,7 +2,7 @@
 {smcl}
 {* August 2021}{...}
 {hline}
-{hi:DASP 3.0 : Distributive Analysis Stata Package}{right:{bf:PEP}}
+{hi:DASP 3.10 : Distributive Analysis Stata Package}{right:{bf:PEP}}
 help for {hi:cnpe }{right:Dialog box:  {bf:{dialog cnpe}}}
 {hline}
 
@@ -50,7 +50,7 @@ help for {hi:cnpe }{right:Dialog box:  {bf:{dialog cnpe}}}
  
 {p 0 4} {cmdab:band}    To indicate the desired bandwidth (by default, an "optimal" bandwidth is used). {p_end}
 
-{p 0 4} {cmdab:approach}   The Nadaraya-Watson estimator is used by default. One can also use a local linear approach by choosing the option "approach(lle)". {p_end}
+{p 0 4} {cmdab:approach}   By default (approach(lle)), a local polynomial regression of degree 2 (called the local linear approach in the dialog box). Choose "approach(nw)" for the Nadaraya-Watson estimator. {p_end}
 
 {p 0 4} {cmdab:type}    Select the option "dnp" to draw the derivatives of the regression with respect to the variable of the x-axis. {p_end}
 
@@ -72,7 +72,7 @@ help for {hi:cnpe }{right:Dialog box:  {bf:{dialog cnpe}}}
 
 {p 0 4} {cmdab:egra}    To export the graph in an EPS or WMF format, indicate the name of the graph file using this option. {p_end}
 
-{p 0 4} {cmdab:dci}      To draw the confidence interval of curves, selected the option "yes". {p_end}
+{p 0 4} {cmdab:dci}      To draw the confidence interval of curves, select the option "yes". The standard error is that of the Nadaraya-Watson estimator of E[Y|X]; with type(dnp), the derivative is drawn without a band. {p_end}
 
 {p 0 4} {cmdab:level}    To set the confidence level of the confidence interval to be produced. {p_end}
 

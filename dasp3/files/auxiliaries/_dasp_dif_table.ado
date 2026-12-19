@@ -186,7 +186,7 @@ if ("`test'" ~= "") {;
         local se = `sdif';
 
         local p = tprob(`df',`t');
-        if `t' > 0 { ;
+        if `t' < 0 { ;
                 local pl = `p'/2;
                 local pr = 1 - `pl';
         };

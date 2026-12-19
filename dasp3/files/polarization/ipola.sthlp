@@ -1,7 +1,7 @@
 {smcl}
 {* August 2021}{...}
 {hline}
-{hi:DASP 3.0 : Distributive Analysis Stata Package}{right:{bf:PEP}}
+{hi:DASP 3.10 : Distributive Analysis Stata Package}{right:{bf:PEP}}
 help for {hi:ipola }{right:Dialog box:  {bf:{dialog ipola}}}
 {hline}
 {title: Inequality Indices} 
@@ -66,7 +66,7 @@ by default. With {cmd:ipola}, the following polarization indices and their stand
 {title:Specific options of indices:}
 {p 0 4} {cmdab:Duclos Esteban and Ray index of polarization (2004)} {p_end}
 {p 2 4} {cmdab:alpha}   The parameter alpha (see the main reference). {p_end}
-{p 2 4} {cmdab:fast}    Option for computing the kernel density function. If "1" is chosen, CF-Kernel is used (see Ref_2) . {p_end}
+{p 2 4} {cmdab:fast}    Kept for the programs written for earlier versions. The density at every observation is now computed exactly and quickly, even with large data sets: fast(1) and fast(0) give the same results. {p_end}
 {p 2 4} {cmdab:band}    To indicate the desired bandwidth.  (By default, an "optimal" bandwidth is used (see for instance Silverman (1986)). {p_end}
 
 
@@ -81,7 +81,7 @@ by default. With {cmd:ipola}, the following polarization indices and their stand
 {p 0 4} {cmdab:INaki Permanyer (2008)} {p_end}
 
 {p 2 4} {cmdab:alpha}   The parameter alpha (see the main reference). {p_end}
-{p 2 4} {cmdab:fast}    Option for computing the kernel density function. If "1" is chosen, CF-Kernel is used (see Ref_2) . {p_end}
+{p 2 4} {cmdab:fast}    Kept for the programs written for earlier versions. The density at every observation is now computed exactly and quickly, even with large data sets: fast(1) and fast(0) give the same results. {p_end}
 {p 2 4} {cmdab:band}    To indicate the desired bandwidth.  (By default, an "optimal" bandwidth is used (see for instance Silverman (1986)). {p_end}
 
 
@@ -119,8 +119,7 @@ Jean-Yves Duclos
 
 {title:References}  
 
-{p 4 4 2} 1_ Duclos, Esteban and Ray (2003)  {browse "http://dad.ecn.ulaval.ca/features/files/DuclosEstebanRay-sept03.pdf":polarization Concepts, Measurement, Estimation.}, CIRPE W.P. 01-03{p_end}
-{p 4 4 2} 2_ Tian Z. & all (1999)  "Fast Density Estimation Using CF-kernel for Very Large Databases". {browse "http://portal.acm.org/citation.cfm?id=312266"}{p_end}
+{p 4 4 2} 1_ Duclos, Esteban and Ray (2004)  {browse "https://ideas.repec.org/a/ecm/emetrp/v72y2004i6p1737-1772.html":polarization Concepts, Measurement, Estimation.}, Econometrica 72(6), 1737-1772 (2004){p_end}
 {p 4 4 2} 3_ Iñaki Permanyer (2008)   {browse "http://ideas.repec.org/p/aub/autbar/736.08.html":The Measurement of Social Polarization in a Multi-group Context}, UFAE and IAE Working Papers 736.08, Unitat de Fonaments de l'Anàlisi Econòmica (UAB and Institut d'Anàlisi Econòmica (CSIC). {p_end}
 
 

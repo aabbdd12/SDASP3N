@@ -75,8 +75,8 @@ if (`al`i''!=0)           qui replace    `num' = `num'* ((`pl`i''-``i'')/`pl`i''
 
 if (`index'==4){;
 
-if (`b`i''==0)            qui replace      `num' = `num'* (`pl`i''> ``i'');
-if (`b`i''!=0)	          qui replace      `num' = `num'* ((`pl`i''/min(``i'',`pl`i''))^`b`i''  - 1) ;              
+/* b = 0: the factor of the dimension is 1 (see after the loop) */
+if (`b`i''!=0)	          qui replace      `num' = `num'* (`pl`i''/min(``i'',`pl`i''))^`b`i'' ;              
                 };
 
 if (`index'==5){;
@@ -92,11 +92,19 @@ if (`index'==6){;
 };
 
 
+if (`index'==4){;
+local allzero = 1;
+forvalues i=1/`nembarg' {; if (`b`i''!=0) local allzero = 0; };
+if (`allzero'==1) {; qui replace `num' = 1; forvalues i=1/`nembarg' {; qui replace `num' = `num'*(`pl`i''> ``i''); }; };
+else qui replace `num' = `num' - 1;
+};
+
 if (`index'==7){;    
 forvalues i=1/`nembarg' {;
 qui replace `num' = `num' + `b`i''*((`pl`i''-``i'')/`pl`i'')^`gamma' * (`pl`i''> ``i'') ;
 }; 
-qui replace `num' = (`num')^(`alpha'/`gamma');                  
+if (`alpha'==0) qui replace `num' = (`num'>0);
+if (`alpha'!=0) qui replace `num' = (`num')^(`alpha'/`gamma');                  
 };
 
 
@@ -113,7 +121,7 @@ local std = el(_vv,1,1)^0.5;
 
 
 
-qui svydes;
+qui _dasp_df;
 local fr=`r(N_units)'-`r(N_strata)';
 local lvl=(100-`level')/100;
 if ("`conf'"=="ts") local lvl=`lvl'/2;
@@ -407,6 +415,7 @@ W1(real 1)   W2(real 1)  W3(real 1)  W4(real 1)  W5(real 1)  W6(real 1) W7(real 
 B1(real 0)   B2(real 0)  B3(real 0)  B4(real 0)  B5(real 0)  B6(real 0) B7(real 0)   B8(real 0)  B9(real 0)  B10(real 0)  
 CONF(string) LEVEL(real 95) DSTE(int 1)
 ];
+if ("`hgroup'"!="") _dasp_hgnum `hgroup';
 
 
 qui svyset ;
@@ -426,7 +435,7 @@ forvalues i=1/`ndims' {;
 
 global indicag=0;
 local hweight=""; 
-cap qui svy: total `1'; 
+_dasp_wvar; 
 local hweight=`"`e(wvar)'"';
 cap ereturn clear; 
 

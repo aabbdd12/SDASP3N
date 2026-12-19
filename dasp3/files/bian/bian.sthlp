@@ -1,7 +1,7 @@
 {smcl}
 {* August 2021}{...}
 {hline}
-{hi:DASP 3.0 : Distributive Analysis Stata Package}{right:{bf:PEP}}
+{hi:DASP 3.10 : Distributive Analysis Stata Package}{right:{bf:PEP}}
 help for {hi:bian }{right:Dialog box:  {bf:{dialog bian}}}
 {hline}
 
@@ -52,7 +52,7 @@ by default. {p_end}
 
 {p 0 4} {cmdab:hgroup}   Variable that captures a socio-demographic group. For example, this variable could equal 1 for rural households and 2 for urban ones. When this option is used, the associated varlist should contain only one variable. {p_end}
 
-{p 0 4} {cmdab:sgroup}   By default, the statistics are computed by quintiles. Select the option "qrt" for quartiles or "dcl" for deciles. {p_end}
+{p 0 4} {cmdab:sgroup}   By default, the statistics are computed by quintiles. Select the option "qrt" for quartiles or "dcl" for deciles. Without hgroup(), these quantile groups are made, for each sector, with its eligible members (sz#): they are not the quintiles of the whole population. To use groups of the population, make them first (for example with xtile) and give them with hgroup(). {p_end}
 
 {p 0 4} {cmdab:approach}  By default, the frequency approach is selected (With the frequency approach, we can estimate the participation rates). When information about total public expenditures by public benefit is avalaibe, select the option "2" before proceeding to the estimation of the other statistics.  {p_end}
 
@@ -96,7 +96,7 @@ bian exppc, mainlab(Education) approach(2) frq1(frq_prim) sz1(el_prim) din1(pri_
 
 {title:References}
 
-{p 4 4 2}  Sawitree S. A. & all, 2003, {browse "http://ideas.repec.org/p/imf/imfwpa/03-227.html": How Useful are Benefit Incidence Analyses of Public Education and Health Spending?}, IMF Working Papers 03/227, International Monetary Fund.{p_end}
+{p 4 4 2}  Sawitree S. A. & all, 2003, {browse "https://ideas.repec.org/p/imf/imfwpa/2003-227.html": How Useful are Benefit Incidence Analyses of Public Education and Health Spending?}, IMF Working Papers 03/227, International Monetary Fund.{p_end}
 {p 4 4 2}  Demery, Lionel, 1997, Benefit Incidence Analysis, mimeo, World Bank, Washington DC.{p_end}
 
 

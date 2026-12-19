@@ -51,11 +51,9 @@ local mukt=`smwy3'[_N]/`smw'[_N];
 
 local suma=`smw'[_N];
 qui count;
-forvalues i=2/`r(N)' { ;
-qui replace `l1smwy1'=`smwy1'[`i'-1]  in `i';
-qui replace `l1smwy2'=`smwy2'[`i'-1]  in `i';
-qui replace `l1smwy3'=`smwy3'[`i'-1]  in `i';
-};
+qui replace `l1smwy1' = `smwy1'[_n-1] if _n >= 2;
+qui replace `l1smwy2' = `smwy2'[_n-1] if _n >= 2;
+qui replace `l1smwy3' = `smwy3'[_n-1] if _n >= 2;
 dis " `muk' `mukt'  " ;
 qui gen `ca1'=`mu'  + `1'*((1.0/`smw'[_N])*(2.0*`smw'-`fw')-1.0) - (1.0/`smw'[_N])*(2.0*`l1smwy1'+`fw'*`1'); 
 qui gen `ca2'=`muk' + `2'*((1.0/`smw'[_N])*(2.0*`smw'-`fw')-1.0) - (1.0/`smw'[_N])*(2.0*`l1smwy2'+`fw'*`2'); 
@@ -217,6 +215,7 @@ syntax varlist(min=1)[, HSize(varname)  HGroup(varname)  GROSSINC(varname) TYPE(
 LEVEL(real 95) DEC(int 4) DSTE(int 1) 
 XFIL(string) XSHE(string) XLAN(string) XTIT(string)
 ];
+if ("`hgroup'"!="") _dasp_hgnum `hgroup';
 
 
 if ("`conf'"=="")          local conf="ts";
@@ -228,7 +227,7 @@ if ( "`r(settings)'"==", clear") qui svyset _n, vce(linearized);
 if ("`appr'"=="") local appr="rao";
 
 local hweight=""; 
-cap qui svy: total `1'; 
+_dasp_wvar; 
 local hweight=`"`e(wvar)'"';
 cap ereturn clear; 
 

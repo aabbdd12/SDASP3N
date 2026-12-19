@@ -84,9 +84,9 @@ preserve;
 };
 
 local hweight=""; 
-cap qui svy: total `1'; 
+_dasp_wvar; 
 
-cap if (`e(wvar)') local hweight=`"`e(wvar)'"';
+local hweight=`"`e(wvar)'"';
 if ("`e(wvar)'"~="`hweight'") dis as txt in blue " Warning: sampling weight is initialized but not found.";
 
 tempvar fw;

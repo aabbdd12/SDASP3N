@@ -20,8 +20,10 @@ syntax varlist(min=1)[, HSize(varname) HGroup(varname) NGroup(int 1)
   MIN2(real 0) MAX2(real 10000) PAR2(int 20)
   LAB1(string)    LAB2(string) 
   TITLE(string)
-  SGEMF(string)
+  SGEMF(string) SGRA(string) CUT(string)
+  WIRE WIREframe MESH TGR(int 1) DGRA(int 1) DEC(int 15)
    *];
+if ("`hgroup'"!="") _dasp_hgnum `hgroup';
 
 preserve;
 tokenize `varlist';
@@ -31,7 +33,7 @@ if ("`hsize'"    ~="")      qui replace `hs'=`hsize';
 if ("`hgroup'"   ~="")      qui replace `hs'=`hs'*(`hgroup'==`ngroup');
 
 local hweight=""; 
-cap qui svy: total `1'; 
+_dasp_wvar; 
 local hweight=`"`e(wvar)'"';
 cap ereturn clear; 
 
@@ -85,9 +87,9 @@ if (`band'==0) local band=`h';
 
 cap drop __xx; cap drop __yy; cap drop __zz;
 
-gen __xx=0;
-gen __yy=0;
-gen __zz=0;
+gen double __xx=0;
+gen double __yy=0;
+gen double __zz=0;
 
 cap drop `_s2'; 
 tempvar   _s2;
@@ -145,69 +147,34 @@ local pos=`pos'+1;
 };
 
 local mylist = "__xx __yy __zz";
-
-dis "WAIT FOR THE GRAPH...";
 local ka=`part1'*(`part2'+1);
-
 qui keep in 1/`ka';
-
-cap erase _coordinates.txt;
-outfile _xx _yy _zz  using _coordinates.txt,  noquote;
-
 if( "`sresg'" ~= "") {;
 outfile _xx _yy _zz  using `"`sresg'"',  noquote replace;
 };
-
-qui findfile wgnuplot.exe;
-local dir1="`r(fn)'";
-
-
-
-
-
-   /*************************/
-
-   if ("`lab1'"=="") local  lab1 = "Dimension 1";
-   if ("`lab2'"=="") local  lab2 = "Dimension 2";
-   if ("`title'"=="") local title = "Joint density function";
-   cap file close myfile;
-   cap file close myfile2;
-   if ("`sgemf'"~="") {;
-   tempfile  myfile;
-   file open myfile   using "wprg_jden.plt", write replace ;
-   file write myfile `"set title  "`title'""' _n;
-   file write myfile `"set xlabel "`lab1'""' _n;
-   file write myfile `"set ylabel "`lab2'""' _n;
-   file write myfile `"set ticslevel 0"' _n;
-   file write myfile `"set terminal emf"' _n;
-   file write myfile `"set out "tgr.emf""' _n;
-   file write myfile  `"splot "_coordinates.txt" using 1:2:3 with line t "f(x,y)" "';
-   file write myfile  `"reset"';
-   file close myfile;
-   winexec "`dir1'" "wprg_jden.plt" ;
-   copy tgr.emf "`sgemf'", replace;
-   };
-   
-   tempfile   myfile2;
-   file open  myfile2   using "wprg_jden2.plt", write replace ;
-   file write myfile2 `"reset"' _n;
-   file write myfile2 `"set title  "`title'""' _n;
-   file write myfile2 `"set xlabel "`lab1'""' _n;
-   file write myfile2 `"set ylabel "`lab2'""' _n;
-   file write  myfile2 `"set ticslevel 0"' _n;
-   file  write myfile2  `"splot "_coordinates.txt" using 1:2:3 with line t "f(x,y)" "';   
-   file close  myfile2;
-   winexec "`dir1'" "wprg_jden2.plt" - noraise;
-
-  /************************/
-
-
+/* DASP 3.10: the figure is drawn by the web browser, as in DAAP (_dasp_3d) */
+if ("`sgemf'"~="" & `"`sgra'"'=="") {;
+ local sgra `"`sgemf'"';
+ if (lower(substr(`"`sgra'"', -4, 4))==".emf") local sgra = substr(`"`sgra'"', 1, length(`"`sgra'"')-4);
+ dis as txt "(sgemf(): the EMF picture is no longer produced; the page of the figure is saved instead.)";
+};
 local kk=(`par1'+1)*(`par2'+1);
+if (`dgra'==1) {;
+ if ("`lab1'"=="") local  lab1 = "Dimension 1";
+ if ("`lab2'"=="") local  lab2 = "Dimension 2";
+ if ("`title'"=="") local title = "Joint density function";
+ local wire = cond("`wire'`wireframe'"~="", "wire", "");
+ local mesh = cond("`mesh'"~="", "mesh", "");
+ _dasp_3d __xx __yy __zz in 1/`kk', names("f(x,y)") title(`"`title'"') xtitle(`"`lab1'"')
+  ytitle(`"`lab2'"') ztitle("f(x,y)") tgr(`tgr') `wire' `mesh' cut(`cut') saving(`"`sgra'"') cmd(sjdensity);
+};
+
 
 if( `lres' == 1) {;
 qui keep in 1/`kk';
 set more off;
 local sep = `par1'+1;
+format __zz %20.`dec'f;
 list `mylist', separator(`sep') ;
 };
 

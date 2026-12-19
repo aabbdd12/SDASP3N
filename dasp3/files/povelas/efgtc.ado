@@ -38,8 +38,8 @@ qui gen `fw'=1;
 if ("`hsize'"  ~="")     replace `fw'=`fw'*`hsize';
 if ("`hweight'"~="")     replace `fw'=`fw'*`hweight';
 if ("`hgroup'"~="")      replace `fw'=`fw'*(`hgroup'==`ngroup');
-if ("`rank'"=="")        gsort -`1';
-if ("`rank'"~="")        gsort -`rank';
+if ("`rank'"=="")        _dasp_gsort `1';
+if ("`rank'"~="")        _dasp_gsort `rank';
 cap drop if `1' >=.; 
 cap drop if `fw'>=.;
 gen vr = sum(`fw')^2; gen p = vr  - vr[_n-1];
@@ -183,6 +183,7 @@ capture program drop efgtc;
 program define efgtc, rclass;
 version 9.0;
 syntax varlist(min=1)[, TOT(varname) HSize(varname)  HGroup(varname) ALpha(real 0) PLine(real 0) prc(real 1) type(string) dist(string) INDex(string) STE(string) dec(int 6) CI(real 5)  APPR(string)];
+if ("`hgroup'"!="") _dasp_hgnum `hgroup';
 
 local type="nor";
 if ("`appr'"=="") local appr="ntr";
@@ -194,7 +195,7 @@ local prc=`prc'/100;
 if ( "`r(settings)'"==", clear") qui svyset _n, vce(linearized);
 
 local hweight=""; 
-cap qui svy: total `1'; 
+_dasp_wvar; 
 local hweight=`"`e(wvar)'"';
 cap ereturn clear; 
 cap drop _ths;

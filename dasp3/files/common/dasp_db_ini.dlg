@@ -4,7 +4,7 @@ VERSION 15.0
 POSITION . . 560 100
 
 
-DIALOG main, label("DASP 3.0 | Initialise the dialog box of the  command: shexp") tabtitle("Main")
+DIALOG main, label("DASP 3.10 | Initialise the dialog box of the  command: shexp") tabtitle("Main")
 
   
 BEGIN

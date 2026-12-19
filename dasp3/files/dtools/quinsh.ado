@@ -14,9 +14,9 @@ program define quinsh, rclass sortpreserve;
 version 9.0;
 syntax varlist(min=1)[,  hsize(varname) PARtition(int 4) DEC(int 6) DGRaph(int 0) type(string) vname(string)]; 
 tokenize `varlist';
-qui sort `1';
+qui sort `1', stable;
 local hweight=""; 
-cap qui svy: total `1'; 
+_dasp_wvar; 
 local hweight=`"`e(wvar)'"';
 cap ereturn clear;
 tempvar fw;
@@ -86,7 +86,7 @@ tempname table;
 if (`dgraph'==1) {;
 preserve;
 qui keep in 1/`partition';
-sort `q_in_sh';
+sort `q_in_sh', stable;
 graph hbar (asis) `q_in_sh',
                 over(`mlab', sort((first) `q_in_sh')  descending) stack
                 title( "`title' by `qgroup'") bar(1, fcolor(blue%40) fintensity(inten20) lcolor(white))  graphregion(fcolor(white) margin(medlarge))

@@ -21,7 +21,7 @@ local gini = 0;
 qui count;
 qui {;
 cap drop if `inc'>=. | `fw'>=.;
-gsort -`inc';
+_dasp_gsort `inc';
 gen vr = sum(`fw')^2; gen p = vr  - vr[_n-1];
 replace p = vr[1] in 1; replace p = p / vr[_N];
 gen  xi = sum(p*`inc');  local xi = xi[_N];
@@ -39,7 +39,7 @@ version 9.2;
 args www yyy min max part;
 preserve;
 local part1=`part'+1;
-sort `yyy';
+sort `yyy', stable;
 cap drop if `yyy'>=.;
 cap drop if `www'>=.;
 if (_N<`part1') qui set obs `part1';
@@ -103,10 +103,10 @@ qui tokenize `varlist';
 #delim cr
 
 local hweight=""
-cap qui svy: total `1' 
+_dasp_wvar
 local hweight=`"`e(wvar)'"'
 cap ereturn clear
-sort `1'
+sort `1', stable
 tempvar hw hs fw 
 gen `hw'=1 
 gen `hs'=1

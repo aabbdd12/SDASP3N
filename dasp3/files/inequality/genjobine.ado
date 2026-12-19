@@ -36,7 +36,7 @@ if ( "`r(settings)'"==", clear") qui svyset _n, vce(linearized);
 
 
 local hweight=""; 
-cap qui svy: total `1'; 
+_dasp_wvar; 
 local hweight=`"`e(wvar)'"';
 cap ereturn clear; 
 
@@ -120,7 +120,7 @@ if ("`index'"=="sr")  local ind = "Share ratio"
        if ("`hsize'"!="")   di as text     "{col 5}Household size   :  `hsize'"
        if ("`hweight'"!="") di as text     "{col 5}Sampling weight  :  `hweight'"
        if ("`hgroup'"!="")  di as text     "{col 5}Group variable(s):  `hgroup'"
-qui svydes
+qui _dasp_df
 local fr=`r(N_units)'-`r(N_strata)'
 
                        local gro = 0	

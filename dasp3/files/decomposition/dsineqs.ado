@@ -19,7 +19,7 @@ preserve;
 local rho=2;
 tempvar fw;
 qui gen `fw'=`fweight';
-gsort -`1';
+_dasp_gsort `1';
 cap drop if `1' >=.; 
 cap drop if `fw'>=.;
 gen vr = sum(`fw')^`rho'; gen p = vr  - vr[_n-1];
@@ -150,6 +150,7 @@ scale(string)
 DEC(int 6) 
 METHOD(string)
 ];
+if ("`hgroup'"!="") _dasp_hgnum `hgroup';
 
 timer clear 1;
 timer on 1;
@@ -192,7 +193,7 @@ qui svyset ;
 if ( "`r(settings)'"==", clear") qui svyset _n, vce(linearized);
 
 local hweight=""; 
-cap qui svy: total `1'; 
+_dasp_wvar; 
 local hweight=`"`e(wvar)'"';
 cap ereturn clear; 
 
@@ -240,33 +241,11 @@ qui gen `RELC'=0;
 
 
 
-forvalues i=1/$shasize {;
-cap drop `inco';
-tempvar inco;
-gen `inco'=0;
-forvalues j=1/$indica {;
-qui replace `inco' = `inco' + ``j'' *(_o`j'[`i'] != .);
-};
-
-
-
-qui sum `inco' [aw=`fw'], meanonly; 
-local mup=`r(mean)';
-if ("`method'"=="mean")  qui replace `inco'=`inco' + `lmu_inc' - `mup';
-
-if "`scale'" == "log"  qui replace       `inco' = exp(`inco');
-
-qui sum `inco'; 
-
-if ("`index'"=="gini") qui dsineqs2_gini `inco', fweight(`fw');
-if ("`index'"=="cvar") qui dsineqs2_cvar `inco', fweight(`fw');
-if ("`index'"=="atk")  qui dsineqs2_atk  `inco', fweight(`fw') epsilon(`epsilon');
-if ("`index'"=="ge")   qui dsineqs2_ge   `inco', fweight(`fw') theta(`theta');
-
-qui replace _shav = `r(ineq)' in `i';
-                                               
-};
-
+_dasp_kern;
+local _par = cond("`index'"=="ge", `theta', cond("`index'"=="atk", `epsilon', 0));
+local _cmp "";
+forvalues j=1/$indica {; local _cmp `_cmp' ``j''; };
+mata: _dk_shvineq("`_cmp'", "`fw'", "`index'", `_par', ("`method'"=="mean"), `lmu_inc', ("`scale'"=="log"));
 
 
 forvalues l=1/$indica {;

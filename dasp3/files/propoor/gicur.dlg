@@ -1,5 +1,5 @@
 /*************************************************************************/
-/* DASP  : Distributive Analysis Stata Package  (version 3.01)            */
+/* DASP  : Distributive Analysis Stata Package  (version 3.10)            */
 /*************************************************************************/
 /* Conceived and programmed by Dr. Araar Abdelkrim   (2006-2026)          */
 /* Universite Laval, Quebec, Canada                                      */
@@ -26,7 +26,7 @@ INCLUDE header
   DEFINE vposds 340
 
 
-DIALOG main, label("DASP 3.0 | DASP| Growth incidence curve  --> gicur command") tabtitle("Main")
+DIALOG main, label("DASP 3.10 | DASP| Growth incidence curve  --> gicur command") tabtitle("Main")
 
 
 

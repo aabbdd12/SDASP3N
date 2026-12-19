@@ -45,10 +45,8 @@ local mu1=`smwy1'[_N]/`smw1'[_N];
 local mu2=`smwy2'[_N]/`smw2'[_N];
 local suma=`smw'[_N];
 qui count;
-forvalues i=2/`r(N)' { ;
-qui replace `l1smwy1'=`smwy1'[`i'-1]  in `i';
-qui replace `l1smwy2'=`smwy2'[`i'-1]  in `i';
-};
+qui replace `l1smwy1' = `smwy1'[_n-1] if _n >= 2;
+qui replace `l1smwy2' = `smwy2'[_n-1] if _n >= 2;
 
 gen `ca1'=`mu1'+`1'*((1.0/`smw'[_N])*(2.0*`smw'-`fw')-1.0) - (1.0/`smw'[_N])*(2.0*`l1smwy1'+`fw'*`1'); 
 gen `ca2'=`mu2'+`2'*((1.0/`smw'[_N])*(2.0*`smw'-`fw')-1.0) - (1.0/`smw'[_N])*(2.0*`l1smwy2'+`fw'*`2'); 
@@ -71,17 +69,15 @@ qui count;
                 qui replace `v11'=`sv11'[`r(N)']   in 1;
                 qui replace `v21'=`sv21'[`r(N)']   in 1;
 
-            forvalues i=2/`r(N)'  {;
-                qui replace `v11'=`sv11'[`r(N)']-`sv11'[`i'-1]   in `i';
-                qui replace `v21'=`sv21'[`r(N)']-`sv21'[`i'-1]   in `i';
-            } ;
+            qui replace `v11' = `sv11'[`r(N)']-`sv11'[_n-1] if _n >= 2;
+qui replace `v21' = `sv21'[`r(N)']-`sv21'[_n-1] if _n >= 2;
            
             gen `theta1'=`v11'-`v21'*`1';
 
-           forvalues i=1/`r(N)' {;
-                qui replace `theta1'=`theta1'[`i']*(2.0/`suma')  in `i';
-                local fx1=`fx1'+`fw'[`i']*`1'[`i'];
-            };            
+           qui replace `theta1' = `theta1'*(2.0/`suma') in 1/l;
+tempvar _cum;
+qui gen double `_cum' = sum(`fw'*`1');
+local fx1 = `fx1' + `_cum'[_N];            
             local fx1=`fx1'/`suma';
             qui gen `vec_a' = `hs'*((1.0)*`ca1'+(`1'-`fx1')+`theta1'-(1.0)*(`xi1'));
             qui gen `vec_b' =  2*`hs'*`1';
@@ -100,17 +96,15 @@ qui count;
                 qui replace `v12'=`sv12'[`r(N)']   in 1;
                 qui replace `v22'=`sv22'[`r(N)']   in 1;
 
-            forvalues i=2/`r(N)'  {;
-                qui replace `v12'=`sv12'[`r(N)']-`sv12'[`i'-1]   in `i';
-                qui replace `v22'=`sv22'[`r(N)']-`sv22'[`i'-1]   in `i';
-            } ;
+            qui replace `v12' = `sv12'[`r(N)']-`sv12'[_n-1] if _n >= 2;
+qui replace `v22' = `sv22'[`r(N)']-`sv22'[_n-1] if _n >= 2;
            
             gen `theta2'=`v12'-`v22'*`2';
 
-           forvalues i=1/`r(N)' {;
-                qui replace `theta2'=`theta2'[`i']*(2.0/`suma')  in `i';
-                local fx2=`fx2'+`fw'[`i']*`2'[`i'];
-            };            
+           qui replace `theta2' = `theta2'*(2.0/`suma') in 1/l;
+tempvar _cum;
+qui gen double `_cum' = sum(`fw'*`2');
+local fx2 = `fx2' + `_cum'[_N];            
             local fx2=`fx2'/`suma';
             qui gen `vec_c' = `hs'*((1.0)*`ca2'+(`2'-`fx2')+`theta2'-(1.0)*(`xi2'));
             qui gen `vec_d' =  2*`hs'*`2';
@@ -124,7 +118,7 @@ return scalar est    = `est';
 matrix _vv=r(V);
 local std = el(_vv,1,1)^0.5;
 return scalar std    = `std';
-qui svydes;
+qui _dasp_df;
 local fr=`r(N_units)'-`r(N_strata)';
 local lvl=(100-`level')/100;
 if ("`conf'"=="ts") local lvl=`lvl'/2;
@@ -190,7 +184,7 @@ qui svyset ;
 if ( "`r(settings)'"==", clear") qui svyset _n, vce(linearized);
 
 local hweight=""; 
-cap qui svy: total `1'; 
+_dasp_wvar; 
 local hweight=`"`e(wvar)'"';
 cap ereturn clear; 
 

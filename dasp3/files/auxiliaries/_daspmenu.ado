@@ -12,6 +12,7 @@ window menu append submenu "DASP"   "&Polarization"
 window menu append separator "DASP" 
 window menu append submenu "DASP"   "&Poverty"
 window menu append submenu "DASP"   "&Multidimensional poverty"
+window menu append submenu "DASP"   "Poverty d&ynamics"
 window menu append separator "DASP" 
 window menu append submenu "DASP"   "&Pro-poor"
 window menu append submenu "DASP"   "&Poverty and targeting policies"
@@ -71,7 +72,7 @@ window menu append item "Inequality" /*
         */   "Inequality/concentration indices"  "db ineq"
 
 window menu append item "Inequality" /* 
-        */   "Difference between inquality/concentration indices"  "db dineq"
+        */   "Difference between inequality/concentration indices"  "db dineq"
 		
 window menu append separator "Inequality" 	
 
@@ -87,6 +88,8 @@ window menu append item "Multidimensional inequality" /*
 
 window menu append item "Progressivity" /* 
         */   "Progressivity indices"  "db iprog"
+window menu append item "Progressivity" /* 
+        */   "Horizontal inequity and reranking (Duclos, Jalbert and Araar 2003)"  "db hidja"
 		
 window menu append separator "Progressivity"
 window menu append item "Progressivity" "Progressivity curve(s): Taxes or transfers" "db cprog"
@@ -226,6 +229,13 @@ window menu append item "Poverty and targeting policies" /*
 
 window menu append item "Poverty and targeting policies" /* 
         */   "Targeting by income components"    "db itargetc" 
+
+window menu append item "Poverty dynamics" /* 
+        */   "Chronic and transient poverty (dtcpov)"    "db dtcpov" 
+window menu append item "Poverty dynamics" /* 
+        */   "Poverty spells: periods, durations, moves (povsp)"    "db povsp" 
+window menu append item "Poverty dynamics" /* 
+        */   "Vulnerability to poverty (povul)"    "db povul" 
 
 window menu append item "Pro-poor" /* 
         */   "Pro-poor indices"    "db ipropoor" 

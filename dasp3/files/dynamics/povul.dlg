@@ -1,0 +1,186 @@
+/*************************************************************************/
+/* DASP  : Distributive Analysis Stata Package                           */
+/*************************************************************************/
+/* Conceived and programmed by Dr. Araar Abdelkrim  (2006-26)            */
+/* Universite Laval, Quebec, Canada                                      */
+/*************************************************************************/
+/* povul: vulnerability to poverty from one survey                       */
+
+VERSION 15.0
+
+INCLUDE _std_xlarge
+DEFINE  _dlght 380
+DEFINE  _dlgwd 890
+INCLUDE header
+
+DIALOG main, label("DASP 3.10 | Vulnerability to poverty --> povul command") tabtitle("Main")
+
+BEGIN
+  GROUPBOX gb_var     10     10    430  175,                       ///
+           label("Variables of interest: ")
+
+  TEXT     tx_y       20    +25    130      .,                     ///
+           label("Welfare:")
+  VARNAME  vn_y      +130     @    280      .,                     ///
+           label("Welfare")
+
+  TEXT     tx_x       20    +25    130      .,                     ///
+           label("Characteristics:")
+  VARLIST  vl_x      +130     @    280      .,                     ///
+           label("Characteristics") fv
+
+  TEXT     tx_hhs     20    +25    130      .,                     ///
+           label("Size variable:")
+  VARNAME  vn_hhs    +130     @    280      .,                     ///
+           option(hsize)
+
+  TEXT     tx_hgr     20    +25    130      .,                     ///
+           label("Group variable:")
+  VARNAME  vn_hgr    +130     @    280      .,                     ///
+           option(hgroup)
+
+  TEXT     tx_note    20    +30    410      .,                     ///
+           label("Characteristics: factor variables allowed, e.g. i.region c.educ#i.sex")
+
+  GROUPBOX gb_par    450     10    430  170,                       ///
+           label("Parameters: ")
+  TEXT     tx_pl     460    +25    120      .,                     ///
+           label("Poverty line (z):")
+  EDIT     ed_pl    +120      @    280      .,                     ///
+           option(pline)
+  TEXT     tx_est    460    +25    120      .,                     ///
+           label("Estimation:")
+  COMBOBOX cb_est   +120      @    280      .,                     ///
+           dropdownlist contents(est_l) values(est_v) default(fgls)
+  TEXT     tx_vl     460    +25    120      .,                     ///
+           label("Vulnerability limit:")
+  EDIT     ed_vl    +120      @     60      .,                     ///
+           option(vline)
+  TEXT     tx_vd     +70      @    210      .,                     ///
+           label("(empty: the poverty rate)")
+  TEXT     tx_vm     460    +25    120      .,                     ///
+           label("Model of the shock:")
+  COMBOBOX cb_vm    +120      @    280      .,                     ///
+           dropdownlist contents(vm_l) values(vm_v) default(linear)   ///
+           onselchange(program vm_change)
+  TEXT     tx_bw     460    +25    120      .,                     ///
+           label("Kernel bandwidth:")
+  EDIT     ed_bw    +120      @     60      .,                     ///
+           option(bwidth)
+  TEXT     tx_bd     +70      @    210      .,                     ///
+           label("(empty: Silverman's rule)")
+
+  GROUPBOX gb_opt    450    190    430   90,                       ///
+           label("Options: ")
+  TEXT     tx_test   460    +25    120      .,                     ///
+           label("Test with welfare of:")
+  VARNAME  vn_test  +120      @    280      .,                     ///
+           option(test)
+  TEXT     tx_gen    460    +25    120      .,                     ///
+           label("Keep V in variable:")
+  EDIT     ed_gen   +120      @    280      .,                     ///
+           option(vgen)
+
+  CHECKBOX ck_dreg    10    200    430      .,                     ///
+           label("Show the regressions of the estimation") option(dregres) default(0)
+  CHECKBOX ck_comp    10    +25    430      .,                     ///
+           label("Compare the linear and kernel variance (Table 5)") option(compare) default(0)
+  CHECKBOX ck_fgt     10    +25    430      .,                     ///
+           label("Depth and severity of the vulnerability (FGT 1 and 2)") option(fgt) default(0)
+
+  DEFINE _x 700
+  DEFINE _y 345
+  INCLUDE _bu_svyset
+END
+
+LIST est_l
+BEGIN
+  Three steps (FGLS, the authors)
+  Two steps (without the weighted steps)
+END
+
+LIST est_v
+BEGIN
+  fgls
+  two
+END
+
+LIST vm_l
+BEGIN
+  Linear in the characteristics
+  Kernel on the expected welfare
+  Empirical (no normal curve)
+END
+
+LIST vm_v
+BEGIN
+  linear
+  kernel
+  empirical
+END
+
+PROGRAM vm_change
+BEGIN
+  if !main.cb_vm.iseq("linear") {
+    call main.tx_bw.enable
+    call main.ed_bw.enable
+    call main.tx_bd.enable
+  }
+  if main.cb_vm.iseq("linear") {
+    call main.tx_bw.disable
+    call main.ed_bw.disable
+    call main.tx_bd.disable
+  }
+  if main.cb_vm.iseq("empirical") {
+    call main.ck_comp.disable
+  }
+  if !main.cb_vm.iseq("empirical") {
+    call main.ck_comp.enable
+  }
+END
+
+DIALOG resop, tabtitle("Results")
+BEGIN
+  SPINNER  sp_dec    10     25     50      .,                     ///
+           label("Decimals") min(0) default(4) max(12) option(dec)
+  TEXT     sp_txt    70     25    160      .,                     ///
+           label("Number of decimals")
+END
+
+HELP hlp1, view("help povul")
+RESET res1
+
+PROGRAM command
+BEGIN
+  put "povul "
+  require main.vn_y
+  require main.vl_x
+  varlist main.vn_y
+  varlist main.vl_x
+  beginoptions
+    require main.ed_pl
+    optionarg main.ed_pl
+    optionarg main.vn_hhs
+    optionarg main.vn_hgr
+    if main.cb_est.iseq("two") {
+      put "twostage "
+    }
+    optionarg main.ed_vl
+    if main.cb_vm.iseq("kernel") {
+      put "vmodel(kernel) "
+      optionarg main.ed_bw
+    }
+    if main.cb_vm.iseq("empirical") {
+      put "vmodel(empirical) "
+      optionarg main.ed_bw
+    }
+    optionarg main.vn_test
+    optionarg main.ed_gen
+    option main.ck_dreg
+    option main.ck_comp
+    option main.ck_fgt
+    if !resop.sp_dec.isdefault() {
+      optionarg resop.sp_dec
+    }
+  endoptions
+END

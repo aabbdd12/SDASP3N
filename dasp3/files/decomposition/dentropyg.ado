@@ -182,7 +182,7 @@ version 9.2;
 syntax varlist (min=1 max=1) [, HSize(varname) HWeight(varname) HGroup(varname) THETA(real 1)  GNumber(int -1) CI(real 5)  LEVEL(real 95)];
 preserve;
 tokenize `varlist';
-cap svy: total `1';
+_dasp_wvar;
 if ( "`r(settings)'"==", clear") qui svyset _n, vce(linearized);
                      qui drop if `1'>=. ;
 if ("`hsize'"!="")   qui drop if `hsize'>=.;
@@ -363,7 +363,7 @@ version 9.2;
 syntax varlist (min=2 max=2) [, HSize(varname) HWeight(varname)  HGroup(varname) THETA(real 1) CI(real 5)  LEVEL(real 95)];
 preserve;
 tokenize `varlist';
-cap svy: total `1';
+_dasp_wvar;
 if ( "`r(settings)'"==", clear") qui svyset _n, vce(linearized);
                      qui drop if `1'>=. ;
 if ("`hsize'"!="")   qui drop if `hsize'>=.;
@@ -511,6 +511,7 @@ syntax varlist(min=1 max=1)[, HSize(varname) HGroup(varname) THETA(real 0)
  STE(string) dec(int 6) LEVEL(real 95) DSTE(int 1)
 XFIL(string) XSHE(string) XLAN(string) XTIT(string) MODREP(string)
 ];
+if ("`hgroup'"!="") _dasp_hgnum `hgroup';
 if ("`hgroup'"!="") {;
 preserve;
 capture {;
@@ -558,7 +559,16 @@ qui gen `STE4'=0;
 tempvar _ths;
 qui gen `_ths'=1;
 if ( "`hsize'"!="") qui replace `_ths'=`hsize';
-cap svy: total;
+/* theta = 0 (mean log deviation) needs positive incomes: the others are left out of every part, the weights of the
+   groups included (DASP 3.10; before, they left the within-group parts but stayed in the weights). */
+if (`theta'==0) {;
+ qui count if `1' <= 0 & `_ths' > 0 & `_ths' < .;
+ if (r(N) > 0) {;
+  di as text "{col 5}Note: theta(0) needs positive incomes; " r(N) " observations with `1' <= 0 are left out.";
+  qui replace `_ths' = 0 if `1' <= 0;
+ };
+};
+_dasp_wvar;
 if ( "`r(settings)'"==", clear") qui svyset _n, vce(linearized);
 local ll=length("`1': `grlab`1''");
 
@@ -653,7 +663,7 @@ qui replace `EST4'      = 0 in `kk6';
 
 tempvar fw;
 local hweight=""; 
-cap qui svy: total `1'; 
+_dasp_wvar; 
 local hweight=`"`e(wvar)'"';
 cap ereturn clear;
 qui gen `fw'=1;
@@ -664,7 +674,7 @@ tempvar aa bb muk;
 bysort `hgroup': egen `aa'=sum(`1'*`_ths'*`fw');
 bysort `hgroup': egen `bb'=sum(`_ths'*`fw');
 qui gen `muk' =  `aa'/`bb';
-sort `key';
+sort `key', stable;
 /*
 *set trace on;
 set tracedepth 2;

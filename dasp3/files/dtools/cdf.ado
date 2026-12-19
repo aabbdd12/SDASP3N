@@ -49,6 +49,7 @@ version 9.2;
 syntax varlist(min=1)[,  HSize(varname) HGroup(varname) ALpha(real 0) 
 type(string)  LRES(int 0) SRES(string) 
  DIF(string) MIN(string) MAX(string) DGRA(int 1) SGRA(string) EGRA(string) *];
+if ("`hgroup'"!="") _dasp_hgnum `hgroup';
 
 if ("`dif'"=="no") local dif="";
 if ("`type'"=="")  local type="nor";
@@ -84,9 +85,9 @@ preserve;
 };
 
 local hweight=""; 
-cap qui svy: total `1'; 
+_dasp_wvar; 
 
-cap if (`e(wvar)') local hweight=`"`e(wvar)'"';
+local hweight=`"`e(wvar)'"';
 if ("`e(wvar)'"~="`hweight'") dis as txt in blue " Warning: sampling weight is initialized but not found.";
 
 tempvar fw;

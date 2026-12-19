@@ -1,5 +1,5 @@
 /*************************************************************************/
-/* DASP  : Distributive Analysis Stata Package  (version 3.01)            */
+/* DASP  : Distributive Analysis Stata Package  (version 3.10)            */
 /*************************************************************************/
 /* Conceived and programmed by Dr. Araar Abdelkrim   (2006-2026)          */
 /* Universite Laval, Quebec, Canada                                      */
@@ -18,7 +18,7 @@ DEFINE  _dlght 380
 DEFINE  _dlgwd 890
 INCLUDE header
 
-DIALOG main, label("DASP 3.0 |Decomposition of the entropy index of inequality by groups --> dentropyg command") tabtitle("Main")
+DIALOG main, label("DASP 3.10 | Decomposition of the entropy index of inequality by groups --> dentropyg command") tabtitle("Main")
 
 BEGIN
   

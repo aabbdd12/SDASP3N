@@ -86,7 +86,7 @@ local mu2 = el(_aa,1,1);
 tempvar fweight1;
 qui gen `fweight1' = `hs1';
 local wname="";
-cap svy: total `1';
+_dasp_wvar;
 if ( "`r(settings)'"==", clear") qui svyset _n, vce(linearized);
 cap estat svyset;
 cap local wname=`"`e(wvar)'"';
@@ -339,7 +339,7 @@ local std3= el(_zz,1,1)^0.5;
 
 
 
-qui svydes;
+qui _dasp_df;
 local fr=`r(N_units)'-`r(N_strata)';
 local lvl=(100-`level')/100;
 if ("`conf'"=="ts") local lvl=`lvl'/2;
@@ -412,7 +412,7 @@ local mu1 = el(_aa,1,1);
 tempvar fweight;
 qui gen `fweight' = `hs';
 local wname="";
-qui svy: total `1';
+_dasp_wvar;
 if ( "`r(settings)'"==", clear") qui svyset _n, vce(linearized);
 cap estat svyset;
 cap local wname=`"`e(wvar)'"';
@@ -500,11 +500,26 @@ version 9.2;
 syntax  namelist(min=2 max=2) [, FILE1(string) FILE2(string) HSize1(string) 
 HSize2(string) ALpha(real 0) PLINE(real 0)  COND1(string) COND2(string) 
  type(string) CONF(string) LEVEL(real 95) DEC(int 6) boot(string)];
+/* One file only: the other distribution is the data in memory, kept in a temporary file before any use of the
+   file given (DASP 3.10; before, with file1() alone, the data in memory were replaced by file1 and the command
+   compared file1 with itself). */
+tempfile _dasp_mem;
+if ((`"`file1'"'=="") + (`"`file2'"'=="") == 1) {;
+ cap qui save `_dasp_mem';
+ if _rc {; di as err "One distribution is the data in memory, but they cannot be kept (no data in memory?)."; exit 459; };
+ if (`"`file1'"'=="") local file1 `"`_dasp_mem'"';
+ if (`"`file2'"'=="") local file2 `"`_dasp_mem'"';
+};
+
 
 global indica=3;
 tokenize `namelist';
 
 if ("`conf'"=="") local conf = "ts";
+/* The pro-poor indices are ratios of FGT indices computed with the same poverty line: they do not depend on
+   the normalisation by the line. They are computed with the normalised FGT; the not-normalised form missed the
+   factor (mu2/mu1)^alpha in the FGT of the counterfactual distribution (DASP 3.10). */
+local type = "nor";
 local pl2=`pline';
 
 preserve;
@@ -544,7 +559,7 @@ exit;
 
 
 qui gen _fw=_ths2;
-cap svy: total `2';
+_dasp_wvar;
 if ( "`r(settings)'"==", clear") qui svyset _n, vce(linearized);
 ipropi2d `1' `2' ,  hsize1(_ths1) hsize2(_ths2) pl(`pline') pl2(`pl2')  al(`alpha') type(`type')  conf(`conf') level(`level');
 };
@@ -571,7 +586,7 @@ exit;
 tempvar fw2;
 qui gen `fw2' = _ths2;
 local wname="";
-cap svy: total `2';
+_dasp_wvar;
 if ( "`r(settings)'"==", clear") qui svyset _n, vce(linearized);
 cap estat svyset;
 cap local wname=`"`e(wvar)'"';
@@ -610,13 +625,13 @@ dis as error " With the condition(s) of distribution_1, the number of observatio
 exit;
 };
 };
-cap svy: total `1';
+_dasp_wvar;
 if ( "`r(settings)'"==", clear") qui svyset _n, vce(linearized);
 
 tempvar fw1;
 qui gen `fw1' = _ths1;
 local wname="";
-cap svy: total `1';
+_dasp_wvar;
 if ( "`r(settings)'"==", clear") qui svyset _n, vce(linearized);
 cap estat svyset;
 cap local wname=`"`e(wvar)'"';

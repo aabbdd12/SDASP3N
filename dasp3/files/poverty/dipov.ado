@@ -12,6 +12,7 @@ XFIL(string) XSHE(string)  XLAN(string) XTIT(string) MODREP(string)
 dec1(int 4)
 dec2(int 4)
 ];
+if ("`hgroup'"!="") _dasp_hgnum `hgroup';
 
 
  if ("`inisave'" ~="") {;

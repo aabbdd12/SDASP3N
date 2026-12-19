@@ -1,7 +1,7 @@
 {smcl}
 {* August 2021}{...}
 {hline}
-{hi:DASP 3.0 : Distributive Analysis Stata Package}{right:{bf:PEP}}
+{hi:DASP 3.10 : Distributive Analysis Stata Package}{right:{bf:PEP}}
 help for {hi:imdp_cmr }{right:Dialog box:  {bf:{dialog imdpov}}}
 {hline}
 
@@ -216,7 +216,7 @@ where:
 	                j=1         					           j=1                               	                                              
 	where 
 
-        I(i is poor) = 1 if SUM_j w_j I(z_j > x_i,j)   > dcut and zero otherwise; dcut refers to a dimensional cutoff. 	   
+        I(i is poor) = 1 if SUM_j w_j I(z_j > x_i,j)   >= dcut and zero otherwise; dcut refers to a dimensional cutoff. 	   
 	   
 
 {title:Authors}

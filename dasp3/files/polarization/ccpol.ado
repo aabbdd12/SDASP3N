@@ -64,28 +64,14 @@ return scalar h = `h'
 end
 
 
-cap program drop fkerv                    
-program define fkerv, rclass  
-args w y h alpha                     
+cap program drop fkerv
+program define fkerv, rclass
+args w y h alpha dname
 cap drop _fker
-gen _fker=0
-if (`alpha'==0) qui replace _fker=1
-
+qui gen double _fker = 1
 if (`alpha'>0) {
-tempvar s1 s2
-gen `s2' = sum( `w' )
-local pi=3.141592653589793100
-qui count
-if (`r(N)'>1000) dis "WAIT / Treated:", _continue
-forvalues i=1/`r(N)' {
-cap drop `s1'
-gen `s1' = sum( `w' *exp(-0.5* ( ((`y'[`i']-`y')/`h')^2  )  ))
-qui replace _fker = (`s1'[_N]/( `h'* sqrt(2*`pi') * `s2'[_N] )) in `i'
-if (`i'/1000==round(`i'/1000)) dis  "`i'", _continue 
-}
-
-qui replace _fker = _fker^`alpha'
-if (`r(N)'>1000) dis "/ END"
+_dasp_kern
+mata: _dk_fker("`y'", "`w'", `h', `alpha', "_fker")
 }
 end
 
@@ -94,9 +80,10 @@ cap program drop polas
 version 9.2                 
 program define polas, rclass sortpreserve             
 syntax varlist (min=1 max=1) [, RANK(varname) HSize(varname) HWeight(varname) HGroup(varname) GNumber(int 1)  ALpha(string) FAst(string) OPtion(int 1) ]
-if ("`rank'"=="")        gsort `1'
-if ("`rank'"~="")        gsort `rank'
 tokenize `varlist'
+if ("`rank'"=="")        sort `1', stable
+if ("`rank'"~="")        sort `rank', stable
+
 qui drop if `1'>=.
 qui drop if `1'==0
 if ("`hsize'"!="")   qui drop if `hsize'>=.
@@ -121,9 +108,7 @@ gen `l1smwy'=0
 local mu=`smwy'[_N]/`smw'[_N]
 local suma=`smw'[_N]
 qui count
-forvalues i=2/`r(N)' { 
-qui replace `l1smwy'=`smwy'[`i'-1]  in `i'
-}
+qui replace `l1smwy' = `smwy'[_n-1] if _n >= 2
 gen `a'=`mu'+`1'*((1.0/`smw'[_N])*(2.0*`smw'-`fw')-1.0) - (1.0/`smw'[_N])*(2.0*`l1smwy'+`fw'*`1') 
 #delim ;
 cap drop _ca;
@@ -152,7 +137,7 @@ if ("`gr'" ~="") qui keep if (`gr'==gn1[`ng']);
 cap drop if `yyy'>=.;
 cap drop if `yyy'>==0;
 cap drop if `www'>=.;
-sort `rank';
+sort `rank', stable;
 if (_N<101) qui set obs 101;
 cap drop _ww;
 cap drop _lp;
@@ -240,7 +225,7 @@ preserve;
 qui svyset ;
 if ( "`r(settings)'"==", clear") qui svyset _n, vce(linearized);
 local hweight=""; 
-cap qui svy: total `1'; 
+_dasp_wvar; 
 local hweight=`"`e(wvar)'"';
 cap ereturn clear; 
 

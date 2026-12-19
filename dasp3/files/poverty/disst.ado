@@ -49,9 +49,7 @@ gen `l1smwy'=0;
 local mu=`smwy'[_N]/`smw'[_N];
 local suma=`smw'[_N];
 qui count;
-forvalues i=2/`r(N)' { ;
-qui replace `l1smwy'=`smwy'[`i'-1]  in `i';
-};
+qui replace `l1smwy' = `smwy'[_n-1] if _n >= 2;
 qui gen `ca'=`mu'+`cg'*((1.0/`smw'[_N])*(2.0*`smw'-`fw')-1.0) - (1.0/`smw'[_N])*(2.0*`l1smwy'+`fw'*`cg'); 
 qui sum `ca' [aw=`fw'], meanonly; 
 local gini=`r(mean)'/(2.0);
@@ -68,17 +66,15 @@ qui count;
             qui replace `v1'=`sv1'[`r(N)']   in 1;
 		    qui replace `v2'=`sv2'[`r(N)']   in 1;
 
-            forvalues i=2/`r(N)'  {;
-            qui replace `v1'=`sv1'[`r(N)']-`sv1'[`i'-1]   in `i';
-		    qui replace `v2'=`sv2'[`r(N)']-`sv2'[`i'-1]   in `i';
-            } ;
+            qui replace `v1' = `sv1'[`r(N)']-`sv1'[_n-1] if _n >= 2;
+qui replace `v2' = `sv2'[`r(N)']-`sv2'[_n-1] if _n >= 2;
            
             gen `theta'=`v1'-`v2'*`cg';
 
-           forvalues i=1/`r(N)' {;
-                qui replace `theta'=`theta'[`i']*(2.0/`suma')  in `i';
-                local fx=`fx'+`fw'[`i']*`cg'[`i'];
-            };            
+           qui replace `theta' = `theta'*(2.0/`suma') in 1/l;
+tempvar _cum;
+qui gen double `_cum' = sum(`fw'*`cg');
+local fx = `fx' + `_cum'[_N];            
             local fx=`fx'/`suma';
             gen `vec_a' = `hs'*((1.0)*`ca'+(`rank'-`fx')+`theta'-(1.0)*(`xi')-`cg');
             gen `vec_b' =  2*`hs';
@@ -93,7 +89,7 @@ cap drop matrix _vv;
 matrix _vv=e(V);
 local std = el(_vv,1,1)^0.5;
 
-qui svydes;
+qui _dasp_df;
 local fr=`r(N_units)'-`r(N_strata)';
 local lvl=(100-`level')/100;
 if ("`conf'"=="ts") local lvl=`lvl'/2;
@@ -144,9 +140,7 @@ gen `l1smwy1'=0;
 local mu1=`smwy1'[_N]/`smw1'[_N];
 local suma1=`smw1'[_N];
 qui count;
-forvalues i=2/`r(N)' { ;
-qui replace `l1smwy1'=`smwy1'[`i'-1]  in `i';
-};
+qui replace `l1smwy1' = `smwy1'[_n-1] if _n >= 2;
 qui gen `ca1'=`mu1'+`cg1'*((1.0/`smw1'[_N])*(2.0*`smw1'-`fw1')-1.0) - (1.0/`smw1'[_N])*(2.0*`l1smwy1'+`fw1'*`cg1'); 
 qui sum `ca1' [aw=`fw1'], meanonly; 
 local gini1=`r(mean)'/(2.0);
@@ -163,17 +157,15 @@ qui count;
             qui replace `v11'=`sv11'[`r(N)']   in 1;
 		    qui replace `v21'=`sv21'[`r(N)']   in 1;
 
-            forvalues i=2/`r(N)'  {;
-            qui replace `v11'=`sv11'[`r(N)']-`sv11'[`i'-1]   in `i';
-		    qui replace `v21'=`sv21'[`r(N)']-`sv21'[`i'-1]   in `i';
-            } ;
+            qui replace `v11' = `sv11'[`r(N)']-`sv11'[_n-1] if _n >= 2;
+qui replace `v21' = `sv21'[`r(N)']-`sv21'[_n-1] if _n >= 2;
            
             gen `theta1'=`v11'-`v21'*`cg1';
 
-           forvalues i=1/`r(N)' {;
-                qui replace `theta1'=`theta1'[`i']*(2.0/`suma1')  in `i';
-                local fx1=`fx1'+`fw1'[`i']*`cg1'[`i'];
-            };            
+           qui replace `theta1' = `theta1'*(2.0/`suma1') in 1/l;
+tempvar _cum;
+qui gen double `_cum' = sum(`fw1'*`cg1');
+local fx1 = `fx1' + `_cum'[_N];            
             local fx1=`fx1'/`suma1';
             gen `vec_a1' = `hs1'*((1.0)*`ca1'-`fx1'+`theta1'-(1.0)*(`xi1')-`cg1');
             gen `vec_b1' =  2*`hs1';
@@ -206,9 +198,7 @@ gen `l1smwy2'=0;
 local mu2=`smwy2'[_N]/`smw2'[_N];
 local suma2=`smw2'[_N];
 qui count;
-forvalues i=2/`r(N)' { ;
-qui replace `l1smwy2'=`smwy2'[`i'-1]  in `i';
-};
+qui replace `l1smwy2' = `smwy2'[_n-1] if _n >= 2;
 qui gen `ca2'=`mu2'+`cg2'*((1.0/`smw2'[_N])*(2.0*`smw2'-`fw2')-1.0) - (1.0/`smw2'[_N])*(2.0*`l1smwy2'+`fw2'*`cg2'); 
 qui sum `ca2' [aw=`fw2'], meanonly; 
 local gini2=`r(mean)'/(2.0);
@@ -225,17 +215,15 @@ qui count;
             qui replace `v12'=`sv12'[`r(N)']   in 1;
 		    qui replace `v22'=`sv22'[`r(N)']   in 1;
 
-            forvalues i=2/`r(N)'  {;
-            qui replace `v12'=`sv12'[`r(N)']-`sv12'[`i'-1]   in `i';
-		    qui replace `v22'=`sv22'[`r(N)']-`sv22'[`i'-1]   in `i';
-            } ;
+            qui replace `v12' = `sv12'[`r(N)']-`sv12'[_n-1] if _n >= 2;
+qui replace `v22' = `sv22'[`r(N)']-`sv22'[_n-1] if _n >= 2;
            
             gen `theta2'=`v12'-`v22'*`cg2';
 
-           forvalues i=1/`r(N)' {;
-                qui replace `theta2'=`theta2'[`i']*(2.0/`suma2')  in `i';
-                local fx2=`fx2'+`fw2'[`i']*`cg2'[`i'];
-            };            
+           qui replace `theta2' = `theta2'*(2.0/`suma2') in 1/l;
+tempvar _cum;
+qui gen double `_cum' = sum(`fw2'*`cg2');
+local fx2 = `fx2' + `_cum'[_N];            
             local fx2=`fx2'/`suma2';
             gen `vec_a2' = `hs2'*((1.0)*`ca2'-`fx2'+`theta2'-(1.0)*(`xi2')-`cg2');
             gen `vec_b2' =  2*`hs2';
@@ -274,7 +262,7 @@ matrix _vv=r(V);
 local std3 = el(_vv,1,1)^0.5;
 
 
-qui svydes;
+qui _dasp_df;
 local fr=`r(N_units)'-`r(N_strata)';
 local lvl=(100-`level')/100;
 
@@ -317,6 +305,17 @@ ALpha(real 0)  COND1(string) COND2(string)
 PLINE1(real 10000) 
 PLINE2(real 10000) 
 LEVEL(real 95) CONF(string) DEC(int 6) BOOT(string) NREP(string) TEST(string) *];
+/* One file only: the other distribution is the data in memory, kept in a temporary file before any use of the
+   file given (DASP 3.10; before, with file1() alone, the data in memory were replaced by file1 and the command
+   compared file1 with itself). */
+tempfile _dasp_mem;
+if ((`"`file1'"'=="") + (`"`file2'"'=="") == 1) {;
+ cap qui save `_dasp_mem';
+ if _rc {; di as err "One distribution is the data in memory, but they cannot be kept (no data in memory?)."; exit 459; };
+ if (`"`file1'"'=="") local file1 `"`_dasp_mem'"';
+ if (`"`file2'"'=="") local file2 `"`_dasp_mem'"';
+};
+
 
 global indica=3;
 tokenize `namelist';
@@ -364,7 +363,7 @@ qui svyset ;
 if ( "`r(settings)'"==", clear") qui svyset _n, vce(linearized);
 
 local hweight=""; 
-cap qui svy: total `1'; 
+_dasp_wvar; 
 local hweight=`"`e(wvar)'"';
 cap ereturn clear; 
 tempvar hw1 hw2;
@@ -422,7 +421,7 @@ qui svyset ;
 if ( "`r(settings)'"==", clear") qui svyset _n, vce(linearized);
 
 local hweight1=""; 
-cap qui svy: total `1'; 
+_dasp_wvar; 
 local hweight1=`"`e(wvar)'"';
 cap ereturn clear; 
 
@@ -452,7 +451,7 @@ exit;
 qui svyset ;
 if ( "`r(settings)'"==", clear") qui svyset _n, vce(linearized);
 local hweight2=""; 
-cap qui svy: total `2'; 
+_dasp_wvar; 
 local hweight2=`"`e(wvar)'"';
 cap ereturn clear; 
 

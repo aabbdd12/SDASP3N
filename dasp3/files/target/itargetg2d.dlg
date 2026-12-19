@@ -1,5 +1,5 @@
 /*************************************************************************/
-/* DASP  : Distributive Analysis Stata Package  (version 3.01)            */
+/* DASP  : Distributive Analysis Stata Package  (version 3.10)            */
 /*************************************************************************/
 /* Conceived and programmed by Dr. Araar Abdelkrim   (2006-2026)          */
 /* Universite Laval, Quebec, Canada                                      */
@@ -19,7 +19,7 @@ INCLUDE header
 
 
 
-DIALOG main, label("DASP 3.0 | Bi-dimensional Poverty & Targeting by Population Groups --> itargetg2d command") tabtitle("Main")
+DIALOG main, label("DASP 3.10 | Bi-dimensional Poverty & Targeting by Population Groups --> itargetg2d command") tabtitle("Main")
 
 
 BEGIN

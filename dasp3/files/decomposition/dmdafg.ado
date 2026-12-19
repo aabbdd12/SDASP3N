@@ -31,9 +31,9 @@ LEVEL(real 95)
 preserve;
 tokenize `varlist';
 tempvar hs;
-gen `hs' =`hsize';
+qui gen `hs' =`hsize';
 tempvar hsp;
-gen `hsp'=`hsize';
+qui gen `hsp'=`hsize';
 if (`gnumber'!=-1)    qui replace `hs'  =`hs'*(`hgroup'==`gnumber');
 
 
@@ -289,6 +289,7 @@ XFIL(string) XSHE(string) XLAN(string) XTIT1(string) XTIT2(string) XTIT3(string)
 CONF(string)
 LEVEL(real 95) DSTE(int 1)
 ];
+if ("`hgroup'"!="") _dasp_hgnum `hgroup';
 
 
 qui svyset ;
@@ -296,7 +297,7 @@ if ( "`r(settings)'"==", clear") qui svyset _n, vce(linearized);
 
 global indicag=0;
 local hweight=""; 
-cap qui svy: total `1'; 
+_dasp_wvar; 
 local hweight=`"`e(wvar)'"';
 cap ereturn clear; 
 
@@ -361,6 +362,10 @@ conf(`conf') level(`level');
 
 
 
+/* The table is written in rows of variables: a small file can have fewer observations than rows (DASP 3.10).
+   The rows added have no household size: every estimation leaves them out. */
+local _rows = 2*($indicag+1) + 2;
+if (_N < `_rows') qui set obs `_rows';
 local k=$indicag+1;
 
 tempvar Component CONT0 CONT1 CONT2;

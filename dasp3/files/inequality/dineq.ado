@@ -14,6 +14,7 @@ dec1(int 4)
 dec2(int 4)
 TEST(string)
 ];
+if ("`hgroup'"!="") _dasp_hgnum `hgroup';
 
 
  if "`index'" == ""  local index = "gini" ;

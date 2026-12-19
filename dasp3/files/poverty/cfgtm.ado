@@ -16,52 +16,18 @@ capture program drop fgtsm2;
 program define fgtsm2, rclass;
 version 9.2;
 args hs yyy al type min max conf level;
+/* DASP 3.10: the whole curve in one pass of Mata (_dasp_kern), with the standard errors of svy: ratio */
+_dasp_kern;
 preserve;
 cap drop if `yyy'>=.;
-tempvar ra ga est std lb ub;
-
-gen `est'=0; gen `std'=0; gen `lb'=0; gen `ub'=0;
-gen `ra'=0;
-local pas = (`max'-`min')/100;
-if (_N<101) qui set obs 101;
-qui svydes;
+qui _dasp_df;
 local fr=`r(N_units)'-`r(N_strata)';
 local lvl=(100-`level')/100;
 if ("`conf'"=="ts") local lvl=`lvl'/2;
 local tt=invttail(`fr',`lvl');
-
-forvalues j=1/101 {;
-qui replace `ra'=`min'+(`j'-1)*`pas' in `j';
-cap drop `ga';
-gen `ga' = 0;
-if (`al'== 0)                     qui replace `ga' = `hs'*(`ra'[`j']>`yyy');
-if (`al' ~= 0  & "`type'"=="nor") qui replace `ga' = `hs'*((`ra'[`j']-`yyy')/`ra'[`j'])^`al' if (`ra'[`j']>`yyy');
-if (`al' ~= 0  & "`type'"!="nor") qui replace `ga' = `hs'*((`ra'[`j']-`yyy'))^`al'           if (`ra'[`j']>`yyy');
-
-
-
-qui svy: ratio `ga'/`hs';
-cap drop matrix _aa;
-matrix _aa=e(b);
-local estim = el(_aa,1,1);
-cap drop matrix _vv;
-matrix _vv=e(V);
-local stdev = el(_vv,1,1)^0.5;
-   
-qui replace  `est'  =`estim'              in `j';
-qui replace  `std'  = `stdev'             in `j';
-qui replace  `lb'   = `est' - `tt'*`std'  in `j';
-qui replace  `ub'   = `est' + `tt'*`std'  in `j';
-
-if (`j'!=101)  dis "." ,  _continue;
-if (`j'/10==round(`j'/10)) dis " "  %4.2f `j' " %";
-
-
-};
-qui keep in 1/101;
-set matsize 101;
-cap matrix drop _xx;
-mkmat `est' `std' `lb' `ub', matrix (_xx);
+local nor = ("`type'"=="nor");
+mata: _dk_svfgt("`yyy'", "`hs'", "", "", `min', `max', `al', `nor', `tt', "_xx");
+matrix _xx = _xx[1..., 2..5];
 restore;
 end;
 
@@ -139,7 +105,7 @@ qui count;
 if (r(N)<101) qui set obs 101;
 
 local hweight=""; 
-cap qui svy: total `1'; 
+_dasp_wvar; 
 local hweight=`"`e(wvar)'"';
 cap ereturn clear; 
 
@@ -196,7 +162,7 @@ qui gen `hst'=`hs'*(`hgroup'==`kk');
 fgtsm2 `hst' `1' `alpha' `type' `min' `max' `conf' `level';
 };
 
-svmat float _xx;
+svmat double _xx;
 if ("`conf'"=="ts") {;
  rename _xx3 _coryl`k';
  rename _xx4 _coryu`k';

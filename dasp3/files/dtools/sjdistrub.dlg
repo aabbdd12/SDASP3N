@@ -11,14 +11,14 @@ DEFINE  _dlgwd 890
 INCLUDE header
 
 
-DIALOG main, label("DASP 3.0 | Joint distribution surfaces --> sjdistrub command") tabtitle("Main")
+DIALOG main, label("DASP 3.10 | Joint distribution surfaces --> sjdistrub command") tabtitle("Main")
 
 
 BEGIN
  
    
   GROUPBOX intvar 10     10    430  120,                      ///
-           label("Domensional Variable(s): ")
+           label("Dimensional Variable(s): ")
            
   TEXT     tx_dim1      20    50    150      .,                 ///
              label("Dim.1 variable:   ")  
@@ -123,7 +123,10 @@ BEGIN
     TEXT     txt_lab2     460   +25      200     .,                 ///  
                   label("Label of Dimension 2:   ")        
     EDIT     ed_lab2      +160    @       250   .,               ///
-           option(lab2) default()      
+           option(lab2) default()
+
+  CHECKBOX chk_ind  20  300  420  .,                          ///
+           label("Distribution under independence (product of the two marginal distributions)")      
 
     		
 		
@@ -166,7 +169,7 @@ DIALOG res,  tabtitle("Results")
     
     
     TEXT  txt2     80    +35    280      .,                 ///  
-                   label("To save coordinates in GnuPolt-ASCII format")   
+                   label("To save coordinates in Gnuplot-ASCII format")   
     
     TEXT  txt3     20    +20    40      .,                 ///  
                    label("Save:")                                 
@@ -175,15 +178,25 @@ DIALOG res,  tabtitle("Results")
     label ("Browse...")    save option(sresg)                  ///
     filter("DAT (*.dat)|*.dat|TXT (*.txt)|*.txt")
 
-    TEXT  txt4     80    +35    280      .,                 ///  
-                   label("To save graph in *.emf format (for Word doc.)")   
+    TEXT  txt4     80    +35    350      .,                 ///  
+                   label("To save the page of the graph (*.html; it opens in a web browser)")   
     
     TEXT  txt5     20    +20    40      .,                 ///  
                    label("Save:")                                 
         
     FILE  fnamemf      80    @     340      .,                 ///
-    label ("Browse...")    save option(sgemf)                  ///
-    filter("EMF (*.emf)|*.emf")
+    label ("Browse...")    save option(sgra)                  ///
+    filter("HTML (*.html)|*.html")
+
+    GROUPBOX gb_gr  450   10    430  110,                      ///
+             label("Graph: ")
+    TEXT     tx_tgr  460  +25   120    .,                      ///
+             label("Type of graph:")
+    COMBOBOX cb_tgr  +120  @    280    .,                      ///
+             contents(cb_tgr) values(cb_tgr_val) dropdownlist default(1)
+    CHECKBOX chk_dgra 460 +30   300    .,                      ///
+             label("Display the graph") default(1)
+
     
     
     
@@ -195,6 +208,22 @@ LIST yes_no
 BEGIN
   yes
   no
+END
+
+LIST cb_tgr
+BEGIN
+  3-D surface
+  2-D map seen from above
+  3-D wire-frame
+  3-D surface with its mesh
+END
+
+LIST cb_tgr_val
+BEGIN
+  1
+  2
+  3
+  4
 END
 
 
@@ -248,6 +277,21 @@ BEGIN
                         optionarg res.fnamec
 			optionarg res.fnamecg
 			optionarg res.fnamemf
+			if main.chk_ind {
+				put " indep(1)"
+			}
+			if res.cb_tgr.iseq("2") {
+				put " tgr(2)"
+			}
+			if res.cb_tgr.iseq("3") {
+				put " wire"
+			}
+			if res.cb_tgr.iseq("4") {
+				put " mesh"
+			}
+			if !res.chk_dgra {
+				put " dgra(0)"
+			}
 						if res.chk_op1 {
 									
 									put "lres("

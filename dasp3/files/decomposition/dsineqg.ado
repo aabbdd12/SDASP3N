@@ -39,7 +39,7 @@ preserve;
 local rho=2;
 tempvar fw;
 qui gen `fw'=`fweight';
-gsort -`1';
+_dasp_gsort `1';
 cap drop if `1' >=.; 
 cap drop if `fw'>=.;
 gen vr = sum(`fw')^`rho'; gen p = vr  - vr[_n-1];
@@ -163,6 +163,7 @@ capture program drop dsineqg;
 program define dsineqg, eclass;
 syntax varlist (min=1 max=1) [, HGroup(varname) HSize(varname) 
 INDEX(string) EPSilon(real 0.5) THETA(real 0.5)  DEC(int 6) ] ;
+if ("`hgroup'"!="") _dasp_hgnum `hgroup';
 version 9.2;
 timer clear 1;
 timer on 1;
@@ -206,12 +207,12 @@ preserve;
 
 
 
-cap svy: total `1';
+_dasp_wvar;
 if ( "`r(settings)'"==", clear") qui svyset _n, vce(linearized);
 local ll=length("`1': `grlab`1''");
 
 local hweight="";
-cap qui svy: total `1' set more off;
+_dasp_wvar;
 local hweight=`"`e(wvar)'"';
 cap ereturn clear;
 tempvar fw;
@@ -264,7 +265,7 @@ qui svyset ;
 if ( "`r(settings)'"==", clear") qui svyset _n, vce(linearized);
 
 local hweight=""; 
-cap qui svy: total `1'; 
+_dasp_wvar; 
 local hweight=`"`e(wvar)'"';
 cap ereturn clear; 
 
@@ -364,58 +365,9 @@ qui gen `ABSC'=0;
 qui gen `RELC'=0;
 
 
-forvalues i=1/$shasize {;
-
-cap drop `vv1';
-cap drop `vv2';
-gen `vv1' = `1';
-gen `vv2' = `1'*`mu'/`muk';
-cap drop `inco';
-tempvar inco;
-gen `inco'=0;
-
-forvalues j=1/$indica {;
-local kk = gn1[`j'];
-qui replace `vv1' = `muk' if (_o`j'[`i'] == .) & `hgroup'==`kk';
-qui replace `vv2' = `mu'  if (_o`j'[`i'] == .) & `hgroup'==`kk';
-};
-
-
-if ("`index'"=="gini") {;
-qui dsineqg2_gini `vv1', fweight(`fw');
-local c1 = `r(ineq)';
-qui dsineqg2_gini `vv2', fweight(`fw');
-local c3 = `r(ineq)';
-
-};
-if ("`index'"=="cvar") {;
-qui dsineqg2_cvar `vv1', fweight(`fw');
-local c1 = `r(ineq)';
-qui dsineqg2_cvar `vv2', fweight(`fw');
-local c3 = `r(ineq)';
-};
-
-if ("`index'"=="atk") {;
-qui dsineqg2_atk `vv1', fweight(`fw') epsilon(`epsilon');
-local c1 = `r(ineq)';
-
-qui dsineqg2_atk `vv2', fweight(`fw') epsilon(`epsilon');
-local c3 = `r(ineq)';
- };
-if ("`index'"=="ge")  {;
-  qui dsineqg2_ge `vv1', fweight(`fw')  theta(`theta');
-local c1 = `r(ineq)';
-
-qui dsineqg2_ge `vv2', fweight(`fw') theta(`theta');
-local c3 = `r(ineq)';
- };
-
-
-local mintra = 0.5*(`c1'-`c2'+`c3'-0);
-qui replace _shav = `mintra' in `i';
-
-                                               
-};
+_dasp_kern;
+local _par = cond("`index'"=="ge", `theta', cond("`index'"=="atk", `epsilon', 0));
+mata: _dk_shvineqg("`1'", "`muk'", "`mu'", "`hgroup'", "gn1", "`fw'", "`index'", `_par', `c2', $indica);
 
 
 local ll=24;
@@ -493,7 +445,7 @@ if "`index'"== "cvar" local kindex = "Coefficient of Variation";
 	.`table'.strcolor . . yellow ;
 	.`table'.numcolor  yellow yellow yellow;
 	.`table'.numfmt %12.0g   %12.`dec'f %12.`dec'f ;
-       di _n as text "{col 4} Decomposition of the `kindex' inequality index by poplation groups (using the Shapley value).";
+       di _n as text "{col 4} Decomposition of the `kindex' inequality index by population groups (using the Shapley value).";
        di as text  "{col 5}Execution  time :    "  %10.2f `ptime' " second(s)";
        
        if ("`hsize'"!="")   di as text     "{col 5}Household size  :  `hsize'";
@@ -508,7 +460,7 @@ if "`index'"== "cvar" local kindex = "Coefficient of Variation";
  
 	.`table'.row "Inter-Group"   `inter' `rinter';	
 	 .`table'.sep, mid;
-	 .`table'.row "Inter-Group Components"   "" "";
+	 .`table'.row "Intra-Group Components"   "" "";
 	 
 	  forvalues i=1/`k1'{;
              .`table'.numcolor  .  .  .    ;
