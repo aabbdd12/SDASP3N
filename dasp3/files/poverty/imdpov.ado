@@ -53,6 +53,11 @@ foreach lname of local mylist   {;
 
 if (`gnumber'!=-1)    qui replace `hs'  =`hs'*(`hgroup'==`gnumber');
 
+/* a variable in float: the line with the same precision, so that a value equal to the line is not below it */
+forvalues i=1/`nembarg' {;
+local _ty : type ``i'';
+if ("`_ty'"=="float") local pl`i' "float(`pl`i'')";
+};
 
 tempvar num temp c1 c2;
 if (`index'==1 | `index'==2 | `index'==6 | `index'==7  )   qui gen   `num' = 0;
@@ -167,6 +172,12 @@ foreach lname of local mylist   {;
 		local `lname'`i' : word `i' of ``lname'list' ;
 	};
 }; 		
+};
+
+/* a variable in float: the line with the same precision, so that a value equal to the line is not below it */
+forvalues i=1/`nembarg' {;
+local _ty : type ``i'';
+if ("`_ty'"=="float") local pl`i' "float(`pl`i'')";
 };
 
 tempvar num00 num0 num1 num2 pnum00 pnum0 pnum1 pnum2 indt0 indt1 indt2 indp  c1 c2;

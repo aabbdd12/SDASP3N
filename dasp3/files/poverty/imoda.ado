@@ -51,6 +51,12 @@ qui replace `hs3'  =`hs3'*(`hgroup'==`gnumber');
 
 };
 
+/* a variable in float: the line with the same precision, so that a value equal to the line is not below it */
+forvalues i=1/3 {;
+local _ty : type ``i'';
+if ("`_ty'"=="float") local pl`i' "float(`pl`i'')";
+};
+
 forvalues i=1/19   {;
 tempvar num`i' num0`i';
 qui gen `num`i'' = 0 ;
