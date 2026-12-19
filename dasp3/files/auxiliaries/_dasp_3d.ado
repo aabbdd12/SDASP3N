@@ -61,10 +61,12 @@ else {
 	local page `"`tmp'dasp_`cmd'_$DASP_3D_N.html"'
 }
 * plotly.js, installed with DASP under a name that Stata installs (a .mata file that holds no Mata)
-qui findfile _dasp_plotly.mata
-if `"`r(fn)'"' == "" {
-	di as err "_dasp_3d: the file _dasp_plotly.mata is missing; install DASP again (db dasp)."
-	exit 601
+foreach f in _dasp_save3d _dasp_plotly {
+	capture findfile `f'.mata
+	if _rc {
+		di as err "_dasp_3d: the file `f'.mata is missing; install DASP again."
+		exit 601
+	}
 }
 local js `"`r(fn)'"'
 local mode = cond(`tgr' == 2, 2, cond("`wire'" != "", 3, cond("`mesh'" != "", 4, 1)))
@@ -142,7 +144,7 @@ void _d3_page(string scalar xv, string scalar yv, string scalar zvs, string scal
 	fh = fopen(page, "w")
 	fput(fh, "<!DOCTYPE html><html><head><meta charset=" + char(34) + "utf-8" + char(34) + "><title>" + htitle + "</title>")
 	fput(fh, "<style>html,body{margin:0;height:100%;background:#fff;font-family:Segoe UI,Arial,sans-serif;font-size:13px}")
-	fput(fh, "#bar{height:38px;display:flex;align-items:center;gap:6px;padding:0 10px;border-bottom:1px solid #e3e3e3}")
+	fput(fh, "#bar{height:38px;display:flex;align-items:center;gap:6px;padding:0 10px;white-space:nowrap;overflow-x:auto;overflow-y:hidden;border-bottom:1px solid #e3e3e3}")
 	fput(fh, "#bar button{font:inherit;padding:3px 9px;border:1px solid #c8c8c8;background:#fff;border-radius:3px;cursor:pointer}")
 	fput(fh, "#bar button.on{background:#e8f0fe;border-color:#1a73e8}#bar .sep{width:18px}#bar input{width:90px;font:inherit}")
 	fput(fh, "#g3,#g2{width:100%;height:calc(100% - 39px)}#g2{overflow-y:auto}.map{width:100%;height:100%}.map.many{height:78vh}</style>")
@@ -160,6 +162,9 @@ void _d3_page(string scalar xv, string scalar yv, string scalar zvs, string scal
 		" type=" + char(34) + "number" + char(34) + " step=" + char(34) + "any" + char(34) + ">")
 	fput(fh, "<button id=" + char(34) + "cuton" + char(34) + " onclick=" + char(34) + "setcut(true)" + char(34) + ">Cut</button>")
 	fput(fh, "<button id=" + char(34) + "cutoff" + char(34) + " onclick=" + char(34) + "setcut(false)" + char(34) + ">No cut</button>")
+	fput(fh, "<span class=" + char(34) + "sep" + char(34) + "></span>Save as: ")
+	for (k = 1; k <= 5; k++) fput(fh, "<button onclick=" + char(34) + "SV.save('" + strlower(tokens("PNG SVG PDF EPS EMF")[k]) + "')" + char(34) + " title=" +
+		char(34) + ("a picture, as on the screen", "for the web, Word, Inkscape", "for LaTeX, to print", "for LaTeX and journals", "for Word and PowerPoint")[k] + char(34) + ">" + tokens("PNG SVG PDF EPS EMF")[k] + "</button>")
 	fput(fh, "</div><div id=" + char(34) + "g3" + char(34) + "></div><div id=" + char(34) + "g2" + char(34) + "></div><script>")
 	fput(fh, "var N=" + strofreal(n) + ",NM=[" + nms + "],WC=[" + wcs + "],SHOW=[" + shs + "];")
 	fput(fh, "var X=" + _d3_nums(xs') + ";")
@@ -177,7 +182,7 @@ void _d3_page(string scalar xv, string scalar yv, string scalar zvs, string scal
 void _d3_script(real scalar fh)
 {
 	fput(fh, "var SC=['Viridis','Plasma','Cividis','Hot','Blues','Greens','Earth','Turbo'];")
-	fput(fh, "var CFG={displaylogo:false,scrollZoom:true,responsive:true,toImageButtonOptions:{format:'png',filename:'dasp_graph',scale:2}};")
+	fput(fh, "var CFG={displaylogo:false,scrollZoom:true,responsive:true,showSendToCloud:false,modeBarButtonsToRemove:['toImage']};")
 	fput(fh, "function step(v){return v.length>1?(v[v.length-1]-v[0])/(v.length-1):1;}")
 	fput(fh, "function wire(M){var a=[],b=[],c=[],i,j;")
 	fput(fh, " for(i=0;i<X.length;i++){for(j=0;j<Y.length;j++){a.push(X[i]);b.push(Y[j]);c.push(M[j][i]);}a.push(null);b.push(null);c.push(null);}")
@@ -194,9 +199,12 @@ void _d3_script(real scalar fh)
 	fput(fh, "for(k=0;k<N;k++){w=wire(Z[k]);D3.push({type:'scatter3d',mode:'lines',name:NM[k],showlegend:N>1,visible:false,x:w[0],y:w[1],z:w[2],line:{color:WC[k%WC.length],width:2}});}")
 	fput(fh, "D3.push({type:'surface',name:'Cut',x:[X[0],X[X.length-1]],y:[Y[0],Y[Y.length-1]],z:[[0,0],[0,0]],showscale:false,showlegend:false,")
 	fput(fh, " opacity:0.35,colorscale:[[0,'#555555'],[1,'#555555']],visible:false,hoverinfo:'skip'});")
-	fput(fh, "function ax(t){return {title:{text:t},gridcolor:'#DFE8F3',gridwidth:2,linecolor:'#EBF0F8',zerolinecolor:'#EBF0F8',showbackground:true,backgroundcolor:'white',ticks:''};}")
-	fput(fh, "var L3={template:null,paper_bgcolor:'white',title:{text:TT,x:0.5,xanchor:'center'},legend:{x:0,y:1},margin:{t:60,l:10,b:10},")
-	fput(fh, " scene:{xaxis:ax(XT),yaxis:ax(YT),zaxis:ax(ZT),aspectmode:'manual',aspectratio:{x:1.5,y:1.5,z:1},camera:{eye:{x:1.75,y:1.75,z:1.35},center:{x:0,y:0,z:-0.15}}}};")
+	fput(fh, "function ef(v){var m=0;v.forEach(function(a){if(a!==null)m=Math.max(m,Math.abs(a));});return m>0&&(m>=1e7||m<1e-3)?'power':'none';}")
+	fput(fh, "var EZ=ef([].concat.apply([],Z.map(function(M){return [].concat.apply([],M);})));")
+	fput(fh, "D3.forEach(function(t){if(t.colorbar)t.colorbar.exponentformat=EZ;});")
+	fput(fh, "function ax(t,e){return {title:{text:t},exponentformat:e,gridcolor:'#DFE8F3',gridwidth:2,linecolor:'#EBF0F8',zerolinecolor:'#EBF0F8',showbackground:true,backgroundcolor:'white',ticks:''};}")
+	fput(fh, "var L3={template:null,separators:'.',paper_bgcolor:'white',title:{text:TT,x:0.5,xanchor:'center'},legend:{x:0,y:1},margin:{t:60,l:10,b:10},")
+	fput(fh, " scene:{xaxis:ax(XT,ef(X)),yaxis:ax(YT,ef(Y)),zaxis:ax(ZT,EZ),aspectmode:'manual',aspectratio:{x:1.5,y:1.5,z:1},camera:{eye:{x:1.75,y:1.75,z:1.35},center:{x:0,y:0,z:-0.15}}}};")
 	fput(fh, "if(N==1){var P=['Viridis','Cividis','Plasma','Turbo','Portland','RdBu','Hot','Earth','Blues','Greys'];")
 	fput(fh, " L3.updatemenus=[{type:'dropdown',direction:'down',showactive:true,x:0,xanchor:'left',y:1.1,yanchor:'bottom',")
 	fput(fh, "  buttons:P.map(function(p){return {label:p,method:'restyle',args:[{colorscale:p},[0]]};})},")
@@ -222,18 +230,25 @@ void _d3_script(real scalar fh)
 	fput(fh, "   with the cut, the colours follow the level of the cut */")
 	fput(fh, "var G2=document.getElementById('g2');")
 	fput(fh, "for(k=0;k<N;k++){var d=document.createElement('div');d.id='m'+k;d.className=N>1?'map many':'map';G2.appendChild(d);}")
+	fput(fh, "/* about twelve levels, at round values */")
+	fput(fh, "function lev(r){var s=(r[1]-r[0])/12,p=Math.pow(10,Math.floor(Math.log10(s))),f=s/p,a,b;s=(f<1.5?1:f<3?2:f<7?5:10)*p;")
+	fput(fh, " a=Math.floor(r[0]/s+1e-9)+1;b=Math.ceil(r[1]/s-1e-9)-1;if(b<a)b=a;return [a*s,b*s,s];}")
 	fput(fh, "function maps(on,c){for(var k=0;k<N;k++){var r=zr(Z[k]),h,m;")
 	fput(fh, " var C={type:'contour',x:X,y:Y,z:Z[k],name:NM[k],line:{width:0.5,color:'rgba(0,0,0,0.35)',smoothing:0},")
-	fput(fh, "  colorbar:{title:{text:NM[k],side:'top'},thickness:16,len:0.55},contours:{coloring:'fill',showlabels:true,labelfont:{size:10,color:'#222222'}}};")
+	fput(fh, "  colorbar:{title:{text:NM[k],side:'top'},exponentformat:EZ,thickness:16,len:0.55},contours:{coloring:'fill',showlabels:true,labelfont:{size:10,color:'#222222'}}};")
 	fput(fh, " if(on){m=Math.max(c-r[0],r[1]-c);h=m/6;C.contours.coloring='heatmap';C.colorscale=cscale(r,c);C.zmin=r[0];C.zmax=r[1];")
 	fput(fh, "  C.autocontour=false;C.contours.start=c-6*h;C.contours.end=c+6*h;C.contours.size=h;}")
 	fput(fh, " else if(DIV){m=Math.max(Math.abs(r[0]),Math.abs(r[1]));h=m/6;C.colorscale=cscale([-m,m],0);C.zmin=-m;C.zmax=m;")
 	fput(fh, "  /* 13 bands, zero in the middle of the central band: a value of exactly 0 is never on a limit */")
 	fput(fh, "  C.autocontour=false;C.contours.start=-5.5*h;C.contours.end=5.5*h;C.contours.size=h;}")
-	fput(fh, " else{C.colorscale='Viridis';C.ncontours=12;}")
+	fput(fh, " else{C.colorscale='Viridis';h=lev(r);C.autocontour=false;C.contours.start=h[0];C.contours.end=h[1];C.contours.size=h[2];}")
 	fput(fh, " var T=N>1?(TT?TT+'<br>':'')+NM[k]:TT;")
-	fput(fh, " Plotly.react('m'+k,[C,cutline(Z[k],c,on),cutline(NZ[k],-c,on)],{template:null,paper_bgcolor:'white',plot_bgcolor:'white',")
-	fput(fh, "  title:{text:T,x:0.5,xanchor:'center'},xaxis:{title:{text:XT}},yaxis:{title:{text:YT}},margin:{t:N>1?80:60}},CFG);}}")
+	fput(fh, " Plotly.react('m'+k,[C,cutline(Z[k],c,on),cutline(NZ[k],-c,on)],{template:null,separators:'.',paper_bgcolor:'white',plot_bgcolor:'white',")
+	fput(fh, "  title:{text:T,x:0.5,xanchor:'center'},xaxis:{title:{text:XT},exponentformat:ef(X)},yaxis:{title:{text:YT},exponentformat:ef(Y)},margin:{t:N>1?80:60}},CFG);}}")
+	fj = fopen(findfile("_dasp_save3d.mata"), "r")
+	while ((s = fread(fj, 1048576)) != J(0, 0, "")) fwrite(fh, s)
+	fclose(fj)
+	fput(fh, "")
 	fput(fh, "Plotly.newPlot('g3',D3,L3,CFG);")
 	fput(fh, "maps(false,0);")
 	fput(fh, "function vis(id,on){document.getElementById(id).style.display=on?'block':'none';}")

@@ -98,12 +98,16 @@ help for {hi:sjdensity}{right:Dialog box:  {bf:{dialog sjdensity}}}
 {title:The graph}
 
 {p}The graph is drawn by the web browser: Stata writes a page with the surface (a *.html file that holds the
-library plotly.js) and opens it. Turn the surface with the mouse, zoom with the wheel, read the values under the
-pointer, and save a picture with the camera button. The bar at the top of the page changes the view
+library plotly.js) and opens it. Turn the surface with the mouse, zoom with the wheel, and read the values under the
+pointer. The bar at the top of the page changes the view
 (Surface, Surface + mesh, Wire-frame, 2-D map of the levels by colours) and cuts the surface at the level typed in
 its field; the options wire, mesh, tgr(2) and cut() only choose what the page shows first. The page needs no internet connection and can be sent to someone
 else. Without sgra(), the page is written in the temporary folder of Stata. Before version 3.10, the graph was drawn
 by the program gnuplot.{p_end}
+
+{p}The buttons {cmd:Save as}, at the top of the page, write the figure as it is on the screen: {cmd:PNG} (a picture),
+{cmd:SVG}, {cmd:PDF}, {cmd:EPS} and {cmd:EMF} (drawings that stay sharp at any size: EMF for Word and PowerPoint, PDF or EPS
+for LaTeX, SVG for the web and Inkscape). The file goes to the download folder of the browser.{p_end}
 
 {title:Remark}
 
