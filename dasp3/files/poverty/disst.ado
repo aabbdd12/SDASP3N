@@ -305,16 +305,10 @@ ALpha(real 0)  COND1(string) COND2(string)
 PLINE1(real 10000) 
 PLINE2(real 10000) 
 LEVEL(real 95) CONF(string) DEC(int 6) BOOT(string) NREP(string) TEST(string) *];
-/* One file only: the other distribution is the data in memory, kept in a temporary file before any use of the
-   file given (DASP 3.10; before, with file1() alone, the data in memory were replaced by file1 and the command
-   compared file1 with itself). */
-tempfile _dasp_mem;
-if ((`"`file1'"'=="") + (`"`file2'"'=="") == 1) {;
- cap qui save `_dasp_mem';
- if _rc {; di as err "One distribution is the data in memory, but they cannot be kept (no data in memory?)."; exit 459; };
- if (`"`file1'"'=="") local file1 `"`_dasp_mem'"';
- if (`"`file2'"'=="") local file2 `"`_dasp_mem'"';
-};
+/* The two distributions are copied in two frames, dropped at the end of the command (an error too). */
+tempname _dasp_f1 _dasp_f2;
+tempfile _dasp_m1 _dasp_m2;
+_dasp_files `_dasp_f1' `_dasp_f2' `"`_dasp_m1'"' `"`_dasp_m2'"' `"`file1'"' `"`file2'"';
 
 
 global indica=3;
@@ -328,7 +322,7 @@ local indep = ( (`"`file1'"'=="" & `"`file2'"'=="") | (`"`file1'"'==`"`file2'"')
 
 
 if ( (`"`file1'"'=="" & `"`file2'"'=="") | (`"`file1'"'==`"`file2'"')  ) {;
-if (`"`file1'"'~="") use `"`file1'"', replace;
+if (`"`file1'"'~="") _dasp_use `"`file1'"';
 
 
 tempvar cd1 ths1;
@@ -400,7 +394,7 @@ level(`level') conf(`conf') indep(`indep') test(`test');
 
 // second stage
 if !( (`"`file1'"'=="" & `"`file2'"'=="") | (`"`file1'"'==`"`file2'"')  ) {;
-if ("`file1'" !="") use `"`file1'"', replace;
+if ("`file1'" !="") _dasp_use `"`file1'"';
 tempvar cd1;
 tempvar ths1;
 qui gen `ths1'=1;
@@ -434,7 +428,7 @@ matrix _res_d1  =(`r(est)',`r(std)',`r(lb)',`r(ub)' ,`r(pl)', `r(df)');
 
 
 
-if ("`file2'" !="") use `"`file2'"', replace;
+if ("`file2'" !="") _dasp_use `"`file2'"';
 tempvar cd2 ths2;
 
 qui gen `ths2'=1;

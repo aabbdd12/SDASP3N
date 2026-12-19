@@ -392,6 +392,11 @@ dec1(int 4)
 dec2(int 4)
 LEVEL(int 95)  CONF(string) TYPE(string) *
 ];
+/* The two distributions are copied in two frames, dropped at the end of the command (an error too). */
+tempname _dasp_f1 _dasp_f2;
+tempfile _dasp_m1 _dasp_m2;
+_dasp_files `_dasp_f1' `_dasp_f2' `"`_dasp_m1'"' `"`_dasp_m2'"' `"`file1'"' `"`file2'"';
+
 
 
 version 15;
@@ -404,7 +409,7 @@ if ( (`"`file1'"'=="" & `"`file2'"'=="") | (`"`file1'"'==`"`file2'"')  ) local d
 if (`ddep'==1) {; 
 preserve;
 if "`file1'" ~="" & "`file2'" ~="" { ;
-qui use "`file1'", replace; 
+qui _dasp_use "`file1'"; 
 };
 
 if ("`conf'"=="")          local conf="ts";
@@ -491,7 +496,7 @@ forvalues dd=1/2 {
 #delimit ;
 preserve;
 if "`file`dd''" ~="" { ;
-qui use "`file`dd''", replace; 
+qui _dasp_use "`file`dd''"; 
 };
 qui svyset ;
 if ( "`r(settings)'"==", clear") qui svyset _n, vce(linearized);

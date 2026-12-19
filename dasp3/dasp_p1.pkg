@@ -80,6 +80,8 @@ f files/common/_dis_dasp_table_pl.ado
 f files/common/DASP.sthlp
 f files/common/add_data_examples.ado
 f files/auxiliaries/_dasp_hgnum.ado
+f files/auxiliaries/_dasp_files.ado
+f files/auxiliaries/_dasp_use.ado
 f files/auxiliaries/_dasp_3d.ado
 f files/auxiliaries/_dasp_kern.ado
 f files/auxiliaries/_dasp_kern.mata

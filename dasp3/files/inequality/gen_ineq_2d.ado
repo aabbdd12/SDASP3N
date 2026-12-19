@@ -31,6 +31,11 @@ EPSIlon(real 0.5)  THETA(real 1) p1(real 0.1) p2(real 0.2) p3(real 0.8) p4(real 
 index(string) BOOT(string) NREP(string) TEST(string)
 *
 ];
+/* The two distributions are copied in two frames, dropped at the end of the command (an error too). */
+tempname _dasp_f1 _dasp_f2;
+tempfile _dasp_m1 _dasp_m2;
+_dasp_files `_dasp_f1' `_dasp_f2' `"`_dasp_m1'"' `"`_dasp_m2'"' `"`file1'"' `"`file2'"';
+
 
 if ("`index'" == "" ) local index = "gini" ;
 
@@ -45,7 +50,7 @@ if (`ddep'==1) {;
 
 preserve;
 if "`file1'" ~="" & "`file2'" ~="" { ;
-qui use "`file1'", replace; 
+qui _dasp_use "`file1'"; 
 };
 
 if ("`conf'"=="")          local conf="ts";
@@ -203,7 +208,7 @@ forvalues dd=1/2 {
 #delimit ;
 preserve;
 if "`file`dd''" ~="" { ;
-qui use "`file`dd''", replace; 
+qui _dasp_use "`file`dd''"; 
 };
 qui svyset ;
 if ( "`r(settings)'"==", clear") qui svyset _n, vce(linearized);

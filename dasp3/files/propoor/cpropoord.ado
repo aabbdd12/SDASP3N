@@ -20,6 +20,11 @@ HSize1(string) HSize2(string)
 COND1(string) COND2(string) 
 LEVEL(real 95)  CONF(string) LRES(int 0) SRES(string) 
 MIN(real 0) MAX(real 1) DGRA(int 1) DHOL(int 1) SGRA(string) EGRA(string) NONA(string) SMOOTH(string) BAND(string)  *];
+/* The two distributions are copied in two frames, dropped at the end of the command (an error too). */
+tempname _dasp_f1 _dasp_f2;
+tempfile _dasp_m1 _dasp_m2;
+_dasp_files `_dasp_f1' `_dasp_f2' `"`_dasp_m1'"' `"`_dasp_m2'"' `"`file1'"' `"`file2'"';
+
 
 preserve;
 

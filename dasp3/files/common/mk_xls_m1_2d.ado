@@ -41,7 +41,7 @@ if ( (`"`file1'"'=="" & `"`file2'"'=="") | (`"`file1'"'==`"`file2'"')  ) local d
 
 
 if "`file1" ~="" & `ddep' == 0 { ;
-qui use "`file1'", replace; 
+qui _dasp_use "`file1'"; 
 };
 
 

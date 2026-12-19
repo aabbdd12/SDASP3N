@@ -148,16 +148,10 @@ version 9.0;
 syntax  namelist(min=2 max=2) [, FILE1(string) FILE2(string) HSize1(string) 
 HSize2(string)  MIN(real 0) MAX(real 1)  COND1(string) COND2(string) 
 CRV(int 1) CONF(string) LEVEL(real 95) DEC(int 6) ORDER(int 1) BOOT(string) NONA(string) SMOOTH(string) BAND(string)];
-/* One file only: the other distribution is the data in memory, kept in a temporary file before any use of the
-   file given (DASP 3.10; before, with file1() alone, the data in memory were replaced by file1 and the command
-   compared file1 with itself). */
-tempfile _dasp_mem;
-if ((`"`file1'"'=="") + (`"`file2'"'=="") == 1) {;
- cap qui save `_dasp_mem';
- if _rc {; di as err "One distribution is the data in memory, but they cannot be kept (no data in memory?)."; exit 459; };
- if (`"`file1'"'=="") local file1 `"`_dasp_mem'"';
- if (`"`file2'"'=="") local file2 `"`_dasp_mem'"';
-};
+/* The two distributions are copied in two frames, dropped at the end of the command (an error too). */
+tempname _dasp_f1 _dasp_f2;
+tempfile _dasp_m1 _dasp_m2;
+_dasp_files `_dasp_f1' `_dasp_f2' `"`_dasp_m1'"' `"`_dasp_m2'"' `"`file1'"' `"`file2'"';
 
 global indica=3;
 tokenize `namelist';
@@ -171,7 +165,7 @@ if ("`conf'"=="") local conf="ts";
 
 if ( (`"`file1'"'=="" & `"`file2'"'=="") | (`"`file1'"'==`"`file2'"')  ) {;
 drop if `1'==. |`2'==0 ; 
-if (`"`file1'"'~="") use `"`file1'"', replace;
+if (`"`file1'"'~="") _dasp_use `"`file1'"';
 qui svyset ;
 if ( "`r(settings)'"==", clear") qui svyset _n, vce(linearized);
 qui _dasp_df;
@@ -471,7 +465,7 @@ qui mkmat _corx _est _lb _ub  in 1/101, matrix(RES);
 if !( (`"`file1'"'=="" & `"`file2'"'=="") | (`"`file1'"'==`"`file2'"')  ) {;
 
 
-if ("`file1'" !="") use `"`file1'"', replace;
+if ("`file1'" !="") _dasp_use `"`file1'"';
 cap drop if `1'==. ;
 tempvar cd1;
 cap drop _ths1;
@@ -567,7 +561,7 @@ if (`j'/10==round(`j'/10)) dis " "  %4.2f `j' " %";
 restore;
 
 preserve;
-if ("`file2'" !="") use `"`file2'"', replace;
+if ("`file2'" !="") _dasp_use `"`file2'"';
 cap drop if `2'==. ;
 tempvar cd2;
 cap drop _ths2;

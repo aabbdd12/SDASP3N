@@ -108,21 +108,23 @@ end;
 
 
 
+/* the data in memory come back as they were, whatever the files read */
 capture program drop diprop;
 program define diprop, eclass;
 version 9.2;
+preserve;
+_diprop_run `0';
+end;
+
+capture program drop _diprop_run;
+program define _diprop_run, eclass;
+version 9.2;
 syntax  namelist (min=1 max=1) [, FILE1(string) FILE2(string) HSize1(string) HSize2(string) 
 ALpha(real 0)  PLINE(real 10000)  type(string) DEC(int 6) DSTE(int 1) REF(int 1)];
-/* One file only: the other distribution is the data in memory, kept in a temporary file before any use of the
-   file given (DASP 3.10; before, with file1() alone, the data in memory were replaced by file1 and the command
-   compared file1 with itself). */
-tempfile _dasp_mem;
-if ((`"`file1'"'=="") + (`"`file2'"'=="") == 1) {;
- cap qui save `_dasp_mem';
- if _rc {; di as err "One distribution is the data in memory, but they cannot be kept (no data in memory?)."; exit 459; };
- if (`"`file1'"'=="") local file1 `"`_dasp_mem'"';
- if (`"`file2'"'=="") local file2 `"`_dasp_mem'"';
-};
+/* The two distributions are copied in two frames, dropped at the end of the command (an error too). */
+tempname _dasp_f1 _dasp_f2;
+tempfile _dasp_m1 _dasp_m2;
+_dasp_files `_dasp_f1' `_dasp_f2' `"`_dasp_m1'"' `"`_dasp_m2'"' `"`file1'"' `"`file2'"';
 
 
 
@@ -150,7 +152,7 @@ qui gen `hsize2'=1;
 
 
 if ((`"`file1'"'=="" & `"`file2'"'=="") | (`"`file1'"'==`"`file2'"')  ) {;
-if (`"`file1'"'~="") use `"`file1'"', replace;
+if (`"`file1'"'~="") _dasp_use `"`file1'"';
 
 
 tempvar Variable EST1 EST2   EST3  STE1 STE2   STE3   ;
@@ -254,7 +256,7 @@ local k2 = 2*$indica;
 
 // second stage
 if !( (`"`file1'"'=="" & `"`file2'"'=="") | (`"`file1'"'==`"`file2'"')  ) {;
-if ("`file1'" !="") use `"`file1'"', replace;
+if ("`file1'" !="") _dasp_use `"`file1'"';
 tokenize `namelist' , parse(,);
 
 preserve;
@@ -312,7 +314,7 @@ local estt1_`k2' =  `r(std1)';
 
 
 restore;
-if ("`file2'" !="") use `"`file2'"', replace;
+if ("`file2'" !="") _dasp_use `"`file2'"';
 
 preserve;
 tokenize `namelist' , parse(,);

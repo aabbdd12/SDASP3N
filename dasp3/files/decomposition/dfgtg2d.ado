@@ -354,22 +354,24 @@ end;
 
 
 
+/* the data in memory come back as they were, whatever the files read */
 capture program drop dfgtg2d;
 program define dfgtg2d, eclass;
+version 9.2;
+preserve;
+_dfgtg2d_run `0';
+end;
+
+capture program drop _dfgtg2d_run;
+program define _dfgtg2d_run, eclass;
 version 9.2;
 syntax  namelist(min=2 max=2) [, FILE1(string) FILE2(string) HSize1(string) HSize2(string) HGroup(string)
 ALpha(real 0)  PLINE(real 10000)  type(string) DEC(int 6) DSTE(int 1) REF(int 1)];
 if ("`hgroup'"!="") _dasp_hgnum `hgroup';
-/* One file only: the other distribution is the data in memory, kept in a temporary file before any use of the
-   file given (DASP 3.10; before, with file1() alone, the data in memory were replaced by file1 and the command
-   compared file1 with itself). */
-tempfile _dasp_mem;
-if ((`"`file1'"'=="") + (`"`file2'"'=="") == 1) {;
- cap qui save `_dasp_mem';
- if _rc {; di as err "One distribution is the data in memory, but they cannot be kept (no data in memory?)."; exit 459; };
- if (`"`file1'"'=="") local file1 `"`_dasp_mem'"';
- if (`"`file2'"'=="") local file2 `"`_dasp_mem'"';
-};
+/* The two distributions are copied in two frames, dropped at the end of the command (an error too). */
+tempname _dasp_f1 _dasp_f2;
+tempfile _dasp_m1 _dasp_m2;
+_dasp_files `_dasp_f1' `_dasp_f2' `"`_dasp_m1'"' `"`_dasp_m2'"' `"`file1'"' `"`file2'"';
 
 
 
@@ -397,7 +399,7 @@ local indep = ( (`"`file1'"'=="" & `"`file2'"'=="") | (`"`file1'"'==`"`file2'"')
 
 
 if ((`"`file1'"'=="" & `"`file2'"'=="") | (`"`file1'"'==`"`file2'"')  ) {;
-if (`"`file1'"'~="") use `"`file1'"', replace;
+if (`"`file1'"'~="") _dasp_use `"`file1'"';
 
 if ( "`hsize1'" == "") {;
 tempvar hsize1;
@@ -630,7 +632,7 @@ if (`dste'==1){;
 
 // second stage
 if !( (`"`file1'"'=="" & `"`file2'"'=="") | (`"`file1'"'==`"`file2'"')  ) {;
-if ("`file1'" !="") use `"`file1'"', replace;
+if ("`file1'" !="") _dasp_use `"`file1'"';
 
 
 
@@ -721,7 +723,7 @@ local estt11_`kk2' =  `r(std11)';
 
 
 restore;
-if ("`file2'" !="") use `"`file2'"', replace;
+if ("`file2'" !="") _dasp_use `"`file2'"';
 
 
 local cont1 = 0;

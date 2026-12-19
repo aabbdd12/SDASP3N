@@ -2,8 +2,10 @@
 capture program drop _dasp_hgnum
 program define _dasp_hgnum
 version 9.2
-syntax varlist
-foreach v of local varlist {
+syntax namelist
+foreach v of local namelist {
+	capture confirm variable `v'
+	if (_rc) continue
 	capture confirm numeric variable `v'
 	if _rc {
 		di as err "hgroup(): `v' is a string variable; DASP needs a numeric group variable,"

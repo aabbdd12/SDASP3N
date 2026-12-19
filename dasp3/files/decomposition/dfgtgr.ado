@@ -583,16 +583,10 @@ program define dfgtgr, eclass;
 syntax  namelist(min=2 max=2) [, FILE1(string) FILE2(string) HSize1(string) 
 HSize2(string) ALpha(real 0) PLINE(real 0)  COND1(string) COND2(string) 
  type(string) CONF(string) LEVEL(real 95) DEC(int 6) boot(string)];
-/* One file only: the other distribution is the data in memory, kept in a temporary file before any use of the
-   file given (DASP 3.10; before, with file1() alone, the data in memory were replaced by file1 and the command
-   compared file1 with itself). */
-tempfile _dasp_mem;
-if ((`"`file1'"'=="") + (`"`file2'"'=="") == 1) {;
- cap qui save `_dasp_mem';
- if _rc {; di as err "One distribution is the data in memory, but they cannot be kept (no data in memory?)."; exit 459; };
- if (`"`file1'"'=="") local file1 `"`_dasp_mem'"';
- if (`"`file2'"'=="") local file2 `"`_dasp_mem'"';
-};
+/* The two distributions are copied in two frames, dropped at the end of the command (an error too). */
+tempname _dasp_f1 _dasp_f2;
+tempfile _dasp_m1 _dasp_m2;
+_dasp_files `_dasp_f1' `_dasp_f2' `"`_dasp_m1'"' `"`_dasp_m2'"' `"`file1'"' `"`file2'"';
 
 
 global indica=3;
@@ -609,7 +603,7 @@ if ( (`"`file1'"'=="" & `"`file2'"'=="") | (`"`file1'"'==`"`file2'"')  ) local d
 if (`depend'==1) {;
 
 
-if (`"`file1'"'~="") use `"`file1'"', replace;
+if (`"`file1'"'~="") _dasp_use `"`file1'"';
 
 tempvar cd1 ths1;
 
@@ -654,7 +648,7 @@ dfgtgr2d `1' `2' , hsize1(`ths1') hsize2(`ths2') pl(`pline') al(`alpha')  level(
 if (`depend'==0) {;
 
 
-if ("`file2'" !="") use `"`file2'"', replace;
+if ("`file2'" !="") _dasp_use `"`file2'"';
 
 tempvar cd2;
 cap drop _ths2;
@@ -690,7 +684,7 @@ restore;
 
 preserve;
 
-if ("`file1'" !="") use `"`file1'"', replace;
+if ("`file1'" !="") _dasp_use `"`file1'"';
 
 tempvar cd1;
 cap drop _ths1;
@@ -736,7 +730,7 @@ restore;
 preserve;
 
 
-if ("`file2'" !="") use `"`file2'"', replace;
+if ("`file2'" !="") _dasp_use `"`file2'"';
 
 tempvar cd2;
 cap drop _ths2;
@@ -809,7 +803,7 @@ restore;
 
 preserve;
 
-if ("`file1'" !="") use `"`file1'"', replace;
+if ("`file1'" !="") _dasp_use `"`file1'"';
 tempvar cd1;
 cap drop _ths1;
 qui gen _ths1=1;
