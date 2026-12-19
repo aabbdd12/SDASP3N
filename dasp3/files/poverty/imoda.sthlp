@@ -12,8 +12,8 @@ help for {hi:imoda }{right:Dialog box:  {bf:{dialog imoda}}}
 {cmd:HGroup(}{it:varname}{cmd:)} 
 {cmd:pl1(}{it:real}{cmd:)}-{cmd:pl3(}{it:real}{cmd:)}
 {cmd:sn1(}{it:real}{cmd:)}-{cmd:sn3(}{it:real}{cmd:)}
-{cmd:LEVEL(}{it:real}{cmd:)}
-{cmd:CONF(}{it:string}{cmd:)} 
+{cmd:DSTE(}{it:int}{cmd:)}
+{cmd:DEC(}{it:int}{cmd:)}
 {cmd:DETAIL(}{it:int}{cmd:)}
 ]
  
@@ -37,19 +37,19 @@ by default.
 by household size (in addition to sampling weights, best set in survey design). {p_end}
 
 {p 0 4} {cmdab:hgroup}   Variable that captures a socio-demographic group. For example, this variable could equal 1 for rural households and 2 
-for urban ones. When this option is used, the associated varlist should contain only one variable. {p_end}
+for urban ones. {p_end}
 
 {p 0 4} {cmdab:pl"j"}     Poverty line for attribute j (j is between 1 and 3). {p_end}
 
 {p 0 4} {cmdab:sn"j"}     The short name for attribute j (j is between 1 and 3). {p_end}
 
-{p 0 4} {cmdab:level}    To set the confidence level of the confidence interval to be produced. {p_end}
+{p 0 4} {cmdab:dste}     Add the option dste(1) to display the standard errors. {p_end}
 
-{p 0 4} {cmdab:conf}     To set the type of confidence interval desired: "ts" for two-sided, "lb" for lower-bounded and "ub" for upper-bounded.{p_end}
-
-{p 0 4} {cmdab:dec}      To set the number of decimals used in the display of results. {p_end}
+{p 0 4} {cmdab:dec}      To set the number of decimals used in the display of results (2 by default). {p_end}
 
 {p 0 4} {cmdab:detail}      Add the option detail(1) to display more detailed results. {p_end}
+
+{p 0 4} {cmd:Missing values: } An observation with a missing value in one of the three dimensions, or in hsize, is left out of all the results; the number of these observations is displayed. {p_end}
 
 {title:Detailed description:}
 {p 0 4}    -   The imoda module produces a series of multidimensional poverty indices in order to show the incidence of deprivation in each dimension. Further, this application 

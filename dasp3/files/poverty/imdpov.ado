@@ -28,7 +28,7 @@ syntax varlist [,  HSize(string) HGroup(varname) GNumber(int -1)
 nembarg(int 1) 
 dec(int 3)
 INDex(int 1) ALPHA(real 1) GAMMA(real 1) BETA(real 1) 
-pinfo(string) PLV(varname) ALV(varname) AV(varname)  BV(varname)
+pinfo(string) PLLIST(string) ALLIST(string) ALIST(string)  BLIST(string)
 PL1(real 0)  PL2(real 0) PL3(real 0) PL4(real 0) PL5(real 0) PL6(real 0) PL7(real 0)  PL8(real 0) PL9(real 0) PL10(real 0) 
 AL1(real 0)  AL2(real 0) AL3(real 0) AL4(real 0) AL5(real 0) AL6(real 0) AL7(real 0)  AL8(real 0) AL9(real 0) AL10(real 0)
 A1(real 1)   A2(real 1)  A3(real 1)  A4(real 1)  A5(real 1)  A6(real 1) A7(real 1)   A8(real 1)  A9(real 1)  A10(real 1) 
@@ -46,7 +46,7 @@ local mylist  pl al a b ;
 if "`pinfo'" == "vars" {;
 foreach lname of local mylist   {;
 	forvalues i=1/`nembarg' {;
-		if ("``lname'v'"!="") local `lname'`i' = ``lname'v'[`i'] ;
+		local `lname'`i' : word `i' of ``lname'list' ;
 	};
 }; 		
 };
@@ -144,7 +144,7 @@ syntax varlist [,  HSize(string) HGroup(varname) GNumber(int -1)
 nembarg(int 1) 
 dec(int 3)
 pinfo(string)
-PLV(varname) WV(varname) 
+PLLIST(string) WLIST(string) 
 PL1(real 0)  PL2(real 0) PL3(real 0) PL4(real 0) PL5(real 0) PL6(real 0) PL7(real 0)  PL8(real 0) PL9(real 0) PL10(real 0) 
 W1(real 1)   W2(real 1)  W3(real 1)  W4(real 1)  W5(real 1)  W6(real 1) W7(real 1)   W8(real 1)  W9(real 1)  W10(real 1)  
 ALPHA(real 1)  DCUT(real 0.5) 
@@ -164,7 +164,7 @@ local mylist pl w ;
 if "`pinfo'" == "vars" {;
 foreach lname of local mylist   {;
 	forvalues i=1/`nembarg' {;
-		if ("``lname'v'"!="") local `lname'`i' = ``lname'v'[`i'] ;
+		local `lname'`i' : word `i' of ``lname'list' ;
 	};
 }; 		
 };
@@ -447,12 +447,49 @@ if ( "`r(settings)'"==", clear") qui svyset _n, vce(linearized);
 if ("`pinfo'" ~= "vars") local myvarl `varlist' ;
 
 if ("`pinfo'" == "vars") {;
-tokenize `varlist';
-forvalues i=1/`ndims' {;
-    local tmp = `1'[`i'];
-	local myvarl `myvarl' `tmp' ;
+local _v : word 1 of `varlist';
+local _nv : word count `varlist';
+if (`_nv'>1) {;
+dis as error "with pinfo(vars), give one variable: the one that contains the names of the dimensions";
+exit 198;
 };
-	
+capture confirm string variable `_v';
+if (_rc) {;
+dis as error "with pinfo(vars), `_v' must be a string variable: the name of one dimension in each row";
+exit 198;
+};
+/* ndims() not given: the rows that are filled, from the first one */
+if (!regexm(`"`_opt'"', "[ ,)]ndims *[(]")) {;
+local ndims = 0;
+while (trim(`_v'[`ndims'+1])!="") {; local ndims = `ndims'+1; };
+if (`ndims'==0) {;
+dis as error "the first row of `_v' is empty";
+exit 198;
+};
+};
+forvalues i=1/`ndims' {;
+local tmp = trim(`_v'[`i']);
+if ("`tmp'"=="") {;
+dis as error "dimension `i': row `i' of `_v' is empty";
+exit 198;
+};
+capture confirm numeric variable `tmp';
+if (_rc) {;
+dis as error "dimension `i': `tmp' is not a numeric variable of the data";
+exit 111;
+};
+local myvarl `myvarl' `tmp' ;
+/* the line, and the parameters: 1 for a, b and w, 0 for al, when their variable is not given */
+foreach _p in pl a al b w {;
+local _val = ("`_p'"!="al");
+if ("``_p'v'"!="") local _val = ``_p'v'[`i'];
+if (`_val'>=.) {;
+dis as error "dimension `i': ``_p'v' has no value in row `i'";
+exit 198;
+};
+local `_p'list ``_p'list' `_val';
+};
+};
 };
 
 
@@ -489,9 +526,31 @@ tokenize `myvarl';
 tokenize  `myvarl';
 _nargs    `myvarl';
 
-foreach var of varlist `myvarl' {;
-cap drop if `var'==. ;
-} ;
+tempvar _mis;
+qui gen byte `_mis' = 0;
+foreach var of varlist `myvarl' `hsize' {;
+qui replace `_mis' = 1 if missing(`var');
+};
+qui count if `_mis';
+local _nmis = r(N);
+if (`_nmis'>0) qui drop if `_mis';
+/* indices 2 and 4: the line divided by the value */
+local _nzer = 0;
+if (inlist(`index',2,4)) {;
+qui replace `_mis' = 0;
+tokenize `myvarl';
+forvalues i=1/$indica {;
+local _b = 1;
+if (`index'==4 & `i'<=10) local _b = `b`i'';
+if (`index'==4 & "`pinfo'"=="vars") local _b : word `i' of `blist';
+if (`_b'!=0) qui replace `_mis' = 1 if ``i''<=0;
+};
+qui count if `_mis';
+local _nzer = r(N);
+};
+local _s1 = cond(`_nmis'>1, "s", "");
+local _s2 = cond(`_nzer'>1, "s", "");
+tokenize `myvarl';
 
 local ci=100-`level';
 tempvar Variable Estimate STE LB UB PL;
@@ -515,6 +574,10 @@ tempvar _ths;
 qui gen `_ths'=1;
 if ( "`hsize'"!="") qui replace `_ths'=`hsize';
 
+local _need = $indicag+1;
+if (`index'==8) local _need = 2*max($indicag+1, $indica);
+if (_N<`_need') qui set obs `_need';
+
 if `index'!=8 {;
 imdpov2 `myvarl', hsize(`_ths') nembarg($indica) dec(`dec') index(`index')
 pl1(`pl1')  pl2(`pl2') pl3(`pl3') pl4(`pl4') pl5(`pl5') pl6(`pl6') 
@@ -526,7 +589,7 @@ b7(`b7')  b8(`b8') b9(`b9') b10(`b10')
 al1(`al1')  al2(`al2') al3(`al3') al4(`al4') al5(`al5') al6(`al6') 
 al7(`al7')  al8(`al8') al9(`al9') al10(`al10') 
 pinfo(`pinfo')
-plv(`plv') alv(`alv') av(`av') bv(`bv')
+pllist(`pllist') allist(`allist') alist(`alist') blist(`blist')
 alpha(`alpha') gamma(`gamma') beta(`beta') 
 conf(`conf') level(`level');
 
@@ -544,15 +607,13 @@ if ("`conf'"=="ub")   qui replace `LB'       =.  in `k';
 
 
 if `index'==8 {;
-qui count;
-if (`r(N)' < 10 ) qui set obs 6 ;
 imdpov_af `myvarl', hsize(`_ths') nembarg($indica) dec(`dec') 
 pl1(`pl1')  pl2(`pl2') pl3(`pl3') pl4(`pl4') pl5(`pl5') pl6(`pl6') 
 pl7(`pl7')  pl8(`pl8') pl9(`pl9') pl10(`pl10') 
 w1(`w1')  w2(`w2') w3(`w3') w4(`w4') w5(`w5') w6(`w6')
 w7(`w7')  w8(`w8') w9(`w9') w10(`w10') 
 pinfo(`pinfo')
-plv(`plv') wv(`wv') 
+pllist(`pllist') wlist(`wlist') 
 alpha(`alpha')  dcut(`dcut')
 conf(`conf') level(`level');
 
@@ -633,7 +694,7 @@ if ("`hgroup'"~=""){;
 forvalues k=1/$indicag {; 
 
 
-local kk = gn1[`k'];
+local kk = gn[`k',1];
 local ll=max(`ll',length("`kk': `grlab`k''"));
 local component = "Group";
 
@@ -651,7 +712,7 @@ b7(`b7')  b8(`b8') b9(`b9') b10(`b10')
 al1(`al1')  al2(`al2') al3(`al3') al4(`al4') al5(`al5') al6(`al6') 
 al7(`al7')  al8(`al8') al9(`al9') al10(`al10') 
 pinfo(`pinfo')
-plv(`plv') alv(`alv') av(`av') bv(`bv')
+pllist(`pllist') allist(`allist') alist(`alist') blist(`blist')
 alpha(`alpha')  gamma(`gamma') beta(`beta') conf(`conf') level(`level');
 
 qui replace `Estimate' = `r(est)' in `k';
@@ -666,7 +727,7 @@ if ("`conf'"=="ub")   qui replace `LB'       =.  in `k';
 if `index'==8 {;
 local k1= (`k'-1)*2+1;
 local k2= (`k'-1)*2+2;
-local kk = gn1[`k'];
+local kk = gn[`k',1];
 if ( "`grlab`kk''" == "") local grlab`kk' = "Group_`kk'";
 qui replace `Variable' = "`kk': `grlab`kk''" in `k1';
 imdpov_af `myvarl', hsize(`_ths') hgroup(`hgroup') gnumber(`kk') 
@@ -676,7 +737,7 @@ pl7(`pl7')  pl8(`pl8') pl9(`pl9') pl10(`pl10')
 w1(`w1')  w2(`w2') w3(`w3') w4(`w4') w5(`w5') w6(`w6')
 w7(`w7')  w8(`w8') w9(`w9') w10(`w10') 
 pinfo(`pinfo')
-plv(`plv') wv(`wv') 
+pllist(`pllist') wlist(`wlist') 
 alpha(`alpha')   dcut(`dcut')
 conf(`conf') level(`level');
 
@@ -743,6 +804,8 @@ if `index'!=8 {;
        if ("`hsize'"!="")   di as text     "{col 5}Household size     :  `hsize'";
        if ("`hweight'"!="") di as text     "{col 5}Sampling weight    :  `hweight'";
        if ("`hgroup'"!="")  di as text     "{col 5}Group variable     :  `hgroup'";
+       if (`_nmis'>0)       di as text     "{col 5}{err:Warning}            :  `_nmis' observation`_s1' with missing values left out";
+       if (`_nzer'>0)       di as text     "{col 5}{err:Warning}            :  `_nzer' observation`_s2' with a value of 0 or less left out";
       .`table'.sep, top;
 	.`table'.titles "`component'  " "Estimate" "STE "	"  LB  " "  UB  " ;
 	
@@ -774,6 +837,7 @@ tempname table;
        if ("`hsize'"!="")   di as text     "{col 5}Household size  :  `hsize'";
        if ("`hweight'"!="") di as text     "{col 5}Sampling weight :  `hweight'";
        if ("`hgroup'"!="")  di as text     "{col 5}Group variable  :  `hgroup'";
+       if (`_nmis'>0)       di as text     "{col 5}{err:Warning}         :  `_nmis' observation`_s1' with missing values left out";
      
 	.`table'.sep, top;
 	.`table'.titles "Group  " "Pop. share"  " H0 "  " M0 " " M1 " " M2 " ;

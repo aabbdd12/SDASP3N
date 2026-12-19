@@ -98,7 +98,7 @@ GROUPBOX intvar       10     50    430  90,                      ///
    
    
  TEXT     tx_ini 60     +25       120       .,           ///
-          label("Initialise information with:") 
+          label("Initialise with:") 
       
  COMBOBOX cb_ini 180      @          140       .,       ///
           contents(ini_contents)                             ///
@@ -117,8 +117,8 @@ GROUPBOX intvar       10     50    430  90,                      ///
           onselchangelist(dim_change) default(1)                          ///
           dropdownlist option(ndims)  
 		  
- EDIT    ed_dims 630      @         100       .,        ///
-         option(ndims) default(1)
+ EDIT    ed_dims 630      @         60       .,        ///
+         option(ndims) numonly
 		  
 		  
 		  
@@ -459,6 +459,12 @@ EDIT  en_pr_a3   col4      @         @         .,           ///
         option(w10)      default(1)                                        ///
         label("") 
                 
+  TEXT     tx_dims2 700     179       140       .,           ///
+          label("(empty: all the rows)")
+
+  TEXT     tx_vars  60     285       780       .,           ///
+          label("In the data, one row for each dimension: the name of its variable (a string variable), its poverty line, its parameter.")
+
    DEFINE _x 600
    DEFINE _y 280
      
@@ -493,6 +499,7 @@ END
 SCRIPT ini1
 BEGIN
                 has_ini.settrue
+                main.cb_dims.setvalue "1"
              
                 program check_dims_c
                 program check_dims_cc
@@ -519,10 +526,14 @@ BEGIN
  if has_ini   {
                            call  main.cb_dims.show
                            call  main.ed_dims.hide
+                           call  main.tx_dims2.hide
+                           call  main.tx_vars.hide
                            }
  if !has_ini   {
                            call  main.cb_dims.hide
                            call  main.ed_dims.show
+                           call  main.tx_dims2.show
+                           call  main.tx_vars.show
                            }                       
                            
 END 
@@ -625,13 +636,14 @@ BEGIN
                    program check_dims
 						}
 						
-					   if !has_ini {        
+        call program check_vars
+END
+
+PROGRAM check_vars
+BEGIN
+ if !has_ini {
 						call main.var_dim.show   
 						call main.var_pl.show  
-						call main.var_pr_a.show   
-						call main.var_pr_al.show 
-						call main.var_pr_b.show  
-						call main.var_pr_w.show  
 						
 						call main.tx_dim1.hide 
 						call main.vn_dim1.hide    
@@ -713,8 +725,31 @@ BEGIN
 				call main.en_pr_b10.hide
 				call main.en_pr_w10.hide  
 				
-						}
-						
+ }
+ if !has_ini & (has_ind1 | has_ind2) {
+		call main.var_pr_a.show
+ }
+ if has_ini | !(has_ind1 | has_ind2) {
+		call main.var_pr_a.hide
+ }
+ if !has_ini & (has_ind3) {
+		call main.var_pr_al.show
+ }
+ if has_ini | !(has_ind3) {
+		call main.var_pr_al.hide
+ }
+ if !has_ini & (has_ind4 | has_ind7) {
+		call main.var_pr_b.show
+ }
+ if has_ini | !(has_ind4 | has_ind7) {
+		call main.var_pr_b.hide
+ }
+ if !has_ini & (has_ind8) {
+		call main.var_pr_w.show
+ }
+ if has_ini | !(has_ind8) {
+		call main.var_pr_w.hide
+ }
 END						
 
 SCRIPT clear_all
@@ -933,6 +968,7 @@ BEGIN
                 8
                 9
                 10
+        More than 10
 END
 
 
@@ -950,6 +986,13 @@ BEGIN
         script dim8
         script dim9
         script dim10
+        script dim_more
+END
+
+SCRIPT dim_more
+BEGIN
+        main.cb_ini.setvalue "vars"
+        script ini2
 END
 
 SCRIPT dim1
@@ -1454,6 +1497,7 @@ BEGIN
                 
         
        
+        call program check_vars
 END
 
 

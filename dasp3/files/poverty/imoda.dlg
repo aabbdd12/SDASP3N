@@ -53,7 +53,7 @@ BEGIN
           label("Short name")
    
   TEXT     tx_vr col3         @      100    .,                ///
-          label("Variable(s) of interest")
+          label("Variable")
   
   
   TEXT     tx_sz col4          @  colwd1    .,                  ///
@@ -119,53 +119,13 @@ END
 
 
 
-DIALOG confop,  tabtitle("Confidence Interval")
-
-BEGIN 
-
-
-TEXT     sp_txt  10      25      120      .,                            /*
-                */ label("Confidence level in (%) : ")  
-                
-SPINNER  sp_level    140       25      50         .,                    /*
-                */ label("Confidence level")                            /*
-                */ min(10) default(95) max(99)                          /*
-                */ option(level)
-
-				
-				               
-CHECKBOX   chk_opd     10    +30    150    .,                   ///
-             label("Display standard errors") option(dste) default(0)
-
-                                        
-
-END
-
-
-LIST cb_ci
-BEGIN
-  Two-sided
-  Lower-bounded
-  Upper-bounded
-END
-
-
-LIST cb_ci_val
-BEGIN
-  ts
-  lb
-  ub
-END
-
-
-
 DIALOG resop,  tabtitle("Results")
 
 BEGIN
                                         
 SPINNER  sp_dec    10       25      50    .,                    /*
                 */ label("Decimals")                            /*
-                */ min(0) default(6) max(12)                            /*
+                */ min(0) default(2) max(8)                            /*
                 */ option(dec)
 
 TEXT     sp_txt  70      25      160      .,                            /*
@@ -174,6 +134,9 @@ TEXT     sp_txt  70      25      160      .,                            /*
 
 CHECKBOX ck_det 20 +30 160 . , /*
                 */ label("Display detailed results.") option(detail)   default(0)
+
+CHECKBOX chk_opd 20 +30 200 . , /*
+                */ label("Display standard errors.") option(dste) default(0)
    
 
 
@@ -225,8 +188,8 @@ BEGIN
                         
 						optionarg resop.ck_det
 						
-                        if !confop.chk_opd.isdefault() {
-                                                         optionarg confop.chk_opd
+                        if !resop.chk_opd.isdefault() {
+                                                         optionarg resop.chk_opd
                                                          }
                      
         endoptions 

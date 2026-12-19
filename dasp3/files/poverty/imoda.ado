@@ -40,9 +40,9 @@ DSTE(int 0) index (string) detail(int 0)
 preserve;
 tokenize `varlist';
 tempvar hs hs2 hs3;
-gen `hs'  =`hsize';
-gen `hs2' =2*`hsize';
-gen `hs3' =3*`hsize';
+qui gen `hs'  =`hsize';
+qui gen `hs2' =2*`hsize';
+qui gen `hs3' =3*`hsize';
 
 if (`gnumber'!=-1)    {;
 qui replace `hs'   =`hs'*(`hgroup'==`gnumber');
@@ -208,7 +208,7 @@ end;
 capture program drop imoda;
 program define imoda, rclass;
 version 9.2;
-syntax varlist(min=1)[,  
+syntax varlist(min=3 max=3 numeric)[,  
 HSize(varname)
 HGroup(varname)
 dec(int 2)
@@ -222,6 +222,13 @@ LEVEL(real 95)
 detail(int 0)
 ];
 if ("`hgroup'"!="") _dasp_hgnum `hgroup';
+local _opt = lower(`"`0'"');
+forvalues i=1/3 {;
+if (!regexm(`"`_opt'"', "[ ,)]pl`i' *[(]")) {;
+dis as error "give the poverty line of dimension `i': pl`i'(...)";
+exit 198;
+};
+};
 
 
 qui svyset ;
@@ -268,6 +275,22 @@ _nargs    `varlist';
 
 local ci=100-`level';
 local pos = 1;
+/* an observation with a missing value is left out of all the results */
+tempvar _mis;
+qui gen byte `_mis' = missing(`1', `2', `3');
+if ("`hsize'"!="") qui replace `_mis' = 1 if missing(`hsize');
+qui count if `_mis';
+local _nmis = r(N);
+local _s1 = cond(`_nmis'>1, "s", "");
+/* the results are written in 11 rows */
+if (_N<11) {;
+if ("`hgroup'"=="") preserve;
+qui set obs 11;
+};
+qui replace `_mis' = 1 if `_mis'==.;
+forvalues i=1/3 {;
+if ("`sn`i''"=="") local sn`i' "``i''";
+};
 tempvar Variable Dime ;
 qui gen `Variable'="";
 qui gen `Dime'="";
@@ -355,10 +378,9 @@ qui gen `_ths'=1;
 
 
 if ( "`hsize'"!="") qui replace `_ths'=`hsize';
+qui replace `_ths' = . if `_mis';
 
 
-set more off;
-set tracedepth 2;
 imoda2 `varlist', sweight(`sw') hsize(`_ths') 
 pl1(`pl1')  pl2(`pl2') pl3(`pl3') dste(`dste') detail(`detail');
 
@@ -480,7 +502,7 @@ qui gen `sdet2`k''=0;
 qui gen `sdet3`k''=0;
 qui gen `sdet4`k''=0;
 
-local kk = gn1[`k'];
+local kk = gn[`k',1];
 
 imoda2 `varlist', hsize(`_ths') sweight(`sw') 
 pl1(`pl1')  pl2(`pl2') pl3(`pl3') 
@@ -570,16 +592,16 @@ qui replace `sdet4`k''  =  `r(ste`j')'   in `i';
 };
 };
 
-  set more off;
 
   tempname table;
 	.`table'  = ._tab.new, col(6)  separator(0) lmargin(0);
 
 
-	   if ("`hsize'"!="")   di as text     "{col 1}Multiple Overlapping Deprivation Analysis     ";
+	                        di as text     "{col 1}Multiple Overlapping Deprivation Analysis     ";
        if ("`hsize'"!="")   di as text     "{col 2}Household size     :  `hsize'";
        if ("`hweight'"!="") di as text     "{col 2}Sampling weight    :  `hweight'";
        if ("`hgroup'"!="")  di as text     "{col 2}Group variable     :  `hgroup'";
+       if (`_nmis'>0)       di as text     "{col 2}{err:Warning}            :  `_nmis' observation`_s1' with missing values left out";
 	      .`table'.width  1  16 16 16 16 16;
 		  
    .`table'.row "Notes:" "" "" "" "" "";
@@ -666,7 +688,7 @@ qui replace `sdet4`k''  =  `r(ste`j')'   in `i';
  
 forvalues g=1/$indicag {; 
 
-local kk = gn1[`g'];
+local kk = gn[`g',1];
 local ll=max(`ll',length("`kk': `grlab`g''"));
 if ( "`grlab`kk''" == "") local grlab`kk' = "Group_`kk'";
 
@@ -766,6 +788,4 @@ if (`detail'==1) {;
 
 end;
 
-
-set trace on;
 

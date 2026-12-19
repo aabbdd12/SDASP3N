@@ -25,6 +25,7 @@ help for {hi:imdpov }{right:Dialog box:  {bf:{dialog imdpov}}}
 {cmd:ALV(}{it:varname}{cmd:)} 
 {cmd:AV(}{it:varname}{cmd:)} 
 {cmd:BV(}{it:varname}{cmd:)} 
+{cmd:WV(}{it:varname}{cmd:)} 
 {cmd:LEVEL(}{it:real}{cmd:)}
 {cmd:CONF(}{it:string}{cmd:)} 
 {cmd:DEC(}{it:int}{cmd:)}
@@ -62,7 +63,7 @@ by default.  {p_end}
 
 {p 0 4} {cmdab:hsize}    Household size. For example, to compute poverty at the individual level, one will want to weight household-level observations by household size (in addition to sampling weights, best set in survey design). {p_end}
 
-{p 0 4} {cmdab:hgroup}   Variable that captures a socio-demographic group. For example, this variable could equal 1 for rural households and 2 for urban ones. When this option is used, the associated varlist should contain only one variable. {p_end}
+{p 0 4} {cmdab:hgroup}   Variable that captures a socio-demographic group. For example, this variable could equal 1 for rural households and 2 for urban ones. {p_end}
 
 {p 0 4} {cmdab:index}  To indicate the number of the desired MD poverty index: {p_end}
 
@@ -82,7 +83,10 @@ by default.  {p_end}
 {p 10 4} {cmd:}    - The option av(varname) instead of a1() a2()...a10().  {p_end}
 {p 10 4} {cmd:}    - The option alv(varname) instead of al1() al2()...al10().  {p_end}
 {p 10 4} {cmd:}    - The option bv(varname) instead of b1() b2()...b10().  {p_end}
-{p 6 9} {cmd:}         Note that the imdpov supports more than 10 dimensions when the option pinfo(vars) is used. {p_end}
+{p 6 9} {cmd:}   - The option wv(varname) instead of w1() w2()...w10().  {p_end}
+{p 6 9} {cmd:3-}   With more than 10 dimensions, the option pinfo(vars) must be used. A parameter whose variable is not given has its default value for all the dimensions. {p_end}
+{p 0 4} {cmd:ndims: } With pinfo(vars), the number of dimensions. By default, all the rows that contain the name of a variable, from the first one. {p_end}
+{p 0 4} {cmd:Missing values: } An observation with a missing value in one dimension, or in hsize, is left out; the number of these observations is displayed. The indices 2 and 4 divide the line by the value: an observation with a value of 0 or less is also left out, and counted. {p_end}
  
 
 {title:Specific options:}
