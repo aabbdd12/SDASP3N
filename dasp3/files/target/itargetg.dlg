@@ -72,7 +72,7 @@ BEGIN
   
    COMBOBOX  cb_cnor      610    @     250      .,                 ///
             dropdownlist                                          ///
-            default(no) contents(cb_cnor)  values(cb_cnor_val) option(cnor)  
+            default(no) contents(cb_cnor)  values(cb_cnor_val) option(cnor) onselchange(program tg_amount)  
 
 
     TEXT  tntype    460    +35    150      .,                 ///  
@@ -81,7 +81,7 @@ BEGIN
    COMBOBOX  cb_ttype   610    @     250      .,                 ///
             dropdownlist                                          ///
             default(lump) contents(cb_ttype)  values(cb_ttype_val) option(type) ///
-             onselchangelist(cond_change_c)
+             onselchange(program tg_amount)
 
 
     TEXT txt_cm    460    +35    150      .,                 ///  
@@ -437,6 +437,29 @@ INCLUDE gr_overall
 
 HELP hlp1,   view("help itargetg")
 RESET res1
+PROGRAM tg_amount
+BEGIN
+if main.cb_ttype.iseq("prop") & main.cb_cnor.iseq("no") {
+call main.txt_cm.hide
+call main.ed_cm.hide
+call main.txt_prop.show
+call main.ed_prop.show
+}
+if main.cb_ttype.iseq("lump") | main.cb_cnor.iseq("yes") {
+call main.txt_prop.hide
+call main.ed_prop.hide
+call main.txt_cm.show
+call main.ed_cm.show
+}
+if main.cb_cnor.iseq("yes") {
+call main.txt_cm.setlabel "Budget per head:"
+}
+if main.cb_cnor.iseq("no") {
+call main.txt_cm.setlabel "The constant amount:"
+}
+END
+
+
 PROGRAM command
 BEGIN
 	put "itargetg "

@@ -10,7 +10,8 @@ help for {hi:itargetc }{right:Dialog box:  {bf:{dialog itargetc}}}
 {p 8 12}{cmd:itargetc}  {it:varlist}{cmd:,} [  
 {cmd:HSize(}{it:varname}{cmd:)} 
 {cmd:CLIST(}{it:varlist}{cmd:)} 
-{cmd:TYPE(}{it:string}{cmd:)} 
+{cmd:CONSTAM(}{it:real}{cmd:)} 
+{cmd:PROP(}{it:real}{cmd:)} 
 {cmd:ALpha(}{it:real}{cmd:)} 
 {cmd:PLINE(}{it:real}{cmd:)} 
 {cmd:MIN(}{it:real}{cmd:)} 
@@ -19,7 +20,9 @@ help for {hi:itargetc }{right:Dialog box:  {bf:{dialog itargetc}}}
 {cmd:CNOR(}{it:string}{cmd:)}
 {cmd:DEC(}{it:int}{cmd:)}
 {cmd:DCI(}{it:string}{cmd:)}
-{cmd:LEVEL(}{it:string}{cmd:)}
+{cmd:LEVEL(}{it:real}{cmd:)}
+{cmd:CONF(}{it:string}{cmd:)}
+{cmd:DIF(}{it:string}{cmd:)}
 {cmd:LRES(}{it:int}{cmd:)} 
 {cmd:SRES(}{it:string}{cmd:)} 
 {cmd:DGRA(}{it:string}{cmd:)} 
@@ -31,7 +34,7 @@ help for {hi:itargetc }{right:Dialog box:  {bf:{dialog itargetc}}}
 {bind:{bf:[G]} {it:twoway_options}}{p_end}
 {synoptline}
  
-{p}where {cmd:varlist} is a list of variables. {p_end}
+{p}where {cmd:varlist} is the variable of well-being (income). {p_end}
 
 {title:Version} 15.0 and higher.
 
@@ -54,7 +57,7 @@ by default. {p_end}
 
 {p 0 4} {cmdab:hsize}   Household size. For example, to compute poverty at the individual level, one will want to weight household-level observations by household size (in addition to sampling weights, best set in survey design). {p_end}
   
-{p 0 4} {cmdab:clist}   List of component variables.  {p_end}
+{p 0 4} {cmdab:clist}   List of the components of the variable of well-being, for example the sources of income. This option is needed.  {p_end}
   
 {p 0 4} {cmdab:alpha}   To set the FGT parameter (alpha). By default, alpha=0. {p_end}
 
@@ -65,6 +68,12 @@ by default. {p_end}
 {p 0 4} {cmdab:max}    To set the maximum value for the range of the horizontal (poverty line) axis. {p_end}
  
 {p 0 4} {cmdab:type}    The lump-sum targeting is the default scheme of targeting. Select the option "prop" for the proportional scheme of targeting. {p_end}
+
+{p 0 4} {cmdab:constam}   To indicate the constant amount that each person with this component receives (1 by default). With cnor(yes), it is the budget per head of the whole population, for the two types of transfer. {p_end}
+
+{p 0 4} {cmdab:prop}    To indicate the increase of the component, in %, for the proportional scheme (100 by default). {p_end}
+
+{p 0 4} {cmdab:cnor}    Select the option "yes" to divide the impact by the cost of the transfer, per head of the population. By default, cnor(no). {p_end}
 
 {p 0 4} {cmdab:dci}    To draw the confidence interval of curves, select the option "yes". {p_end}
 

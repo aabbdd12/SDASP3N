@@ -53,7 +53,7 @@ by default. {p_end}
 
 {p 0 4} {cmdab:type}    The lump-sum targeting is the default scheme of targeting. Select the option "prop" for the proportional scheme of targeting. {p_end}
 
-{p 0 4} {cmdab:constam}   To indicate the constant amount of lump-sum targeting. {p_end}
+{p 0 4} {cmdab:constam}   To indicate the constant amount of lump-sum targeting. With cnor(yes), it is the budget per head of the whole population, for the two types of transfer. {p_end}
 
 {p 0 4} {cmdab:prop}    To indicate the proportion of the proportional scheme of targeting. {p_end}
 

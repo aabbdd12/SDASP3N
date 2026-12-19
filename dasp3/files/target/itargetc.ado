@@ -284,7 +284,7 @@ IMPON(string)
 cnor(string)
 DEC(int 9)
 DSTE(int 1)
-type(string)  LRES(int 0) SRES(string) DCI(string) LEVEL(real 95)
+type(string)  CONSTAM(real 1) PROP(real 100) LRES(int 0) SRES(string) DCI(string) LEVEL(real 95)
 CONF(string) DIF(string) MIN(string) MAX(string) DGRA(int 1) SGRA(string) EGRA(string) *];
 
 _get_gropts , graphopts(`options') ;
@@ -313,6 +313,10 @@ if ("`clist'"=="") {;
 dis as error "give the components of the welfare variable: clist(varlist)";
 exit 198;
 };
+                       local ampl = `constam';
+if ("`type'"=="prop")  local ampl = `prop'/100;
+/* normalized by the cost, constam() is the budget per head of the population, for the two types of transfer */
+if ("`type'"=="prop" & "`cnor'"=="yes" & regexm(`"`_opt'"', "[ ,)]constam *[(]")) local ampl = `constam';
 
 preserve;
 qui svyset ;
@@ -382,11 +386,11 @@ qui replace `EST'      = `r(spop)' in `k2';
 qui replace `EST2'      = `r(fgt)' in `k1';
 qui replace `EST2'      = `r(sfgt)' in `k2';
 
-qui replace `EST3'      = `r(impp)' in `k1';
-qui replace `EST3'      = `r(simpp)' in `k2';
+qui replace `EST3'      = `r(impp)'*`ampl' in `k1';
+qui replace `EST3'      = `r(simpp)'*`ampl' in `k2';
 
-qui replace `EST4'      = `r(impg)' in `k1';
-qui replace `EST4'      = `r(simpg)' in `k2';
+qui replace `EST4'      = `r(impg)'*`ampl' in `k1';
+qui replace `EST4'      = `r(simpg)'*`ampl' in `k2';
 
 
 qui replace `Variable' = "`label`f''" in `k1';
@@ -546,6 +550,7 @@ hsize(`hsize') component(``kk'') alpha(`alpha') min(`min') max(`max')
 type(`type') cnor(`cnor') dci(`dci') level(`level') conf(`conf') label(`label`f'');
 
 
+matrix _xx = _xx*`ampl';
 svmat double _xx;
 cap matrix drop _xx;
 if ("`dci'"=="no") rename _xx1 _cory`k';
@@ -590,6 +595,7 @@ hsize(`hsize')  alpha(`alpha') min(`min') max(`max')
 type(`type') cnor(`cnor') dci(`dci') level(`level') conf(`conf') label(population);
 
 
+matrix _xx = _xx*`ampl';
 svmat double _xx;
 cap matrix drop _xx;
 if ("`dci'"=="no") rename _xx1 _cory`k';

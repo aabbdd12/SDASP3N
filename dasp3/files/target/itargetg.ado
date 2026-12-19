@@ -309,7 +309,9 @@ dis as error "give the poverty line: pline(...), or a range of lines: min(...) m
 exit 198;
 };
                        local ampl = `constam';
-if ("`type'"=="prop")  local ampl = `prop'/100;  
+if ("`type'"=="prop")  local ampl = `prop'/100;
+/* normalized by the cost, constam() is the budget per head of the population, for the two types of transfer */
+if ("`type'"=="prop" & "`cnor'"=="yes" & regexm(`"`_opt'"', "[ ,)]constam *[(]")) local ampl = `constam';  
 
 qui svyset ;
 if ( "`r(settings)'"==", clear") qui svyset _n, vce(linearized);

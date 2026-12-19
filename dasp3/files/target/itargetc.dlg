@@ -81,7 +81,7 @@ BEGIN
  
 
            
-  GROUPBOX chk_per  450    10  430 240,                         ///
+  GROUPBOX chk_per  450    10  430 265,                         ///
            label("Options and parameters: ")         ///
   
    TEXT txt_al     +10    +25    140      .,                 ///  
@@ -97,7 +97,7 @@ BEGIN
   
    COMBOBOX  cb_cnor      610    @     260      .,                 ///
             dropdownlist                                          ///
-            default(no) contents(cb_cnor)  values(cb_cnor_val) option(cnor)  
+            default(no) contents(cb_cnor)  values(cb_cnor_val) option(cnor) onselchange(program tg_amount)  
 
 
     TEXT  tntype    460    +35    120      .,                 ///  
@@ -105,7 +105,17 @@ BEGIN
 
    COMBOBOX  cb_ttype      610    @     260      .,                 ///
             dropdownlist                                          ///
-            default(lump) contents(cb_ttype)  values(cb_ttype_val) option(type) 
+            default(lump) contents(cb_ttype)  values(cb_ttype_val) option(type) onselchange(program tg_amount)
+
+    TEXT txt_cm    460    +35    150      .,                 ///  
+                  label("The constant amount:   ")                           
+    EDIT  ed_cm    610    @     260      .,                 ///
+              option(constam)    default(1)    
+   TEXT txt_prop    460    @    150      .,                 ///  
+                  label("The proportion (in %):   ")                           
+    EDIT  ed_prop    610    @     260      .,                 ///
+              option(prop)    default(100)    
+
 
 
    RADIO    rad_bu3      460    +45     140      .,/*
@@ -397,11 +407,35 @@ INCLUDE gr_overall
 
 HELP hlp1,   view("help itargetc")
 RESET res1
+PROGRAM tg_amount
+BEGIN
+if main.cb_ttype.iseq("prop") & main.cb_cnor.iseq("no") {
+call main.txt_cm.hide
+call main.ed_cm.hide
+call main.txt_prop.show
+call main.ed_prop.show
+}
+if main.cb_ttype.iseq("lump") | main.cb_cnor.iseq("yes") {
+call main.txt_prop.hide
+call main.ed_prop.hide
+call main.txt_cm.show
+call main.ed_cm.show
+}
+if main.cb_cnor.iseq("yes") {
+call main.txt_cm.setlabel "Budget per head:"
+}
+if main.cb_cnor.iseq("no") {
+call main.txt_cm.setlabel "The constant amount:"
+}
+END
+
+
 PROGRAM command
 BEGIN
 	put "itargetc "
 	require  main.vl_var
 	varlist [main.vl_var]
+	require  main.vn_clist
 	beginoptions
 		       
 			optionarg main.ed_al
@@ -411,6 +445,12 @@ BEGIN
 		
 	
 		
+			if !main.ed_cm.isdefault() {
+			optionarg main.ed_cm
+			}
+			if !main.ed_prop.isdefault() {
+			optionarg main.ed_prop
+			}
 			optionarg main.ed_min
 			optionarg main.ed_max
 
