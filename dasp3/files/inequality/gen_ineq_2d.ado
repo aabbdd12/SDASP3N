@@ -120,7 +120,7 @@ qui replace `_ths1'=`_ths1'*`cd1';
 qui sum `cd1';
 if (`r(sum)'==0) {;
 dis as error " With condition(s) of distribution_1, the number of observations is 0.";
-exit;
+exit 2000;
 };
 };
 
@@ -131,7 +131,7 @@ qui replace `_ths2'=`_ths2'*`cd2';
 qui sum `cd2';
 if (`r(sum)'==0) {;
 dis as error " With condition(s) of distribution_2, the number of observations is 0.";
-exit;
+exit 2000;
 };
 };
 
@@ -276,16 +276,16 @@ tokenize  `namelist';
 
 tempvar   _ths`dd';
 qui gen  `_ths`dd''=1;
-if ( "`hsize`dd'''"!="") qui replace `_ths`dd''=`hsize`dd'';
+if ( "`hsize`dd''"!="") qui replace `_ths`dd''=`hsize`dd'';
 
 tempvar cd`dd';
 if ( "`cond`dd''"!="") {;
-gen `cd`dd''=`cond';
+gen `cd`dd''=(`cond`dd'');
 qui replace `_ths`dd''=`_ths`dd''*`cd`dd'';
-qui sum `cd1';
+qui sum `_ths`dd'';
 if (`r(sum)'==0) {;
 dis as error " With condition(s) of distribution_1, the number of observations is 0.";
-exit;
+exit 2000;
 };
 };
 

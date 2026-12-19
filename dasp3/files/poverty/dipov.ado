@@ -26,19 +26,27 @@ foreach name of local indlist {;
 	if "`name'" == "`index'" local fal = 0;
 };
 if `fal' == 1 {;
-	dis as error "Wrong index(`index') option. The please select an index among the following indices: fgt, ede, watts and sst.";
-	exit;
+	dis as error "index(`index') is not an index of dipov: fgt, ede, watts or sst";
+	exit 198;
 };
 };
 
 if ("`pline1'" == "" & "`opl1'"  == "" ) {;
-dis as error "The option pline1(.) is required.";
-exit;
+dis as error "give the poverty line of the first distribution: pline1(...) or opl1(...)";
+exit 198;
 };
 
 if ("`pline2'" == ""  & "`opl2'"  == "") {;
-dis as error "The option pline2(.) is required.";
-exit;
+dis as error "give the poverty line of the second distribution: pline2(...) or opl2(...)";
+exit 198;
+};
+if ("`index'" == "ede" & `alpha' <= 0) {;
+dis as error "with index(ede), alpha() must be greater than 0";
+exit 198;
+};
+if (inlist("`index'","watts","sst") & ("`opl1'" != "" | "`opl2'" != "")) {;
+dis as error "opl1() and opl2() are for the indices fgt and ede";
+exit 198;
 };
 /*
 if "`index'" == "fgt" {;

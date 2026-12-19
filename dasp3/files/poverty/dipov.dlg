@@ -82,7 +82,7 @@ INCLUDE basic_pov
   SPINNER prop1    110  @   60 ., ///
           min(1) max(100) default(50) label(" % of the ")  option(prop1) 
           
-  TEXT    ofthe1    180  @   40 ., ///
+  TEXT    ofthe1    180  @   50 ., ///
            label(" % of the ")                   
    
    
