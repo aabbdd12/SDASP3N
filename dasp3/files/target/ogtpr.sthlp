@@ -30,13 +30,13 @@ by default. {cmd:ogtpr} estimates the group-lump-sum transfers  to reduce optima
 
 {p 0 4} {cmdab:hsize}        Household size. For example, to compute poverty at the individual level, one will want to weight household-level observations by household size (in addition to sampling weights, best set in survey design). {p_end}
 
-{p 0 4} {cmdab:hgroup}       Variable that captures the socio-demographic group to be used in the decomposition. For example, for an urban-rural decomposition of poverty, this variable could equal 1 for rural households and 2 for urban ones. The associated varlist should contain only one variable. {p_end}
+{p 0 4} {cmdab:hgroup}       The groups that can receive a transfer, for example the areas or the occupations. All the members of a group receive the same amount. This option is needed. {p_end}
 
 {p 0 4} {cmdab:alpha}        To set the FGT parameter (alpha). By default, alpha=0.   {p_end}
 
-{p 0 4} {cmdab:pline}        To set the poverty line. {p_end}
+{p 0 4} {cmdab:pline}        To set the poverty line. This option is needed. {p_end}
 
-{p 0 4} {cmdab:trans}        To set the fixed per capita lump sum transfer. {p_end}
+{p 0 4} {cmdab:trans}        To set the budget, per head of the whole population. This option is needed. {p_end}
 
 {p 0 4} {cmdab:partition}    How the size of each transfer is searched. {cmd:partition(adaptive)} (the default): without a grid. For alpha = 0, poverty falls only when a transfer reaches the poverty gap of a household, so the transfers compared are these gaps, among those that the remaining budget can pay; the small part of the budget that can take nobody out of poverty is left unused. For alpha >= 1, the transfers equalise the marginal fall of poverty per unit of cost between the groups helped, which is the optimum. {cmd:partition(fixed)}: on a uniform grid of part() points between 0 and the largest useful transfer, as in the earlier versions of DASP. {p_end}
 
@@ -47,6 +47,10 @@ by default. {cmd:ogtpr} estimates the group-lump-sum transfers  to reduce optima
 {p 0 4} {cmdab:dec}          To set the number of decimals used in the display of results. {p_end}
 
 
+
+{title:Variables created}
+
+{p 4 4} {it:varname}_tr: the variable of well-being after the optimal transfers to the groups. With ered(1), ptrans: the transfer that each person would receive with a perfect targeting of the same budget. {p_end}
 
 {title:Examples}
 sysuse bkf98I.dta, replace
@@ -61,6 +65,7 @@ Abdelkrim Araar
 
 {title:Reference(s)}  
 {p 4 4 2} 1 - Araar Abdelkrim  and Luca Tiberti (2020)	{browse	"https://aabbdd12.github.io/SDASP3N/dasp3/refs/Optimal_Targeting_and_Poverty_Reduction_april2020.pdf": Optimal Population Group Targeting and Poverty Reduction},	mimeo {p_end}
+{p 4 4 2} 2 - Araar, A. (2026). Optimal Group Targeting for Poverty Reduction: Bridging Theory and Algorithm. Zenodo. {browse "https://doi.org/10.5281/zenodo.21216710"} {p_end}
 
 
 {title:Contact}

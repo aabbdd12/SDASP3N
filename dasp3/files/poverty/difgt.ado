@@ -85,11 +85,11 @@ syntax varlist(min=1 max=1) [, FWeight(string) HGroup(string) GNumber(integer 1)
 PLine(string) ALpha(real 0) type(string)];
 tokenize `varlist';
 tempvar fw ga hy;
-gen `hy' = `1';
-gen `fw'=1;
+qui gen `hy' = `1';
+qui gen `fw'=1;
 if ("`fweight'"~="")    qui replace `fw'=`fw'*`fweight';
 if ("`hgroup'" ~="")    qui replace `fw'=`fw'*(`hgroup'==`gnumber');
-gen `ga' = 0;
+qui gen `ga' = 0;
 if (`alpha'==0) qui replace `ga' = (`pline'>`hy');
 if (`alpha'~=0) qui replace `ga' = ((`pline'-`hy'))^`alpha' if (`pline'>`hy');
 qui sum `ga' [aweight= `fw'];

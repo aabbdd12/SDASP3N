@@ -755,8 +755,8 @@ struct _dk_grp rowvector _dk_ogt_read(string scalar yv, string scalar wv, string
 		S[g].W = quadsum(X[s, 2])
 		d = z :- X[s, 1]; w = X[s, 2]
 		o = selectindex(d :> 0 :& w :> 0)
-		d = d[o]; w = w[o]
-		S[g].n = rows(d)
+		S[g].n = length(o)     /* a group with one member, who is not poor: o is 1 x 0 */
+		if (S[g].n) { d = d[o]; w = w[o]; }
 		if (S[g].n) {
 			o = order((d, (1::rows(d))), (1, 2))
 			S[g].d = d[o]; S[g].w = w[o]
