@@ -89,6 +89,7 @@ local mub = el(_aa,1,1);
 local cons=`mub'/`mua';
 local cpl=`cons'*`pl';
 local gam=`mua'/(`mub'*`pl');
+if (`pl'==0) local gam=0;
 
 local pprmua=0;
 local pprmub=0;
@@ -120,6 +121,10 @@ qui sum `fweight';
 local suma2=`r(sum)';
 local pprmua=-`al'/(`pl'*`mub')*`suma1'/`suma2';
 local pprmub=`al'*`mua'/(`pl'*`mub'^2)*`suma1'/`suma2';
+if (`pl'==0) {;
+local pprmua=0;
+local pprmub=0;
+};
 };
 };
 
@@ -410,7 +415,7 @@ if ( "`hsize2'"!="") qui replace _ths2=`hsize2';
 if ( "`cond2'"!="") {;
 gen `cd2'=`cond2';
 qui replace _ths2=_ths2*`cd2';
-qui sum `cd2i';
+qui sum `cd2';
 if (`r(sum)'==0) {;
 dis as error " With condition(s) of distribution_2, the number of observations is 0.";
 exit;
@@ -432,7 +437,7 @@ gen __lb=0;
 gen __ub=0;
 local _step=(`max'-`min')/100;
 forvalues i=1/101 {;
-local pl=(`i'-1)*`_step';
+local pl=`min'+(`i'-1)*`_step';
 icrpoor2d `1' `2' ,  fweight(_fw) hsize1(_ths1) hsize2(_ths2) pl(`pl')  al(`alpha') type(`type')  
 conf(`conf') level(`level');
 qui replace __pline =`pl'      in `i';
@@ -480,7 +485,7 @@ cap gen __vmua=0;
 local _step=(`max'-`min')/100;
 dis "STEP 1/3";
 forvalues i=1/101 {;
-local pl=(`i'-1)*`_step';
+local pl=`min'+(`i'-1)*`_step';
 icrpoor2_A `1' ,  hsize(_ths1 ) pl(`pl') al(`alpha') type(`type')  conf(`conf') level(`level');
 
 qui replace __est1  = `r(est)'   in `i';
@@ -533,7 +538,7 @@ gen __pprmua=0;
 gen __stdn=0;
 dis "STEP 2/3";
 forvalues i=1/101 {;
-local pl=(`i'-1)*`_step';
+local pl=`min'+(`i'-1)*`_step';
 local mua =el(MTA,`i',3);
 local vmua=el(MTA,`i',4);
 icrpoor2_B `2' , fweight(_fw) hsize(_ths2 ) pl(`pl') al(`alpha') mua(`mua') vmua(`vmua') type(`type') 
@@ -576,7 +581,7 @@ local _step=(`max'-`min')/100;
 dis "STEP 3/3";
 
 forvalues i=1/101 {;
-local pl=(`i'-1)*`_step';
+local pl=`min'+(`i'-1)*`_step';
 
 _dasp_wvar;
 if ( "`r(settings)'"==", clear") qui svyset _n, vce(linearized);

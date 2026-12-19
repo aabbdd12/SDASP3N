@@ -67,9 +67,9 @@ by default. {p_end}
 
 {p 0 4} {cmdab:alpha}    To set the FGT parameter (alpha). By default, alpha=0.   {p_end}
 
-{p 0 4} {cmdab:min}    To set the minimum value for the range of the horizontal (poverty line) axis. {p_end}
+{p 0 4} {cmdab:min}    To set the minimum value for the range of the horizontal (poverty line) axis. By default, min=0. {p_end}
  
-{p 0 4} {cmdab:max}    To set the maximum value for the range of the horizontal (poverty line) axis. {p_end}
+{p 0 4} {cmdab:max}    To set the maximum value for the range of the horizontal (poverty line) axis. This option is required. {p_end}
  
 {p 0 4} {cmdab:type}  To estimate non-normalised FGT (not normalised by the poverty line) curves, select the option "not".  {p_end}
 

@@ -122,8 +122,8 @@ local pprmu11= `pl'/`mu2'*`r(den)';
 local pprmu12=-`pl'*`mu1'/(`mu2'^2)*`r(den)';
 
 ifgtidens `fweight2' `2' `cpl2';
-local pprmu21= `pl'/`mu1'*`r(den)';
-local pprmu22=-`pl'*`mu2'/(`mu1'^2)*`r(den)';
+local pprmu22= `pl'/`mu1'*`r(den)';
+local pprmu21=-`pl'*`mu2'/(`mu1'^2)*`r(den)';
 
 };
 
@@ -168,6 +168,8 @@ local tt=invttail(`fr',`lvl');
 
 
 
+qui sum `fweight1'; local rhs=`r(sum)';
+qui sum `fweight2'; local rhs=`rhs'/`r(sum)';
 qui gen  `num1'=0;
 qui gen  `num2'=0;
 qui gen  `num12'=0;
@@ -178,7 +180,7 @@ if (`al' ~= 0)  qui replace `num1'  = `hs1'*((`pl'-`1')/`pl')^`al'  if (`pl'>`1'
 local pla1 = `pl'*`mu1'/`mu2';
 if (`al' == 0)  qui replace `num12'  = `hs1'*(`pla1'> `1');
 if (`al' ~= 0)  qui replace `num12'  = `hs1'*((`pla1'-`1')/`pla1')^`al'  if (`pla1'>`1' & `pla1'!=0);
-qui replace `num12'  = `num12'+`pprmu11'*`hs1'*(`1'-`mu1')+`pprmu12'*`hs2'*(`2'-`mu2');  
+qui replace `num12'  = `num12'+`pprmu11'*`hs1'*(`1'-`mu1')+`pprmu12'*`rhs'*`hs2'*(`2'-`mu2');  
 
 if (`al' == 0)  qui replace `num2'  = `hs2'*(`pl'> `2');
 if (`al' ~= 0)  qui replace `num2'  = `hs2'*((`pl'-`2')/`pl')^`al'  if (`pl'>`2' & `pl'!=0); 
@@ -186,7 +188,7 @@ if (`al' ~= 0)  qui replace `num2'  = `hs2'*((`pl'-`2')/`pl')^`al'  if (`pl'>`2'
 local pla2 = `pl'*`mu2'/`mu1';
 if (`al' == 0)  qui replace `num22'  = `hs2'*(`pla2'> `2');
 if (`al' ~= 0)  qui replace `num22'  = `hs2'*((`pla2'-`2')/`pla2')^`al'  if (`pla2'>`2' & `pla2'!=0);
-qui replace `num22'  = `num22'+`pprmu22'*`hs2'*(`2'-`mu2')+`pprmu21'*`hs1'*(`1'-`mu1'); 
+qui replace `num22'  = `num22'+`pprmu22'*`hs2'*(`2'-`mu2')+`pprmu21'/`rhs'*`hs1'*(`1'-`mu1'); 
 
 
 
@@ -230,7 +232,7 @@ cap matrix drop gra;
 matrix gra = (
 -1/$sv2\
 $sv1/$sv2^2\
-1/$sv2\
+1/$sv4\
 -$sv3/$sv4^2\
 0\
 0
@@ -336,7 +338,7 @@ local est = 0.5*(($sv5-$sv1)/$sv2+($sv3-$sv6)/$sv4);
 cap matrix drop gra;
 matrix gra = (
 -1/$sv2\
-($sv1-$sv2)/$sv2^2\
+($sv1-$sv5)/$sv2^2\
 1/$sv4\
 ($sv6-$sv3)/$sv4^2\
 1/$sv2\
@@ -455,7 +457,6 @@ if (`al' ~= 0)  qui replace `num2'  = `hs'*((`pla'-`1')/`pla')^`al'  if (`pla'>`
 if ("`pprim'"~="") qui replace   `num12' = `num' - `pprim'*`hs'*(`1'-`mu1'); 
  qui replace   `num2'  = `num2'+`pprmu1'*`hs'*(`1'-`mu1'); 
  if ("`pprim'"~="")             qui replace   `num13' =`num2'- `num' - `pprim'*`hs'*(`1'-`mu1'); 
- if ("`pprim'"~="" & `per'==2) qui replace   `num13' =`num2'- `num' + `pprim'*`hs'*(`1'-`mu1'); 
  if ("`pprim'"~="") qui replace  `num14' =`num2'+ `num' - `pprim'*`hs'*(`1'-`mu1'); 
 };
 
@@ -482,7 +483,7 @@ global sv3=el(_aa,1,3);
               local est = ($sv1-$sv2)/$sv3;
 if (`per'==2) local est=-`est';
 
-local add=(`pprmu2')^2*`vmu2';
+local add=(`pprmu2'*$sv3)^2*`vmu2';
 
 cap drop matrix _vv;
 matrix _vv=e(V);
@@ -625,7 +626,7 @@ if ( "`hsize2'"!="") qui replace `ths2'=`hsize2';
 if ( "`cond2'"!="") {;
 gen `cd2'=`cond2';
 qui replace `ths2'=`ths2'*`cd2';
-qui sum `cd2i';
+qui sum `cd2';
 if (`r(sum)'==0) {;
 dis as error "With the condition(s) of distribution_2, the number of observations is 0.";
 exit;
@@ -675,7 +676,7 @@ cap ereturn clear;
 if (`"`wname'"'~="") qui replace `fw2'=`fw2'*`wname';
 cap ereturn clear; 
 
-dfgtgr2 `2' ,  hsize(_ths2 ) pl(`pl2') al(`alpha') level(`level');
+dfgtgr2 `2' ,  hsize(_ths2 ) pl(`pl2') al(`alpha') level(`level') conf(`conf');
 global mu2=`r(mu)';
 global vmu2=`r(vmu)';
 
@@ -715,7 +716,7 @@ cap ereturn clear;
 if (`"`wname'"'~="") qui replace `fw1'=`fw1'*`wname';
 
 
-dfgtgr2 `1' ,  hsize(_ths1 ) pl(`pline') al(`alpha') level(`level') mu2($mu2) vmu2($vmu2) sco(1);
+dfgtgr2 `1' ,  hsize(_ths1 ) pl(`pline') al(`alpha') level(`level') conf(`conf') mu2($mu2) vmu2($vmu2) sco(1);
 global mu1 =`r(mu)';
 global vmu1=`r(vmu)';
 local pprima=`r(pprima)';
@@ -764,7 +765,7 @@ global wat2=`r(watts)';
 if ("`conf'"!="ts") local lvl=(100-`level')/100;
 if ("`conf'"=="ts") local lvl = (1-(100-`level')/200);
 local zzz=invnorm(`lvl');
-dfgtgr2 `2' ,  hsize(_ths2 ) pl(`pline') al(`alpha') level(`level') mu2($mu1) vmu2($vmu1) pprim(`pprima') sco(1) per(2);
+dfgtgr2 `2' ,  hsize(_ths2 ) pl(`pline') al(`alpha') level(`level') conf(`conf') mu2($mu1) vmu2($vmu1) pprim(`pprima') sco(1) per(2);
 
 
 local varas2=`r(vara3)';
@@ -832,7 +833,7 @@ cap local wname=`"`e(wvar)'"';
 cap ereturn clear; 
 if (`"`wname'"'~="") qui replace `fw1'=`fw1'*`wname';
 
-dfgtgr2 `1' ,  hsize(_ths1 ) pl(`pline') al(`alpha') level(`level') mu2($mu2) vmu2($vmu2) pprim(`pprima') sco(1);
+dfgtgr2 `1' ,  hsize(_ths1 ) pl(`pline') al(`alpha') level(`level') conf(`conf') mu2($mu2) vmu2($vmu2) pprim(`pprima') sco(1);
 
 local varas1=`r(vara3)';
 local varasr1=`r(vara4)';

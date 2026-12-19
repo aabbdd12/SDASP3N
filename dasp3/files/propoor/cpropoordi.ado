@@ -196,7 +196,7 @@ if ( "`hsize2'"!="") qui replace _ths2=`hsize2';
 if ( "`cond2'"!="") {;
 gen `cd2'=`cond2';
 qui replace _ths2=_ths2*`cd2';
-qui sum `cd2i';
+qui sum `cd2';
 if (`r(sum)'==0) {;
 dis as error " With condition(s) of distribution_2, the number of observations is 0.";
 exit;
@@ -276,7 +276,8 @@ if ("`nona'" == "" | "`nona'" == "final")  {;
 cap matrix drop _xx2;
 matrix rename _xx _xx2;
 
-forvalues j=2/$ncomp {;
+local j0 = cond(`min'>0, 1, 2);
+forvalues j=`j0'/$ncomp {;
 
 local perc = `min'+(`j'-1)*`step';
 cap drop `b1' `s1' `m1' `sb1' `ss1' `sm1';

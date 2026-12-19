@@ -99,7 +99,7 @@ local pprmu2=0;
 if (`al'==0) {;
 tempvar una;
 gen `una'=1;
-ipropidens `una' `1' `cpl';
+ipropidens `fweight1' `1' `cpl';
 local pprmu1= `pl'/`mu2'*`r(den)';
 local pprmu2=-`pl'*`mu1'/(`mu2'^2)*`r(den)';
 };
@@ -110,7 +110,7 @@ if ("`type'"~="nor") {;
 tempvar ngap;
 gen `ngap' = 0;
 qui replace `ngap' = (`cpl'-`1')^`al1'     if (`cpl'>`1');
-qui sum `ngap';
+qui sum `ngap' [aw=`fweight1'];
 local suma1=`r(mean)';
 local pprmu1= `al'*`pl'/`mu2'*`suma1';
 local pprmu2=-`al'*`pl'*`mu1'/(`mu2'^2)*`suma1';
@@ -121,7 +121,7 @@ tempvar ngap try;
 gen `ngap' = 0;
 gen `try'= (`1'/`pl')*(`mu2'/`mu1');
 qui replace `ngap' = (1-`try')^`al1'*`1'/`pl'      if (1>`try');
-qui sum `ngap';
+qui sum `ngap' [aw=`fweight1'];
 local suma1=`r(mean)';
 local pprmu1= `al'*`mu2'/(`mu1'^2)*`suma1';
 local pprmu2=-`al'/`mu1'*`suma1';
@@ -131,8 +131,11 @@ local pprmu2=-`al'/`mu1'*`suma1';
 
 
 qui gen     `fnum1' = `hs1'*(`pl'> `1');
+qui count if (`hs1'>0) != (`hs2'>0);
+local same=(`r(N)'==0);
 qui gen     `wnum1' =  0;
 qui replace `wnum1' = -`hs1'*((`1'/`1'))  if (`pl'>`1');
+if (`same'==0) qui replace `wnum1' = -`hs1'*log(`1'/`pl')  if (`pl'>`1');
 
 
 qui gen  `num1'=0;
@@ -140,18 +143,21 @@ if (`al' == 0) qui replace                      `num1' = `hs1'*(`pl'> `1') ;
 if (`al' ~= 0  & "`type'"~="nor" )  qui replace `num1' = `hs1'*(`pl'-`1')^`al'          if (`pl'>`1');
 if (`al' ~= 0  & "`type'"=="nor" )  qui replace `num1' = `hs1'*((`pl'-`1')/`pl')^`al'  if (`pl'>`1' & `pl'!=0);
 
+qui svy: mean `hs1' `hs2';
+local rhs=_b[`hs1']/_b[`hs2'];
 qui gen  `num12'=0;
 local pla = `pl'*`mu1'/`mu2';
 if (`al' == 0) qui replace                      `num12'  = `hs1'*(`pla'> `1');
 if (`al' ~= 0  & "`type'"~="nor" )  qui replace `num12'  = `hs1'*(`pla'-`1')^`al' if (`pla'>`1');
 if (`al' ~= 0  & "`type'"=="nor" )  qui replace `num12'  = `hs1'*((`pla'-`1')/`pla')^`al'  if (`pla'>`1' & `pla'!=0);
 
-qui replace   `num12' = `num12'+`pprmu1'*`hs1'*(`1'-`mu1')+`pprmu2'*`hs2'*(`2'-`mu2');
+qui replace   `num12' = `num12'+`pprmu1'*`hs1'*(`1'-`mu1')+`pprmu2'*`rhs'*`hs2'*(`2'-`mu2');
 
 
 
 qui gen     `wnum2' =  0;
-qui replace `wnum2' = -`hs2'*((`2'/`1'))  if (`pl'>`1');
+if (`same'==1) qui replace `wnum2' = -`hs2'*((`2'/`1'))  if (`pl'>`1');
+if (`same'==0) qui replace `wnum2' = -`hs2'*log(`2'/`pl')  if (`pl'>`2');
 
 
 
@@ -256,7 +262,7 @@ matrix mat=e(V);
 cap matrix drop gra;
 matrix gra=
 (
-($s4*`B'-`A')/(`B'^2) \
+($s4*(`B'-`A'))/(`B'^2) \
 -$s3/`B'\
 0 \
 $s4*`A'/(`B'^2) \
@@ -275,7 +281,7 @@ local std1= el(_zz,1,1)^0.5;
 cap matrix drop gra;
 matrix gra=
 (
- `F'*(($s4*`B'-`A')/(`B'^2)) \
+ `F'*(($s4*(`B'-`A'))/(`B'^2)) \
  `E'*($s6/`D')-`F'*($s3/`B')\
 -`E'*(($s4*(`D'+`C'))/`D'^2) \
  `F'*($s4*`A'/(`B'^2)) \
@@ -426,7 +432,7 @@ local pprmu2=0;
 if (`al'==0) {;
 tempvar una;
 gen `una'=1;
-ipropidens `una' `1' `cpl';
+ipropidens `fweight' `1' `cpl';
 local pprmu1= `pl'/`mu2'*`r(den)';
 local pprmu2=-`pl'*`mu1'/(`mu2'^2)*`r(den)';
 };
@@ -437,7 +443,7 @@ if ("`type'"~="nor") {;
 tempvar ngap;
 gen `ngap' = 0;
 qui replace `ngap' = (`cpl'-`1')^`al1'     if (`cpl'>`1');
- sum `ngap';
+qui sum `ngap' [aw=`fweight'];
 local suma1=`r(mean)';
 local pprmu1= `al'*`pl'/`mu2'*`suma1';
 local pprmu2=-`al'*`pl'*`mu1'/(`mu2'^2)*`suma1';
@@ -448,7 +454,7 @@ tempvar ngap try;
 gen `ngap' = 0;
 gen `try'= (`1'/`pl')*(`mu2'/`mu1');
 qui replace `ngap' = (1-`try')^`al1'*`1'/`pl'      if (1>`try');
-qui sum `ngap';
+qui sum `ngap' [aw=`fweight'];
 local suma1=`r(mean)';
 local pprmu1= `al'*`mu2'/(`mu1'^2)*`suma1';
 local pprmu2=-`al'/`mu1'*`suma1';
@@ -477,16 +483,13 @@ if (`al' == 0) qui replace                      `num2'  = `hs'*(`pla'> `1');
 if (`al' ~= 0  & "`type'"~="nor" )  qui replace `num2'  = `hs'*(`pla'-`1')^`al' if (`pla'>`1');
 if (`al' ~= 0  & "`type'"=="nor" )  qui replace `num2'  = `hs'*((`pla'-`1')/`pla')^`al'  if (`pla'>`1' & `pla'!=0);
 qui replace   `num2' = `num2'+`pprmu1'*`hs'*(`1'-`mu1');
-local add=(`pprmu2')^2*$vmu2;
 qui svy: mean `num' `hs' `hsy' `num2' ;
 cap drop matrix _aa;
 matrix _aa=e(b);
 cap drop matrix _vv;
 matrix _vv = e(V);
-cap drop _vv;
-svmat _vv;
-qui replace _vv4 = _vv4[4]+`add' in 4;
-mkmat _vv1 _vv2 _vv3 _vv4 in 1/4, matrix(mat1);
+matrix mat1=_vv;
+global dpm2=`pprmu2';
 end;
 
 
@@ -542,7 +545,7 @@ if ( "`hsize2'"!="") qui replace _ths2=`hsize2';
 if ( "`cond2'"!="") {;
 gen `cd2'=`cond2';
 qui replace _ths2=_ths2*`cd2';
-qui sum `cd2i';
+qui sum `cd2';
 if (`r(sum)'==0) {;
 dis as error " With the condition(s) of distribution_2, the number of observations is 0.";
 exit;
@@ -651,12 +654,14 @@ matrix gra1=
 $s4*`A'/(`B'^2)
 );
 
+local d4 = -($s4*`A'/(`B'^2))*$s2*$dpm2*$s6/$s4^2;
+local d6 =  ($s4*`A'/(`B'^2))*$s2*$dpm2/$s4;
 cap matrix drop gra2;
 matrix gra2=
 (
 -$s2/`B'\
-($s1*`B'-($s1-$s7)*`A')/(`B'^2) \
-0
+($s1*`B'-($s1-$s7)*`A')/(`B'^2)+`d4' \
+`d6'
 );
 
 cap matrix drop _zz;
@@ -686,12 +691,14 @@ matrix gra1=
  `F'*($s4*`A'/(`B'^2))
 );
 
+local d4 = -(`F'*($s4*`A'/(`B'^2)))*$s2*$dpm2*$s6/$s4^2;
+local d6 =  (`F'*($s4*`A'/(`B'^2)))*$s2*$dpm2/$s4;
 cap matrix drop gra2;
 matrix gra2=
 (
 -`F'*($s2/`B') \
--`E'*($s5*(`D'+`C')/`D'^2) + `F'*(($s1*`B'-($s1-$s7)*`A')/(`B'^2)) \
- `E'*$s2/`D'
+-`E'*($s5*(`D'+`C')/`D'^2) + `F'*(($s1*`B'-($s1-$s7)*`A')/(`B'^2))+`d4' \
+ `E'*$s2/`D'+`d6'
 );
 
 cap matrix drop _zz;
@@ -743,12 +750,14 @@ matrix gra1=
  `F'*($s4*(`B'+`A')/(`B'^2))
 );
 
+local d4 = -(`F'*($s4*(`B'+`A')/(`B'^2)))*$s2*$dpm2*$s6/$s4^2;
+local d6 =  (`F'*($s4*(`B'+`A')/(`B'^2)))*$s2*$dpm2/$s4;
 cap matrix drop gra2;
 matrix gra2=
 (
 -`F'*($s2/`B') \
--`E'*($s5*(`D'+`C')/`D'^2) + `F'*(($s7*`B'-($s1-$s7)*`A')/(`B'^2)) \
- `E'*$s2/`D'
+-`E'*($s5*(`D'+`C')/`D'^2) + `F'*(($s7*`B'-($s1-$s7)*`A')/(`B'^2))+`d4' \
+ `E'*$s2/`D'+`d6'
 );
 
 cap matrix drop _zz;

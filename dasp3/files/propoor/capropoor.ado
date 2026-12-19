@@ -166,7 +166,7 @@ if ( "`hsize2'"!="") qui replace _ths2=`hsize2';
 if ( "`cond2'"!="") {;
 gen `cd2'=`cond2';
 qui replace _ths2=_ths2*`cd2';
-qui sum `cd2i';
+qui sum `cd2';
 if (`r(sum)'==0) {;
 dis as error " With condition(s) of distribution_2, the number of observations is 0.";
 exit;
@@ -189,7 +189,7 @@ gen __ub=0;
 local _step=(`max'-`min')/100;
 
 forvalues i=1/101 {;
-local pl=(`i'-1)*`_step';
+local pl=`min'+(`i'-1)*`_step';
 local pl2=`pl'+`abs';
 ifgtaprop2d `1' `2' ,  hsize1(_ths1) hsize2(_ths2) pl(`pl') pl2(`pl2')  al(`alpha') type(`type')  conf(`conf') level(`level') ;
 qui replace __pline =`pl'      in `i';
@@ -239,7 +239,7 @@ local _step=(`max'-`min')/100;
 
 dis "STEP 1/2";
 forvalues i=1/101 {;
-local pl=(`i'-1)*`_step';
+local pl=`min'+(`i'-1)*`_step';
 ifgtaprop2_D `1' ,  hsize(_ths1 ) pl(`pl') al(`alpha') type(`type') conf(`conf') level(`level');
 qui replace __est1  = `r(est)'   in `i';
 qui replace __std1  = `r(std)'   in `i';
@@ -290,7 +290,7 @@ cap gen __std2=0;
 local _step=(`max'-`min')/100;
 dis "STEP 2/2";
 forvalues i=1/101 {;
-local pl=(`i'-1)*`_step';
+local pl=`min'+(`i'-1)*`_step';
 local pl2=`pl'+`abs';
 ifgtaprop2_D `2' ,  hsize(_ths2 ) pl(`pl2') al(`alpha') type(`type')  conf(`conf') level(`level');
 qui replace __est2  = `r(est)'   in `i';
@@ -315,7 +315,7 @@ if ("`conf'"=="ts") local lvl = (1-(100-`level')/200);
 local zzz=invnorm(`lvl');
 
 forvalues i=1/101 {;
-local pl=(`i'-1)*`_step';
+local pl=`min'+(`i'-1)*`_step';
 local dif=el(MTB,`i',1)-el(MTA,`i',1);
 local std_dif=(el(MTA,`i',2)^2+el(MTB,`i',2)^2)^0.5;
 

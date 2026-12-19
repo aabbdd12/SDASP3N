@@ -15,6 +15,12 @@ cap program drop tabstr;
 program define tabstr, rclass;
 syntax namelist(min=1)[,   dec1(int 4)   dec2(int 4)   dec3(int 4)   dec4(int 4) dec5(int 4)   dec6(int 4) ];
 local nmat: word count `namelist' ;  
+if ("`dec1'"!="") local dec1=min(`dec1',8);
+if ("`dec2'"!="") local dec2=min(`dec2',8);
+if ("`dec3'"!="") local dec3=min(`dec3',8);
+if ("`dec4'"!="") local dec4=min(`dec4',8);
+if ("`dec5'"!="") local dec5=min(`dec5',8);
+if ("`dec6'"!="") local dec6=min(`dec6',8);
 tokenize `namelist' ;
 local nr = rowsof(`1');
 local nc = colsof(`1');
@@ -59,6 +65,12 @@ if "`conf'" == "" local conf = "ts" ;
 
 
 if "`level'" == "" local level = 95 ;                 
+if ("`dec1'"!="") local dec1=min(`dec1',8);
+if ("`dec2'"!="") local dec2=min(`dec2',8);
+if ("`dec3'"!="") local dec3=min(`dec3',8);
+if ("`dec4'"!="") local dec4=min(`dec4',8);
+if ("`dec5'"!="") local dec5=min(`dec5',8);
+if ("`dec6'"!="") local dec6=min(`dec6',8);
 tokenize `namelist' ;
 local nmat: word count `namelist' ;
 tabstr `namelist', dec1(`dec1')   dec2(`dec2')   dec3(`dec3')   dec4(`dec4') dec5(`dec5')   dec6(`dec6') ;
@@ -143,6 +155,12 @@ local bal7 = `bz6'+ 10   ;
 local hbl = `bz7' - `beg' + `wic3'-2 ;
 
 local beg0 = `beg' ;
+if ("`dec1'"!="") local dec1=min(`dec1',8);
+if ("`dec2'"!="") local dec2=min(`dec2',8);
+if ("`dec3'"!="") local dec3=min(`dec3',8);
+if ("`dec4'"!="") local dec4=min(`dec4',8);
+if ("`dec5'"!="") local dec5=min(`dec5',8);
+if ("`dec6'"!="") local dec6=min(`dec6',8);
 tokenize `namelist' ;
 
 		noi di in smcl in gr "{hline `beg'}{c TT}{hline `hbl'}";

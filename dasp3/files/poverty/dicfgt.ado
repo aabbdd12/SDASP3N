@@ -77,6 +77,11 @@ tokenize `namelist';
 
 
 
+if (`"`min'"'=="") local min=0;
+if (`"`max'"'=="") {;
+dis as error "option max() required: the highest poverty line of the curve";
+exit 198;
+};
 preserve;
 if ( (`"`file1'"'=="" & `"`file2'"'=="") | (`"`file1'"'==`"`file2'"')  ) {;
 if (`"`file1'"'~="") _dasp_use `"`file1'"';

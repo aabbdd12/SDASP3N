@@ -47,6 +47,11 @@ if ("`app'"=="")    local app="abs";
 if ("`app'"=="abs") local type ="not";
 if ("`app'"=="rel") local type ="nor";
 
+if (`"`min'"'=="") local min=0;
+if (`"`max'"'=="") {;
+dis as error "option max() required: the highest poverty line of the curve";
+exit 198;
+};
 cap matrix drop RES;
 
 dis "ESTIMATION IN PROGRESS";
@@ -70,7 +75,7 @@ cap drop _pline;
 cap drop _dif;    
 cap drop  _lb;    
 cap drop  _ub;   
-mat colnames RES	= _pline _dif _ub _lb; 
+mat colnames RES	= _pline _dif _lb _ub; 
 svmat RES, name(col) ;
 
 

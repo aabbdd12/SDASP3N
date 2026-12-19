@@ -128,7 +128,7 @@ tempvar cd2 ;
 if ( "`cond2'"!="") {;
 gen `cd2'=`cond2';
 qui replace `_ths2'=`_ths2'*`cd2';
-qui sum `cd2i';
+qui sum `cd2';
 if (`r(sum)'==0) {;
 dis as error " With condition(s) of distribution_2, the number of observations is 0.";
 exit;

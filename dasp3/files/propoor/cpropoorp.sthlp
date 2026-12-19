@@ -70,9 +70,9 @@ help for {hi:cpropoorp }{right:Dialog box:  {bf:{dialog cpropoorp}}}
 
 {p 0 4} {cmdab:cons}    To set the absolute pro-poor "standard": a constant. By default, cons=0.   {p_end}
 
-{p 0 4} {cmdab:min}    To set the minimum value for the range of the horizontal (poverty line) axis. {p_end}
+{p 0 4} {cmdab:min}    To set the minimum value for the range of the horizontal (poverty line) axis. By default, min=0. {p_end}
  
-{p 0 4} {cmdab:max}    To set the maximum value for the range of the horizontal (poverty line) axis. {p_end}
+{p 0 4} {cmdab:max}    To set the maximum value for the range of the horizontal (poverty line) axis. This option is required. {p_end}
  
 {p 0 4} {cmdab:lres}    If option "1" is selected, the (x,y) coordinates of the curves are listed. {p_end}
 

@@ -109,6 +109,17 @@ The three pro-poor indices that are estimated are:
 	Index1  =   ---------------------------
 	                      F_1(z)  
 
+This is the change in the Watts index, divided by the headcount of the first distribution.
+
+With one file and two variables of the same persons, Index1 is the average growth rate of the incomes
+of the initially poor persons:
+
+	             SUM (f_i) (x_2i/x_1i - 1) * I[z > x_1i]
+	Index1  =   -----------------------------------------
+	                      F_1(z)  
+
+When cond1() and cond2() select different persons of one file, the first formula is used.
+
 {title:[2] Kakwani & Pernia (2000) index} 
 
 	                 P_1(X_1, z, alpha) - P_2(X_2, z, alpha)             	                                  
