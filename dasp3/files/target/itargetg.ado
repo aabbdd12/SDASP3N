@@ -329,6 +329,7 @@ local grlab`tem' = label[`i'];
 };
 restore;
 preserve;
+_dasp_left `varlist' `hsize' `hgroup';
 qui tabulate `hgroup', matrow(gn);
 svmat int gn;
 global indica=r(r);
@@ -338,6 +339,7 @@ if ("`hgroup'"=="") {;
 tokenize `varlist';
 _nargs    `varlist';
 preserve;
+_dasp_left `varlist' `hsize';
 };
 
 local hweight=""; 

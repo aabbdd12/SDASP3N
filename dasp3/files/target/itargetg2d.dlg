@@ -31,19 +31,19 @@ GROUPBOX intvar       10     10    430  120,                      ///
 TEXT txt_prop1    300   +20     90     .,                ///  
                   label("Poverty lines")      
 TEXT   txt_var1       20    +20     100      .,/*
- */   label("Dimension 1:")  
+ */   label("Targeted:")  
   VARNAME  vl_var 120     @   160   .,                   ///
-           label("Variables 1")
+           label("Dimension 1")
   EDIT  ed_pline1      300    @     130      .,                  ///
-                  option(pline1)   default(10000)
+                  option(pline1)
            
   TEXT   txt_var2       20    +25     100      .,/*
- */   label("Dimension 2:")  
+ */   label("Second:")  
   VARNAME  v2_var 120     @   160   .,                   ///
-           label("Variables 2")
+           label("Dimension 2")
 		   
   EDIT  ed_pline2      300    @     130      .,                  ///
-                  option(pline2)   default(10000)		   
+                  option(pline2)		   
            
   TEXT     tx_var2      20    +85    100      .,                 ///
            label("Size  variable:   ")  
@@ -107,7 +107,7 @@ TEXT   txt_var1       20    +20     100      .,/*
               option(prop)    default(1)    
 
 TEXT     sp_txt  460      +45      160    .,                            /*
-                */ label("Level of the test in (%) : ") 
+                */ label("Level of the test, in %:") 
                 
 EDIT  sp_level    +160       @      250    .,                    /*
                 */ label("Confidence level")                            /*
@@ -115,11 +115,11 @@ EDIT  sp_level    +160       @      250    .,                    /*
                 */ option(slevel)
 				
 TEXT     spo_txt  460      +25      160    .,                            /*
-                */ label("Spill over parameter in (%):") 
+                */ label("Spill-over, in %:") 
                 
 EDIT  spo_level   +160       @      250    .,                    /*
-                */ label("SO")                            /*
-                */  default(10)                  /*
+                */ label("Spill-over")                    /*
+                */  default(0)                   /*
                 */ option(so)
 
   
@@ -257,6 +257,9 @@ BEGIN
 	varlist [main.vl_var]
 	require  main.v2_var
 	varlist [main.v2_var]
+	require  main.ed_pline1
+	require  main.ed_pline2
+	require  main.vn_hg
 	beginoptions
 		       
 			optionarg main.ed_al

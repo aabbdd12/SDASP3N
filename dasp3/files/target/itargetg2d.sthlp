@@ -23,13 +23,13 @@ help for {hi:itargetg2d }{right:Dialog box:  {bf:{dialog itargetg2d}}}
 
 
  
-{p}where {cmd:varlist} is a list of the two dimensional variables. {p_end}
+{p}where {cmd:varlist} is the dimension that receives the transfer, then the other one. {p_end}
 
 {title:Version} 15.0 and higher.
 
 {title:Description}
  
- {p}{cmd:itargetg2d} produces the following estimates and curves for a given list of population groups:{p_end}
+ {p}{cmd:itargetg2d} produces the following estimates for a given list of population groups:{p_end}
  
 {p 4 8}{inp:. Impact of targeting population groups with the first dimension of well-being on the bidimensional poverty indices (Duclos, Sahn and Younger (2006)).}{p_end}
 
@@ -44,12 +44,12 @@ by default. {p_end}
 
 {p 0 4} {cmdab:hsize}   Household size. For example, to compute poverty at the individual level, one will want to weight household-level observations by household size (in addition to sampling weights, best set in survey design). {p_end}
   
-{p 0 4} {cmdab:hgroup}   Variable that captures a socio-demographic group. For example, this variable could equal 1 for rural households and 2 for urban ones. When this option is used, the associated varlist should contain only one variable. If the values of variable {it:hgroup} are labelled, the graphs that will be produced will automatically show these labels.  {p_end}
+{p 0 4} {cmdab:hgroup}   The population groups to compare, for example the rural and the urban areas. This option is needed. {p_end}
   
 {p 0 4} {cmdab:alpha}   To set the FGT parameter (alpha). By default, alpha=0.  Note that alpha is supposed to be the same for the two dimensions.{p_end}
 
-{p 0 4} {cmdab:pline1}    To set the poverty line of the first  dimension. {p_end}
-{p 0 4} {cmdab:pline2}    To set the poverty line of the second dimension. {p_end}
+{p 0 4} {cmdab:pline1}    To set the poverty line of the first  dimension. This option is needed. {p_end}
+{p 0 4} {cmdab:pline2}    To set the poverty line of the second dimension. This option is needed. {p_end}
 
 {p 0 4} {cmdab:type}    The lump-sum targeting is the default scheme of targeting. Select the option "prop" for the proportional scheme of targeting. {p_end}
 
@@ -59,7 +59,9 @@ by default. {p_end}
 
 {p 0 4} {cmdab:slevel}    Level of the test, in % (5 by default). {p_end}
 
-{p 0 4} {cmdab:so}    Spill-over parameter, in % (0 by default). {p_end}
+{p 0 4} {cmdab:so}    Spill-over parameter, in % (0 by default): what one more unit of the first dimension adds to the second one. so(10): 0.10 unit. With type(prop): what an increase of 1% of the first dimension adds to the second one. so(10): 0.10%. {p_end}
+
+{p 0 4} {cmdab:cnor}    Select the option "yes" to divide the impact by the cost of the transfer, per head of the population. By default, cnor(no). {p_end}
 
 {title:Example}
 sysuse targeting.dta, replace

@@ -296,10 +296,28 @@ if ("`type'"=="")     local type="lump";
 if ("`cnor'"=="")     local cnor="no";
 if ("`dci'"=="")      local dci="no";
 if ("`conf'"=="")      local conf="ts";
+if (!inlist("`type'", "lump", "prop")) {;
+dis as error "type(`type') is not a scheme of targeting: type(lump) or type(prop)";
+exit 198;
+};
+if (!inlist("`cnor'", "yes", "no")) {;
+dis as error "cnor(`cnor'): yes or no";
+exit 198;
+};
+local _opt = lower(`"`0'"');
+if ("`max'"=="" & !regexm(`"`_opt'"', "[ ,)]pline *[(]")) {;
+dis as error "give the poverty line: pline(...), or a range of lines: min(...) max(...)";
+exit 198;
+};
+if ("`clist'"=="") {;
+dis as error "give the components of the welfare variable: clist(varlist)";
+exit 198;
+};
 
 preserve;
 qui svyset ;
 if ( "`r(settings)'"==", clear") qui svyset _n, vce(linearized);
+_dasp_left `varlist' `hsize' `clist';
 
 tokenize `varlist';
 local inc = "`1'" ;

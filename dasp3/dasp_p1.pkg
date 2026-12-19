@@ -91,3 +91,4 @@ f files/auxiliaries/_dasp_gsort.ado
 f files/auxiliaries/_dasp_plotly.mata
 f files/auxiliaries/_dasp_save3d.mata
 f files/auxiliaries/_dasp_prod.ado
+f files/auxiliaries/_dasp_left.ado
