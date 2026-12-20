@@ -11,31 +11,34 @@
 sysuse Nigeria_2004I, clear
 label define sector 1 "urban" 2 "rural", replace
 label values sector sector
-rbdineq income, indcat(zone sector) indcon(hhsize) ///
-        hsize(hhsize) dregres(1) dec(3)
+rbdineq income i.zone i.sector hhsize, hsize(hhsize) ///
+        dregres(1) dec(3)
 
 
 *------------------------------------------------------------------------------
 * The category of reference
 *------------------------------------------------------------------------------
-rbdineq income, indcat(zone sector) indcon(hhsize) ///
-        hsize(hhsize) refcat(mean) dec(3)
+rbdineq income i.zone i.sector hhsize, hsize(hhsize) ///
+        refcat(mean) dec(3)
+
+rbdineq income ib6.education ib6.zone, hsize(hhsize) ///
+        refcat(mean) dec(3)
 
 
 *------------------------------------------------------------------------------
 * Taxes and transfers in Canada
 *------------------------------------------------------------------------------
 sysuse can6, clear
-rbdineq X, indcon(T B) dregres(1) dec(3)
+rbdineq X T B, dregres(1) dec(3)
 
-rbdineq X, indcon(T B) index(ge) theta(0.7) ///
+rbdineq X T B, index(ge) theta(0.7) ///
         model(semilog) dregres(1) dec(3)
 
 
 *------------------------------------------------------------------------------
 * The formulas, without Shapley
 *------------------------------------------------------------------------------
-rbdineq X, indcon(T B) index(scvar) appr(analytic) ///
+rbdineq X T B, index(scvar) appr(analytic) ///
         noconstant dregres(1) dec(3)
 
 
@@ -43,4 +46,4 @@ rbdineq X, indcon(T B) index(scvar) appr(analytic) ///
 * Exercise: One variable less
 *------------------------------------------------------------------------------
 sysuse Nigeria_2004I, clear
-rbdineq income, indcat(zone sector) hsize(hhsize) dec(3)
+rbdineq income i.zone i.sector, hsize(hhsize) dec(3)

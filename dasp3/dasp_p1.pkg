@@ -106,3 +106,6 @@ f files/auxiliaries/_dasp_gpick.ado
 f files/auxiliaries/_dasp_gind.ado
 f files/auxiliaries/_dasp_gindf.ado
 f files/auxiliaries/_dasp_gindv.ado
+f files/auxiliaries/_dasp_curve.ado
+f files/auxiliaries/_dasp_cvchk.ado
+f files/auxiliaries/_dasp_cvlist.ado

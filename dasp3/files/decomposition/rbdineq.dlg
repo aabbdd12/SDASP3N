@@ -35,23 +35,15 @@ BEGIN
 		
   
      
-  TEXT   tx_indcat      20     +30   260   .,                      ///
-        label("Categorical independent variables:")
+  TEXT   tx_ind      20     +35   390   .,                      ///
+        label("Independent variables:")
   
-  VARLIST vl_indcat   20      +20   390       .,   ///
-  option(indcat)
-  
-   TEXT   tx_indcon      20     +20   260   .,                      ///
-  label("Continuous independent variables:")
-  
-                               /*
-                */
-  VARLIST vl_indcon   20      +20   390       .,    ///
-    option(indcon)
+  VARLIST vl_ind   20      +20   390       .,   ///
+        label("Independent variables") fv
 
+  TEXT   tx_ind1     20     +25   400   .,                      ///
+        label("i.zone: a variable with categories;  ib3.zone: 3 is the reference.")
 	
-	
-
   TEXT     txt_mod     20    +35    60      .,                 ///  
              label("Model:   ")     
   
@@ -136,7 +128,7 @@ BEGIN
   COMBOBOX  cb_ref      +150    @     260      .,                 ///
               dropdownlist                                          ///
               contents(cb_ref)  values(cb_ref_val) option(refcat)  ///
-            default(first)      
+            default(base)      
  */
            
    DEFINE _x 20
@@ -146,13 +138,13 @@ END
 
 LIST cb_ref
 BEGIN
-  "Compared with the first one"
+  "Compared with the reference"
   "Compared with their mean, all shown"
 END
 
 LIST cb_ref_val
 BEGIN
-  first
+  base
   mean
 END
 
@@ -492,14 +484,14 @@ PROGRAM command
 BEGIN
 	put "rbdineq "
 	require  main.vn_dv
-	varlist [main.vn_dv]
+	require  main.vl_ind
+	varlist main.vn_dv
+	varlist main.vl_ind
 	beginoptions
 		if !main.cb_ref.isdefault() {
 			optionarg main.cb_ref
 		}
 		       
-			optionarg main.vl_indcat
-			optionarg main.vl_indcon
 			
 			if !main.cb_index.isdefault() {
 		                                  optionarg main.cb_index

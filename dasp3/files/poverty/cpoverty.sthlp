@@ -19,7 +19,8 @@ help for {hi:cpoverty}{right:Dialog box:  {bf:{dialog cpoverty}}}
 {cmd:SRES(}{it:string}{cmd:)} 
 {cmd:DGRA(}{it:string}{cmd:)} 
 {cmd:SGRA(}{it:string}{cmd:)} 
-{cmd:EGRA(}{it:string}{cmd:)}]
+{cmd:EGRA(}{it:string}{cmd:)}
+ {cmd:PARTition(}{it:string}{cmd:)} {cmd:DEC(}{it:int}{cmd:)} {cmd:GCOL(}{it:string}{cmd:)} {cmd:CURVE(}{it:string}{cmd:)}]
  
   {syntab :Y-Axis, X-Axis, Title, Caption, Legend, Overall}
   {synopt :{it:{help twoway_options}}}any of the options documented in 
@@ -44,23 +45,33 @@ help for {hi:cpoverty}{right:Dialog box:  {bf:{dialog cpoverty}}}
   
 {p 0 4} {cmdab:hgroup}   Variable that conditions the analysis on a socio-demographic group. For example, this variable could equal 1 for rural households and 2 for urban ones. When this option is used, the associated varlist should contain only one variable. {p_end}
  
-{p 0 4} {cmdab:pline}    To indicate the level of the poverty line. {p_end} 
+{p 0 4} {cmdab:pline}    The poverty line. This option is required. {p_end} 
  
 {p 0 4} {cmdab:curve}   By default, poverty gap curves are estimated. Select the option "cpg" for estimating cumulative poverty gap curves. {p_end}
+
+{p 0 4} {cmdab:type}    By default, "nor": the gaps are divided by the poverty line. Select "not" for the gaps in the unit of the income. {p_end}
+
+{p 0 4} {cmdab:dif}    If option "c1" is selected, the differences between the first curve and the others are displayed. {p_end}
 
 {p 0 4} {cmdab:min}    To indicate the minimum value of the range for percentiles (by default, this is equal to 0). {p_end}
  
 {p 0 4} {cmdab:max}    To indicate the maximum value of the range for percentiles (by default, this is equal to 1). {p_end}
 
-{p 0 4} {cmdab:lres}    If option yes is selected, the coordinates of the curves are listed. {p_end}
+{p 0 4} {cmdab:partition}    The points where the curves are computed. By default, partition(100): 100 intervals of the same width, so 101 points between min() and max(). Another number gives another precision. partition(all): every point of the data, so the exact curve; it is for the curves without confidence intervals. {p_end}
 
-{p 0 4} {cmdab:sres}    To save the coordinates of the curves in a Stata file, indicate the name of that file using this option. {p_end}
+{p 0 4} {cmdab:gcol}    The colours of the curves: vivid (the default), soft or gray, and an intensity from 1 to 100, for example gcol(gray). The options of Stata lcolor(), lpattern() and lwidth() change the lines one by one, in the order of the legend: lcolor(gs9 navy red). {p_end}
+
+{p 0 4} {cmdab:lres}    If option "1" is selected, the points of the curves are shown in a table. Use partition() for a short table, for example partition(10). {p_end}
+
+{p 0 4} {cmdab:dec}    The number of decimals in the table of lres(1): by default 4, or 2 for large numbers. {p_end}
+
+{p 0 4} {cmdab:sres}    To save the coordinates of the curves in a Stata file, indicate the name of that file using this option. The variables have labels: the points, then one variable for each curve. {p_end}
 
 {p 0 4} {cmdab:dgra}    If option "0" is selected, the graph is not displayed. By default, the graph is displayed. {p_end}
 
 {p 0 4} {cmdab:sgra}    To save the graph in Stata format (*.gph), indicate the name of the graph file using this option. {p_end}
 
-{p 0 4} {cmdab:egra}    To export the graph in an EPS or WMF format, indicate the name of the graph file using this option. {p_end}
+{p 0 4} {cmdab:egra}    To export the graph in another format, indicate the name of the file with its extension, for example fig.png, fig.pdf or fig.emf. {p_end}
 
 
 {dlgtab:Y-Axis, X-Axis, Title, Caption, Legend, Overall, By}
@@ -72,11 +83,12 @@ help for {hi:cpoverty}{right:Dialog box:  {bf:{dialog cpoverty}}}
 {it:{help saving_option}}), and the {opt by()} option (see 
 {it:{help by_option}}).
 
-
 {title:Examples}
-sysuse bkf98I, replace
-cpoverty exppc, hsize(size) hgroup(zone) pline(100000) min(0) max(1)
-cpoverty exppc, hsize(size) hgroup(zone) curve(cpg) pline(100000) min(0) max(1)
+sysuse bkf94I, clear
+cpoverty exppc, hsize(size) hgroup(zone) pline(41099)
+cpoverty exppc, hsize(size) hgroup(zone) pline(41099) curve(cpg) partition(all)
+cpoverty exppc expeq, hsize(size) pline(41099) curve(cpg) dif(c1)
+
 
 {title:Authors}
 Abdelkrim Araar

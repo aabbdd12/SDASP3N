@@ -19,8 +19,6 @@ p dasp_p5 Distributive Analysis Stata Package: PART IV
 f files/poverty/cfgt.ado
 f files/poverty/cfgt.dlg
 f files/poverty/cfgt.sthlp
-f files/poverty/cfgtl.ado
-f files/poverty/cfgtm.ado
 f files/poverty/cfgts2r.ado
 f files/poverty/cpoverty.ado
 f files/poverty/cpoverty.dlg

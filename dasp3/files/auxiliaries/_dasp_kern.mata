@@ -115,7 +115,7 @@ real colvector _dk_qgrid(real colvector X, real colvector W, real colvector P, r
 			if (pc[i] >= P[j]) break
 			i++
 		}
-		if (i == 1) out[j] = (pc[1] > 0 ? ff + (max((0, xs[1])) / pc[1]) * P[j] : ff)
+		if (i == 1) out[j] = (pc[1] > 0 ? ff + ((max((0, xs[1])) - max((0, ff))) / pc[1]) * P[j] : ff)
 		else if (i > n) out[j] = xs[n]
 		else {
 			dp = pc[i] - pc[i-1]
@@ -539,7 +539,7 @@ real matrix _dk_fgap(real colvector Y, real colvector H, real rowvector Z, real 
 
 /* mat = (z, estimate, standard error, lower bound, upper bound) at 101 lines; with y2, the difference of the two */
 void _dk_svfgt(string scalar y1, string scalar h1, string scalar y2, string scalar h2, real scalar mn, real scalar mx,
-	real scalar al, real scalar nor, real scalar tt, string scalar mat)
+	real scalar al, real scalar nor, real scalar tt, string scalar mat, | real scalar np)
 {
 	struct _dk_des scalar D
 	real colvector Y1, H1, Y2, H2
@@ -547,16 +547,17 @@ void _dk_svfgt(string scalar y1, string scalar h1, string scalar y2, string scal
 	real matrix N1, N2
 	real scalar a, b, B
 	string scalar what
+	if (args() < 11) np = 101
 	what = (y2 == "" ? "one" : "dif")
 	D = _dk_desget(_dk_known((y1, h1, y2, h2)), 1)
 	Y1 = st_data(D.sel, y1); H1 = st_data(D.sel, h1)
 	Y2 = J(0, 1, .); H2 = Y2; N2 = J(0, 0, .)
 	if (what == "dif") { Y2 = st_data(D.sel, y2); H2 = st_data(D.sel, h2); }
-	Z = mn :+ (0..100) :* ((mx - mn) / 100)
-	EST = J(1, 101, .); SE = EST; e = .; s = .
+	Z = mn :+ (0..np-1) :* ((mx - mn) / (np - 1))
+	EST = J(1, np, .); SE = EST; e = .; s = .
 	B = _dk_block(rows(Y1))
-	for (a = 1; a <= 101; a = a + B) {
-		b = min((101, a + B - 1))
+	for (a = 1; a <= np; a = a + B) {
+		b = min((np, a + B - 1))
 		N1 = _dk_fgap(Y1, H1, Z[|a \ b|], al, nor)
 		if (what == "dif") N2 = _dk_fgap(Y2, H2, Z[|a \ b|], al, nor)
 		_dk_ratio(D, N1, H1, N2, H2, what, 1, e, s)
@@ -669,42 +670,45 @@ real matrix _dk_lnum(real colvector Y, real colvector H, real colvector R, real 
 /* mat = (p, ordinate, standard error, lower bound, upper bound) at 101 shares; with y2, the difference of the two.
    f1, f2: the variables size x sampling weight; r1, r2: the ranking variables (empty: the curve of Lorenz) */
 void _dk_svlor(string scalar y1, string scalar h1, string scalar f1, string scalar r1, string scalar y2, string scalar h2,
-	string scalar f2, string scalar r2, real scalar mn, real scalar mx, string scalar type, real scalar tt, string scalar mat)
+	string scalar f2, string scalar r2, real scalar mn, real scalar mx, string scalar type, real scalar tt, string scalar mat, | real scalar np)
 {
 	struct _dk_des scalar D
-	real colvector Y1, H1, R1, X1, Y2, H2, R2, X2, P, Q1, Q2, V1, V2, L, W
+	real colvector Y1, H1, R1, X1, Y2, H2, R2, X2, P, Q1, Q2, V1, V2, L, W, s1
 	real rowvector EST, SE, e, s
 	real matrix N1, N2
 	real scalar a, b, B, two
 	two = (y2 != "")
+	if (args() < 14) np = 101
 	D = _dk_desget(_dk_known((y1, h1, f1, r1, y2, h2, f2, r2)), 1)
-	P = mn :+ (0::100) :* ((mx - mn) / 100)
+	P = mn :+ (0::np-1) :* ((mx - mn) / (np - 1))
 	Y1 = st_data(D.sel, y1); H1 = st_data(D.sel, h1); W = st_data(D.sel, f1)
 	R1 = (r1 == "" ? Y1 : st_data(D.sel, r1))
 	X1 = (type == "nor" ? H1 :* Y1 : H1)
-	Q1 = _dk_qgrid(R1, W, P, mn)
-	V1 = (r1 == "" ? Q1 : _dk_est(R1, Y1, W, Q1, _dk_band(r1, f1, rows(Y1)), "nw", "npr", J(0, 1, .)))
-	L = _dk_lgrid(Y1, R1, W, type, P)
+	s1 = selectindex(W :> 0)
+	Q1 = _dk_qgrid(R1[s1], W[s1], P, mn)
+	V1 = (r1 == "" ? Q1 : _dk_est(R1[s1], Y1[s1], W[s1], Q1, _dk_band(r1, f1, rows(s1)), "nw", "npr", J(0, 1, .)))
+	L = _dk_lgrid(Y1[s1], R1[s1], W[s1], type, P)
 	Y2 = J(0, 1, .); H2 = Y2; R2 = Y2; X2 = Y2; N2 = J(0, 0, .)
 	if (two) {
 		Y2 = st_data(D.sel, y2); H2 = st_data(D.sel, h2); W = st_data(D.sel, f2)
 		R2 = (r2 == "" ? Y2 : st_data(D.sel, r2))
 		X2 = (type == "nor" ? H2 :* Y2 : H2)
-		Q2 = _dk_qgrid(R2, W, P, mn)
-		V2 = (r2 == "" ? Q2 : _dk_est(R2, Y2, W, Q2, _dk_band(r2, f2, rows(Y2)), "nw", "npr", J(0, 1, .)))
-		L = _dk_lgrid(Y2, R2, W, type, P) - L
+		s1 = selectindex(W :> 0)
+		Q2 = _dk_qgrid(R2[s1], W[s1], P, mn)
+		V2 = (r2 == "" ? Q2 : _dk_est(R2[s1], Y2[s1], W[s1], Q2, _dk_band(r2, f2, rows(s1)), "nw", "npr", J(0, 1, .)))
+		L = _dk_lgrid(Y2[s1], R2[s1], W[s1], type, P) - L
 	}
-	EST = J(1, 101, .); SE = EST; e = .; s = .
+	EST = J(1, np, .); SE = EST; e = .; s = .
 	B = _dk_block(rows(Y1))
-	for (a = 1; a <= 101; a = a + B) {
-		b = min((101, a + B - 1))
+	for (a = 1; a <= np; a = a + B) {
+		b = min((np, a + B - 1))
 		N1 = _dk_lnum(Y1, H1, R1, P[|a \ b|]', Q1[|a \ b|]', V1[|a \ b|]', type)
 		if (two) N2 = _dk_lnum(Y2, H2, R2, P[|a \ b|]', Q2[|a \ b|]', V2[|a \ b|]', type)
 		_dk_ratio(D, N1, X1, N2, X2, (two ? "dif" : "one"), 1, e, s)
 		SE[|a \ b|] = s
 	}
 	/* at p = 1 a normalised curve is 1 whatever the sample */
-	if (type == "nor" & mx == 1) { SE[101] = 0; L[101] = (two ? 0 : 1); }
+	if (type == "nor" & mx == 1) { SE[np] = 0; L[np] = (two ? 0 : 1); }
 	st_matrix(mat, (P, L, SE', L - tt :* SE', L + tt :* SE'))
 }
 
@@ -1932,5 +1936,173 @@ void _dk_hidja(string scalar xv, string scalar nv, string scalar hv, string scal
 		}
 	}
 	st_matrix(mat, RES)
+}
+end
+mata:
+/* ==== the points of the curves of cfgt, clorenz and cpoverty ==========================================
+   part = k: k + 1 points from mn to mx; part = 0: all the points of the data between mn and mx.
+   The result is a matrix, the points first, then one column by curve: _dk_tovars() makes the variables. */
+real colvector _dk_points(real colvector X, real scalar mn, real scalar mx, real scalar part)
+{
+	real colvector Z
+	if (part) return(mn :+ (0::part) :* ((mx - mn) / part))
+	Z = select(X, (X :> mn) :& (X :< mx))
+	return(rows(Z) ? mn \ uniqrows(Z) \ mx : mn \ mx)
+}
+
+/* the curves: each variable of ys, or the first variable for each value of the group variable g (the first curve is
+   that of all the observations if pop = 1). K: the number of curves; Y, W, R: the data of the curve k, without the missing values */
+struct _dk_cv {
+	real matrix Y
+	real colvector W, R, G, gv
+	real scalar pop, K
+}
+
+struct _dk_cv scalar _dk_cvget(string rowvector ys, string scalar r, string scalar w, string scalar g, real scalar pop)
+{
+	struct _dk_cv scalar S
+	S.Y = st_data(., ys); S.W = st_data(., w)
+	S.R = (r == "" ? J(0, 1, .) : st_data(., r))
+	S.pop = (g != "" & pop); S.gv = J(0, 1, .); S.K = cols(ys)
+	if (g != "") { S.G = st_data(., g); S.gv = uniqrows(select(S.G, S.G :< .)); S.K = rows(S.gv) + S.pop; }
+	return(S)
+}
+
+void _dk_cvone(struct _dk_cv scalar S, real scalar k, real colvector Y, real colvector W, real colvector R)
+{
+	real colvector s
+	real scalar c
+	c = (rows(S.gv) ? 1 : k)
+	s = (S.Y[., c] :< .) :& (S.W :< .)
+	if (rows(S.gv) & !(S.pop & k == 1)) s = s :& (S.G :== S.gv[k - S.pop])
+	if (rows(S.R)) s = s :& (S.R :< .)
+	s = selectindex(s)
+	Y = S.Y[s, c]; W = S.W[s]; R = (rows(S.R) ? S.R[s] : Y)
+}
+
+/* the FGT index at the lines Z (increasing). al = 0, 1, 2...: one pass over the sorted incomes. With S_a(z) = sum w (z - y)^a
+   for y < z, S_a(z + d) = sum over b of C(a, b) d^(a-b) S_b(z), plus the households who become poor: every term is positive.
+   Another al: the sum over the poor at each line */
+real colvector _dk_fgtz(real colvector Y, real colvector W, real colvector Z, real scalar al, real scalar nor)
+{
+	real colvector o, y, w, R, S
+	real scalar n, m, i, j, a, b, d, g, z0
+	o = order(Y, 1); y = Y[o]; w = W[o]
+	n = rows(y); m = rows(Z); R = J(m, 1, 0); i = 1
+	if (n == 0) return(J(m, 1, .))
+	if (al == trunc(al) & al <= 10) {
+		S = J(al + 1, 1, 0); z0 = Z[1]
+		for (j = 1; j <= m; j++) {
+			d = Z[j] - z0
+			if (d > 0) {
+				for (a = al; a >= 1; a--) {
+					for (b = 0; b < a; b++) S[a+1] = S[a+1] + comb(a, b) * d^(a - b) * S[b+1]
+				}
+			}
+			while (i <= n) {
+				g = Z[j] - y[i]
+				if (g <= 0) break
+				for (a = 0; a <= al; a++) S[a+1] = S[a+1] + w[i] * g^a
+				i++
+			}
+			z0 = Z[j]; R[j] = S[al+1]
+		}
+	}
+	else {
+		for (j = 1; j <= m; j++) {
+			while (i <= n) {
+				if (y[i] >= Z[j]) break
+				i++
+			}
+			if (i > 1) R[j] = quadsum(w[|1 \ i-1|] :* (Z[j] :- y[|1 \ i-1|]) :^ al)
+		}
+	}
+	R = R / quadsum(w)
+	if (nor & al != 0) {
+		for (j = 1; j <= m; j++) if (R[j] != 0) R[j] = R[j] / Z[j]^al
+	}
+	return(R)
+}
+
+void _dk_cvfgt(string rowvector ys, string scalar w, string scalar g, real scalar mn, real scalar mx, real scalar al,
+	real scalar nor, real scalar part)
+{
+	external real matrix _dk_C
+	struct _dk_cv scalar S
+	real colvector Y, W, R, Z
+	real scalar k
+	S = _dk_cvget(ys, "", w, g, 0)
+	Z = _dk_points((part ? J(0, 1, .) : (g == "" ? vec(S.Y) : S.Y[., 1])), mn, mx, part)
+	_dk_C = Z, J(rows(Z), S.K, .)
+	for (k = 1; k <= S.K; k++) {
+		_dk_cvone(S, k, Y, W, R)
+		_dk_C[., k+1] = _dk_fgtz(Y, W, Z, al, nor)
+	}
+}
+
+/* all the points of a curve of percentiles: the cumulated shares of the population, ranked by R, of each curve */
+real colvector _dk_shares(struct _dk_cv scalar S)
+{
+	real colvector Y, W, R, P
+	real scalar k
+	P = J(0, 1, .)
+	for (k = 1; k <= S.K; k++) {
+		if (k == 1 | rows(S.gv) | !rows(S.R)) {
+			_dk_cvone(S, k, Y, W, R)
+			if (rows(R) == 0) continue
+			W = runningsum(W[order((R, (1::rows(R))), (1, 2))])
+			P = P \ W :/ W[rows(W)]
+		}
+	}
+	return(P)
+}
+
+void _dk_cvlor(string rowvector ys, string scalar r, string scalar w, string scalar g, real scalar pop, string scalar type,
+	real scalar mn, real scalar mx, real scalar part)
+{
+	external real matrix _dk_C
+	struct _dk_cv scalar S
+	real colvector Y, W, R, P
+	real scalar k
+	S = _dk_cvget(ys, r, w, g, pop)
+	P = _dk_points((part ? J(0, 1, .) : _dk_shares(S)), mn, mx, part)
+	_dk_C = P, J(rows(P), S.K, .)
+	for (k = 1; k <= S.K; k++) {
+		_dk_cvone(S, k, Y, W, R)
+		if (rows(Y)) _dk_C[., k+1] = _dk_lgrid(Y, R, W, type, P)
+	}
+}
+
+/* curve pg: max(0, pl - Q(p)), over pl if nor = 1; cpg: the same gaps, cumulated */
+void _dk_cvpov(string rowvector ys, string scalar w, string scalar g, real scalar pl, string scalar curve, real scalar nor,
+	real scalar mn, real scalar mx, real scalar part)
+{
+	external real matrix _dk_C
+	struct _dk_cv scalar S
+	real colvector Y, W, R, P, q
+	real scalar k
+	S = _dk_cvget(ys, "", w, g, 0)
+	P = _dk_points((part ? J(0, 1, .) : _dk_shares(S)), mn, mx, part)
+	_dk_C = P, J(rows(P), S.K, .)
+	for (k = 1; k <= S.K; k++) {
+		_dk_cvone(S, k, Y, W, R)
+		if (rows(Y) == 0) continue
+		if (curve == "pg") {
+			q = pl :- _dk_qgrid(Y, W, P, mn)
+			q = (q :> 0) :* q
+		}
+		else q = _dk_lgrid((Y :< pl) :* (pl :- Y), Y, W, "gen", P)
+		_dk_C[., k+1] = (nor ? q :/ pl : q)
+	}
+}
+
+/* the points in variables, in an empty data set */
+void _dk_tovars(string rowvector v)
+{
+	external real matrix _dk_C
+	st_addobs(rows(_dk_C))
+	(void) st_addvar("double", v)
+	st_store(., v, _dk_C)
+	rmexternal("_dk_C")
 }
 end

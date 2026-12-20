@@ -24,7 +24,7 @@ help for {hi:diclorenz }{right:Dialog box:  {bf:{dialog diclorenz}}}
 {cmd:SGRA(}{it:string}{cmd:)} 
 {cmd:EGRA(}{it:string}{cmd:)}
 {cmd:ETHIC(}{it:string}{cmd:)}
-]
+ {cmd:PARTition(}{it:string}{cmd:)} {cmd:DEC(}{it:int}{cmd:)} {cmd:TYPE(}{it:string}{cmd:)}]
 
 {syntab :Y-Axis, X-Axis, Title, Caption, Legend, Overall}
 {synopt :{it:{help twoway_options}}}any of the options documented in 
@@ -73,28 +73,33 @@ by default. {p_end}
 
 {p 0 4} {cmdab:type}    Select option "gen" to compute the difference between the generalized Lorenz/concentration curves. {p_end}
 
-{p 0 4} {cmdab:lres}    If option "1" is selected, the (x,y) coordinates of the curves are listed. {p_end}
+{p 0 4} {cmdab:partition}    The points where the curve is computed. By default, partition(100): 100 intervals of the same width, so 101 points between min() and max(). Another number gives another precision. {p_end}
 
-{p 0 4} {cmdab:sres}    To save the coordinates of the curves in a Stata file, indicate the name of that file using this option. {p_end}
+{p 0 4} {cmdab:lres}    If option "1" is selected, the points of the curves are shown in a table, with the standard error, t and the confidence interval of the difference. Use partition() for a short table, for example partition(10). {p_end}
+
+{p 0 4} {cmdab:dec}    The number of decimals in the table of lres(1): by default 4, or 2 for large numbers. {p_end}
+
+{p 0 4} {cmdab:sres}    To save the coordinates of the curves in a Stata file, indicate the name of that file using this option. The variables have labels: the points, then one variable for each curve. {p_end}
 
 {p 0 4} {cmdab:dgra}    If option "0" is selected, the graph is not displayed. By default, the graph is displayed. {p_end}
 
 {p 0 4} {cmdab:sgra}    To save the graph in Stata format (*.gph), indicate the name of the graph file using this option. {p_end}
 
-{p 0 4} {cmdab:egra}    To export the graph in an EPS or WMF format, indicate the name of the graph file using this option. {p_end}
+{p 0 4} {cmdab:egra}    To export the graph in another format, indicate the name of the file with its extension, for example fig.png, fig.pdf or fig.emf. {p_end}
 
 {p 0 4} {cmdab:level}   To set the confidence level of the confidence interval to be produced. {p_end}
 
 {p 0 4} {cmdab:conf}     To set the type of confidence interval desired: "ts" for two-sided, "lb" for lower-bounded and "ub" for upper-bounded.{p_end}
 
-
 {title:Examples}
-
-sysuse bkf94I,  replace
-save file_1994, replace
-sysuse bkf98I,  replace
-save file_1998, replace
-diclorenz exppc exppc, file1(file_1994) hsize1(size) file2(file_1998) hsize2(size) 
+sysuse bkf98I, clear
+save data98, replace
+sysuse bkf94I, clear
+diclorenz exppc exppcz, hsize1(size) file2(data98) hsize2(size)
+diclorenz exppc exppcz, hsize1(size) file2(data98) hsize2(size) type(gen)
+* one file: the Lorenz curves of the gross income and of the net income
+sysuse can6, clear
+diclorenz X N, conf(lb)
 
 
 {title:Authors}

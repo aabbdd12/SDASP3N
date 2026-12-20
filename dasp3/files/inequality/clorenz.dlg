@@ -22,7 +22,7 @@ DIALOG main, label("DASP 3.10 | Lorenz & Concentration Curves --> clorenz comman
 
 BEGIN
   
- GROUPBOX intvar       10     10    430  260,                      ///
+ GROUPBOX intvar       10     10    430  290,                      ///
            label("Variables of interest: ")
            
   
@@ -57,7 +57,7 @@ BEGIN
 
 		   
   
-  GROUPBOX percentile   450    10  430 260,                         ///
+  GROUPBOX percentile   450    10  430 290,                         ///
            label("Type of curve(s)")
   
  
@@ -144,7 +144,7 @@ COMBOBOX cb_ci       +140    @   240      .,                 ///
             contents(cb_dif)  values(cb_dif_val) option(dif)     
             
            
-  GROUPBOX chk_per  460    +25  410 100,                         ///
+  GROUPBOX chk_per  460    +25  410 130,                         ///
            label("Parameters: ")         ///
     
            
@@ -163,6 +163,11 @@ COMBOBOX cb_ci       +140    @   240      .,                 ///
        		
    EDIT    ed_max   750    @      90      .,                 ///
            default(1) option(max) 	
+
+   TEXT    tx_part  470   +30    125      .,                 ///
+           label("Intervals (#, or all): ")
+   EDIT    ed_part  600   @      90      .,                 ///
+           default(100) option(partition)
    
 END
 
@@ -402,6 +407,9 @@ BEGIN
 		
 			optionarg main.ed_min
 			optionarg main.ed_max
+			if !main.ed_part.isdefault() {
+				optionarg main.ed_part
+			}
 			
 		    optionarg res.fnamec
 			optionarg res.fnamegs

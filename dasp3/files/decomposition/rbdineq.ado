@@ -167,8 +167,8 @@ end;
 
 capture program drop rbdineq;
 program define rbdineq, eclass;
-version 9.2;
-syntax varlist(min=1 max=1)[, ETHIC(string) HSize(varname)  HGroup(varname) 
+version 15;
+syntax varlist(min=1 numeric fv)[, ETHIC(string) HSize(varname)  HGroup(varname) 
 indcon(string) 
 indcat(string)
 INDEX(string)
@@ -181,6 +181,17 @@ MODEL(string)
 NOCONSTANT REFCAT(string)
 DREGRES(int 0) DGRA(int 0) SGRA(string) EGRA(string) GVAL(string) *
 ];
+/* the income, then the variables that explain it, written as in regress: i.zone for categories, ib3.zone with the category 3 as the reference. indcat() and indcon() are the former way to write them */
+gettoken _dep _xv : varlist;
+_fv_check_depvar `_dep';
+if ("`indcat'" != "") {; unab indcat : `indcat'; foreach v of local indcat {; local _xv `_xv' i.`v'; }; };
+if ("`indcon'" != "") {; fvunab indcon : `indcon'; local _xv `_xv' `indcon'; };
+local _xv `_xv';
+if ("`_xv'" == "") {;
+di as err "write the variables that explain the income after it, as in regress: rbdineq income i.zone hhsize";
+exit 102;
+};
+fvrevar `_xv', list; local _xl `r(varlist)';
 _dasp_gask, dgra(`dgra') sgra(`sgra') egra(`egra') types(1 2 3 4) `options';
 local _gask = r(ask); local _gtype = r(type);
 if (!inlist("`gval'", "", "legend", "graph")) {;
@@ -188,10 +199,10 @@ di as err "gval() must be legend or graph: where the values are written";
 exit 198;
 };
 /* the observations with a missing value are left out, with a warning; the command then runs on the others */
-qui _dasp_left `varlist' `hsize' `indcon' `indcat' `hgroup', count;
+qui _dasp_left `_dep' `hsize' `_xl' `hgroup', count;
 if (r(N) > 0) {;
 preserve;
-_dasp_left `varlist' `hsize' `indcon' `indcat' `hgroup';
+_dasp_left `_dep' `hsize' `_xl' `hgroup';
 rbdineq `0';
 exit;
 };
@@ -233,9 +244,9 @@ di as err "the analytical approach needs model(linear)";
 exit 198;
 };
 
-if ("`refcat'" == "") local refcat "first";
-if (!inlist("`refcat'", "first", "mean")) {;
-di as err "refcat(`refcat') is not possible: write first, to compare the categories with the first one, or mean, to compare them all with the mean of the variable";
+if ("`refcat'" == "") local refcat "base";
+if (!inlist("`refcat'", "base", "mean")) {;
+di as err "refcat(`refcat') is not possible: write base, to compare the categories with the one of reference, or mean, to compare them all with the mean of the variable";
 exit 198;
 };
 if ("`refcat'" == "mean" & "`method'" == "zero") {;
@@ -251,62 +262,10 @@ local ll=0;
 
 
 
-/*  
-If we have categorical variables, the following routine generates new dichotomious variables.
-Example : categorical variable 1  (educ )is the education level with the modalities 1,2 and 3, 
-          we generate the variables educ_1, educ_2 and educ_3. 
-The local `lnindcat' will contain a set of variables designed according to the modalities of the categorical variables, 
-ex: educ_1, educ_2, educ_3, socio_1, socio_2... etc.  
-*/
-
-
-#delimit ; 
-if ("`indcat'"~="") {;
-foreach var of varlist `indcat' {;
-local posa = 1;
-qui sum  `var';
-local rmi = r(min);
-local rma = r(max);
-forvalues i= `rmi'/`rma' {;
-qui count if `var' == `i';
-if `r(N)' !=0 {;
-cap drop `var'_`i';
-qui gen `var'_`i' = `var' == `i';
-local name "`var'_`i'";
-local uname = proper("`name'");
-if "`uname'" == "" { ;
-local uname = proper("`var'_`i'");
-local uname `uname';
-};
-lab var `var'_`i' "`uname'";
-local _l : label (`var') `i';
-local _cats_`var' `_cats_`var'' `i';
-local _nm_`var'_`i' "`var': `_l'";
-if `posa' != 1 local lnindcat `lnindcat' `var'_`i';
-local posa = `posa'+1 ;
-};
-};
-};
-};
-
-
- tempvar dep;
-  tokenize `varlist';
- qui gen `dep' = `1' ;
-if ("`indcon'" != "") unab indcon : `indcon';
-local mylist `lnindcat' `indcon';
-
-
- tokenize `mylist';
- 
-
- 
-_nargs `mylist' ;
-
-qui cap drop if `dep'==.;
-foreach var of varlist `mylist' {;
-qui cap drop if `var'==.;
-};
+#delimit ;
+tempvar dep;
+qui gen double `dep' = `_dep';
+local mylist `_xv';
 
 qui svyset ;
 if ( "`r(settings)'"==", clear") qui svyset _n, vce(linearized);
@@ -337,14 +296,14 @@ dis "Warning-> `r(N)'  OBS are omitted:" ;
 dis " - Dependent variable should not be =< 0 with a semilog specification."; 
 };
 qui drop if `mark'==0; qui count; if `r(N)'==0 exit;
-qui gen _log_dep = log(`dep');
-if `dregres' == 1     xi: regress _log_dep `mylist' [aw=`fw'], `noconstant';
-if `dregres' == 0 qui xi: regress _log_dep `mylist' [aw=`fw'], `noconstant';
+qui gen double _log_dep = log(`dep');
+if `dregres' == 1     regress _log_dep `mylist' [aw=`fw'], `noconstant';
+if `dregres' == 0 qui regress _log_dep `mylist' [aw=`fw'], `noconstant';
 };
 
 if ("`model'"=="linear") {;
-if `dregres' == 1     xi: regress `varlist' `mylist' [aw=`fw'], `noconstant'; 
-if `dregres' == 0 qui xi: regress `varlist' `mylist' [aw=`fw'], `noconstant';
+if `dregres' == 1     regress `_dep' `mylist' [aw=`fw'], `noconstant'; 
+if `dregres' == 0 qui regress `_dep' `mylist' [aw=`fw'], `noconstant';
 };
 
 qui predict double _p_xb , xb;
@@ -356,26 +315,43 @@ if "`noconstant'" == "" {;
 qui replace _p_cons = _b[_cons];
 local predval "_p_cons"; local _c 1; local _n1 "Constant";
 };
-local _cv "";
-if ("`indcat'" != "" & "`refcat'" == "mean") {;
-foreach var of varlist `indcat' {;
-local _K : word count `_cats_`var'';
-if (`_K' > 1) {;
-local _c = `_c'+1; local _cv `_cv' `_c'; local _n`_c' "`var'"; local _v`_c' "`var'"; local _k`_c' "`_cats_`var''";
-qui gen double _p_c`_c' = 0;
-foreach i of local _cats_`var' {;
-cap local _bi = _b[`var'_`i'];
-if (_rc == 0) qui replace _p_c`_c' = _b[`var'_`i'] if `var' == `i';
+local _cv ""; local _keys "";
+local _terms : colnames e(b); local _terms : subinstr local _terms "_cons" "", word;
+foreach _tm of local _terms {;
+/* the term, piece by piece: its level, its variable. _key: the same for all the levels of a term; _nam: its name in the table */
+local _key ""; local _nam ""; local _sho ""; local _base 0; local _pure = !strpos("`_tm'", "#"); local _lev ""; local _var "";
+local _rest : subinstr local _tm "#" " ", all;
+foreach _pc of local _rest {;
+local _le ""; local _op ""; local _va "`_pc'";
+if (ustrregexm("`_pc'", "^([0-9]*)([a-z]*)\.(.+)$")) {; local _le = ustrregexs(1); local _op = ustrregexs(2); local _va = ustrregexs(3); };
+if (strpos("`_op'", "b") | strpos("`_op'", "o")) local _base 1;
+if ("`_le'" != "") {;
+local _l : label (`_va') `_le';
+local _key `_key'#i.`_va'; local _lev `_le'; local _var `_va'; local _z `"`_va': `_l'"';
 };
+else {; local _key `_key'#c.`_va'; local _z "`_va'"; };
+local _nam = cond(`"`_nam'"' == "", `"`_z'"', `"`_nam' # `_z'"'); local _sho = cond("`_sho'" == "", "`_va'", "`_sho'#`_va'");
+};
+tempvar _tv; fvrevar `_tm'; local _tv `r(varlist)'; local _bt = _b[`_tm'];
+if ("`refcat'" == "base") {;
+if (!`_base') {;
+local _c = `_c'+1; local _n`_c' `"`_nam'"'; local _rn`_c' "`_tm'";
+qui gen double _p_c`_c' = `_bt'*`_tv';
 local predval `predval' _p_c`_c';
 };
 };
+else {;
+local _w : list posof "`_key'" in _keys;
+if (`_w' == 0) {;
+local _keys `_keys' `_key'; local _c = `_c'+1; local _cof`: word count `_keys'' `_c';
+local _n`_c' "`_sho'"; local _rn`_c' "`_sho'"; qui gen double _p_c`_c' = 0; local predval `predval' _p_c`_c';
+if (`_pure' & "`_lev'" != "") {; local _cv `_cv' `_c'; local _v`_c' "`_var'"; };
+local _w : word count `_keys';
 };
-if ("`refcat'" == "first") local indcon `mylist';
-foreach var of local indcon {;
-local _c = `_c'+1; local _n`_c' "`var'"; if (`"`_nm_`var''"' != "") local _n`_c' `"`_nm_`var''"';
-qui gen double _p_c`_c' = _b[`var']*`var';
-local predval `predval' _p_c`_c';
+local _w `_cof`_w'';
+if (!`_base') qui replace _p_c`_w' = _p_c`_w' + `_bt'*`_tv';
+if (`_pure' & "`_lev'" != "") local _k`_w' `_k`_w'' `_lev';
+};
 };
 if ("`model'"=="semilog") {; local predval `predval' _p_resi; local _c = `_c'+1; local _n`_c' "Residual"; };
 qui tokenize `predval';
@@ -507,7 +483,7 @@ mata: _dk_shvcat("`_oth'", "`_cts'", "`fw'", "`index'", `_par', ("`method'"=="me
 
 if ("`appr'" == "analytic") {;
 
-if ("`index'"=="gini" & "`refcat'"=="first") {;
+if ("`index'"=="gini" & "`refcat'"=="base") {;
 qui sum  _p_xb [aw=`fw']; local mu_xb = `r(mean)';
 qui rbdineq2_gini _p_xb, fweight(`fw') ; local ineq_xb=`r(ineq)';
 qui gen _p_xbnc = _p_xb-_p_cons;
@@ -706,7 +682,7 @@ forvalues k=1/`_np' {;
 };
 matrix colnames `_R' = Absolute Relative;
 local _rn "";
-forvalues k=1/`_np' {; local _rn `_rn' `=cond(`k' > $indica | "``k''" == "_p_resi", "Residual", "`_n`k''")'; };
+forvalues k=1/`_np' {; local _rn `_rn' `=cond(`k' > $indica | "``k''" == "_p_resi", "Residual", cond("``k''" == "_p_cons", "Constant", "`_rn`k''"))'; };
 cap matrix rownames `_R' = `_rn';
 tempname _Q; local _rn "";
 foreach j of local _cv {;

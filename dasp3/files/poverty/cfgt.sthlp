@@ -10,7 +10,8 @@ help for {hi:cfgt }{right:Dialog box:  {bf:{dialog cfgt}}}
 {p 8 12}{cmd:cfgt}  {it:varlist}{cmd:,} [  {cmd:HSize(}{it:varname}{cmd:)} 
 {cmd:HGroup(}{it:varname}{cmd:)} {cmd:TYPE(}{it:string}{cmd:)} {cmd:ALpha(}{it:real}{cmd:)} {cmd:MIN(}{it:real}{cmd:)} 
 {cmd:MAX(}{it:real}{cmd:)}  {cmd:LRES(}{it:int}{cmd:)} {cmd:SRES(}{it:string}{cmd:)} 
-{cmd:DGRA(}{it:string}{cmd:)} {cmd:SGRA(}{it:string}{cmd:)} {cmd:EGRA(}{it:string}{cmd:)}]
+{cmd:DGRA(}{it:string}{cmd:)} {cmd:SGRA(}{it:string}{cmd:)} {cmd:EGRA(}{it:string}{cmd:)}
+ {cmd:PARTition(}{it:string}{cmd:)} {cmd:DEC(}{it:int}{cmd:)} {cmd:GCOL(}{it:string}{cmd:)} {cmd:DIF(}{it:string}{cmd:)} {cmd:DCI(}{it:string}{cmd:)} {cmd:LEVEL(}{it:real}{cmd:)} {cmd:CONF(}{it:string}{cmd:)}]
 
 {syntab :Y-Axis, X-Axis, Title, Caption, Legend, Overall}
 {synopt :{it:{help twoway_options}}}any of the options documented in 
@@ -41,15 +42,15 @@ by default. {p_end}
   
 {p 0 4} {cmdab:hgroup}   Variable that captures a socio-demographic group. For example, this variable could equal 1 for rural households and 2 for urban ones. When this option is used, the associated varlist should contain only one variable. If the values of Variable {it:hgroup} are labelled, the graphs that will be produced will automatically show these labels.  {p_end}
   
-{p 0 4} {cmdab:type}    Select the option "nor" for the normalised FGT curves. {p_end}
+{p 0 4} {cmdab:type}    By default, "nor": the normalised FGT curves, where the gap (z - y) of a poor household is divided by the poverty line z. Select "not" for the curves that are not normalised. {p_end}
 
-{p 0 4} {cmdab:alpha}   To set the FGT parameter (alpha). By default, alpha=0. {p_end}
+{p 0 4} {cmdab:alpha}   To set the FGT parameter (alpha), 0 or more. By default, alpha=0: the poverty headcount. {p_end}
 
 {p 0 4} {cmdab:min}    To set the minimum value for the range of the horizontal (poverty line) axis. {p_end}
  
-{p 0 4} {cmdab:max}    To set the maximum value for the range of the horizontal (poverty line) axis. {p_end}
+{p 0 4} {cmdab:max}    To set the maximum value for the range of the horizontal (poverty line) axis. By default, the curves go from the lowest to the highest value of the first variable; it is better to choose a highest line, the rich households being far on the right. {p_end}
  
-{p 0 4} {cmdab:dif}     If option "c1" is selected, the differences between the first curve and the others are displayed (only for line curves). {p_end}
+{p 0 4} {cmdab:dif}     If option "c1" is selected, the differences between the first curve and the others are displayed. This option is for the curves without confidence intervals; {help dicfgt} gives the confidence interval of a difference. {p_end}
 
 
 {p 0 4} {cmdab:dci}      To draw the confidence interval of curves, select the option "yes". {p_end}
@@ -60,15 +61,21 @@ by default. {p_end}
 
 
  
-{p 0 4} {cmdab:lres}    If option "1" is selected, the (x,y) coordinates of the curves are listed. {p_end}
+{p 0 4} {cmdab:partition}    The points where the curves are computed. By default, partition(100): 100 intervals of the same width, so 101 points between min() and max(). Another number gives another precision. partition(all): every point of the data, so the exact curve; it is for the curves without confidence intervals. {p_end}
 
-{p 0 4} {cmdab:sres}    To save the coordinates of the curves in a Stata file, indicate the name of that file using this option. {p_end}
+{p 0 4} {cmdab:gcol}    The colours of the curves: vivid (the default), soft or gray, and an intensity from 1 to 100, for example gcol(gray). The options of Stata lcolor(), lpattern() and lwidth() change the lines one by one, in the order of the legend: lcolor(gs9 navy red). {p_end}
+
+{p 0 4} {cmdab:lres}    If option "1" is selected, the points of the curves are shown in a table, with their confidence intervals if dci(yes) is selected. Use partition() for a short table, for example partition(10). {p_end}
+
+{p 0 4} {cmdab:dec}    The number of decimals in the table of lres(1): by default 4, or 2 for large numbers. {p_end}
+
+{p 0 4} {cmdab:sres}    To save the coordinates of the curves in a Stata file, indicate the name of that file using this option. The variables have labels: the points, then one variable for each curve. {p_end}
 
 {p 0 4} {cmdab:dgra}    If option "0" is selected, the graph is not displayed. By default, the graph is displayed. {p_end}
 
 {p 0 4} {cmdab:sgra}    To save the graph in Stata format (*.gph), indicate the name of the graph file using this option. {p_end}
 
-{p 0 4} {cmdab:egra}    To export the graph in an EPS or WMF format, indicate the name of the graph file using this option. {p_end}
+{p 0 4} {cmdab:egra}    To export the graph in another format, indicate the name of the file with its extension, for example fig.png, fig.pdf or fig.emf. {p_end}
 
 
 {dlgtab:Y-Axis, X-Axis, Title, Caption, Legend, Overall, By}
@@ -81,9 +88,11 @@ by default. {p_end}
 {it:{help by_option}}).
 
 {title:Examples}
-sysuse bkf98I, replace
-cfgt exppc, alpha(0) hsize(size) hgroup(sex) min(0) max(60000) ylabel(, grid)
-
+sysuse bkf94I, clear
+cfgt exppc expeq, hsize(size) min(0) max(100000)
+cfgt exppc, hsize(size) hgroup(zone) alpha(1) min(0) max(100000) partition(all)
+cfgt exppc, hsize(size) hgroup(zone) min(0) max(100000) dci(yes)
+cfgt exppc, hsize(size) hgroup(zone) min(0) max(100000) dif(c1)
 
 
 {title:Authors}

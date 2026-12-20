@@ -21,8 +21,9 @@ help for {hi:clorenz }{right:Dialog box:  {bf:{dialog clorenz}}}
 {cmd:SRES(}{it:string}{cmd:)} 
 {cmd:DGRA(}{it:string}{cmd:)} 
 {cmd:SGRA(}{it:string}{cmd:)} 
-{cmd:EGRA(}{it:string}{cmd:)} {p_end}
-{syntab :  twoway_options: Y-Axis, X-Axis, Title, Caption, Legend, Overall ]}
+{cmd:EGRA(}{it:string}{cmd:)}
+ {cmd:PARTition(}{it:string}{cmd:)} {cmd:DEC(}{it:int}{cmd:)} {cmd:GCOL(}{it:string}{cmd:)} {cmd:POP(}{it:string}{cmd:)}] {p_end}
+{syntab :  twoway_options: Y-Axis, X-Axis, Title, Caption, Legend, Overall}
 
 {synopt :{it:{help twoway_options}}} any of the options documented in {bind:{bf:[G]} {it:twoway_options}}
 
@@ -53,20 +54,29 @@ help for {hi:clorenz }{right:Dialog box:  {bf:{dialog clorenz}}}
 {p 0 4} {cmdab:ethic}    The households with the same value of the ranking variable. By default, they keep the order of the data. With ethic(balanced), they receive the same rank: the share of the population with a lower value, plus half of the share of the population with this value. They share their ethical weights: the result does not depend on the order of the data. {p_end}
  
 {p 0 4} {cmdab:type}    Select option "gen" to compute generalized Lorenz (or concentration) or "abs" for absolute Lorenz  (or concentration) curves. {p_end}
-{p 0 4} {cmdab:min}    To set the minimum value for the range of the horizontal (poverty line) axis. {p_end}
+{p 0 4} {cmdab:min}    To set the minimum value for the range of the horizontal axis, the percentiles (between 0 and 1). {p_end}
  
-{p 0 4} {cmdab:max}    To set the maximum value for the range of the horizontal (poverty line) axis. {p_end}
-{p 0 4} {cmdab:dif}     If option "ds" is selected, the differences between percentiles and Lorenz (concentration) curves are displayed. If option "c1" is selected, the differences between the first curve and the other curves are displayed.{p_end}
+{p 0 4} {cmdab:max}    To set the maximum value for the range of the horizontal axis, the percentiles (between 0 and 1). {p_end}
+{p 0 4} {cmdab:dif}     If option "ds" is selected, the differences between percentiles and Lorenz (concentration) curves are displayed. If option "c1" is selected, the differences between the first curve and the other curves are displayed. With hgroup(), the differences are with the curve of the population. {help diclorenz} gives the confidence interval of a difference. {p_end}
+
+{p 0 4} {cmdab:pop}    With hgroup(), the curve of the population is drawn too, in black. Select "no" to leave it out. {p_end}
+
  
 {p 0 4} {cmdab:dci}      To draw the confidence interval of curves, select the option "yes". {p_end}
 {p 0 4} {cmdab:level}    To set the confidence level of the confidence interval to be produced. {p_end}
 {p 0 4} {cmdab:conf}     To set the type of confidence interval desired: "ts" for two-sided, "lb" for lower-bounded and "ub" for upper-bounded.{p_end}
  
-{p 0 4} {cmdab:lres}    If option "1" is selected, the (x,y) coordinates of the curves are listed. {p_end}
-{p 0 4} {cmdab:sres}    To save the coordinates of the curves in a Stata file, indicate the name of that file using this option. {p_end}
+{p 0 4} {cmdab:partition}    The points where the curves are computed. By default, partition(100): 100 intervals of the same width, so 101 points between min() and max(). Another number gives another precision. partition(all): every point of the data, so the exact curve; it is for the curves without confidence intervals. {p_end}
+
+{p 0 4} {cmdab:gcol}    The colours of the curves: vivid (the default), soft or gray, and an intensity from 1 to 100, for example gcol(gray). The options of Stata lcolor(), lpattern() and lwidth() change the lines one by one, in the order of the legend: lcolor(gs9 navy red). {p_end}
+
+{p 0 4} {cmdab:lres}    If option "1" is selected, the points of the curves are shown in a table, with their confidence intervals if dci(yes) is selected. Use partition() for a short table, for example partition(10). {p_end}
+
+{p 0 4} {cmdab:dec}    The number of decimals in the table of lres(1): by default 4, or 2 for large numbers. {p_end}
+{p 0 4} {cmdab:sres}    To save the coordinates of the curves in a Stata file, indicate the name of that file using this option. The variables have labels: the points, then one variable for each curve. {p_end}
 {p 0 4} {cmdab:dgra}    If option "0" is selected, the graph is not displayed. By default, the graph is displayed. {p_end}
 {p 0 4} {cmdab:sgra}    To save the graph in Stata format (*.gph), indicate the name of the graph file using this option. {p_end}
-{p 0 4} {cmdab:egra}    To export the graph in an EPS or WMF format, indicate the name of the graph file using this option. {p_end}
+{p 0 4} {cmdab:egra}    To export the graph in another format, indicate the name of the file with its extension, for example fig.png, fig.pdf or fig.emf. {p_end}
 
 {dlgtab:Y-Axis, X-Axis, Title, Caption, Legend, Overall, By}
 {phang}
@@ -75,10 +85,17 @@ help for {hi:clorenz }{right:Dialog box:  {bf:{dialog clorenz}}}
 (see {it:{help title_options}}), options for saving the graph to disk (see 
 {it:{help saving_option}}), and the {opt by()} option (see 
 {it:{help by_option}}).
+
 {title:Examples}
-sysuse can6.dta , replace
+sysuse can6, clear
 clorenz X N
 clorenz X T, rank(X)
+clorenz X N, partition(all) dif(ds)
+sysuse bkf94I, clear
+clorenz exppc, hsize(size) hgroup(zone)
+clorenz exppc, hsize(size) hgroup(zone) dci(yes)
+clorenz exppc, hsize(size) hgroup(zone) type(gen) dif(c1)
+
 
 {title:Authors}
 Abdelkrim Araar
