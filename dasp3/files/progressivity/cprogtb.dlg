@@ -41,6 +41,9 @@ BEGIN
 		   
   VARNAME  vn_rank      150    @     280      .,                 ///
   option(rank)
+
+  CHECKBOX ck_ethic   150    110     280      .,                 ///
+           label("Same rank for equal values") default(0)
  		
            
   TEXT     tx_var22      20    160    150      .,                 ///
@@ -208,6 +211,10 @@ BEGIN
 
 	beginoptions
 			optionarg main.vn_rank
+
+			if main.ck_ethic {
+				put "ethic(balanced) "
+			}
 			optionarg main.vn_hhs
 			optionarg main.vn_hhg
 			optionarg main.cb_appr

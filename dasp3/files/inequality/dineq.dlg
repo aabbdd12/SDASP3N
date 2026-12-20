@@ -37,6 +37,9 @@ BEGIN
              dropdownlist                                          ///
              contents(cb_index)  values(cb_index_val) option(index)     ///
              default(gini)  onselchangelist(co_index)			  
+
+  CHECKBOX ck_ethic   380    @     400      .,                 ///
+           label("Same rank for equal values of the rank variable") default(0)
        
    
 
@@ -319,6 +322,7 @@ BEGIN
 if (has_index1 | has_index2 ){
 call main.tx_rank_var1.hide
 call main.tx_rank_var2.hide
+call main.ck_ethic.hide
 call main.vn_rank_d1.hide
 call main.en_rank_d1.hide
 call main.vn_rank_d2.hide
@@ -344,6 +348,7 @@ call main.edt_index94.hide
 if (has_index3 | has_index4)  {
 call main.tx_rank_var1.show
 call main.tx_rank_var2.show
+call main.ck_ethic.show
 
 if   main.fi_d1.isdefault()  {
 call main.vn_rank_d1.show
@@ -385,6 +390,7 @@ call main.edt_index94.hide
 if (has_index5 ){
 call main.tx_rank_var1.hide
 call main.tx_rank_var2.hide
+call main.ck_ethic.hide
 call main.vn_rank_d1.hide
 call main.en_rank_d1.hide
 call main.vn_rank_d2.hide
@@ -408,6 +414,7 @@ call main.edt_index94.hide
 if (has_index6 ){
 call main.tx_rank_var1.hide
 call main.tx_rank_var2.hide
+call main.ck_ethic.hide
 call main.vn_rank_d1.hide
 call main.en_rank_d1.hide
 call main.vn_rank_d2.hide
@@ -431,6 +438,7 @@ call main.edt_index94.hide
 if (has_index7 ){
 call main.tx_rank_var1.hide
 call main.tx_rank_var2.hide
+call main.ck_ethic.hide
 call main.vn_rank_d1.hide
 call main.en_rank_d1.hide
 call main.vn_rank_d2.hide
@@ -454,6 +462,7 @@ call main.edt_index94.hide
 if (has_index8 ){
 call main.tx_rank_var1.hide
 call main.tx_rank_var2.hide
+call main.ck_ethic.hide
 call main.vn_rank_d1.hide
 call main.en_rank_d1.hide
 call main.vn_rank_d2.hide
@@ -478,6 +487,7 @@ call main.edt_index94.hide
 if (has_index9 ){
 call main.tx_rank_var1.hide
 call main.tx_rank_var2.hide
+call main.ck_ethic.hide
 call main.vn_rank_d1.hide
 call main.en_rank_d1.hide
 call main.vn_rank_d2.hide
@@ -927,6 +937,10 @@ optionarg main.en_rank_d1
 
 optionarg main.vn_rank_d2
 optionarg main.en_rank_d2
+
+			if main.ck_ethic & (has_index3 | has_index4) {
+				put "ethic(balanced) "
+			}
 
 
 

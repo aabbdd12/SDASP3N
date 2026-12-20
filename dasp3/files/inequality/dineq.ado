@@ -1,7 +1,7 @@
 #delimit ;
 capture program drop dineq;
 program define dineq, eclass;
-syntax  namelist(min=2 max=2) [, FILE1(string) FILE2(string) 
+syntax  namelist(min=2 max=2) [, ETHIC(string) FILE1(string) FILE2(string) 
 RANK1(string)  RANK2(string)
 HSize1(string) HSize2(string)
 COND1(string)  COND2(string)  
@@ -14,13 +14,14 @@ DEC(int -1)
 dec1(int 4)
 dec2(int 4)
 ];
+_dasp_ethic "`ethic'" `0';
 if ("`hgroup'"!="") _dasp_hgnum `hgroup';
 local _typed `"`0'"'; if (`dec'>=0) local 0 `"`0' dec1(`dec') dec2(`dec')"';
 
 
  if "`index'" == ""  local index = "gini" ;
  if ("`inisave'" ~="") {;
-  qui asdbsave_di_dasp `_typed' diabox(dineq);
+  qui asdbsave_di_dasp `_typed' ethic(`ethic') diabox(dineq);
   };
 
   /*

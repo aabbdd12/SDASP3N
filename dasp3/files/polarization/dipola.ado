@@ -17,6 +17,14 @@ ALpha(real 0.5) FAST(int 0) BAND(string)
 
 
  if "`index'" == ""  local index = "der" ;
+ if (!inlist("`index'", "der", "fw")) {;
+  di as err "index(`index') is not an index of dipola: write der or fw";
+  exit 198;
+ };
+ if (`alpha' < 0) {;
+  di as err "alpha(`alpha'): the parameter alpha is a number, 0 or more";
+  exit 198;
+ };
  if ("`inisave'" ~="") {;
   qui asdbsave_di_dasp `0' diabox(dipola);
   };

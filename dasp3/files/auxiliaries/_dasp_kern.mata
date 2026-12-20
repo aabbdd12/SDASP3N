@@ -621,11 +621,19 @@ void _dk_svcd(string scalar y, string scalar h1, string scalar m1, string scalar
    type nor: over the total; gen: over the total weight; abs: gen minus p times the mean */
 real colvector _dk_lgrid(real colvector Y, real colvector R, real colvector W, string scalar type, real colvector P)
 {
-	real colvector o, pc, lp, out
+	real colvector o, pc, lp, out, G, m, v
+	real matrix T
 	real scalar n, i, j, t, s
 	n = rows(Y)
 	o = order((R, (1::n)), (1, 2))
-	pc = runningsum(W[o]); lp = runningsum(W[o] :* Y[o])
+	G = W[o] :* Y[o]; T = panelsetup(R[o], 1)              /* the same rank for the same value of R: a straight line between them */
+	for (j = 1; j <= rows(T); j++) {
+		if (T[j, 2] == T[j, 1] | st_global("DASP_ETHIC") != "balanced") continue
+		m = panelsubmatrix(Y[o], j, T); if (min(m) == max(m)) continue
+		v = panelsubmatrix(W[o], j, T); if (quadsum(v) <= 0) continue
+		G[|T[j, 1] \ T[j, 2]|] = v :* (quadsum(v :* m) / quadsum(v))
+	}
+	pc = runningsum(W[o]); lp = runningsum(G)
 	t = pc[n]; s = lp[n]
 	lp = lp :/ (type == "nor" ? s : t)
 	pc = pc :/ t

@@ -20,6 +20,7 @@ local rho=2;
 tempvar fw;
 qui gen `fw'=`fweight';
 if ("`rank'"=="")  _dasp_gsort `1';
+if ("`rank'"~="")  _dasp_ties `1', rank(`rank') fw(`fw');
 if ("`rank'"~="")  _dasp_gsort `rank';
 cap drop if `1' >=.; 
 cap drop if `fw'>=.;
@@ -167,7 +168,7 @@ end;
 capture program drop rbdineq;
 program define rbdineq, eclass;
 version 9.2;
-syntax varlist(min=1 max=1)[, HSize(varname)  HGroup(varname) 
+syntax varlist(min=1 max=1)[, ETHIC(string) HSize(varname)  HGroup(varname) 
 indcon(string) 
 indcat(string)
 INDEX(string)
@@ -188,6 +189,7 @@ _dasp_left `varlist' `hsize' `indcon' `indcat' `hgroup';
 rbdineq `0';
 exit;
 };
+_dasp_ethic "`ethic'" `0';
 if ("`hgroup'"!="") _dasp_hgnum `hgroup';
 
 timer clear 1;

@@ -91,6 +91,7 @@ qui replace `l1smwy'=`smwy'[_n-1]  in 2/`r(N)' ;
 
 
 gen `ca'=`muk'+`1'*((1.0/`smw'[_N])*(2.0*`smw'-`fw')-1.0) - (1.0/`smw'[_N])*(2.0*`l1smwy'+`fw'*`1'); 
+if ("$DASP_ETHIC"=="balanced") qui by `rank': replace `ca' = `muk'+`1'*((`smw'[1]-`fw'[1]+`smw'[_N])/`suma'-1.0) - (`l1smwy'[1]+`smwy'[_N])/`suma' if _N>1;
 qui sum `ca' [aw=`fw'], meanonly; 
 local conc=`r(mean)'/(2.0*`muk');
 if  ("`type'" == "abs")  local conc=`r(mean)'/(2.0); 
@@ -117,6 +118,7 @@ qui count;
             qui gen `fxvar'=sum(`fw'*`1');
             local fx = `fxvar'[`=_N']/`suma';
             qui  gen `vec_c' = `hs'*((1.0)*`ca'+(`1'-`fx')+`theta'-(1.0)*(`xi'));
+            if ("$DASP_ETHIC"=="balanced") qui by `rank': replace `vec_c' = `hs'*(2.0*`ca'-`xi') if _N>1;
             qui  gen `vec_d' =  2*`hs'*`1';
 			if  ("`type'" == "abs")  qui  replace `vec_d' =  2*`hs';
 

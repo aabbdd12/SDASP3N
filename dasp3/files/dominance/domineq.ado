@@ -18,7 +18,7 @@ program define domineq, rclass
 version 9.2
 #delimit ;
 syntax namelist(min=2 max=2) 
-[, 
+[, ETHIC(string) 
 FILE1(string)   
 HSize1(string) 
 RANK1(string)
@@ -35,6 +35,7 @@ zmax(string)
 step(string)  
 DEC(int 3)
 ];
+_dasp_ethic "`ethic'" `0';
 /* The two distributions are copied in two frames, dropped at the end of the command (an error too). */
 tempname _dasp_f1 _dasp_f2;
 tempfile _dasp_m1 _dasp_m2;
@@ -75,6 +76,7 @@ keep `rank1' `y1' `w1';
 
 
 if ("`rank1'"=="") sort `y1' , stable;
+if ("`rank1'"~="") _dasp_ties `y1', rank(`rank1') fw(`w1');
 if ("`rank1'"~="") sort `rank1' `y1', stable;
 
 
@@ -124,6 +126,7 @@ keep `rank2' `y2' `w2';
 
 
 if ("`rank2'"=="") sort `y2' , stable;
+if ("`rank2'"~="") _dasp_ties `y2', rank(`rank2') fw(`w2');
 if ("`rank2'"~="") sort `rank2' `y2' , stable;
 
 

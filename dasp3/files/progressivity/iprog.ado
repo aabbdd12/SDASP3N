@@ -26,6 +26,7 @@ if ("`gobs'" != "")  qui   keep if (`gobs' == `ynumber') ;
 tokenize `varlist';
 if ("`ginc'"=="") sort `1'    , stable;
 if ("`ginc'"!="") sort `ginc' , stable;
+local rk = cond("`ginc'"=="", "`1'", "`ginc'");
                      qui drop if `1'>=. ;
 if ("`hsize'"!="")   qui drop if `hsize'>=.;
 if ("`hweight'"!="") qui drop if `hweight'>=.;
@@ -41,15 +42,17 @@ gen `smwy1' =sum(`1'*`fw');
 gen `smwy2' =sum(`2'*`fw');
 gen `l1smwy1'=0;
 gen `l1smwy2'=0;
-local mu1=`smwy1'[_N]/`smw1'[_N];
-local mu2=`smwy2'[_N]/`smw2'[_N];
+local mu1=`smwy1'[_N]/`smw'[_N];
+local mu2=`smwy2'[_N]/`smw'[_N];
 local suma=`smw'[_N];
 qui count;
 qui replace `l1smwy1' = `smwy1'[_n-1] if _n >= 2;
 qui replace `l1smwy2' = `smwy2'[_n-1] if _n >= 2;
 
 gen `ca1'=`mu1'+`1'*((1.0/`smw'[_N])*(2.0*`smw'-`fw')-1.0) - (1.0/`smw'[_N])*(2.0*`l1smwy1'+`fw'*`1'); 
+if ("$DASP_ETHIC"=="balanced") qui by `rk': replace `ca1' = `mu1'+`1'*((`smw'[1]-`fw'[1]+`smw'[_N])/`suma'-1.0) - (`l1smwy1'[1]+`smwy1'[_N])/`suma' if _N>1;
 gen `ca2'=`mu2'+`2'*((1.0/`smw'[_N])*(2.0*`smw'-`fw')-1.0) - (1.0/`smw'[_N])*(2.0*`l1smwy2'+`fw'*`2'); 
+if ("$DASP_ETHIC"=="balanced") qui by `rk': replace `ca2' = `mu2'+`2'*((`smw'[1]-`fw'[1]+`smw'[_N])/`suma'-1.0) - (`l1smwy2'[1]+`smwy2'[_N])/`suma' if _N>1;
 qui sum `ca1' [aw=`fw'], meanonly;  local xi1 = `r(mean)';
 local est1=`r(mean)'/(2.0*`mu1'); 
 qui sum `ca2' [aw=`fw'], meanonly;  local xi2 = `r(mean)';
@@ -80,6 +83,7 @@ qui gen double `_cum' = sum(`fw'*`1');
 local fx1 = `fx1' + `_cum'[_N];            
             local fx1=`fx1'/`suma';
             qui gen `vec_a' = `hs'*((1.0)*`ca1'+(`1'-`fx1')+`theta1'-(1.0)*(`xi1'));
+            if ("$DASP_ETHIC"=="balanced") qui by `rk': replace `vec_a' = `hs'*(2.0*`ca1'-`xi1') if _N>1;
             qui gen `vec_b' =  2*`hs'*`1';
 			
 			
@@ -107,6 +111,7 @@ qui gen double `_cum' = sum(`fw'*`2');
 local fx2 = `fx2' + `_cum'[_N];            
             local fx2=`fx2'/`suma';
             qui gen `vec_c' = `hs'*((1.0)*`ca2'+(`2'-`fx2')+`theta2'-(1.0)*(`xi2'));
+            if ("$DASP_ETHIC"=="balanced") qui by `rk': replace `vec_c' = `hs'*(2.0*`ca2'-`xi2') if _N>1;
             qui gen `vec_d' =  2*`hs'*`2';
 
 qui svy: mean  `vec_a' `vec_b' `vec_c' `vec_d'; 
@@ -139,7 +144,7 @@ end;
 capture program drop iprog;
 program define iprog, eclass;
 version 9.2;
-syntax  varlist(min=1) [, GINC(string) HSize(string) gobs(varname) TYPE(string) INDEX(string)  LEVEL(real 95) CONF(string) TEST(string) DEC(int 6)];
+syntax  varlist(min=1) [, ETHIC(string) GINC(string) HSize(string) gobs(varname) TYPE(string) INDEX(string)  LEVEL(real 95) CONF(string) TEST(string) DEC(int 6)];
 /* the observations with a missing value are left out, with a warning; the command then runs on the others */
 qui _dasp_left `varlist' `hsize' `ginc' `gobs', count;
 if (r(N) > 0) {;
@@ -148,6 +153,7 @@ _dasp_left `varlist' `hsize' `ginc' `gobs';
 iprog `0';
 exit;
 };
+_dasp_ethic "`ethic'" `0';
 if ("`index'"=="") local index = "ka" ;
 if ("`type'" =="") local type =  "t" ;
 

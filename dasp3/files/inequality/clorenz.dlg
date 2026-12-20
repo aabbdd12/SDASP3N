@@ -35,11 +35,14 @@ BEGIN
 		   
    CHECKBOX chk_var0     20    +25    150      .,                 ///  
              label("Ranking variable:   ")                       ///      
-  onclickon(main.vn_rank.enable)                                 ///
-  onclickoff(main.vn_rank.disable)           
+  onclickon(script rk_on)                                 ///
+  onclickoff(script rk_off)           
   
   VARNAME  vn_rank      150    @     280      .,                 ///
            option(rank)   		   
+
+  CHECKBOX ck_ethic   150    +25     280      .,                 ///
+           label("Same rank for equal values") default(0)
            
   TEXT     tx_var2      20    +25    150      .,                 ///
            label("Size  variable:   ")  
@@ -356,6 +359,18 @@ INCLUDE gr_titles
 INCLUDE gr_legend
 INCLUDE gr_overall
 
+SCRIPT rk_on
+BEGIN
+	main.vn_rank.enable
+	main.ck_ethic.enable
+END
+
+SCRIPT rk_off
+BEGIN
+	main.vn_rank.disable
+	main.ck_ethic.disable
+END
+
 SCRIPT PREINIT
 BEGIN
         create BOOLEAN has_cond1
@@ -376,6 +391,10 @@ BEGIN
 		       
 			
 			optionarg main.vn_rank
+
+			if main.chk_var0 & main.ck_ethic {
+				put "ethic(balanced) "
+			}
 			optionarg main.vn_hhs
 			optionarg main.vn_hhg
 			optionarg main.cb_type

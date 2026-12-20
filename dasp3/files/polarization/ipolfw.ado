@@ -18,11 +18,13 @@
 /*****************************************************/
 cap program drop foswol_den;                    
 program define foswol_den, rclass;              
-args fw x xval;                         
+args fw x xval;
+qui count if `fw' != 0;
+local NN = r(N);
 qui su `x' [aw=`fw'], detail;           
 local tmp = (`r(p75)'-`r(p25)')/1.34;                          
 local tmp = (`tmp'<`r(sd)')*`tmp'+(`tmp'>=`r(sd)')*`r(sd)' ;    
-local h   = 0.9*`tmp'*_N^(-1.0/5.0);                            
+local h   = 0.9*`tmp'*`NN'^(-1.0/5.0);                            
 tempvar s1 s2;                                                  
 gen `s1' = sum( `fw' *exp(-0.5* ( ((`xval'-`x')/`h')^2  )  ));  
 gen `s2' = sum( `fw' );
@@ -95,7 +97,8 @@ qui gen double `_cum' = sum(`fw'*`1');
 local fx = `fx' + `_cum'[_N];            
             local fx=`fx'/`suma';
             gen `vec_a' = `hs'*(2*`1'-`ca'-(`1'-`fx')-`theta'+(1.0)*(`xi')) - 4*`hs'*(0.5*`q50'+(`1'-`q50')*(`1'<`q50'));
-            gen `vec_b' = `hs'*`q50'-`hs'*((`q50'>`1') - 0.50)/`fq50' ;
+            tempvar _below; qui gen byte `_below' = (`q50'>`1'); qui sum `_below' [aw=`fw'], meanonly; local _pbelow = r(mean);
+            gen `vec_b' = `hs'*`q50'-`hs'*(`_below' - `_pbelow')/`fq50' ;
 			
 
 qui svy: ratio `vec_a'/`vec_b'; 
@@ -251,7 +254,7 @@ if ("`conf'"=="ub")   qui replace `LB'       =.  in `kk';
 };
 
 local 1kk = $indica;
-local index = "Foster & Wolfson (1992) polarization";
+local index = "Foster and Wolfson (1992) polarization";
 if ("`rank'"!="") local index = "Concentration";
 
 if ("`hgroup'"!="") local  1kk=`kk'-1;

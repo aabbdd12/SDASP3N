@@ -17,6 +17,7 @@ help for {hi:rbdineq }{right:Dialog box:  {bf:{dialog rbdineq}}}
 {cmd:THETA(}{it:real}{cmd:)}
 {cmd:DREGRES(}{it:int}{cmd:)}
 {cmd:DEC(}{it:string}{cmd:)}
+{cmd:ETHIC(}{it:string}{cmd:)}
  ]
  
 
@@ -67,6 +68,8 @@ The decomposition is performed using the Shapley value or the analytical approac
 {p 0 4} {cmdab:dregres}       Add the option dregres(1) to display the regression results. {p_end}
 
 {p 0 4} {cmdab:dec}          To set the number of decimals used in the display of results. {p_end}
+
+{p 0 4} {cmdab:ethic}    The households with the same value of the total, which ranks them. By default, they keep the order of the data. With ethic(balanced), they receive the same rank: the share of the population with a lower value, plus half of the share of the population with this value. They share their ethical weights: the result does not depend on the order of the data. {p_end}
 
 {title:Examples}
 sysuse Nigeria_2004I, replace

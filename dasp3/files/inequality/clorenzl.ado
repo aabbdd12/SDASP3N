@@ -24,6 +24,7 @@ if ("`rank'" == "-1") sort `yyy', stable;
 if ("`rank'" ~= "-1") sort `rank', stable;
 cap drop if `yyy'>=.;
 cap drop if `www'>=.;
+if ("`rank'" ~= "-1") _dasp_ties `yyy', rank(`rank') fw(`www');
 if (_N<101) qui set obs 101;
 cap drop _ww;
 cap drop _wy;

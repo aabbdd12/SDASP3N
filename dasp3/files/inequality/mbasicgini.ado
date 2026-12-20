@@ -97,6 +97,7 @@ local suma`x'=`smw'[`EN`x''];
 qui replace `l1smwy'=`smwy'[_n-1]   if `hgroup' == `x';
 qui replace `l1smwy' = 0 in `FN`x'' if `hgroup' == `x'; 
 qui replace `ca'=`mu`x''+``i''*((1.0/`smw'[`EN`x''])*(2.0*`smw'-`fw')-1.0) - (1.0/`smw'[`EN`x''])*(2.0*`l1smwy'+`fw'*``i'') if `hgroup' == `x'; 
+if ("`rank'"!="" & "$DASP_ETHIC"=="balanced") qui by `hgroup' `rank': replace `ca' = `mu`x''+``i''*((`smw'[1]-`fw'[1]+`smw'[_N])/`suma`x''-1.0) - (`l1smwy'[1]+`smwy'[_N])/`suma`x'' if _N>1 & `hgroup' == `x';
 qui sum `ca' [aw=`fw']  if `hgroup' == `x', meanonly; 
 local gini_`x'=`r(mean)'/(2.0*`mu`x'');
 if  ("`type'" == "abs") local gini_`x'=`r(mean)'/(2.0);
@@ -133,6 +134,7 @@ qui replace `vfx' = sum(`fw'*``i'')  if `hgroup' == `x';
 local fx_`x' = `vfx'[`EN`x'']/`suma`x''; 
 qui replace    `theta'=(`v1'-`v2'*``i'')*(2.0/`suma`x'')  if `hgroup' == `x';
 qui replace `vec_a_`i'' = `hs'*((1.0)*`ca'+(``i''-`fx_`x'')+`theta'-(1.0)*(`xi`x'')) if `hgroup' == `x';
+if ("`rank'"!="" & "$DASP_ETHIC"=="balanced") qui by `hgroup' `rank': replace `vec_a_`i'' = `hs'*(2.0*`ca'-`xi`x'') if _N>1 & `hgroup' == `x';
 };
 
 qui  replace  `vec_b_`i'' =  2*`hs'*``i'';

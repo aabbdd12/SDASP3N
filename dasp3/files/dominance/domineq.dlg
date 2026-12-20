@@ -181,6 +181,9 @@ BEGIN
                   dropdownlist                                          ///
                   contents(cb_nor)  values(cb_nor_val) option(type)     ///
                default(nor)      
+
+  CHECKBOX ck_ethic   240    +25     380      .,                 ///
+           label("Same rank for equal values of the ranking variable") default(0)
                    
    
 END
@@ -421,6 +424,10 @@ optionarg main.en_rank_d1
 
 optionarg main.vn_rank_d2
 optionarg main.en_rank_d2
+
+			if main.ck_ethic & (main.chk_var01 | main.chk_var02) {
+				put "ethic(balanced) "
+			}
 
 
                     optionarg main.cb_nor   

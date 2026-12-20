@@ -6,6 +6,7 @@ help for {hi:clorenz }{right:Dialog box:  {bf:{dialog clorenz}}}
 {hline}
 {title:Lorenz and concentration curves}
 {p 8 12}{cmd:clorenz}  {it:varlist}{cmd:,} [ 
+{cmd:ETHIC(}{it:string}{cmd:)}
 {cmd:HSize(}{it:varname}{cmd:)} 
 {cmd:HGroup(}{it:varname}{cmd:)} 
 {cmd:RANK(}{it:varname}{cmd:)} 
@@ -48,6 +49,8 @@ help for {hi:clorenz }{right:Dialog box:  {bf:{dialog clorenz}}}
 {p 0 4} {cmdab:hgroup}   Variable that captures a socio-demographic group. For example, this variable could equal 1 for rural households and 2 for urban ones. When this option is used, the associated varlist should contain only one variable. If the values of variable {it:hgroup} are labelled, the graphs that will be produced will automatically show these labels. {p_end}
  
 {p 0 4} {cmdab:rank}    Option to set the ranking variable. If a ranking variable is selected, concentration curves are estimated instead of Lorenz ones. {p_end}
+
+{p 0 4} {cmdab:ethic}    The households with the same value of the ranking variable. By default, they keep the order of the data. With ethic(balanced), they receive the same rank: the share of the population with a lower value, plus half of the share of the population with this value. They share their ethical weights: the result does not depend on the order of the data. {p_end}
  
 {p 0 4} {cmdab:type}    Select option "gen" to compute generalized Lorenz (or concentration) or "abs" for absolute Lorenz  (or concentration) curves. {p_end}
 {p 0 4} {cmdab:min}    To set the minimum value for the range of the horizontal (poverty line) axis. {p_end}

@@ -45,6 +45,8 @@ ineq exppc, hsize(size) hgroup(gse) index(atk)
 sysuse can6, clear
 ineq B1 B2 B3, index(conc) rank(X)
 
+ineq B2, index(conc) rank(X) ethic(balanced)
+
 
 *------------------------------------------------------------------------------
 * Exercise: How much do taxes and transfers reduce inequality in Canada?

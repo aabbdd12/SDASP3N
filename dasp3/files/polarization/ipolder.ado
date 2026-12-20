@@ -46,10 +46,10 @@ local h  = 0
 else if  (`m'==2) {
 local inter=(`r(p75)'-`r(p25)')
 tempvar ly
-gen `ly'=ln(`y')
+qui gen `ly'=ln(`y')
 qui sum `ly' [aw=`w']
 local ls=`r(sd)'
-local h = _N^-0.5 * `inter' * (3.76 + 14.7 *`ls')/((1+1.09*0.0001*`ls')^(7268+15323*`alpha'))
+local h = `NN'^-0.5 * `inter' * (3.76 + 14.7 *`ls')/((1+1.09*0.0001*`ls')^(7268+15323*`alpha'))
 } // is equal to26                 
 return scalar h = `h'
 end
@@ -123,7 +123,7 @@ gen `ca' = _fker*`aa';
  qui sum `aa' [aw=`fw'], meanonly;  
  local alien=`r(mean)'/(2.0*`mu');
 
- qui sum _fker;  
+ qui sum _fker [aw=`fw'], meanonly;  
  local ident=`r(mean)';
  
  qui sum `ca' [aw=`fw'], meanonly; 
@@ -370,7 +370,7 @@ if ("`conf'"=="ub")   qui replace `LB'       =.  in `kk';
 };
 
 local 1kk = $indica;
-local index = "Duclos Esteban and Ray Index of polarization (2004)";
+local index = "Duclos, Esteban and Ray (2004) polarization index";
 
 
 if ("`hgroup'"!="") local  1kk=`kk'-1;

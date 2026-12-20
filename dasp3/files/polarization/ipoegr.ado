@@ -112,7 +112,17 @@ gen `hw'=1
 gen `hs'=1
 if ("`hweight'" != "")  qui replace  `hw'     =  `hweight'
 if ("`hsize'"   != "")  qui replace  `hs'     =  `hsize'
-if ("`hgroup'"  != "")  qui keep if  `hgroup' == `gnumber'
+if ("`hgroup'"  != "") {
+ qui count if `hgroup' == `gnumber'
+ if (r(N) == 0) {
+  di as err "gnumber(`gnumber'): no observation of this group in `hgroup'"
+  exit 2000
+ }
+ local _glab : label (`hgroup') `gnumber'
+ local _glab "`hgroup' = `_glab'"
+ qui keep if `hgroup' == `gnumber'
+ disp _newline in white " `_glab'"
+}
 
 qui gen `fw'=`hw'*`hs'
 quantiles `fw' `1' 0 1 `ng'
@@ -239,7 +249,7 @@ local error= `corr'/`est1'*100
 local conv=(`olderr'-`error')/`olderr'
 local olderr = `error'
 
-dis "Iteration Number->" %2.0f `s' " | Error = " %8.6f `error' "% | Convergence = " %8.6f `conv'
+dis "Iteration Number->" %2.0f `s' " | Error = " %9.6f `error' "% | Convergence = " %8.6f `conv'
 if (`conv' < `prcs') continue, break
 }
 
@@ -305,14 +315,18 @@ local  ERI =  (`ERI'   - `beta'*`corr')
 
       set more off
       disp in green _newline "{hline 70}"
-      disp in white "     "_col(5)" Generalised Esteban et al. (1999) polarization index"  
+      disp in white "     "_col(5)" Esteban, Gradin and Ray (1999) polarization index"  
       disp in green "{hline 70}" 
+      disp in white " Variable          :" _col(25) in yellow "`1'"
+      if ("`hsize'"   != "") disp in white " Household size    :" _col(25) in yellow "`hsize'"
+      if ("`hweight'" != "") disp in white " Sampling weight   :" _col(25) in yellow "`hweight'"
+      if ("`hgroup'"  != "") disp in white " Population group  :" _col(25) in yellow "`_glab'"
       disp in white " Alpha             :" _col(25) in yellow %8.2f `alpha'
       disp in white " Beta              :" _col(25) in yellow %8.2f `beta'				 
-      disp in white " Numbers of groups :" _col(25) in yellow %8.0f `ng'  
+      disp in white " Number of groups  :" _col(25) in yellow %8.0f `ng'  
       disp in green "{hline 70}"
       dis "Optimal partition of groups:" _continue
-      tabdis Group, cellvar(L_Bound U_Bound Average Prop) concise format(%24.3f)
+      tabdis Group, cellvar(L_Bound U_Bound Average Prop) concise format(%24.3f) cellwidth(14)
 
       disp in green "{hline 50}" 
       disp in white " Gini(f)             :" _col(25) in yellow %8.6f `est1'

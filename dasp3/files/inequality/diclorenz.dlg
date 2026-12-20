@@ -189,14 +189,17 @@ BEGIN
       TEXT    tx_max   510    @   100     .,                 ///
            label("Maximum:   ") 
    
-   TEXT txt_pl     240     +20    100      .,                 ///  
-                  label("Range of percentiles (p): ")        
+   TEXT txt_pl     240     +20    128      .,                 ///  
+                  label("Percentiles (p): ")        
    
    EDIT    ed_min   370    @     100      .,                 ///
            default(0.0) option(min)	  	             ///
        		
    EDIT    ed_max   510    @      100      .,                 ///
            default(1.0) option(max) 	   
+
+  CHECKBOX ck_ethic   240    +35     380      .,                 ///
+           label("Same rank for equal values of the ranking variable") default(0)
 		   
    
 END
@@ -1068,6 +1071,10 @@ optionarg main.en_rank_d1
 
 optionarg main.vn_rank_d2
 optionarg main.en_rank_d2
+
+			if main.ck_ethic & (main.chk_var01 | main.chk_var02) {
+				put "ethic(balanced) "
+			}
 
 
             optionarg main.ed_min

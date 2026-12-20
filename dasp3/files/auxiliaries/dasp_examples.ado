@@ -403,7 +403,6 @@ db ipola
 .ipola_dlg.main.vn_hs.setvalue  size 
 .ipola_dlg.main.vn_gr.setvalue  zone 
 .ipola_dlg.main.ed_al1.setvalue  .5 
-.ipola_dlg.main.chk_fast1.seton          
 .ipola_dlg.confop.sp_level.setvalue  95  
 .ipola_dlg.resop.sp_dec.setvalue 6 
 end
@@ -471,7 +470,6 @@ db dipola
 .dipola_dlg.main.en_y_d2.setvalue   exppc 
 .dipola_dlg.main.en_hhs_d2.setvalue  size 
 .dipola_dlg.main.ed_d2c1.setvalue ""
-.dipola_dlg.main.chk_fast1.seton  
 .dipola_dlg.confop.en_test.setvalue 0 
 .dipola_dlg.confop.ck_test.seton 
 end

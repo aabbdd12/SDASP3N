@@ -19,11 +19,13 @@
 /*****************************************************/
 cap program drop dfoswol_den;                    
 program define dfoswol_den, rclass;              
-args fw x xval;                         
+args fw x xval;
+qui count if `fw' != 0;
+local NN = r(N);
 qui su `x' [aw=`fw'], detail;           
 local tmp = (`r(p75)'-`r(p25)')/1.34;                          
 local tmp = (`tmp'<`r(sd)')*`tmp'+(`tmp'>=`r(sd)')*`r(sd)' ;    
-local h   = 0.9*`tmp'*_N^(-1.0/5.0);                            
+local h   = 0.9*`tmp'*`NN'^(-1.0/5.0);                            
 tempvar s1 s2;                                                  
 gen `s1' = sum( `fw' *exp(-0.5* ( ((`xval'-`x')/`h')^2  )  ));  
 gen `s2' = sum( `fw' );
@@ -96,7 +98,8 @@ qui gen double `_cum' = sum(`fw'*`1');
 local fx = `fx' + `_cum'[_N];            
             local fx=`fx'/`suma';
             gen `vec_a' = 2*(`hs'*0.5*(2*`1'-`ca'-(`1'-`fx')-`theta'+(1.0)*(`xi')) - 2*`hs'*(0.5*`q50'+(`1'-`q50')*(`1'<`q50')));
-            gen `vec_b' = `hs'*`q50'-`hs'*((`q50'>`1') - 0.50)/`fq50' ;
+            tempvar _below; qui gen byte `_below' = (`q50'>`1'); qui sum `_below' [aw=`fw'], meanonly; local _pbelow = r(mean);
+            gen `vec_b' = `hs'*`q50'-`hs'*(`_below' - `_pbelow')/`fq50' ;
 
 qui svy: ratio `vec_a'/`vec_b'; 
 cap drop matrix _aa;
@@ -232,7 +235,7 @@ local std = el(_vv,1,1)^0.5;
 }; 
 
 local sdif=`std';
-local index = "Foster and Wolfson index of polarization (1992) (FW)";
+local index = "Foster and Wolfson (1992) polarization index";
 local tyind1="FW_Dis1";
 local tyind2="FW_Dis2";
 
@@ -242,7 +245,7 @@ local tyind2="FW_Dis2";
 	_dasp_tab strcolor . . yellow . . ;
 	_dasp_tab numcolor yellow yellow . yellow yellow;
 	_dasp_tab numfmt %16.0g  %16.`dec'f  %16.`dec'f %16.`dec'f %16.`dec'f ;
-      di _n as text in white "{col 5}Index            :  `index' index";
+      di _n as text in white "{col 5}Index            :  `index'";
        
 local est1=el(_res_d1,1,1);
 local est2=el(_res_d2,1,1);

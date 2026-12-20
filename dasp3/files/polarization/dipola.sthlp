@@ -17,6 +17,11 @@ help for {hi:dipola }{right:Dialog box:  {bf:{dialog dipola}}}
 {cmd:LEVEL(}{it:real}{cmd:)}
 {cmd:CONF(}{it:string}{cmd:)}
 {cmd:TEST(}{it:real}{cmd:)}
+{cmd:INDEX(}{it:string}{cmd:)}
+{cmd:ALpha(}{it:real}{cmd:)}
+{cmd:BAND(}{it:real}{cmd:)}
+{cmd:DEC(}{it:int}{cmd:)}
+{cmd:INISAVE(}{it:string}{cmd:)}
 ]
 
 
@@ -44,9 +49,9 @@ help for {hi:dipola }{right:Dialog box:  {bf:{dialog dipola}}}
 
 {p 0 4} {cmdab:file2}    The data of the second distribution: a stored file, or the name of an open frame (Stata 16 or higher). By default, the data in memory are used as they are, with the changes that are not saved. {p_end}
 
-{p 0 4} {cmdab:hsize1}    Household size for the first distribution. For example, to compute poverty at the individual level, one will want to weight household-level observations by household size (in addition to sampling weights, best set in survey design).{p_end}
+{p 0 4} {cmdab:hsize1}    Household size for the first distribution. For example, to compute polarization at the individual level, one will want to weight household-level observations by household size (in addition to sampling weights, best set in survey design).{p_end}
 
-{p 0 4} {cmdab:hsize2}    Household size for the second distribution. For example, to compute poverty at the individual level, one will want to weight household-level observations by household size (in addition to sampling weights, best set in survey design). {p_end}
+{p 0 4} {cmdab:hsize2}    Household size for the second distribution. For example, to compute polarization at the individual level, one will want to weight household-level observations by household size (in addition to sampling weights, best set in survey design). {p_end}
 
 {p 0 4} {cmdab:cond1}    To set a logical expression that will capture a socio-demographic group for the first distribution (for example, zone==3). See the help for {help operator}. {p_end}
 
@@ -58,7 +63,7 @@ help for {hi:dipola }{right:Dialog box:  {bf:{dialog dipola}}}
 
 {p 0 4} {cmdab:test}   To test if the difference is equal to a given value. For instance, test(0.03). {p_end}
 
-{p 0 4} {cmdab:index}  To indicate the desired polarization index: {p_end}
+{p 0 4} {cmdab:index}  To indicate the desired polarization index. By default, der. {p_end}
 
 {p 3 4}  {cmdab:der:}  Duclos, Esteban and Ray index of polarization (2004).{p_end}
 {p 3 4}  {cmdab:fw: }  Foster and Wolfson (1992).{p_end}
@@ -66,9 +71,9 @@ help for {hi:dipola }{right:Dialog box:  {bf:{dialog dipola}}}
 
 {title:Specific options of indices:}
 {p 0 4} {cmdab:Duclos, Esteban and Ray index of polarization (2004)} {p_end}
-{p 2 4} {cmdab:alpha}   The parameter alpha (see the main reference). {p_end}
+{p 2 4} {cmdab:alpha}   The parameter alpha, the weight of the identification (default value 0.5). The authors propose a value between 0.25 and 1. With alpha(0), the index is the Gini index. {p_end}
 {p 2 4} {cmdab:fast}    Kept for the programs written for earlier versions. The density at every observation is now computed exactly and quickly, even with large data sets: fast(1) and fast(0) give the same results. {p_end}
-{p 2 4} {cmdab:band}    To indicate the desired bandwidth.  (By default, an "optimal" bandwidth is used (see for instance Silverman (1986))). {p_end}
+{p 2 4} {cmdab:band}    The bandwidth of the density, as a share of the mean income: band(0.1) is 10% of the mean. By default, it is the one that Duclos, Esteban and Ray (2004) propose for this index. {p_end}
 
 
 

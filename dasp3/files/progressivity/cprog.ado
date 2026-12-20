@@ -53,6 +53,7 @@ gen `y1' = `rank'+`yyy';
 gen `y2' = `rank';
 };
 
+_dasp_ties `y1' `y2', rank(`rank') fw(`www');
 gen _ww = sum(`www');
 
 cap drop _pc;
@@ -119,7 +120,7 @@ end;
 capture program drop cprog;
 program define cprog, rclass;
 version 9.2;
-syntax varlist(min=1)[, HWeight(varname) HSize(varname) HGroup(varname)
+syntax varlist(min=1)[, ETHIC(string) HWeight(varname) HSize(varname) HGroup(varname)
  RANK(varname) MIN(real 0) MAX(real 1) type(string) APPR(string)
  LRES(int 0)  SRES(string) DGRA(int 1) SGRA(string) EGRA(string) *];
 /* the observations with a missing value are left out, with a warning; the command then runs on the others */
@@ -131,6 +132,7 @@ cprog `0';
 return add;
 exit;
 };
+_dasp_ethic "`ethic'" `0';
 if ("`hgroup'"!="") _dasp_hgnum `hgroup';
 
 if (`min' < 0) {;

@@ -12,6 +12,7 @@ help for {hi:iprog }{right:Dialog box:  {bf:{dialog iprog}}}
 {cmd:GOBS(}{it:varname}{cmd:)} 
 {cmd:GINC(}{it:varname}{cmd:)} 
 {cmd:TYPE(}{it:string}{cmd:)} 
+{cmd:ETHIC(}{it:string}{cmd:)}
 ]
 
 
@@ -45,6 +46,8 @@ help for {hi:iprog }{right:Dialog box:  {bf:{dialog iprog}}}
 {p 0 4} {cmdab:gobs}   Grouping variable of observations. The observations can be divided by years or by population groups. {p_end}
  
 {p 0 4} {cmdab:ginc}    Required to set the ranking variable, which is usually gross income, denoted by X above. {p_end}
+
+{p 0 4} {cmdab:ethic}    The households with the same value of the ranking variable. By default, they keep the order of the data. With ethic(balanced), they receive the same rank: the share of the population with a lower value, plus half of the share of the population with this value. They share their ethical weights: the result does not depend on the order of the data. {p_end}
  
 {p 0 4} {cmdab:type}    By default, the components are taxes. Select option "b" for transfer components. {p_end}
 

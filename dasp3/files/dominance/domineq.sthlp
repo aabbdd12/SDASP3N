@@ -18,6 +18,7 @@ help for {hi:domineq }{right:Dialog box:  {bf:{dialog domineq}}}
 {cmd:COND2(}{it:string}{cmd:)}  
 {cmd:TYPE(}{it:string}{cmd:)}
 {cmd:DEC(}{it:int}{cmd:)}
+{cmd:ETHIC(}{it:string}{cmd:)}
 ]
 
 {p}where {p_end}
@@ -54,6 +55,8 @@ by default. {p_end}
 {p 0 4} {cmdab:rank1}    To set the ranking variable for the first distribution. {p_end}
 
 {p 0 4} {cmdab:rank2}    To set the ranking variable for the second distribution.{p_end}
+
+{p 0 4} {cmdab:ethic}    The households with the same value of the ranking variable. By default, they keep the order of the data. With ethic(balanced), they receive the same rank: the share of the population with a lower value, plus half of the share of the population with this value. They share their ethical weights: the result does not depend on the order of the data. {p_end}
 
 {p 0 4} {cmdab:cond1}    To set a logical expression that will capture a socio-demographic group for the first distribution (for example, zone==3). See the help for {help operator}. {p_end}
 

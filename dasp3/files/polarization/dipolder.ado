@@ -28,18 +28,20 @@ end
 cap program drop oph                    
 program define oph, rclass  
 version 9.2
-args w y m alpha                     
+args w y m alpha
+qui count if `w' != 0
+local NN = r(N)
 qui su `y' [aw=`w'], detail  
  if (`r(skewness)'>6) local m = 2     
 local h  = 0 
-      if (`m'==1)  local h = 4.7*_N^-0.5*`r(sd)'*`alpha'^(0.1) // is equal to25
+      if (`m'==1)  local h = 4.7*`NN'^-0.5*`r(sd)'*`alpha'^(0.1) // is equal to25
 else if  (`m'==2) {
 local inter=(`r(p75)'-`r(p25)')
 tempvar ly
-gen `ly'=ln(`y')
+qui gen `ly'=ln(`y')
 qui sum `ly' [aw=`w']
 local ls=`r(sd)'
-local h = _N^-0.5 * `inter' * (3.76 + 14.7 *`ls')/((1+1.09*0.0001*`ls')^(7268+15323*`alpha'))
+local h = `NN'^-0.5 * `inter' * (3.76 + 14.7 *`ls')/((1+1.09*0.0001*`ls')^(7268+15323*`alpha'))
 } // is equal to26                 
 return scalar h = `h'
 end
@@ -83,6 +85,7 @@ if ("`hgroup'" != "")  qui replace `hs' = `hs' * `_in';
 if ("`hweight'"!="")   qui replace `sw'=`hweight';
 
 gen `fw'=`hs'*`sw';
+tempvar _rel; qui sum `1' [aw=`fw'], meanonly; qui gen double `_rel' = `1'/r(mean); local 1 `_rel';
 tempvar smw smwy l1smwy aa ca;
 gen `smw'  =sum(`fw');
 gen `smwy' =sum(`1'*`fw');
@@ -295,7 +298,7 @@ local std= el(vv,1,1)^0.5/2.0 ;
 }; 
 local sdif=`std';
 
-local index = "Duclos, Esteban and Ray index of polarization (2004) (DER)";
+local index = "Duclos, Esteban and Ray (2004) polarization index";
 local tyind1="DER_Dis1";
 local tyind2="DER_Dis2";
 
@@ -305,7 +308,7 @@ local tyind2="DER_Dis2";
 	_dasp_tab strcolor . . yellow . . ;
 	_dasp_tab numcolor yellow yellow . yellow yellow;
 	_dasp_tab numfmt %16.0g  %16.`dec'f  %16.`dec'f %16.`dec'f %16.`dec'f ;
-      di _n as text in white "{col 5}Index            :  `index' index";
+      di _n as text in white "{col 5}Index            :  `index'";
       di as text     "{col 5}Parameter alpha  :  `alpha'";
        
 local est1=el(_res_d1,1,1);

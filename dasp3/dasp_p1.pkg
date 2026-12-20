@@ -96,3 +96,5 @@ f files/auxiliaries/_dasp_chkel.ado
 f files/auxiliaries/_dasp_tab.ado
 f files/auxiliaries/_dasp_tabest.ado
 f files/auxiliaries/_dasp_ineqchk.ado
+f files/auxiliaries/_dasp_ties.ado
+f files/auxiliaries/_dasp_ethic.ado

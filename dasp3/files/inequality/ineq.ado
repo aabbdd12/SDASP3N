@@ -2,7 +2,7 @@
 capture program drop ineq;
 program define ineq, eclass;
 version 9.2;
-syntax varlist (min=1) [, HSize(varname) HWeight(varname) RANK(varname) 
+syntax varlist (min=1) [, ETHIC(string) HSize(varname) HWeight(varname) RANK(varname) 
 EPSIlon(real 0.5) THETA(real 1)  p1(real 0.1) p2(real -1) p3(real 0.8) p4(real 0.9) index(string) 
 HGroup(varlist)  GNumber(int -1) CI(real 5)  CONF(string) LEVEL(real 95)  DEC(int -1) dec1(int 4)  dec2(int 4)  TYPE(string) INISAVE(string)
 XFIL(string) XSHE(string)  XLAN(string) XTIT(string) MODREP(string)
@@ -15,6 +15,7 @@ _dasp_left `varlist' `hsize' `hweight' `rank' `hgroup';
 ineq `0';
 exit;
 };
+_dasp_ethic "`ethic'" `0';
 if (strpos(`"`0'"', ",") == 0) local 0 `"`0',"';
 if ("`hgroup'"!="") _dasp_hgnum `hgroup'; local _typed `"`0'"'; if (`dec'>=0) local 0 `"`0' dec1(`dec') dec2(`dec')"';
 
@@ -25,7 +26,7 @@ if ("`hgroup'"!="") _dasp_hgnum `hgroup'; local _typed `"`0'"'; if (`dec'>=0) lo
  };
  _dasp_ineqchk options, index(`index') rank(`rank') command(ineq) p1(`p1') p2(`p2') p3(`p3') p4(`p4') epsilon(`epsilon') conf(`conf');
  if ("`inisave'" ~="") {;
-  qui asdbsave_dasp `_typed' diabox(ineq);
+  qui asdbsave_dasp `_typed' ethic(`ethic') diabox(ineq);
   };
  
  

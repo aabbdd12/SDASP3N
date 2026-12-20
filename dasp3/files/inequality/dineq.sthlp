@@ -26,6 +26,7 @@ help for {hi:dineq }{right:Dialog box:  {bf:{dialog dineq}}}
 {cmd:P2(}{it:real}{cmd:)}
 {cmd:P3(}{it:real}{cmd:)}
 {cmd:P4(}{it:real}{cmd:)}
+{cmd:ETHIC(}{it:string}{cmd:)}
 ]
 
 {p}where {p_end}
@@ -65,6 +66,8 @@ help for {hi:dineq }{right:Dialog box:  {bf:{dialog dineq}}}
 {p 0 4} {cmdab:conf}     To set the type of confidence interval desired: "ts" for two-sided, "lb" for lower-bounded and "ub" for upper-bounded.{p_end}
 {p 0 4} {cmdab:test}   To test if the difference is equal to a given value. For instance, test(0.03). {p_end}
 {p 0 4} {cmdab:dec}   To set the number of decimals used in the display of results. {p_end}
+
+{p 0 4} {cmdab:ethic}    The households with the same value of the total, which ranks them. By default, they keep the order of the data. With ethic(balanced), they receive the same rank: the share of the population with a lower value, plus half of the share of the population with this value. They share their ethical weights: the result does not depend on the order of the data. {p_end}
 {p 0 4} {cmdab:index}  To indicate the desired inequality index (by default, index(gini)): {p_end}
 {p 3 4}  {cmdab:gini:}  Gini index.{p_end}
 {p 3 4}  {cmdab:agini:}  Absolute Gini index.{p_end}

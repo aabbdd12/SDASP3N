@@ -98,6 +98,7 @@ local suma=`smw'[_N];
 qui count;
 qui replace `l1smwy' = `smwy'[_n-1] if _n >= 2;
 gen `a'=`mu'+`1'*((1.0/`smw'[_N])*(2.0*`smw'-`fw')-1.0) - (1.0/`smw'[_N])*(2.0*`l1smwy'+`fw'*`1') ;
+if ("`rank'"!="" & "$DASP_ETHIC"=="balanced") qui by `rank': replace `a' = `mu'+`1'*((`smw'[1]-`fw'[1]+`smw'[_N])/`suma'-1.0) - (`l1smwy'[1]+`smwy'[_N])/`suma' if _N>1;
 
 tempvar ca;
 gen `ca' =   _fker*`a';  
@@ -128,7 +129,7 @@ end;
 capture program drop dpolas;
 program define dpolas, eclass;
 version 9.2;
-syntax varlist(min=1)[, HSize(varname)  HGroup(varname)  APPR(string)  DEC(int 6) DSTE(int 1) ALpha(real 0.5) OPtion(int 1) FAst(int 0) ];
+syntax varlist(min=1)[, ETHIC(string) HSize(varname)  HGroup(varname)  APPR(string)  DEC(int 6) DSTE(int 1) ALpha(real 0.5) OPtion(int 1) FAst(int 0) ];
 /* the observations with a missing value are left out, with a warning; the command then runs on the others */
 qui _dasp_left `varlist' `hsize' `hgroup', count;
 if (r(N) > 0) {;
@@ -137,6 +138,7 @@ _dasp_left `varlist' `hsize' `hgroup';
 dpolas `0';
 exit;
 };
+_dasp_ethic "`ethic'" `0';
 if ("`hgroup'"!="") _dasp_hgnum `hgroup';
 preserve;
 local ll=0;

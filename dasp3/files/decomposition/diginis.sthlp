@@ -17,6 +17,7 @@ help for {hi:diginis }{right:Dialog box:  {bf:{dialog diginis}}}
 {cmd:MODREP(}{it:string}{cmd:)}
 {cmd:DEC(}{it:int}{cmd:)}
 {cmd:DSTE(}{it:int}{cmd:)}
+{cmd:ETHIC(}{it:string}{cmd:)}
  ]
  
 
@@ -44,6 +45,8 @@ The command {cmd:diginis} decomposes the Gini index of inequality by income sour
 {p 2 4} {cmdab:sappr}        This option is for the Shapley approach. By default, when a component is missing from a set, we replace it by its mean value. To replace it by zero, select the option sappr(zero). {p_end}
 
 {p 2 4} {cmdab:dec}          To set the number of decimals used in the display of results. {p_end}
+
+{p 2 4} {cmdab:ethic}    The households with the same value of the total, which ranks them. By default, they keep the order of the data. With ethic(balanced), they receive the same rank: the share of the population with a lower value, plus half of the share of the population with this value. They share their ethical weights: the result does not depend on the order of the data. {p_end}
 
 {p 2 4} {cmdab:dste}         If "0" is selected, standard errors are not displayed. {p_end}
 

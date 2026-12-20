@@ -4,7 +4,7 @@
 capture program drop imdi
 program define imdi, eclass
 	version 15
-	syntax varlist(min=1 max=12 numeric) [, HSize(varname) HGroup(varname) LAMBDA(string) ///
+	syntax varlist(min=1 max=12 numeric) [, ETHIC(string) HSize(varname) HGroup(varname) LAMBDA(string) ///
 		lam1(string) lam2(string) lam3(string) lam4(string) lam5(string) lam6(string) ///
 		lam7(string) lam8(string) lam9(string) lam10(string) lam11(string) lam12(string) ///
 		ISHARE(string) TYPE(string) LEVEL(real 95) CONF(string) DEC(int 6) ]
@@ -16,6 +16,7 @@ program define imdi, eclass
 		imdi `0'
 		exit
 	}
+_dasp_ethic "`ethic'" `0'
 	if "`hgroup'" != "" _dasp_hgnum `hgroup'
 	if "`type'" == "" local type rel
 	if !inlist("`type'", "rel", "abs") {
@@ -146,12 +147,20 @@ mata set matastrict on
 // the absolute concentration index of x, the persons ranked by r, and the influence of each person on it
 real scalar _dasp_imdi_c(real colvector x, real colvector r, real colvector f, real colvector u)
 {
-	real colvector p, fs, xs, F, S, v, g
-	real scalar n, mu, B
+	real colvector p, fs, xs, F, G, v, g
+	real matrix T
+	real scalar n, mu, B, j, a, b
 	n = rows(x); p = order((r, (1::n)), (1, 2)); fs = f[p]/sum(f); xs = x[p]
-	F = runningsum(fs); mu = sum(fs:*xs); B = sum(fs:*xs:*(2*F - fs))
-	g = fs:*xs; S = (J(n, 1, mu) - runningsum(g)) + g
-	v = (xs:*(2*F - fs)) + 2*S - g - J(n, 1, 2*B) - (xs - J(n, 1, mu))
+	g = fs:*xs; mu = sum(g); F = runningsum(fs); F = 2*F - fs; G = runningsum(g); G = 2*G - g      // two times the mean rank, and two times the x of the persons below
+	T = panelsetup(r[p], 1)
+	for (j=1; j<=rows(T); j++) {                                                                   // the same rank for the same value of r
+		a = T[j,1]; b = T[j,2]
+		if (a == b | st_global("DASP_ETHIC") != "balanced") continue
+		F[|a \ b|] = J(b-a+1, 1, (F[a] - fs[a] + F[b] + fs[b])/2)
+		G[|a \ b|] = J(b-a+1, 1, (G[a] - g[a] + G[b] + g[b])/2)
+	}
+	B = sum(g:*F)
+	v = (xs:*F) + (J(n, 1, 2*mu) - G) - J(n, 1, 2*B) - (xs - J(n, 1, mu))
 	u = J(n, 1, 0); u[p] = v
 	return(B - mu)
 }

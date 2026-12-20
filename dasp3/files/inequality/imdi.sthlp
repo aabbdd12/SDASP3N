@@ -17,6 +17,7 @@ help for {hi:imdi }{right:Dialog box:  {bf:{dialog imdi}}}
 {cmd:LEVEL(}{it:real}{cmd:)}
 {cmd:CONF(}{it:string}{cmd:)}
 {cmd:DEC(}{it:int}{cmd:)}
+{cmd:ETHIC(}{it:string}{cmd:)}
 ]
 
 {p}where {p_end}
@@ -60,6 +61,8 @@ With lambda_k = 1, only the inequality of each dimension counts. With lambda_k =
 {p 0 4} {cmdab:conf}         The confidence interval: ts (two-sided, by default), lb (lower bound) or ub (upper bound). {p_end}
 
 {p 0 4} {cmdab:dec}          To set the number of decimals used in the display of results. {p_end}
+
+{p 0 4} {cmdab:ethic}    The households with the same value of the total, which ranks them. By default, they keep the order of the data. With ethic(balanced), they receive the same rank: the share of the population with a lower value, plus half of the share of the population with this value. They share their ethical weights: the result does not depend on the order of the data. {p_end}
 
 
 {title:Saved results}

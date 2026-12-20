@@ -17,6 +17,7 @@ help for {hi:ipola }{right:Dialog box:  {bf:{dialog ipola}}}
 {cmd:GNumber(}{it:int}{cmd:)} 
 {cmd:HSize(}{it:varname}{cmd:)} 
 {cmd:HGroup(}{it:varname}{cmd:)} 
+{cmd:INDEX(}{it:string}{cmd:)} 
 {cmd:LEVEL(}{it:real}{cmd:)}
 {cmd:CONF(}{it:string}{cmd:)} 
 {cmd:DEC(}{it:int}{cmd:)} 
@@ -25,7 +26,7 @@ help for {hi:ipola }{right:Dialog box:  {bf:{dialog ipola}}}
  
 
 {p}where {p_end}
-{p 8 8} {cmd:varlist} is a list of variables. {p_end}
+{p 8 8} {cmd:varlist} is a list of variables. With hgroup(), and with the indices egr and ip, write one variable. {p_end}
 
 
 {title:Version} 15.0 and higher.
@@ -33,18 +34,18 @@ help for {hi:ipola }{right:Dialog box:  {bf:{dialog ipola}}}
 {title:Description}
  {p}{cmd:Polarization indices}  Users should set their surveys' sampling design before using this module 
  (and save their data files). If the sampling design is not set, simple random sampling (SRS) will be automatically assigned 
-by default. With {cmd:ipola}, the following polarization indices and their standard errors  will be estimated: {p_end}
+by default. With {cmd:ipola}, the following polarization indices will be estimated, with their standard errors (except for the index of Esteban, Gradin and Ray): {p_end}
 
 {p 4 8}{inp:- Duclos, Esteban and Ray index of polarization (2004).}{p_end}
 {p 4 8}{inp:- Foster and Wolfson (1992).}{p_end}
 {p 4 8}{inp:- Esteban, Gradin and Ray (1999).}{p_end}
-{p 4 8}{inp:- Inaki Permanyer (2008).}{p_end}
+{p 4 8}{inp:- Permanyer (2008): social polarization.}{p_end}
   
 {title:Common options:}
 
 {p 0 4} {cmdab:hsize}   Household size. For example, to compute polarization at the individual level, one will want to weight household-level observations by household size (in addition to sampling weights, best set in survey design). {p_end}
 
-{p 0 4} {cmdab:hgroup}  Variable that captures a socio-demographic group. For example, this variable could equal 1 for rural households and 2 for urban ones. When this option is used, the associated varlist should contain only one variable. {p_end}
+{p 0 4} {cmdab:hgroup}  Variable that captures a socio-demographic group. For example, this variable could equal 1 for rural households and 2 for urban ones. When this option is used, the associated varlist should contain only one variable. With the index egr, the index of every group is estimated, then that of the population. {p_end}
 
 {p 0 4} {cmdab:level}   To set the confidence level of the confidence interval to be produced. {p_end}
 
@@ -53,35 +54,36 @@ by default. With {cmd:ipola}, the following polarization indices and their stand
 {p 0 4} {cmdab:dec}    To set the number of decimals used in the display of results. {p_end}
 
 
-{p 0 4} {cmdab:index}  To indicate the desired polarization index: {p_end}
+{p 0 4} {cmdab:index}  To indicate the desired polarization index. By default, der. {p_end}
 
 {p 3 4}  {cmdab:der:}  Duclos, Esteban and Ray index of polarization (2004).{p_end}
 {p 3 4}  {cmdab:fw:}  Foster and Wolfson (1992).{p_end}
 {p 3 4}  {cmdab:egr:}  Esteban, Gradin and Ray (1999).{p_end}
-{p 3 4}  {cmdab:in:}  Inaki Permanyer (2008).{p_end}
+{p 3 4}  {cmdab:ip:}  Permanyer (2008), social polarization between the groups of hgroup(), which is required. {p_end}
 
 {p 0 4} {cmdab:inisave} To save the information of the dialog box in this file. In another session, open the dialog box and use its button Load to find the information again. {p_end}
 
 {title:Specific options of indices:}
 {p 0 4} {cmdab:Duclos, Esteban and Ray index of polarization (2004)} {p_end}
-{p 2 4} {cmdab:alpha}   The parameter alpha (see the main reference). {p_end}
+{p 2 4} {cmdab:alpha}   The parameter alpha, the weight of the identification (default value 0.5). The authors propose a value between 0.25 and 1. With alpha(0), the index is the Gini index. {p_end}
 {p 2 4} {cmdab:fast}    Kept for the programs written for earlier versions. The density at every observation is now computed exactly and quickly, even with large data sets: fast(1) and fast(0) give the same results. {p_end}
-{p 2 4} {cmdab:band}    To indicate the desired bandwidth.  (By default, an "optimal" bandwidth is used (see for instance Silverman (1986))). {p_end}
+{p 2 4} {cmdab:band}    The bandwidth of the density, as a share of the mean income: band(0.1) is 10% of the mean. By default, it is the one that Duclos, Esteban and Ray (2004) propose for this index. {p_end}
 
 
 {p 0 4} {cmdab:Esteban, Gradin and Ray (1999)} {p_end}
-{p 2 4} {cmdab:alpha}   The parameter alpha (default value 1). {p_end}
+{p 2 4} {cmdab:alpha}   The parameter alpha (default value 1). The authors propose a value between 1 and 1.6. {p_end}
 {p 2 4} {cmdab:beta}   The parameter beta (default value 1). {p_end}
 {p 2 4} {cmdab:ng}   Number of groups for the partition. By default, it is equal to 4. {p_end}
 {p 2 4} {cmdab:nitr}   Maximum number of iterations for convergence to the optimal partitioning of groups. By default, it is equal to 16. {p_end}
+{p 2 4} {cmdab:gnumber}   With hgroup(): the code of one group, to estimate the index of this group only. {p_end}
 {p 2 4} {cmdab:prcs}   Level of precision for convergence to the optimal partition of groups. By default, it is equal to 0.000001. {p_end}
 
 
-{p 0 4} {cmdab:Inaki Permanyer (2008)} {p_end}
+{p 0 4} {cmdab:Permanyer (2008)} {p_end}
 
-{p 2 4} {cmdab:alpha}   The parameter alpha (see the main reference). {p_end}
+{p 2 4} {cmdab:alpha}   The parameter alpha, the weight of the identification (default value 0.5). The authors propose a value between 0.25 and 1. With alpha(0), the index is the Gini index. {p_end}
 {p 2 4} {cmdab:fast}    Kept for the programs written for earlier versions. The density at every observation is now computed exactly and quickly, even with large data sets: fast(1) and fast(0) give the same results. {p_end}
-{p 2 4} {cmdab:band}    To indicate the desired bandwidth.  (By default, an "optimal" bandwidth is used (see for instance Silverman (1986))). {p_end}
+{p 2 4} {cmdab:band}    The bandwidth of the density, as a share of the mean income: band(0.1) is 10% of the mean. By default, it is the one that Duclos, Esteban and Ray (2004) propose for this index. {p_end}
 
 
 
@@ -118,8 +120,10 @@ Jean-Yves Duclos
 
 {title:References}  
 
-{p 4 4 2} 1_ Duclos, Esteban and Ray (2004)  {browse "https://ideas.repec.org/a/ecm/emetrp/v72y2004i6p1737-1772.html":Polarization: Concepts, Measurement, Estimation}, Econometrica 72(6), 1737-1772 (2004){p_end}
-{p 4 4 2} 3_ Iñaki Permanyer (2008)   {browse "http://ideas.repec.org/p/aub/autbar/736.08.html":The Measurement of Social Polarization in a Multi-group Context}, UFAE and IAE Working Papers 736.08, Unitat de Fonaments de l'Anàlisi Econòmica (UAB and Institut d'Anàlisi Econòmica (CSIC). {p_end}
+{p 4 4 2} 1_ Duclos, J.-Y., J. Esteban and D. Ray (2004)  {browse "https://ideas.repec.org/a/ecm/emetrp/v72y2004i6p1737-1772.html":Polarization: Concepts, Measurement, Estimation}, Econometrica 72(6), 1737-1772. {p_end}
+{p 4 4 2} 2_ Foster, J. and M. Wolfson (1992, published in 2010)  {browse "https://doi.org/10.1007/s10888-009-9122-7":Polarization and the decline of the middle class: Canada and the U.S.}, Journal of Economic Inequality 8(2), 247-273. {p_end}
+{p 4 4 2} 3_ Esteban, J., C. Gradin and D. Ray (1999, published in 2007)  {browse "https://doi.org/10.1007/s10888-006-9032-x":An extension of a measure of polarization, with an application to the income distribution of five OECD countries}, Journal of Economic Inequality 5(1), 1-19. {p_end}
+{p 4 4 2} 4_ Permanyer, I. (2008, published in 2012)  {browse "https://doi.org/10.1007/s10888-010-9143-2":The conceptualization and measurement of social polarization}, Journal of Economic Inequality 10(1), 45-74. {p_end}
 
 
 

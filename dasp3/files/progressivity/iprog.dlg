@@ -23,7 +23,7 @@ DIALOG main, label("DASP 3.10 | Progressivity indices --> iprog command")  tabti
 
 BEGIN
   
-  GROUPBOX intvar 10     10    440  120,                      ///
+  GROUPBOX intvar 10     10    440  130,                      ///
 
   
            
@@ -45,6 +45,9 @@ BEGIN
 		   
   VARNAME  vn_rank      160    @     280      .,                 ///
   option(ginc)
+
+  CHECKBOX ck_ethic   160    110     280      .,                 ///
+           label("Same rank for equal values") default(0)
  		
            
   TEXT     tx_var2      20    160    150      .,                 ///
@@ -177,6 +180,10 @@ BEGIN
 	varlist [main.vl_com]
 	beginoptions
 			optionarg main.vn_rank
+
+			if main.ck_ethic {
+				put "ethic(balanced) "
+			}
 			optionarg main.vn_hhs
 			optionarg main.vn_hhg
 			optionarg main.cb_type

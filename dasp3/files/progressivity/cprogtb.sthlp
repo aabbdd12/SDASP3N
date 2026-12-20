@@ -8,6 +8,7 @@ help for {hi:cprogtb }{right:Dialog box:  {bf:{dialog cprogtb}}}
 {title:Lorenz and concentration curves}
 
 {p 8 12}{cmd:cprogtb}  {it:varlist}[min=2, max=2]{cmd:,} [ 
+{cmd:ETHIC(}{it:string}{cmd:)}
 {cmd:HSize(}{it:varname}{cmd:)} 
 {cmd:HGroup(}{it:varname}{cmd:)} 
 {cmd:RANK(}{it:varname}{cmd:)} 
@@ -52,6 +53,8 @@ help for {hi:cprogtb }{right:Dialog box:  {bf:{dialog cprogtb}}}
 {p 0 4} {cmdab:hgroup}   Variable that captures a socio-demographic group. For example, this variable could equal 1 for rural households and 2 for urban ones. When this option is used, the associated varlist should contain only one variable. If the values of Variable {it:hgroup} are labelled, the graphs that will be produced will automatically show these labels. {p_end}
  
 {p 0 4} {cmdab:rank}    Required to set the ranking variable, which is the gross income, denoted by X above. {p_end}
+
+{p 0 4} {cmdab:ethic}    The households with the same value of the ranking variable. By default, they keep the order of the data. With ethic(balanced), they receive the same rank: the share of the population with a lower value, plus half of the share of the population with this value. They share their ethical weights: the result does not depend on the order of the data. {p_end}
  
 
 {p 0 4} {cmdab:min}    To set the minimum value for the range of the horizontal (poverty line) axis. {p_end}
