@@ -3,6 +3,7 @@
 *
 * Run the lines in their order, one block after the other.
 * The data come with DASP. If sysuse does not find them, type once: add_data_examples
+* This file saves data in the working folder.
 
 
 *------------------------------------------------------------------------------
@@ -17,6 +18,12 @@ ipov exppc, hsize(size) pline(41099)
 *------------------------------------------------------------------------------
 generate z = cond(zone==1, 38000, 45000)
 ipov exppc, hsize(size) hgroup(zone) pline(z)
+
+
+*------------------------------------------------------------------------------
+* Groups
+*------------------------------------------------------------------------------
+ipov exppc, hsize(size) hgroup(zone sex) pline(41099) dgra(1)
 
 
 *------------------------------------------------------------------------------

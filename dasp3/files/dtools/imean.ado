@@ -60,6 +60,7 @@ end;
 capture program drop imean;
 program define imean, eclass;
 version 9.2;
+_dasp_gpick `0';
 syntax varlist(min=1)[, HSize(varname) HGroup(varname)  CONF(string)
 LEVEL(real 95) DEC(int 6)];
 /* the observations with a missing value are left out, with a warning; the command then runs on the others */
@@ -67,7 +68,7 @@ qui _dasp_left `varlist' `hsize' `hgroup', count;
 if (r(N) > 0) {;
 preserve;
 _dasp_left `varlist' `hsize' `hgroup';
-imean `0';
+imean `_full0';
 exit;
 };
 if ("`hgroup'"!="") _dasp_hgnum `hgroup';
@@ -104,7 +105,7 @@ local grlab`tem' = label[`i'];
 restore;
 preserve;
 qui tabulate `hgroup', matrow(gn);
-svmat int gn;
+svmat long gn;
 global indica=r(r);
 tokenize `varlist';
 };
@@ -227,6 +228,11 @@ if ("`hgroup'"!="") {;
   _dasp_tab sep,bot;
 };
 
+if (`"`_gind'"' != "") {;
+global dasp_gind `"`_gind'"';
+local _gp 0; if ("`hgroup'"!="") local _gp `kk';
+_dasp_gindv `Variable' `Estimate' `STE' `LB' `UB', n(`1kk') pop(`_gp') gvar(`hgroup') iname("Mean") fac(1) level(`level') conf(`conf');
+};
 cap ereturn clear;
 local kk =$indica + 1;
 qui keep in 1/`kk';

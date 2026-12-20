@@ -38,7 +38,7 @@ qui gen   `pnum1'    = 0;
 qui gen   `pnum2'    = 0;
 
 qui gen   `indp'  = 0;
-qui gen   `indt0' = 0;
+qui gen double `indt0' = 0;
 qui gen   `indt1' = 0;
 qui gen   `indt2' = 0;
 
@@ -59,7 +59,7 @@ qui replace    `indt2' = `indt2'+ `w`i''*((`pl`i''-``i'')/`pl`i'')^2  if (`pl`i'
 };
 
 
-qui replace    `indp' = (`indt0'>= `dcut'/`swat');
+qui replace    `indp' = (`indt0'>= `dcut'/`swat' - 1e-9);
 
 qui replace    `num00' = `indp';
 qui replace    `num0'  = `indt0'*`indp';
@@ -96,7 +96,21 @@ PL1(real 0)  PL2(real 0) PL3(real 0) PL4(real 0) PL5(real 0) PL6(real 0) PL7(rea
 W1(real 1)   W2(real 1)  W3(real 1)  W4(real 1)  W5(real 1)  W6(real 1) W7(real 1)   W8(real 1)  W9(real 1)  W10(real 1) 
 DCUT(real 0.5) 
 XFIL(string) XSHE(string) XLAN(string) XTIT1(string) XTIT2(string) XTIT3(string) XTIT4(string) MODREP(string)
-];
+DGRA(int 0) SGRA(string) EGRA(string) *];
+_dasp_gask, dgra(`dgra') sgra(`sgra') egra(`egra') types(1 4) `options';
+local _gask = r(ask); local _gtype = r(type);
+local _nd : word count `varlist';
+if (`_nd' > 10) {;
+di as err "no more than 10 dimensions";
+exit 198;
+};
+forvalues i=1/`_nd' {;
+local _v : word `i' of `varlist';
+if (`pl`i'' == 0) {;
+di as err "option pl`i'() is required: the poverty line of `_v'";
+exit 198;
+};
+};
 /* the observations with a missing value are left out, with a warning; the command then runs on the others */
 qui _dasp_left `varlist' `hsize', count;
 if (r(N) > 0) {;
@@ -106,6 +120,9 @@ dmdafs `0';
 exit;
 };
 
+forvalues i=1/`: word count `varlist'' {;
+if (`pl`i'' < 0) di as txt "Warning : the line of `: word `i' of `varlist'' is negative: read H0 and M0 only, the gaps of M1 and M2 have no meaning";
+};
 local dste = 0;
 timer clear 1;
 timer on 1;
@@ -282,7 +299,7 @@ local ind4 = "M2";
         _dasp_tab numcolor yellow . yellow ;
         _dasp_tab numfmt %16.0g  %16.`dec'f  %16.`dec'f ;
         _dasp_tab sep, top;
-        _dasp_tab titles "Sources  "      "  Absolute  " "  Relative  " ;
+        _dasp_tab titles "Dimensions"      "  Absolute  " "  Relative  " ;
         _dasp_tab titles "         "      "Contribution" "Contribution" ;
         _dasp_tab sep, mid;
         local nalt = "ddd";
@@ -324,6 +341,15 @@ qui replace Source = "`k': ``k''"    in `k';
 };
 
 
+if (`_gask') {;
+tempname _gv; matrix `_gv' = J($indica, 4, 0); local _gn "";
+forvalues k=1/$indica {;
+local k1 = (`k'-1)*2+1;
+forvalues z=1/4 {; matrix `_gv'[`k',`z'] = 100*`RELC`z''[`k1']; };
+local _gn `"`_gn' "``k''""';
+};
+_dasp_gdec `=cond(`_gtype' == 4, "donut", "share")', values(`_gv') names(`_gn') bars("H0" "M0" "M1" "M2") ytitle("Share of each dimension (%)") sgra(`sgra') egra(`egra') gopts(`options');
+};
 tempname  Variableo;
 qui gen  `Variableo'=`Variable';
 global indica = `k2'/2;
@@ -369,16 +395,16 @@ qui mkmat	 `ABSC4'  `RELC4',	matrix(`zz2');
 local cnam;
 			        
 
-if ("`xtit1'"=="")    local xtit1 = "Table  ##: Decomposition of AF-H0 index by income sources";
+if ("`xtit1'"=="")    local xtit1 = "Table  ##: Decomposition of AF-H0 index by dimensions";
 if ("`xtit1'"~="")    local xtit1 = "`xtit1'";
 
-if ("`xtit2'"=="")    local xtit2 = "Table   ##: Decomposition of AF-M0 index by income sources";
+if ("`xtit2'"=="")    local xtit2 = "Table   ##: Decomposition of AF-M0 index by dimensions";
 if ("`xtit2'"~="")    local xtit2 = "`xtit2'";
 
-if ("`xtit3'"=="")    local xtit3 = "Table   ##: Decomposition of AF-M1 index by income sources";
+if ("`xtit3'"=="")    local xtit3 = "Table   ##: Decomposition of AF-M1 index by dimensions";
 if ("`xtit3'"~="")    local xtit3 = "`xtit3'";
 
-if ("`xtit4'"=="")    local xtit4 = "Table   ##: Decomposition of AF-M2 index by income sources";
+if ("`xtit4'"=="")    local xtit4 = "Table   ##: Decomposition of AF-M2 index by dimensions";
 if ("`xtit4'"~="")    local xtit4 = "`xtit4'";
 
 
@@ -411,10 +437,10 @@ global cnamn `cnamn';
 tokenize "`xfil'" ,  parse(".");
 local xfil = "`1'";
 
- mk_xls `1' ,  matn(`zz00') dec(`dec')   etitle(`xtit1') xlan(`xlan') dste(`dste')  fexcel(`xfil') esheet(Dec_H0) modrep(`modrep')  fcname(Income sources)  dislink(0) perclast(0);
- mk_xls `1' ,  matn(`zz0')  dec(`dec')   etitle(`xtit2') xlan(`xlan') dste(`dste')  fexcel(`xfil') esheet(Dec_M0) modrep(modify)    fcname(Income sources)  dislink(0) perclast(0);
- mk_xls `1' ,  matn(`zz1')  dec(`dec')   etitle(`xtit3') xlan(`xlan') dste(`dste')  fexcel(`xfil') esheet(Dec_M1) modrep(modify)    fcname(Income sources)  dislink(0) perclast(0); 
- mk_xls `1' ,  matn(`zz2')  dec(`dec')   etitle(`xtit4') xlan(`xlan') dste(`dste')  fexcel(`xfil') esheet(Dec_M2) modrep(modify)    fcname(Income sources)  dislink(1) perclast(0);
+ mk_xls `1' ,  matn(`zz00') dec(`dec')   etitle(`xtit1') xlan(`xlan') dste(`dste')  fexcel(`xfil') esheet(Dec_H0) modrep(`modrep')  fcname(Dimensions)  dislink(0) perclast(0);
+ mk_xls `1' ,  matn(`zz0')  dec(`dec')   etitle(`xtit2') xlan(`xlan') dste(`dste')  fexcel(`xfil') esheet(Dec_M0) modrep(modify)    fcname(Dimensions)  dislink(0) perclast(0);
+ mk_xls `1' ,  matn(`zz1')  dec(`dec')   etitle(`xtit3') xlan(`xlan') dste(`dste')  fexcel(`xfil') esheet(Dec_M1) modrep(modify)    fcname(Dimensions)  dislink(0) perclast(0); 
+ mk_xls `1' ,  matn(`zz2')  dec(`dec')   etitle(`xtit4') xlan(`xlan') dste(`dste')  fexcel(`xfil') esheet(Dec_M2) modrep(modify)    fcname(Dimensions)  dislink(1) perclast(0);
   
 
 };

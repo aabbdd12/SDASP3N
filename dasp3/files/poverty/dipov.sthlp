@@ -29,6 +29,7 @@ help for {hi:dipov }{right:Dialog box:  {bf:{dialog dipov}}}
 {cmd:LEVEL(}{it:real}{cmd:)}
 {cmd:CONF(}{it:string}{cmd:)}
 {cmd:TEST(}{it:real}{cmd:)}
+ {cmd:DGRA(}{it:int}{cmd:)} {cmd:SRES(}{it:string}{cmd:)} {cmd:SGRA(}{it:string}{cmd:)} {cmd:EGRA(}{it:string}{cmd:)} {cmd:GCOL(}{it:string}{cmd:)} {cmd:INTErval} {cmd:KEEPorder} {cmd:noVALues}
 ]
 
 {p}where {p_end}
@@ -91,6 +92,26 @@ by default. {p_end}
 {p 3 4} {cmdab:sst:  }  The Sen-Shorrocks-Thon index. {p_end}
 
 
+{title:Options of the graph:}
+
+{p 2 8} {cmd:dgra}   The type of the graph of the differences: 1 for a point and a line, the difference and its confidence interval; 2 for horizontal bars; 3 for vertical bars. With groups, the population is apart. By default, no graph. {p_end}
+
+{p 2 8} {cmd:interval}   With dgra(2) or dgra(3), the confidence intervals are drawn on the bars too. {p_end}
+
+{p 2 8} {cmd:sres}   To keep the estimates in a Stata file, indicate its name. The command {help indgraph} compares several of these files in one graph, for example two years. {p_end}
+
+{p 2 8} {cmd:sgra}   To save the graph in Stata format (*.gph), indicate the name of the file. {p_end}
+
+{p 2 8} {cmd:egra}   To export the graph (*.png, *.pdf, *.eps...), indicate the name of the file. {p_end}
+
+{p 2 8} {cmd:gcol}   The colours: gcol(soft), by default; gcol(vivid); or gcol(gray), for printing. A number from 1 to 100 is their intensity, and 100 the full colour: gcol(soft 60), or gcol(60) for the vivid colours. {p_end}
+
+{p 2 8} {cmd:keeporder}   The groups in the order of their codes. By default, the largest estimate comes first. {p_end}
+
+{p 2 8} {cmd:novalues}   Without the numbers at the right of the intervals. {p_end}
+
+{p 2 4} With a graph, the options of {help twoway} are accepted, for example title() or ytitle(). {p_end}
+
 {title:Specific index options:}
 {p 0 4} {cmdab:FGT indices} {p_end}
 
@@ -137,8 +158,9 @@ dipov exppc exppc, file1(https://aabbdd12.github.io/SDASP3N/dasp3/examples/data/
 {txt}      ({stata "dasp_examples ex_dipov_db_02 ":example 2: click to run in dialog box})
 
 
+{p 0 4}  {cmd:With a graph:}  The results of the groups, in a graph. {p_end}
 
-
+dipov exppc exppcz, file1(data94) file2(data98) hsize1(size) hsize2(size) pline1(41099) pline2(41099) hgroup(gse) dgra(2)
 
 
 {title:Authors}

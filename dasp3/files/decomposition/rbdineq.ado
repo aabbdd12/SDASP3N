@@ -110,7 +110,7 @@ sum `2' [aw=`fw']; local mu2 = `r(mean)';
 tempvar vec_a vec_b;
 gen   `vec_a' = `fw'*(`1'-`mu1')*(`2'-`mu2');    qui sum  `vec_a', meanonly; local  ws1 = `r(mean)';         
 gen   `vec_b' = `fw'*`1';      qui sum  `vec_b', meanonly; local  ws2 = `r(mean)';  
-local ineq  =  (`ws1'/`ws2'^2);
+qui sum `fw', meanonly; local ineq  =  (`ws1'*r(mean)/`ws2'^2);
 restore; 
 };
 return scalar ineq = `ineq';
@@ -178,9 +178,15 @@ DEC(int 6)
 APPR(string)
 METHOD(string)
 MODEL(string)
-NOCONSTANT
-DREGRES(int 0)
+NOCONSTANT REFCAT(string)
+DREGRES(int 0) DGRA(int 0) SGRA(string) EGRA(string) GVAL(string) *
 ];
+_dasp_gask, dgra(`dgra') sgra(`sgra') egra(`egra') types(1 2 3 4) `options';
+local _gask = r(ask); local _gtype = r(type);
+if (!inlist("`gval'", "", "legend", "graph")) {;
+di as err "gval() must be legend or graph: where the values are written";
+exit 198;
+};
 /* the observations with a missing value are left out, with a warning; the command then runs on the others */
 qui _dasp_left `varlist' `hsize' `indcon' `indcat' `hgroup', count;
 if (r(N) > 0) {;
@@ -200,7 +206,46 @@ if ("`method'"=="")        local method="mean";
 if ("`appr'"=="")          local appr="shapley";
 if ("`index'"=="")         local index="gini";
 if ("`model'"=="")         local model="linear";
+if (inlist("`appr'", "sha")) local appr "shapley";
+if (inlist("`appr'", "ana", "analytical")) local appr "analytic";
+if (!inlist("`appr'", "shapley", "analytic")) {;
+di as err "appr(`appr') is not an approach: write shapley or analytic";
+exit 198;
+};
+if (!inlist("`model'", "linear", "semilog")) {;
+di as err "model(`model') is not a model: write linear or semilog";
+exit 198;
+};
+if ("`appr'" == "shapley" & !inlist("`index'", "gini", "atk", "cvar", "ge")) {;
+di as err "index(`index') is not an index of the Shapley approach: write gini, atk, cvar or ge";
+exit 198;
+};
+if (!inlist("`method'", "mean", "zero")) {;
+di as err "method(`method') is not a method: write mean or zero, what replaces a source that is left out";
+exit 198;
+};
+if ("`appr'" == "analytic" & !inlist("`index'", "gini", "scvar")) {;
+di as err "index(`index') is not an index of the analytical approach: write gini or scvar";
+exit 198;
+};
+if ("`appr'" == "analytic" & "`model'" != "linear") {;
+di as err "the analytical approach needs model(linear)";
+exit 198;
+};
 
+if ("`refcat'" == "") local refcat "first";
+if (!inlist("`refcat'", "first", "mean")) {;
+di as err "refcat(`refcat') is not possible: write first, to compare the categories with the first one, or mean, to compare them all with the mean of the variable";
+exit 198;
+};
+if ("`refcat'" == "mean" & "`method'" == "zero") {;
+di as err "refcat(mean) needs method(mean)";
+exit 198;
+};
+if ("`refcat'" == "mean" & "`noconstant'" != "") {;
+di as err "refcat(mean) needs the constant: without it, the regression itself depends on the category of reference";
+exit 198;
+};
 local ll=0;
 
 
@@ -234,6 +279,9 @@ local uname = proper("`var'_`i'");
 local uname `uname';
 };
 lab var `var'_`i' "`uname'";
+local _l : label (`var') `i';
+local _cats_`var' `_cats_`var'' `i';
+local _nm_`var'_`i' "`var': `_l'";
 if `posa' != 1 local lnindcat `lnindcat' `var'_`i';
 local posa = `posa'+1 ;
 };
@@ -245,6 +293,7 @@ local posa = `posa'+1 ;
  tempvar dep;
   tokenize `varlist';
  qui gen `dep' = `1' ;
+if ("`indcon'" != "") unab indcon : `indcon';
 local mylist `lnindcat' `indcon';
 
 
@@ -294,74 +343,87 @@ if `dregres' == 0 qui xi: regress _log_dep `mylist' [aw=`fw'], `noconstant';
 };
 
 if ("`model'"=="linear") {;
-if `dregres' == 1     xi: regress `dep' `mylist' [aw=`fw'], `noconstant'; 
-if `dregres' == 0 qui xi: regress `dep' `mylist' [aw=`fw'], `noconstant';
+if `dregres' == 1     xi: regress `varlist' `mylist' [aw=`fw'], `noconstant'; 
+if `dregres' == 0 qui xi: regress `varlist' `mylist' [aw=`fw'], `noconstant';
 };
 
-predict _p_xb , xb;
-predict _p_resi , residual;
-tempname coef; 
-cap drop matrix `coef';
-matrix `coef' = e(b);
-if "`noconstant'" =="" local   predval = "_p_cons ";
-//local    predval = "`predval'"+" _p_resi"; 
-forvalues i=1/$indica {;
-qui gen _p_``i'' = el(`coef',1,`i')*``i'';
-local    predval = "`predval'"+" _p_``i''"; 
+qui predict double _p_xb , xb;
+qui predict double _p_resi , residual;
+/* the components of the income: the constant, the categories, the continuous variables, and the residual of the semilog model. With refcat(mean), one component for each categorical variable */
+qui gen double _p_cons = 0;
+local predval ""; local _c 0;
+if "`noconstant'" == "" {;
+qui replace _p_cons = _b[_cons];
+local predval "_p_cons"; local _c 1; local _n1 "Constant";
 };
-local indc1=$indica+1;
-qui gen _p_cons=0;
-if "`noconstant'" ==""     qui replace _p_cons=el(`coef',1,`indc1');
-
-if ("`model'"=="semilog") local    predval = "`predval'"+" _p_resi";  
-
+local _cv "";
+if ("`indcat'" != "" & "`refcat'" == "mean") {;
+foreach var of varlist `indcat' {;
+local _K : word count `_cats_`var'';
+if (`_K' > 1) {;
+local _c = `_c'+1; local _cv `_cv' `_c'; local _n`_c' "`var'"; local _v`_c' "`var'"; local _k`_c' "`_cats_`var''";
+qui gen double _p_c`_c' = 0;
+foreach i of local _cats_`var' {;
+cap local _bi = _b[`var'_`i'];
+if (_rc == 0) qui replace _p_c`_c' = _b[`var'_`i'] if `var' == `i';
+};
+local predval `predval' _p_c`_c';
+};
+};
+};
+if ("`refcat'" == "first") local indcon `mylist';
+foreach var of local indcon {;
+local _c = `_c'+1; local _n`_c' "`var'"; if (`"`_nm_`var''"' != "") local _n`_c' `"`_nm_`var''"';
+qui gen double _p_c`_c' = _b[`var']*`var';
+local predval `predval' _p_c`_c';
+};
+if ("`model'"=="semilog") {; local predval `predval' _p_resi; local _c = `_c'+1; local _n`_c' "Residual"; };
 qui tokenize `predval';
 _nargs   `predval';
-if ("`model'"=="linear") {;
-if ("`index'"=="atk" ) {;
-tempvar mark;
-qui gen `mark'=1;
+/* a categorical variable is measured from its mean, and the mean goes to the constant: so the category of reference does not count. _p_c#_i: category i, with the gap between its coefficient and the mean */
+local _det = !("`noconstant'" != "" & "`model'" == "linear" & inlist("`index'", "atk", "ge"));
+foreach j of local _cv {;
+qui sum _p_c`j' [aw=`fw'], meanonly; local _m = r(mean);
+if ("`noconstant'" == "") {; qui replace _p_c`j' = _p_c`j' - `_m'; qui replace _p_cons = _p_cons + `_m'; local _m 0; };
+if (wordcount("`_k`j''") < 3) local _k`j' "";
+foreach i of local _k`j' {; qui gen double _p_c`j'_`i' = (_p_c`j' - `_m')*(`_v`j'' == `i'); };
+};
+if ("`model'"=="linear" & inlist("`index'", "atk", "ge")) {;
+local _cmp "";
 forvalues j=1/$indica {;
-                     qui replace `mark' = 0 if ``j''< 0;
-if (`epsilon' == 1)  qui replace `mark' = 0 if ``j''<= 0;
+if ("`_k`j''" != "" & "`noconstant'" == "") foreach i of local _k`j' {; local _cmp `_cmp' _p_c`j'_`i'; };
+else local _cmp `_cmp' ``j'';
 };
-qui count if `mark'==0;
-
-if `r(N)'>0 {;
-dis "Warning-> `r(N)'  OBS are omitted:" ; 
-dis " - The Atkinson index is not defined for values < 0.";
-dis " - For epsilon=`epsilon', the Atkinson index is not defined for values = 0.";  
+qui count if `fw' < .; local _n0 = r(N);
+_dasp_shleft `_cmp', fw(`fw') q(`=cond("`index'"=="atk", 1-`epsilon', `theta')') also(`dep') `=cond("`method'"=="zero", "zero", "")';
+qui count if `fw' < .;
+if (r(N) < `_n0') {;
+foreach j of local _cv {;
+qui sum _p_c`j' [aw=`fw'], meanonly; local _m = r(mean);
+if ("`noconstant'" == "") {; qui replace _p_c`j' = _p_c`j' - `_m'; qui replace _p_cons = _p_cons + `_m'; local _m 0; };
+foreach i of local _k`j' {; qui replace _p_c`j'_`i' = (_p_c`j' - `_m')*(`_v`j'' == `i'); };
 };
-qui drop if `mark'==0; qui count; if `r(N)'==0 exit;
-}; 
-
-if ("`index'"=="ge" ) {;
-tempvar mark;
-qui gen `mark'=1;
+};
+};
+/* the width of the names */
+local _nmax 12; local _cat 0;
 forvalues j=1/$indica {;
-									qui replace `mark' = 0 if ``j''< 0;
-if (`theta' == 0 | `theta' == 1 )   qui replace `mark' = 0 if ``j''==0;
+local _nmax = max(`_nmax', strlen(`"`_n`j''"'));
+if ("`_k`j''" != "" & `_det') {;
+local _cat 1;
+foreach i of local _k`j' {; local _l : label (`_v`j'') `i'; local _nmax = max(`_nmax', strlen(`"`_l'"') + 5); };
 };
-qui count if `mark'==0;
-
-if `r(N)'>0 {;
-dis "Warning-> `r(N)'  OBS are omitted:" ; 
-dis " - The generalized entropy index is not defined for values < 0.";
-dis " - For theta=`theta', the generalized entropy index is not defined for values = 0.";  
 };
-qui drop if `mark'==0; qui count; if `r(N)'==0 exit;
-}; 
-
-};
-
+qui count;
+if (r(N) < 2*$indica+4) qui set obs `=2*$indica+4';
 
 tempvar txb  tinco ;
-qui gen    `txb'=0 ;
+qui gen double `txb'=0 ;
 forvalues j=1/$indica {;
 qui replace `txb' = `txb'+``j'';
 };
  
-                          qui gen `tinco' = `txb'; 
+                          qui gen double `tinco' = `txb'; 
 if ("`model'"=="semilog") qui replace `tinco'=exp(`txb');
 qui sum  `txb' [aw=`fw']; local mu_xb = `r(mean)';
 
@@ -414,7 +476,7 @@ qui gen `temp' = 0;
 qui replace `temp'   =  (_o`j'==`j')*(_sg==`l') | (_o`j'!=`j')*(_sg==`l'-1) ;
 qui replace `temp'   =  `temp'*_shav*_shapwe`j';
 qui sum `temp' in 1/$shasize;
-qui replace level_`l' =  `r(sum)' in `j' ; 
+qui replace level_`l' =  cond(abs(r(sum)) < 1e-12, 0, r(sum)) in `j' ; 
 };
 };
 
@@ -424,12 +486,28 @@ qui replace `shav'         =  _shav*_shapwe`k';
 qui sum `shav';
 local est_abs`k'         = `r(sum)';
 };
+/* the second level: the categories of each variable */
+foreach j of local _cv {;
+if ("`_k`j''" != "" & `_det') {;
+local _oth ""; local _cts "";
+forvalues k=1/$indica {; if (`k' != `j') local _oth `_oth' ``k''; };
+foreach i of local _k`j' {; local _cts `_cts' _p_c`j'_`i'; };
+if ("`_oth'" == "") {; cap drop _p_none; qui gen double _p_none = 0; local _oth "_p_none"; };
+if (wordcount("`_oth'") - ("`noconstant'" == "" & "`method'" == "mean") + wordcount("`_cts'") > 14) {;
+local _many `"`_many' "`_n`j'': `=wordcount("`_cts'")' categories, too many to divide its contribution between them""'; local _k`j' "";
+};
+else {;
+tempname _R`j';
+mata: _dk_shvcat("`_oth'", "`_cts'", "`fw'", "`index'", `_par', ("`method'"=="mean"), `mu_xb', ("`model'"=="semilog"), "`_R`j''");
+};
+};
+};
 
 };
 
 if ("`appr'" == "analytic") {;
 
-if ("`index'"=="gini") {;
+if ("`index'"=="gini" & "`refcat'"=="first") {;
 qui sum  _p_xb [aw=`fw']; local mu_xb = `r(mean)';
 qui rbdineq2_gini _p_xb, fweight(`fw') ; local ineq_xb=`r(ineq)';
 qui gen _p_xbnc = _p_xb-_p_cons;
@@ -445,6 +523,27 @@ if ("`noconstant'" =="" & `k'==1) local est_abs`k' = - _p_cons[1]/`mu_xbnc'*`ine
 };
 
 
+/* refcat(mean), the Gini index: Rao's formula. The part of a component is its share of the income times its concentration index; a constant has a concentration index of 0 */
+if ("`index'"=="gini" & "`refcat'"=="mean") {;
+qui sum  _p_xb [aw=`fw']; local mu_xb = `r(mean)';
+tempvar _s;
+qui gen double `_s' = .;
+forvalues k=1/$indica {;
+local _all "``k''";
+if ("`_k`k''" != "" & `_det') {; tempname _R`k'; matrix `_R`k'' = J(1, wordcount("`_k`k''"), 0); foreach i of local _k`k' {; local _all `_all' _p_c`k'_`i'; }; };
+local _q 0;
+foreach c of local _all {;
+qui sum `c' if `fw' < .; qui replace `_s' = `c' - r(min) + 1;
+qui rbdineq2_gini `_s', fweight(`fw') rank(_p_xb);
+if (`_q' == 0) local est_abs`k' = r(mu)*r(ineq)/`mu_xb';
+else matrix `_R`k''[1, `_q'] = r(mu)*r(ineq)/`mu_xb';
+local _q = `_q'+1;
+};
+if ("`noconstant'" =="" & `k'==1) local est_abs`k' = 0;
+};
+};
+
+
 if ("`index'"=="scvar") {;
 qui sum  _p_xb [aw=`fw']; local mu_xb = `r(mean)';
 qui rbdineq2_scvar _p_xb _p_xb, fweight(`fw'); local ineq_xb=`r(ineq)';
@@ -455,9 +554,16 @@ forvalues k=1/$indica {;
 qui sum ``k'' [aw=`fw'];  local incs  = `r(mean)'/`mu_xbnc';
 qui rbdineq2_scvar `dep' ``k'', fweight(`fw');
 local est_abs`k'    = `r(ineq)';
-
-if ("`noconstant'" =="" & `k'==1) local est_abs`k' = - _p_cons[1]/`mu_xbnc'*`ineq_xb';
+if ("`_k`k''" != "" & `_det') {;
+tempname _R`k'; matrix `_R`k'' = J(1, wordcount("`_k`k''"), 0); local _q 0;
+foreach i of local _k`k' {; local _q = `_q'+1; qui rbdineq2_scvar `dep' _p_c`k'_`i', fweight(`fw'); matrix `_R`k''[1, `_q'] = r(ineq); };
 };
+
+if ("`noconstant'" =="" & `k'==1) local est_abs`k' = 0;
+};
+/* the squared coefficient of variation: the covariance of each component with the income, divided by the square of the mean; the constant adds nothing, and the residual is what remains */
+local tineqp 0;
+forvalues k=1/$indica {; local tineqp = `tineqp' + `est_abs`k''; };
 };
 
 
@@ -468,10 +574,11 @@ if ("`noconstant'" =="" & `k'==1) local est_abs`k' = - _p_cons[1]/`mu_xbnc'*`ine
 forvalues k=1/$indica {;
 local k1= (`k'-1)*2+1;
 local k2= (`k'-1)*2+4;
-qui replace `Variable' = "`k': ``k''"    in `k1';
+qui replace `Variable' = `"`k': `_n`k''"'    in `k1';
 tempvar  wcomk;
 qui sum ``k'' [aw=`fw']; 
-qui replace `INCS'         = `r(mean)'/`mu_inc'    in `k1';
+qui replace `INCS'         = cond(abs(r(mean)/`mu_inc') < 1e-9, 0, r(mean)/`mu_inc')    in `k1';
+if (abs(`est_abs`k'') < 1e-12) local est_abs`k' 0;
 if ("`model'"=="semilog") qui replace `INCS' = .   in `k1';
 qui replace `ABSC'         = `est_abs`k''          in `k1';
 qui replace `RELC'         = `est_abs`k''/(`tineq')    in `k1';
@@ -489,7 +596,9 @@ local k=`tm'+1;
 if ("`model'"~="semilog") {;
 local ka=`k1'+2;
 local kb=`k1'+3;
-qui replace `Variable'     = "`k': _p_resi" in `ka';
+qui replace `Variable'     = "`k': Residual" in `ka';
+qui sum _p_resi [aw=`fw'];
+qui replace `INCS' = cond(abs(r(mean)/`mu_inc') < 1e-9, 0, r(mean)/`mu_inc') in `ka';
 qui replace `ABSC'         = `tineq'-`tineqp'  in `ka';
 qui replace `RELC'         = (`tineq'-`tineqp')/`tineq'    in `ka';
 qui replace `RELC'         = 0.0    in `kb';
@@ -502,6 +611,7 @@ if ("`model'"=="semilog") qui replace `INCS' = .   in `kb';
 local ka=`k1'+4;
 local kb=`k1'+5;
 qui replace `Variable'     = "Total"  in `ka';
+qui replace `INCS' = 1 in `ka';
 if ("`model'"=="semilog") qui replace `INCS' = .       in `ka';
 if ("`model'"=="semilog") qui replace `INCS' = .       in `kb';
 qui replace `ABSC'         = `tineq'  in `ka';
@@ -523,7 +633,7 @@ qui timer list 1;
 local ptime = `r(t1)';
 /****TO DISPLAY RESULTS *****/
 set more off;
-local ll = 20;
+local ll = max(20, `_nmax' + 6);
         tempname table;
         _dasp_tab new, col(4) group(`hgroup') level(`level');
         _dasp_tab width |`ll'|16 16 16 |;
@@ -544,23 +654,40 @@ local ll = 20;
         forvalues i=1/`k2'{;
              if (`i'/2!=round(`i'/2)) _dasp_tab numcolor  white yellow yellow   yellow ;
              if !(`i'/2!=round(`i'/2)) _dasp_tab numcolor white green    green   green  ;
-             if ((`i'/2!=round(`i'/2))) _dasp_tab row `Variable'[`i'] `INCS'[`i']  `ABSC'[`i'] `RELC'[`i']; 
+             if ((`i'/2!=round(`i'/2))) {;
+local _c = (`i'+1)/2; local _z = regexr(`Variable'[`i'], "^ *[0-9]+: ", "");
+if (`_cat') local _z : display %-`_nmax's `"`_z'"';
+_dasp_tab row `"`_z'"' `INCS'[`i']  `ABSC'[`i'] `RELC'[`i'];
+if (`_c' <= $indica & "`_k`_c''" != "" & `_det') {;
+local _q 0;
+foreach m of local _k`_c' {;
+local _q = `_q'+1; local _l : label (`_v`_c'') `m';
+qui sum _p_c`_c'_`m' [aw=`fw'], meanonly;
+local _w = cond("`model'" == "semilog", ., r(mean)/`mu_inc');
+local _z : display %-`_nmax's `"   - `_l'"';
+local _a = el(`_R`_c'', 1, `_q'); local _b = `_a'/`tineq';
+_dasp_tab row `"`_z'"' `_w' `_a' `_b';
+};
+};
+};
                     };
                      
   _dasp_tab sep, mid;
 _dasp_tab numcolor white yellow yellow   yellow  ;
-_dasp_tab row  "Total" `INCS'[`ka']  `ABSC'[`ka'] `RELC'[`ka'];
+local _z "Total"; if (`_cat') local _z : display %-`_nmax's "Total";
+_dasp_tab row  "`_z'" `INCS'[`ka']  `ABSC'[`ka'] `RELC'[`ka'];
 if ("`ste'"=="yes"){;
 _dasp_tab numcolor white green   green green  ;
 _dasp_tab row " "  `INCS'[`kb']  `ABSC'[`kb'] `RELC'[`kb'];
 };
 	_dasp_tab sep,bot;
+foreach _z of local _many {; di as text "{col 5}`_z'"; };
 
 
 if ("`ste'"~="yes") {;
 cap drop Source; qui gen Source="";
 forvalues k=1/$indica {;
-qui replace Source = "`k': ``k''"    in `k';
+qui replace Source = `"`k': `_n`k''"'    in `k';
 };
 
 if ("`appr'"=="shapley") {;
@@ -569,6 +696,30 @@ di _n as text "{col 5}Marginal contributions";
 _dasp_tab vars level_1-level_$indica, names(Source) first("Sources") rows($indica) fmt(%18.6f);
 
 }; 
+};
+local _np = $indica + ("`model'" != "semilog");
+if (`_gask') _dasp_gpart, type(`_gtype') gval(`gval') n(`_np') step(2) rel(`RELC') names(`Variable') iname("`=cond("`index'"=="scvar", "Squared CV", cond("`index'"=="cvar", "CV", "`ind'"))'") value("`=strtrim(string(`tineq', "%6.3f"))'") sgra(`sgra') egra(`egra') gopts(`options');
+tempname _R; matrix `_R' = J(`_np', 2, 0);
+forvalues k=1/`_np' {;
+ local k1 = (`k'-1)*2+1;
+ matrix `_R'[`k',1] = `ABSC'[`k1']; matrix `_R'[`k',2] = `RELC'[`k1'];
+};
+matrix colnames `_R' = Absolute Relative;
+local _rn "";
+forvalues k=1/`_np' {; local _rn `_rn' `=cond(`k' > $indica | "``k''" == "_p_resi", "Residual", "`_n`k''")'; };
+cap matrix rownames `_R' = `_rn';
+tempname _Q; local _rn "";
+foreach j of local _cv {;
+if ("`_k`j''" != "" & `_det') {;
+matrix `_R`j'' = (`_R`j'' \ `_R`j''/`tineq')';
+matrix `_Q' = nullmat(`_Q') \ `_R`j'';
+foreach i of local _k`j' {; local _rn `_rn' `_v`j'':`i'; };
+};
+};
+ereturn clear; ereturn scalar total = `tineq'; ereturn matrix factors = `_R';
+if ("`_rn'" != "") {;
+matrix colnames `_Q' = Absolute Relative; matrix rownames `_Q' = `_rn';
+ereturn matrix categories = `_Q';
 };
 
 end;  

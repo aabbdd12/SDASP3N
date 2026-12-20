@@ -12,7 +12,8 @@ VERSION 15
 SYNCHRONOUS_ONLY
 
 
-POSITION . . 890 420
+INCLUDE _std_xlarge
+POSITION . . 890 430
 
   DEFINE col10  10
   DEFINE line10  10
@@ -484,44 +485,6 @@ call main.perc2.enable
 END
 
 
-DIALOG confop,  tabtitle("Confidence Interval")
-
-BEGIN
-
-
-TEXT     sp_txt  10      25      120      .,                            /*
-                */ label("Confidence level in (%) : ")  
-                
-SPINNER  sp_level    140       25      50         .,                    /*
-                */ label("Confidence level")                            /*
-                */ min(10) default(95) max(99)                          /*
-                */ option(level)
-TEXT     ci_txt  10      +25      120     .,                            /*
-                */ label("Confidence interval      : ") 
-                
-COMBOBOX cb_ci       140    @   200      .,                 ///
-            contents(cb_ci) values(cb_ci_val)               ///
-            dropdownlist default(ts)   option(conf)                     
-END
-
-
-LIST cb_ci
-BEGIN
-  Two-sided
-  Lower-bounded
-  Upper-bounded
-END
-
-
-LIST cb_ci_val
-BEGIN
-  ts
-  lb
-  ub
-END
-
-
-
 DIALOG resop,  tabtitle("Results")
 
 BEGIN
@@ -540,6 +503,55 @@ CHECKBOX   chk_opd     +240    @    150    .,                   ///
 
 
 END
+
+LIST li_gc
+BEGIN
+  Soft
+  Vivid
+  Grey, for printing
+END
+LIST li_gcv
+BEGIN
+  soft
+  vivid
+  gray
+END
+
+SCRIPT gr_on
+BEGIN
+  gra.cb_gc.enable
+  gra.sp_gi.enable
+  gra.fnamegs.enable
+  gra.fnamege.enable
+END
+SCRIPT gr_off
+BEGIN
+  gra.cb_gc.disable
+  gra.sp_gi.disable
+  gra.fnamegs.disable
+  gra.fnamege.disable
+END
+
+DIALOG gra,  tabtitle("Graph")
+BEGIN
+GROUPBOX gb_gr   10   10   720   145,  label("Graph of the decomposition: ")
+CHECKBOX ck_gr   20   +25  300   .,  label("Display the graph") default(0) onclickon(script gr_on) onclickoff(script gr_off)
+TEXT     tx_gs   20   +40  70    .,  label("Save:")
+FILE     fnamegs 100  @    380   .,  label("Browse...") save option(sgra) filter("Stata Graph (*.gph)|*.gph|All Files (*.*)|*.*")
+TEXT     tx_gc   500  @    55    .,  label("Colours:")
+COMBOBOX cb_gc   555  @    160   .,  dropdownlist contents(li_gc) values(li_gcv) default(soft)
+TEXT     tx_ge   20   +35  70    .,  label("Export:")
+FILE     fnamege 100  @    380   .,  label("Browse...") save option(egra) filter("PNG (*.png)|*.png|PDF (*.pdf)|*.pdf|EPS (*.eps)|*.eps|Enhanced MetaFile (*.emf)|*.emf")
+TEXT     tx_gi   500  @    70    .,  label("Intensity:")
+SPINNER  sp_gi   575  @    60    .,  min(1) max(100) default(100)
+TEXT     tx_gj   640  @    70    .,  label("% (max 100)")
+TEXT     tx_gn   10   175  600   .,  label("The next tabs change the axes, the titles and the look of this graph.")
+END
+
+INCLUDE gr_yaxis
+INCLUDE gr_titles
+INCLUDE gr_overall
+
 
 
 
@@ -603,20 +615,29 @@ beginoptions
                         
 
                                       
-                                       if !resop.sp_dec.isdefault() {
+                                       if gra.ck_gr {
+put " dgra(1) "
+optionarg gra.fnamegs
+optionarg gra.fnamege
+if !gra.cb_gc.isdefault() | !gra.sp_gi.isdefault() {
+put " gcol(" gra.cb_gc
+if !gra.sp_gi.isdefault() {
+put " " gra.sp_gi
+}
+put ") "
+}
+put " " /program gr_yaxis_output
+put " " /program gr_titles_output
+put " " /program gr_overall_output
+}
+if !resop.sp_dec.isdefault() {
                                        optionarg resop.sp_dec
                                       }
 			if !resop.chk_opd.isdefault() {
 			optionarg resop.chk_opd
 			}
                         
-                                      if !confop.sp_level.isdefault() {
-                                                         optionarg confop.sp_level
-                                                         }
-                                                 
-                                      if !confop.cb_ci.isdefault()    {
-                                                         optionarg confop.cb_ci
-                                                        } 
+                                       
 
                                                                                 
 

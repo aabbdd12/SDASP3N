@@ -569,7 +569,7 @@ restore;
 preserve;
 _dasp_left `varlist' `hsize' `hgroup';
 qui tabulate `hgroup', matrow(gn);
-svmat int gn;
+svmat long gn;
 global indica=r(r);
 tokenize `varlist';
 };

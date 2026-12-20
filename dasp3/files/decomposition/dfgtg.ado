@@ -64,6 +64,7 @@ qui svy: ratio `_num'/`_denum';
 cap drop matrix _aa;
 matrix _aa=e(b);
 local est4 = el(_aa,1,1);
+qui sum `_denum', meanonly; if (r(max)==0) local est4 = .;
 cap drop matrix _vv;
 matrix _vv=e(V);
 local std4 = el(_vv,1,1)^0.5;
@@ -78,8 +79,29 @@ syntax varlist(min=1 max=1)[, HSize(varname) HGroup(varname) ALpha(real 0)
 PLine(string) type(string) INDex(string)
 XFIL(string) XSHE(string)  XLAN(string) XTIT(string) MODREP(string)
  STE(string) dec(int 3) 
-LEVEL(real 95) DSTE(int 1)
-];
+LEVEL(real 95) DSTE(int 1) DGRA(int 0) SGRA(string) EGRA(string) GVAL(string) *];
+_dasp_gask, dgra(`dgra') sgra(`sgra') egra(`egra') types(1 2 3 4 5) `options';
+local _gask = r(ask); local _gtype = r(type);
+if (!inlist("`gval'", "", "legend", "graph")) {;
+di as err "gval() must be legend or graph: where the values are written";
+exit 198;
+};
+if ("`hgroup'"=="") {;
+di as err "option hgroup() is required: the variable of the groups";
+exit 198;
+};
+if (trim("`pline'")=="") {;
+di as err "option pline() is required: the poverty line, a number or a variable";
+exit 198;
+};
+if (`alpha'<0) {;
+di as err "alpha() must be 0 or more";
+exit 198;
+};
+if ("`index'"!="" & "`index'"!="fgt") {;
+di as err "index(`index') is not a sum over the groups: use ipov";
+exit 198;
+};
 /* the observations with a missing value are left out, with a warning; the command then runs on the others */
 qui _dasp_left `varlist' `hsize' `hgroup' `pline', count;
 if (r(N) > 0) {;
@@ -106,7 +128,7 @@ local grlab`tem' = label[`i'];
 };
 restore;preserve;
 qui tabulate `hgroup', matrow(gn);
-svmat int gn;
+svmat long gn;
 global indica=r(r);
 tokenize `varlist';
 };
@@ -237,6 +259,26 @@ _dasp_tab sep,bot;
 //=============
 
 
+if (`_gask') {;
+tempname _gv _gs; matrix `_gv' = J(1, $indica, 0); matrix `_gs' = J(1, $indica, 0); local _gn "";
+local _gm = cond("`type'"=="not" & `alpha'!=0, 1, 100);
+forvalues k=1/$indica {;
+matrix `_gv'[1,`k'] = `_gm'*`EST'[(`k'-1)*2+1];
+matrix `_gs'[1,`k'] = 100*`EST2'[(`k'-1)*2+1];
+local _gn `"`_gn' "`=`Variable'[(`k'-1)*2+1]'""';
+};
+_dasp_gfgt `alpha'; local _gy `"`r(name)'"'; if (`_gm'==1) local _gy = "Not normalised " + lower(subinstr(`"`_gy'"', " (%)", "", 1));
+tempname _gd; matrix `_gd' = J($indica, 1, 0);
+forvalues k=1/$indica {; matrix `_gd'[`k',1] = 100*`EST4'[(`k'-1)*2+1]; };
+local _gc = subinstr("`r(name)'", " (%)", "", 1);
+if (`_gm' == 100) local _gc `""`_gc'" "`=strtrim(string(100*`EST'[`kk1'], "%5.1f"))'%""';
+else local _gc `""`_gc'" "`=strtrim(string(`EST'[`kk1'], "%12.1fc"))'""';
+if (`_gtype' == 1) {; tempname _g2 _g3; matrix `_g2' = `_gs''; matrix `_g3' = `_gd', `_g2'; _dasp_gdec hbar, values(`_g3') names(`_gn') bars("Contribution to the index" "Share of the population") unit("%") vfmt("%5.1f") xtitle("% (the total of each series is 100%)") sgra(`sgra') egra(`egra') gopts(`options'); };
+if (`_gtype' == 2) _dasp_gdec square, gval(`gval') values(`_gd') names(`_gn') ltitle("Contribution" "(total = 100%)") sgra(`sgra') egra(`egra') gopts(`options');
+if (`_gtype' == 3) _dasp_gdec donut, pie gval(`gval') values(`_gd') names(`_gn') ltitle("Contribution" "(total = 100%)") sgra(`sgra') egra(`egra') gopts(`options');
+if (`_gtype' == 4) _dasp_gdec donut, gval(`gval') values(`_gd') names(`_gn') ltitle("Contribution" "(total = 100%)") center(`_gc') sgra(`sgra') egra(`egra') gopts(`options');
+if (`_gtype' == 5) _dasp_gdec area, gval(`gval') values(`_gv') shares(`_gs') names(`_gn') mean(`=`_gm'*`EST'[`kk1']') mname(`"`_gy'"') xtitle("Share of the population (%)") sgra(`sgra') egra(`egra') gopts(`options');
+};
 tempname  Variableo;
 qui gen  `Variableo'=`Variable';
 

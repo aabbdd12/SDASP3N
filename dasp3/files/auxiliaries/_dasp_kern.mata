@@ -1236,7 +1236,7 @@ real scalar _dk_ineq(real colvector y, real colvector w, string scalar index, re
 		return(p == 1 ? 1 - exp(E) / mu : 1 - (E ^ (1 / (1 - p))) / mu)
 	}
 	if (p == 0) return(ln(mu) - _dk_meanx(w :* ln(y), w))
-	if (p == 1) return(_dk_meanx((w :* y) :* ln(y), w) / mu - ln(mu))
+	if (p == 1) return(_dk_meanx((w :* y) :* ln(y :+ (y :== 0)), w) / mu - ln(mu))
 	return((_dk_meanx(w :* (y :^ p), w) / (mu ^ p) - 1) / (p * (p - 1)))
 }
 /* sum z / sum w; the observations whose utility is not defined are left out of the first sum, as before */
@@ -1267,6 +1267,55 @@ void _dk_shvineq(string scalar comps, string scalar wv, string scalar index, rea
 		R[i] = _dk_ineq(y, w, index, p)
 	}
 	st_store((1, rows(O)), "_shav", R)
+}
+/* rbdineq: the contribution of a categorical variable, divided between its categories (value of Owen). The other components come before
+   or after the whole variable, and its categories one after the other; a category that is out is at its mean                        */
+void _dk_shvcat(string scalar others, string scalar cats, string scalar wv, string scalar index, real scalar p, real scalar shift, real scalar mu, real scalar loga, string scalar out)
+{
+	real matrix O, C
+	real colvector w, b, y, s
+	real rowvector R, G, n
+	real scalar T, S, i, m, q, t, W
+	O = st_data(., tokens(others)); C = st_data(., tokens(cats)); w = st_data(., wv)
+	s = selectindex((rowmissing(C) :== 0) :& (rowmissing(O) :== 0) :& (w :< .))
+	O = O[s, .]; C = C[s, .]; w = w[s]; W = quadsum(w); q = cols(C)
+	C = C :- (quadcross(w, C) / W)
+	if (shift & cols(O) > 1) {
+		n = _dk_cmax(O :- O[1, .])
+		if (any(n :> 0)) O = O[., selectindex(n :> 0)]
+	}
+	m = cols(O); R = J(1, q, 0); n = J(1, 2 ^ q, 0)
+	for (S = 0; S < 2 ^ q; S++) for (i = 1; i <= q; i++) n[S + 1] = n[S + 1] + _dk_bit(S, i)
+	for (T = 0; T < 2 ^ m; T++) {
+		b = J(rows(w), 1, 0); t = 0
+		for (i = 1; i <= m; i++) if (_dk_bit(T, i)) {
+			b = b + O[., i]; t++
+		}
+		G = J(1, 2 ^ q, .)
+		for (S = 0; S < 2 ^ q; S++) {
+			y = b
+			for (i = 1; i <= q; i++) if (_dk_bit(S, i)) y = y + C[., i]
+			if (shift) y = y :+ (mu - quadsum(w :* y) / W)
+			if (loga) y = exp(y)
+			G[S + 1] = _dk_ineq(y, w, index, p)
+		}
+		for (S = 0; S < 2 ^ q; S++) for (i = 1; i <= q; i++) if (!_dk_bit(S, i)) {
+			R[i] = R[i] + _dk_shw(t, m + 1) * _dk_shw(n[S + 1], q) * (G[S + 2 ^ (i - 1) + 1] - G[S + 1])
+		}
+	}
+	st_matrix(out, R)
+}
+real scalar _dk_bit(real scalar a, real scalar i)
+{
+	return(mod(floor(a / 2 ^ (i - 1)), 2))
+}
+real scalar _dk_shw(real scalar s, real scalar m)
+{
+	return(exp(lnfactorial(s) + lnfactorial(m - s - 1) - lnfactorial(m)))
+}
+real rowvector _dk_cmax(real matrix X)
+{
+	return(colmax(abs(X)))
 }
 /* dsineqg: the groups of the subset keep their inequality, the others are at their mean */
 void _dk_shvineqg(string scalar yv, string scalar mkv, string scalar muv, string scalar gv, string scalar gnv, string scalar wv,

@@ -10,16 +10,15 @@ help for {hi:dmdafg }{right:Dialog box:  {bf:{dialog dmdafg}}}
 {p 8 10}{cmd:dmdafg}  {it:varlist}  {cmd:,} [ 
 {cmd:HSize(}{it:varname}{cmd:)} 
 {cmd:HGroup(}{it:varname}{cmd:)} 
-{cmd:w1(}{it:real}{cmd:)}-{cmd:w6(}{it:real}{cmd:)}
+{cmd:w1(}{it:real}{cmd:)}-{cmd:w10(}{it:real}{cmd:)}
 {cmd:DCUT(}{it:real}{cmd:)}
 {cmd:dec(}{it:int}{cmd:)}
 {cmd:DSTE(}{it:int}{cmd:)}
-{cmd:pl1(}{it:real}{cmd:)}-{cmd:pl6(}{it:real}{cmd:)}
-{cmd:LEVEL(}{it:real}{cmd:)}
-{cmd:CONF(}{it:string}{cmd:)} 
+{cmd:pl1(}{it:real}{cmd:)}-{cmd:pl10(}{it:real}{cmd:)}
 {cmd:XFIL(}{it:string}{cmd:)}
 {cmd:MODREP(}{it:string}{cmd:)}
-]
+ {cmd:DGRA(}{it:int}{cmd:)} {cmd:SGRA(}{it:string}{cmd:)} {cmd:EGRA(}{it:string}{cmd:)} {cmd:GCOL(}{it:string}{cmd:)}
+ ]
  
 
 {p}where {p_end}
@@ -39,18 +38,14 @@ by default.
 
 {p 2 4} {cmdab:hsize}    Household size. For example, to compute poverty at the individual level, one will want to weight household-level observations by household size (in addition to sampling weights, best set in survey design). {p_end}
 
-{p 2 4} {cmdab:hgroup}   Variable that captures a socio-demographic group. For example, this variable could equal 1 for rural households and 2 for urban ones. When this option is used, the associated varlist should contain only one variable. {p_end}
+{p 2 4} {cmdab:hgroup}   Variable that captures a socio-demographic group. For example, this variable could equal 1 for rural households and 2 for urban ones. This option is required. {p_end}
 
 
-{p 2 4} {cmdab:w"j"}    Weight parameters used to estimate the index (see the detailed description in {help dmdafs}). By default, these parameters are set to 1.  (j is between 1 and 6). {p_end}
+{p 2 4} {cmdab:w"j"}    Weight parameters used to estimate the index (see the detailed description in {help dmdafs}). By default, these parameters are set to 1.  (j is between 1 and 10). {p_end}
 
 {p 2 4} {cmdab:dcut}    Parameter used to estimate the index (see the detailed description in {help dmdafs}).  By default, this parameter is set to 0.5.   {p_end}
 
-{p 2 4} {cmdab:pl"j"}     Poverty line for the attribute j (j is between 1 and 6). {p_end}
-
-{p 2 4} {cmdab:level}    To set the confidence level of the confidence interval to be produced. {p_end}
-
-{p 2 4} {cmdab:conf}     To set the type of confidence interval desired: "ts" for two-sided, "lb" for lower-bounded and "ub" for upper-bounded.{p_end}
+{p 2 4} {cmdab:pl"j"}     Poverty line for the attribute j (j is between 1 and 10). {p_end}
 
 {p 2 4} {cmdab:dec}      To set the number of decimals used in the display of results. {p_end}
 
@@ -62,10 +57,21 @@ by default.
 
 {p 2 8} {cmd:modrep}   Add the option modrep(modify) to modify the Excel file instead of replacing it. {p_end}
 
-{title:Example:}
+{p 2 8} {cmd:dgra}   The type of the graph of the decomposition: 1 for one bar for the population and for each of the four indices, with the share of each group; 4 for one ring for each index. By default, no graph. {p_end}
+
+{p 2 8} {cmd:sgra}   To save the graph in Stata format (*.gph), indicate the name of the file. {p_end}
+
+{p 2 8} {cmd:egra}   To export the graph (*.png, *.pdf, *.eps...), indicate the name of the file. {p_end}
+
+{p 2 8} {cmd:gcol}   The colours: gcol(soft), by default; gcol(vivid); or gcol(gray), for printing. A number from 1 to 100 is their intensity, and 100 the full colour: gcol(soft 60), or gcol(60) for the vivid colours. {p_end}
+
+{p 2 4} With a graph, the options of {help twoway} are accepted, for example title() or ytitle(). To draw your own results in the same way, see {help decgraph}. {p_end}
+
+{title:Examples}
 sysuse targeting.dta, replace
 dmdafg tot98eq haz, hgroup(urban92) dcut(0.5) w1(0.5) pl1(1790) w2(0.5) pl2(8)
-
+sysuse imdi_data, clear
+dmdafg nsc_hab nsc_etu nsc_san, hsize(size) hgroup(area) dcut(2) pl1(1) pl2(1) pl3(1) dgra(1)
 
 
 {title:Authors}

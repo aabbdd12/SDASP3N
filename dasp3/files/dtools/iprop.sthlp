@@ -12,7 +12,8 @@ help for {hi:iprop }{right:Dialog box:  {bf:{dialog iprop}}}
 {cmd:HSize(}{it:varname}{cmd:)} 
 {cmd:LEVEL(}{it:real}{cmd:)}
 {cmd:CONF(}{it:string}{cmd:)} 
-{cmd:DEC(}{it:int}{cmd:)} 
+{cmd:DEC(}{it:int}{cmd:)}
+ {cmd:DGRA(}{it:int}{cmd:)} {cmd:SRES(}{it:string}{cmd:)} {cmd:SGRA(}{it:string}{cmd:)} {cmd:EGRA(}{it:string}{cmd:)} {cmd:GCOL(}{it:string}{cmd:)} {cmd:INTErval} {cmd:KEEPorder} {cmd:noVALues}
 ]
  
 
@@ -41,10 +42,32 @@ by default. {cmd:iprop} estimates the proportions of the groups and their standa
 
 {p 0 4} {cmdab:dec}    To set the number of decimals used in the display of results. {p_end}
 
+{title:Options of the graph:}
+
+{p 2 8} {cmd:dgra}   The type of the graph of the estimates: 1 for a point and a line, the estimate and its confidence interval; 2 for horizontal bars; 3 for vertical bars. With groups, the population is apart. By default, no graph. {p_end}
+
+{p 2 8} {cmd:interval}   With dgra(2) or dgra(3), the confidence intervals are drawn on the bars too. {p_end}
+
+{p 2 8} {cmd:sres}   To keep the estimates in a Stata file, indicate its name. The command {help indgraph} compares several of these files in one graph, for example two years. {p_end}
+
+{p 2 8} {cmd:sgra}   To save the graph in Stata format (*.gph), indicate the name of the file. {p_end}
+
+{p 2 8} {cmd:egra}   To export the graph (*.png, *.pdf, *.eps...), indicate the name of the file. {p_end}
+
+{p 2 8} {cmd:gcol}   The colours: gcol(soft), by default; gcol(vivid); or gcol(gray), for printing. A number from 1 to 100 is their intensity, and 100 the full colour: gcol(soft 60), or gcol(60) for the vivid colours. {p_end}
+
+{p 2 8} {cmd:keeporder}   The groups in the order of their codes. By default, the largest estimate comes first. {p_end}
+
+{p 2 8} {cmd:novalues}   Without the numbers at the right of the intervals. {p_end}
+
+{p 2 4} With a graph, the options of {help twoway} are accepted, for example title() or ytitle(). {p_end}
+
 {title:Examples}
 sysuse bkf98I, replace 
 iprop gse, hsize(size) 
 
+sysuse bkf94I, clear
+iprop gse, hsize(size) dgra(1)
 
 
 {title:Authors}

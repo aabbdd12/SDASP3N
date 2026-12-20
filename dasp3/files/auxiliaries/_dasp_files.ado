@@ -98,6 +98,15 @@ forvalues j = 1/2 {
 		restore
 	}
 }
+* one distribution has a sampling design and the other one has none: the design was probably forgotten
+if (`fr' & !`same') {
+	forvalues j = 1/2 {
+		capture frame `frame`j'': quietly svyset
+		local set`j' `"`r(settings)'"'
+		local no`j' = (`"`set`j''"' == ", clear" | (substr(`"`set`j''"', 1, 3) == "_n," & strpos(`"`set`j''"', "weight") == 0))
+	}
+	if (`no1' != `no2') di as txt "Warning : distribution " cond(`no1', 1, 2) " has no sampling design (svyset), but the other one has: each of its households counts for one"
+}
 end
 
 * Stata 15: the data in memory copied in a file; they keep the name of their file and their mark "not saved"

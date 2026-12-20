@@ -2,6 +2,7 @@
 capture program drop ipov;
 program define ipov, eclass;
 version 9.2;
+_dasp_gpick `0';
 syntax varlist(min=1)[, HSize(varname) HGroup(varlist) ALpha(real 0) PLine(string) 
 OPL(string) PROP(real 50) PERC(real 0.4) REL(string) type(string) INDex(string) CONF(string) LEVEL(real 95)  INISAVE(string)
  DEC(int -1) dec1(int 4)  dec2(int 4)  XFIL(string) XSHE(string)  XLAN(string) XTIT(string) MODREP(string)
@@ -11,7 +12,7 @@ qui _dasp_left `varlist' `hsize' `pline' `hgroup', count;
 if (r(N) > 0) {;
 preserve;
 _dasp_left `varlist' `hsize' `pline' `hgroup';
-ipov `0';
+ipov `_full0';
 exit;
 };
 if ("`hgroup'"!="") _dasp_hgnum `hgroup'; local _typed `"`0'"'; if (`dec'>=0) local 0 `"`0' dec1(`dec') dec2(`dec')"';
@@ -22,6 +23,12 @@ if ("`hgroup'"!="") _dasp_hgnum `hgroup'; local _typed `"`0'"'; if (`dec'>=0) lo
   };
  
  
+if (`"`_gind'"' != "") {;
+ local _gn = cond("`index'"=="ede", "EDE index", cond("`index'"=="watts", "Watts index", "Sen-Shorrocks-Thon index")); local _gf 1;
+ if ("`index'"=="fgt") {; _dasp_gfgt `alpha'; local _gn `"`r(name)'"'; local _gf 100;
+  if ("`type'"=="not" & `alpha'!=0) {; local _gn = "Not normalised " + lower(subinstr(`"`_gn'"', " (%)", "", 1)); local _gf 1; }; };
+ global dasp_gind `"iname(`"`_gn'"') fac(`_gf') positive `_gind'"';
+};
 genjobpova   `0';
 
 end;

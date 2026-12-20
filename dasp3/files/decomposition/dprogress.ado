@@ -213,8 +213,14 @@ program define dprogress, eclass;
 version 9.2;
 syntax varlist(min=1)[, HSize(varname)  HGroup(varname)  GROSSINC(varname) TYPE(string) CONF(string)
 LEVEL(real 95) DEC(int 4) DSTE(int 1) 
-XFIL(string) XSHE(string) XLAN(string) XTIT(string)
+XFIL(string) XSHE(string) XLAN(string) XTIT(string) DGRA(int 0) SGRA(string) EGRA(string) *
 ];
+if ("`grossinc'"=="") {;
+di as err "option grossinc() is required: the variable of the gross income";
+exit 198;
+};
+_dasp_gask, dgra(`dgra') sgra(`sgra') egra(`egra') types(1) `options';
+local _gask = r(ask);
 /* the observations with a missing value are left out, with a warning; the command then runs on the others */
 qui _dasp_left `varlist' `hsize' `grossinc' `hgroup', count;
 if (r(N) > 0) {;
@@ -258,7 +264,7 @@ local grlab`tem' = label[`i'];
 restore;
 preserve;
 qui tabulate `hgroup', matrow(gn);
-svmat int gn;
+svmat long gn;
 global indica=r(r);
 tokenize `varlist';
 };
@@ -372,13 +378,14 @@ qui replace `INCS'         = 0      in `kb';
 qui replace `GINI'         = `r(gini)'        in `ka';
 qui replace `GINI'         = `r(sgini)'       in `kb';
 
-qui replace `CONC'        = r(prog)    in `ka';
-qui replace `CONC'        = r(sprog)    in `kb';
 
 qui replace `ABSC'         =  r(prog)  in `ka';
 qui replace `ABSC'         =  r(sprog) in `kb';
 qui replace `RELC'         = 100.0    in `ka';
 qui replace `RELC'         = 0.0    in `kb';
+qui  dprogress2 `grossinc' `tottax' `tottax' , hweight(`hweight')  hsize(`_ths') type(`type') ;
+qui replace `CONC'        = r(conc)    in `ka';
+qui replace `CONC'        = r(sconc)   in `kb';
 
 
 
@@ -413,6 +420,7 @@ _dasp_tab numcolor white green   green green green green ;
 _dasp_tab row " " `INCS'[`kb']  `GINI'[`kb'] `CONC'[`kb'] `ABSC'[`kb'] `RELC'[`kb'];
 };
         _dasp_tab sep,bot;
+if (`_gask') _dasp_gpart, type(1) histonly n($indica) step(2) rel(`ABSC') names(`Variable') xt("Contribution to the Kakwani index") vfmt("%7.3f") sgra(`sgra') egra(`egra') gopts(`options');
 
 		
 		/******/

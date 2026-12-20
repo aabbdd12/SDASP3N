@@ -1,6 +1,7 @@
 #delimit ;
 capture program drop dineq;
 program define dineq, eclass;
+_dasp_gpick `0';
 syntax  namelist(min=2 max=2) [, ETHIC(string) FILE1(string) FILE2(string) 
 RANK1(string)  RANK2(string)
 HSize1(string) HSize2(string)
@@ -50,6 +51,11 @@ if `fal' == 1 {;
 };
 _dasp_ineqchk options, index(`index') rank(`rank1'`rank2') command(dineq) p1(`p1') p2(`p2') p3(`p3') p4(`p4') epsilon(`epsilon') conf(`conf');
  if ("`index'" == "agini" | "`index'" == "aconc")  local type = "abs" ;
+if (`"`_gind'"' != "") {;
+ local _gn = "Difference in the " + cond("`index'"=="agini", "absolute Gini index", cond("`index'"=="conc", "concentration index", cond("`index'"=="aconc", "absolute concentration index", cond("`index'"=="atk", "Atkinson index",
+   cond("`index'"=="entropy", "generalised entropy index", cond("`index'"=="covar", "coefficient of variation", cond("`index'"=="qr", "quantile ratio", cond("`index'"=="sr", "share ratio", "Gini index"))))))));
+ global dasp_gind `"iname(`"`_gn'"') `_gind'"';
+};
 gen_ineq_2d  `0' ;
 
 end;

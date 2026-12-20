@@ -3,6 +3,7 @@
 *
 * Run the lines in their order, one block after the other.
 * The data come with DASP. If sysuse does not find them, type once: add_data_examples
+* This file saves data in the working folder.
 
 
 *------------------------------------------------------------------------------

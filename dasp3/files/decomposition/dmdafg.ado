@@ -49,7 +49,7 @@ qui gen   `pnum1'    = 0;
 qui gen   `pnum2'    = 0;
 
 qui gen   `indp'  = 0;
-qui gen   `indt0' = 0;
+qui gen double `indt0' = 0;
 qui gen   `indt1' = 0;
 qui gen   `indt2' = 0;
 
@@ -71,7 +71,7 @@ qui replace    `indt2' = `indt2'+ `w`i''*((`pl`i''-``i'')/`pl`i'')^2  if (`pl`i'
 };
 
 
-qui replace    `indp' = (`indt0'>= `dcut'/`swat');
+qui replace    `indp' = (`indt0'>= `dcut'/`swat' - 1e-9);
 
 if (`gnumber'==-1) {;
 forvalues i=1/`nembarg' {;
@@ -244,8 +244,8 @@ return scalar a_std_M0  = `a_std_M0';
 
 return scalar est_M1  = `est_M1';
 return scalar std_M1  = `std_M1';
-return scalar r_est_M1  = `r_est_M0';
-return scalar r_std_M1  = `r_std_M0';
+return scalar r_est_M1  = `r_est_M1';
+return scalar r_std_M1  = `r_std_M1';
 
 return scalar a_est_M1  = `a_est_M1';
 return scalar a_std_M1  = `a_std_M1';
@@ -287,8 +287,26 @@ B1(real 0)   B2(real 0)  B3(real 0)  B4(real 0)  B5(real 0)  B6(real 0) B7(real 
 W1(real 1)   W2(real 1)  W3(real 1)  W4(real 1)  W5(real 1)  W6(real 1) W7(real 1)   W8(real 1)  W9(real 1)  W10(real 1) 
 XFIL(string) XSHE(string) XLAN(string) XTIT1(string) XTIT2(string) XTIT3(string) XTIT4(string) MODREP(string)
 CONF(string)
-LEVEL(real 95) DSTE(int 1)
+LEVEL(real 95) DSTE(int 1) DGRA(int 0) SGRA(string) EGRA(string) *
 ];
+if ("`hgroup'"=="") {;
+di as err "option hgroup() is required: the variable of the groups";
+exit 198;
+};
+_dasp_gask, dgra(`dgra') sgra(`sgra') egra(`egra') types(1 4) `options';
+local _gask = r(ask); local _gtype = r(type);
+local _nd : word count `varlist';
+if (`_nd' > 10) {;
+di as err "no more than 10 dimensions";
+exit 198;
+};
+forvalues i=1/`_nd' {;
+local _v : word `i' of `varlist';
+if (`pl`i'' == 0) {;
+di as err "option pl`i'() is required: the poverty line of `_v'";
+exit 198;
+};
+};
 /* the observations with a missing value are left out, with a warning; the command then runs on the others */
 qui _dasp_left `varlist' `hsize' `hgroup', count;
 if (r(N) > 0) {;
@@ -297,6 +315,9 @@ _dasp_left `varlist' `hsize' `hgroup';
 dmdafg `0';
 return add;
 exit;
+};
+forvalues i=1/`: word count `varlist'' {;
+if (`pl`i'' < 0) di as txt "Warning : the line of `: word `i' of `varlist'' is negative: read H0 and M0 only, the gaps of M1 and M2 have no meaning";
 };
 if ("`hgroup'"!="") _dasp_hgnum `hgroup';
 
@@ -332,7 +353,7 @@ restore;
 
 preserve;
 qui tabulate `hgroup', matrow(gn);
-svmat int gn;
+svmat long gn;
 global indicag=r(r);
 
 tokenize  `varlist';
@@ -364,8 +385,8 @@ if ( "`hsize'"!="") qui replace `_ths'=`hsize';
 
 
 dmdafg_af `varlist', hsize(`_ths') nembarg($indica) dec(`dec') 
-pl1(`pl1')  pl2(`pl2') pl3(`pl3') pl4(`pl4') pl5(`pl5') pl6(`pl6') 
-w1(`w1')  w2(`w2') w3(`w3') w4(`w4') w5(`w5') w6(`w6')
+pl1(`pl1')  pl2(`pl2') pl3(`pl3') pl4(`pl4') pl5(`pl5') pl6(`pl6') pl7(`pl7') pl8(`pl8') pl9(`pl9') pl10(`pl10')
+w1(`w1')  w2(`w2') w3(`w3') w4(`w4') w5(`w5') w6(`w6') w7(`w7') w8(`w8') w9(`w9') w10(`w10')
 alpha(`alpha')  dcut(`dcut')
 conf(`conf') level(`level');
 
@@ -479,8 +500,8 @@ if ( "`grlab`kk''" == "") local grlab`kk' = "Group_`kk'";
 qui replace `Variable' = "`kk': `grlab`kk''" in `k1';
 dmdafg_af `varlist', hsize(`_ths') hgroup(`hgroup') gnumber(`kk') 
 nembarg($indica) dec(`dec') 
-pl1(`pl1')  pl2(`pl2') pl3(`pl3') pl4(`pl4') pl5(`pl5') pl6(`pl6') 
-w1(`w1')  w2(`w2') w3(`w3') w4(`w4') w5(`w5') w6(`w6')
+pl1(`pl1')  pl2(`pl2') pl3(`pl3') pl4(`pl4') pl5(`pl5') pl6(`pl6') pl7(`pl7') pl8(`pl8') pl9(`pl9') pl10(`pl10')
+w1(`w1')  w2(`w2') w3(`w3') w4(`w4') w5(`w5') w6(`w6') w7(`w7') w8(`w8') w9(`w9') w10(`w10')
 alpha(`alpha')   dcut(`dcut')
 conf(`conf') level(`level');
 qui replace `EST1'      = `r(est_PS)' in `k1';
@@ -590,7 +611,6 @@ forvalues j = 2/5 {;
 	_dasp_tab numcolor yellow yellow . yellow yellow ;
 	_dasp_tab numfmt %16.0g  %16.`dec'f  %16.`dec'f %16.`dec'f %16.2f;
 	di _n as text "{col 4} Decomposition of the AF-`ind`j'' index by groups";
-                            di as text in white "{col 5}Poverty index   :  `norm'`ind'FGT index";
  	    di as text     "{col 5}Dimensional cutoff :  `dcut'";
        if ("`hsize'"!="")   di as text     "{col 5}Household size  :  `hsize'";
        if ("`hweight'"!="") di as text     "{col 5}Sampling weight :  `hweight'";
@@ -621,6 +641,16 @@ _dasp_tab sep,bot;
 
 };
 
+if (`_gask') {;
+tempname _gv; matrix `_gv' = J($indicag, 5, 0); local _gn "";
+forvalues k=1/$indicag {;
+local k1 = (`k'-1)*2+1; local _s = `Variable'[`k1']; local _s = substr(`"`_s'"', strpos(`"`_s'"', ": ") + 2, .);
+matrix `_gv'[`k',1] = 100*`EST1'[`k1'];
+forvalues j = 2/5 {; matrix `_gv'[`k',`j'] = `EST`j'r'[`k1']; };
+local _gn `"`_gn' "`_s'""';
+};
+_dasp_gdec `=cond(`_gtype' == 4, "donut", "share")', values(`_gv') names(`_gn') bars("Population" "H0" "M0" "M1" "M2") ytitle("Share of each group (%)") sgra(`sgra') egra(`egra') gopts(`options');
+};
 tempname  Variableo;
 qui gen  `Variableo'=`Variable';
 global indica = `k2'/2;

@@ -583,7 +583,17 @@ capture program drop dfgtgr;
 program define dfgtgr, eclass;
 syntax  namelist(min=2 max=2) [, FILE1(string) FILE2(string) HSize1(string) 
 HSize2(string) ALpha(real 0) PLINE(real 0)  COND1(string) COND2(string) 
- type(string) CONF(string) LEVEL(real 95) DEC(int 6) boot(string)];
+ type(string) CONF(string) LEVEL(real 95) DEC(int 6) boot(string) DGRA(int 0) SGRA(string) EGRA(string) *];
+_dasp_gask, dgra(`dgra') sgra(`sgra') egra(`egra') `options';
+local _gask = r(ask);
+if (`pline'<=0) {;
+di as err "option pline() is required: the poverty line, a positive number";
+exit 198;
+};
+if (`alpha'<0) {;
+di as err "alpha() must be 0 or more";
+exit 198;
+};
 /* The two distributions are copied in two frames, dropped at the end of the command (an error too). */
 tempname _dasp_f1 _dasp_f2;
 tempfile _dasp_m1 _dasp_m2;
@@ -996,6 +1006,11 @@ _dasp_tab sep, mid;
 
   _dasp_tab sep,bot;
 
+if (`_gask') {;
+tempname _gv; matrix `_gv' = (100*el(_res_grsh,1,1), 100*el(_res_redsh,1,1));
+_dasp_gfgt `alpha';
+_dasp_gdec fall, values(`_gv') names("Growth" "Redistribution") start(`=100*el(_res_d1,1,1)') end(`=100*el(_res_d2,1,1)') change ytitle(`"`r(change)'"') sgra(`sgra') egra(`egra') gopts(`options');
+};
 ereturn scalar c1=el(_res_grt1,1,1);
 ereturn scalar c2=el(_res_redt1,1,1);
 

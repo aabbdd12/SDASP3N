@@ -177,7 +177,7 @@ local grlab`tem' = label[`i'];
 restore;
 preserve;
 qui tabulate `gobs', matrow(gn);
-svmat int gn;
+svmat long gn;
 global indica=r(r);
 tokenize `varlist';
 };

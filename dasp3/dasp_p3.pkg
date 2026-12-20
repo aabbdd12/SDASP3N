@@ -102,6 +102,9 @@ f files/inequality/mbasicgini.ado
 f files/inequality/mbasicgini2.ado   
 f files/inequality/mbasicine.ado     
 f files/inequality/mbasicine2.ado  
-
-
-
+f files/dtools/decgraph.ado
+f files/dtools/decgraph.sthlp
+f files/dtools/indgraph.ado
+f files/dtools/indgraph.sthlp
+f files/auxiliaries/_dasp_gpart.ado
+f files/auxiliaries/_dasp_shleft.ado

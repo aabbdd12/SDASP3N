@@ -186,7 +186,7 @@ local grlab`tem' = label[`i'];
 };
 restore;preserve;
 qui tabulate `1', matrow(gn);
-svmat int gn;
+svmat long gn;
 global indica=r(r);
 
 
@@ -275,7 +275,8 @@ local grlab`tem' = label[`i'];
 restore;
 preserve;
 qui tabulate `1', matrow(gn);
-svmat int gn;
+qui levelsof `1', local(_codes1);
+svmat long gn;
 global indica=r(r);
 tokenize `namelist' , parse(,);
 
@@ -298,9 +299,9 @@ tempvar hsia1;
 qui gen `hsia1'  = `hs1'; 
 
 forvalues j = 1/$indica {;
-local k = gn1[`j'];
+local k = `j'; local _code : word `j' of `_codes1';
 
-diprop2 `1' ,   hs(`hs1')   gnumber(`k');
+diprop2 `1' ,   hs(`hs1')   gnumber(`_code');
 
 local k1= (`k'-1)*2+1;
 local k2= (`k'-1)*2+2;
@@ -331,7 +332,15 @@ local grlab`tem' = label[`i'];
 restore;
 preserve;
 qui tabulate `1', matrow(gn);
-svmat int gn;
+qui levelsof `1', local(_codes2);
+local _o1 : list _codes1 - _codes2; local _o2 : list _codes2 - _codes1;
+if ("`_o1'`_o2'" != "") {;
+if ("`_o1'" != "") di as err "group(s) `_o1' of `1': only in the first distribution";
+if ("`_o2'" != "") di as err "group(s) `_o2' of `1': only in the second distribution";
+di as err "the two distributions must have the same groups";
+exit 198;
+};
+svmat long gn;
 global indica=r(r);
 
 
@@ -374,10 +383,10 @@ qui gen `STE3'=0;
 tempvar hsia2;
 qui gen `hsia2'  = `hs2'; 
 forvalues j = 1/$indica {;
-local k = gn1[`j'];
+local k = `j'; local _code : word `j' of `_codes1';
 
 
-diprop2 `1' ,   hs(`hs2')   gnumber(`k');
+diprop2 `1' ,   hs(`hs2')   gnumber(`_code');
 
 local k1= (`k'-1)*2+1;
 local k2= (`k'-1)*2+2;
@@ -393,8 +402,8 @@ qui replace `EST2'       = `r(std1)' in `k2';
 qui replace `EST3'       = `EST2'[`k1']-`EST1'[`k1']           in `k1';
 qui replace `EST3'       = (`EST2'[`k2']^2+`EST1'[`k2']^2)^0.5 in `k2';
 
-local label`k'  : label (`1') `k';
-if ( "`label`k''" == "") local label`k'   = "Group: `k'";
+local label`k'  : label (`1') `_code';
+if ( "`label`k''" == "") local label`k'   = "Group: `_code'";
 qui replace `Variable' = "`label`k''" in `k1';
 
 local ll=max(`ll',length("`label`k''"));

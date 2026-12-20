@@ -24,6 +24,10 @@ dipov exppc exppcz, file1(data94) file2(data98) ///
       hsize1(size) hsize2(size) pline1(41099) pline2(41099) ///
       hgroup(zone sex)
 
+dipov exppc exppcz, file1(data94) file2(data98) ///
+      hsize1(size) hsize2(size) pline1(41099) pline2(41099) ///
+      hgroup(zone sex) dgra(1)
+
 
 *------------------------------------------------------------------------------
 * Test a difference

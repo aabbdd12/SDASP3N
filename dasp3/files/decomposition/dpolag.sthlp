@@ -13,8 +13,9 @@ help for {hi:dpolag }{right:Dialog box:  {bf:{dialog dpolag}}}
 {cmd:HGroup(}{it:varname}{cmd:)} 
 {cmd:ALpha(}{it:real}{cmd:)}
 {cmd:FAST(}{it:int}{cmd:)}
-{cmd:DEC(}{it:int}{cmd:)} 
-]
+{cmd:DEC(}{it:int}{cmd:)}
+ {cmd:DGRA(}{it:int}{cmd:)} {cmd:GVAL(}{it:string}{cmd:)} {cmd:SGRA(}{it:string}{cmd:)} {cmd:EGRA(}{it:string}{cmd:)} {cmd:GCOL(}{it:string}{cmd:)}
+ ]
  
 
 {p}where {p_end}
@@ -40,17 +41,29 @@ help for {hi:dpolag }{right:Dialog box:  {bf:{dialog dpolag}}}
 
 {p 0 4} {cmdab:dec}    To set the number of decimals used in the display of results. {p_end}
 
+{p 2 8} {cmd:dgra}   The type of the graph of the decomposition: 1 for a histogram, 2 for squares (the area is the share), 3 for a pie, 4 for a ring. The graph shows the contribution of each group and the part between the groups; the histogram also gives the share of each group in the population. By default, no graph. {p_end}
 
+{p 2 8} {cmd:gval}   Where the shares are written: gval(legend), in the legend; or gval(graph), on the graph. A part that is too small for its number keeps it in the legend. By default, on the graph with the squares, and in the legend with the others. {p_end}
+
+{p 2 8} {cmd:sgra}   To save the graph in Stata format (*.gph), indicate the name of the file. {p_end}
+
+{p 2 8} {cmd:egra}   To export the graph (*.png, *.pdf, *.eps...), indicate the name of the file. {p_end}
+
+{p 2 8} {cmd:gcol}   The colours: gcol(soft), by default; gcol(vivid); or gcol(gray), for printing. A number from 1 to 100 is their intensity, and 100 the full colour: gcol(soft 60), or gcol(60) for the vivid colours. {p_end}
+
+{p 2 4} With a graph, the options of {help twoway} are accepted, for example title() or ytitle(). To draw your own results in the same way, see {help decgraph}. {p_end}
 
 {title:Reference(s)}
 {p 4 4 2} 1_ Araar Abdelkrim (2008) {browse "https://ideas.repec.org/p/lvl/lacicr/0806.html":On the Decomposition of Polarization Indices: Illustrations with Chinese and Nigerian Household Surveys}, CIRPEE W.P. 08-06 {p_end}
 {p 4 4 2} 2_ Duclos, Esteban and Ray (2004)  {browse "https://ideas.repec.org/a/ecm/emetrp/v72y2004i6p1737-1772.html":Polarization: Concepts, Measurement, Estimation}, Econometrica 72(6), 1737-1772 (2004){p_end}
 
 
+
 {title:Examples}
 sysuse bkf98I.dta, replace
 dpolag exppcz, hgroup(gse) hsize(size)
-
+sysuse bkf98I, clear
+dpolag exppcz, hgroup(gse) hsize(size) dgra(1)
 
 
 {title:Authors}

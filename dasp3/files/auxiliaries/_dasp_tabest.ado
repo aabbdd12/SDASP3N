@@ -14,6 +14,15 @@ program define _dasp_tabest
 	local d2 = min(`dec2', 8)
 	local crit = invttail(`df', cond("`conf'" == "ts", (100-`level')/200, (100-`level')/100))
 	local corner = cond(`gro' == 1, "Group", " ")
+	* a graph asked for in ipov or ineq (dgra(), _dasp_gpick): the lines of the table are also kept in a file
+	local req `"$dasp_gind"'
+	global dasp_gind ""
+	local zero = cond("`kind'" == "two", "zero", "")
+	if `"`req'"' != "" {
+		tempname P
+		tempfile F
+		postfile `P' str80 nam str32 gvar double(code kind sec est se lb ub) using `F'
+	}
 	if "`kind'" == "two" {
 		_dasp_tab new, col(7) level(`level')
 		_dasp_tab numfmt . %18.`d1'f %18.`d1'f %18.`d1'f %18.`d2'f %18.`d1'f %18.`d1'f
@@ -36,31 +45,46 @@ program define _dasp_tabest
 		local v : word `g' of `hgroup'
 		_dasp_tab group `v'
 		quietly levelsof `v', local(vals)
+		if `"`req'"' != "" & `ng' > 1 {
+			local head : variable label `v'
+			if `"`head'"' == "" local head "`v'"
+			post `P' (`"`head'"') ("`v'") (.) (0) (`g') (.) (.) (.) (.)
+		}
 		forvalues i = 1/`=rowsof(`m')' {
 			local x : word `i' of `vals'
 			local lab
 			if "`x'" != "" local lab : label (`v') `x'
 			if `"`lab'"' == "`x'" local lab "Group_`v'_`x'"
 			_dasp_tabest_row `m' `i' `crit' `conf' "`kind'" `"`lab'"'
+			if `"`req'"' != "" post `P' (`"`lab'"') ("`v'") (`x') (1) (`g') (r(e)) (r(s)) (r(lb)) (r(ub))
 		}
 	}
 	if `pop' > 0 & `ng' > 0 _dasp_tab sep, mid
 	if `pop' == 1 {
 		local m : word `nmat' of `namelist'
 		_dasp_tabest_row `m' 1 `crit' `conf' "`kind'" "Population"
+		if `"`req'"' != "" post `P' ("Population") ("") (.) (2) (1) (r(e)) (r(s)) (r(lb)) (r(ub))
 	}
 	if `pop' == 2 {
 		local names : rownames `popm'
 		forvalues i = 1/`=rowsof(`popm')' {
 			local lab : word `i' of `names'
 			_dasp_tabest_row `popm' `i' `crit' `conf' "`kind'" "`lab'"
+			if `"`req'"' != "" post `P' ("`lab'") ("") (.) (1) (1) (r(e)) (r(s)) (r(lb)) (r(ub))
 		}
 	}
 	_dasp_tab sep, bot
+	if `"`req'"' != "" {
+		postclose `P'
+		preserve
+		quietly use `F', clear
+		_dasp_gindf, level(`level') conf(`conf') `zero' `req'
+		restore
+	}
 end
 
 capture program drop _dasp_tabest_row
-program define _dasp_tabest_row
+program define _dasp_tabest_row, rclass
 	version 15
 	args m i crit conf kind lab
 	local two = ("`kind'" == "two")
@@ -72,4 +96,8 @@ program define _dasp_tabest_row
 	if `two' _dasp_tab row `"`lab'"' el(`m',`i',1) el(`m',`i',3) `e' `s' `lb' `ub'
 	else if "`kind'" == "pl" _dasp_tab row `"`lab'"' `e' `s' `lb' `ub' el(`m',`i',3)
 	else _dasp_tab row `"`lab'"' `e' `s' `lb' `ub'
+	return scalar e = `e'
+	return scalar s = `s'
+	return scalar lb = `lb'
+	return scalar ub = `ub'
 end

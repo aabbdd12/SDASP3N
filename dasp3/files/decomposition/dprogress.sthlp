@@ -15,6 +15,7 @@ help for {hi:dprogress }{right:Dialog box:  {bf:{dialog dprogress}}}
 {cmd:DEC(}{it:int}{cmd:)}
 {cmd:XFIL(}{it:string}{cmd:)}
 {cmd:XSHE(}{it:string}{cmd:)}
+ {cmd:DGRA(}{it:int}{cmd:)} {cmd:SGRA(}{it:string}{cmd:)} {cmd:EGRA(}{it:string}{cmd:)} {cmd:GCOL(}{it:string}{cmd:)}
  ]
 
 
@@ -44,9 +45,23 @@ The command {cmd:dprogress} decomposes the Kakwani progressivity index  by tax s
 {p 2 8} {cmd:xtit}   To indicate the name of the table of the Excel file. {p_end}
 
 
+{p 2 8} {cmd:dgra}   Select "1" to display the graph of the decomposition: one bar for each tax, its contribution to the Kakwani index. By default, no graph. {p_end}
+
+{p 2 8} {cmd:sgra}   To save the graph in Stata format (*.gph), indicate the name of the file. {p_end}
+
+{p 2 8} {cmd:egra}   To export the graph (*.png, *.pdf, *.eps...), indicate the name of the file. {p_end}
+
+{p 2 8} {cmd:gcol}   The colours: gcol(soft), by default; gcol(vivid); or gcol(gray), for printing. A number from 1 to 100 is their intensity, and 100 the full colour: gcol(soft 60), or gcol(60) for the vivid colours. {p_end}
+
+{p 2 4} With a graph, the options of {help twoway} are accepted, for example title() or ytitle(). {p_end}
+
 {title:Examples}
 sysuse vat_source_mx_2012.dta, clear
-dprogress iva1_eq iva2_eq iva3_eq iva4_eq iva5_eq iva6_eq iva7_eq iva8_eq iva9_eq iva10_eq, hsize(factor_hog) grossinc(Xeq_12) dste(0)
+svyset _n [pweight=factor_hog]
+dprogress iva1_eq iva2_eq iva3_eq iva4_eq iva5_eq iva6_eq iva7_eq iva8_eq iva9_eq iva10_eq, grossinc(Xeq_12) dste(0)
+sysuse vat_source_mx_2012, clear
+svyset _n [pweight=factor_hog]
+dprogress iva1_eq-iva10_eq, grossinc(Xeq_12) dgra(1)
 
 
 {title:Authors}

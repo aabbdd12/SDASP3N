@@ -19,7 +19,21 @@ version 9.2;
 syntax varlist(min=1)[, HSize(varname)  HGroup(varname) PLine(string) ALpha(real 0)  CONF(string)
 LEVEL(real 95) DEC(int 6) DSTE(int 1) 
 XFIL(string) XSHE(string) XLAN(string) XTIT(string) MODREP(string)
-];
+DGRA(int 0) SGRA(string) EGRA(string) GVAL(string) *];
+if (trim("`pline'")=="") {;
+di as err "option pline() is required: the poverty line, a number or a variable";
+exit 198;
+};
+if (`alpha'<0) {;
+di as err "alpha() must be 0 or more";
+exit 198;
+};
+_dasp_gask, dgra(`dgra') sgra(`sgra') egra(`egra') types(1 2 3 4 5) `options';
+local _gask = r(ask); local _gtype = r(type);
+if (!inlist("`gval'", "", "legend", "graph")) {;
+di as err "gval() must be legend or graph: where the values are written";
+exit 198;
+};
 /* the observations with a missing value are left out, with a warning; the command then runs on the others */
 qui _dasp_left `varlist' `hsize' `pline' `hgroup', count;
 if (r(N) > 0) {;
@@ -183,7 +197,7 @@ qui replace `ABSC'         = el(_vv,1,1)^0.5    in `k2';
 
 
 tempvar  rela;
-qui gen `rela'=`hs'-_tvega;
+qui gen double `rela'=_tvega-`hs';
 qui svy: ratio _vega`k' / `rela' ;
 cap drop matrix _aa; matrix _aa=e(b);
 cap drop matrix _vv; matrix _vv=e(V);
@@ -245,7 +259,7 @@ local ll = 20;
            di _n as text "{col 4} Decomposition of the FGT index by income components (using the Shapley value).";
            di as text  "{col 5}Execution  time :    "  %10.2f `ptime' " second(s)";
            di  as text "{col 5}Parameter alpha :    "  %10.2f `alpha'       ;
-	     di  as text "{col 5}Poverty line    :    "  %10.2f `pline'       ;
+	     cap confirm number `pline'; if (_rc==0) di  as text "{col 5}Poverty line    :    "  %10.2f `pline'       ; else di  as text "{col 5}Poverty line    :  `pline'";
            di  as text "{col 5}FGT index       :    "  %10.6f `tfgt'       ;
        if ("`hsize'"!="")   di as text     "{col 5}Household size  :  `hsize'";
        if ("`hweight'"!="") di as text     "{col 5}Sampling weight :  `hweight'";
@@ -283,6 +297,21 @@ _dasp_tab vars level_1-level_$indica, names(Source) first("Sources") rows($indic
 }; 
 
 
+if (`_gask') {;
+tempname _gv; matrix `_gv' = J(1, $indica, 0); local _gn "";
+forvalues k=1/$indica {;
+matrix `_gv'[1,`k'] = 100*`ABSC'[(`k'-1)*2+1];
+local _gn `"`_gn' "``k''""';
+};
+_dasp_gfgt `alpha';
+tempname _gd; matrix `_gd' = -`_gv''*(100/(100 - 100*`tfgt')); local _gc = subinstr("`r(name)'", " (%)", "", 1); local _gy `"`r(name)'"';
+local _gc `""`_gc'" "from 100%" "to `=strtrim(string(100*`tfgt', "%5.1f"))'%""';
+if (`_gtype' == 1) _dasp_gdec hbar, values(`_gd') names(`_gn') unit("%") vfmt("%5.1f") xtitle("Share of the fall (total = 100%)") sgra(`sgra') egra(`egra') gopts(`options');
+if (`_gtype' == 2) _dasp_gdec square, gval(`gval') values(`_gd') names(`_gn') ltitle("Share of the fall" "(total = 100%)") sgra(`sgra') egra(`egra') gopts(`options');
+if (`_gtype' == 3) _dasp_gdec donut, pie gval(`gval') values(`_gd') names(`_gn') ltitle("Share of the fall" "(total = 100%)") sgra(`sgra') egra(`egra') gopts(`options');
+if (`_gtype' == 4) _dasp_gdec donut, gval(`gval') values(`_gd') names(`_gn') ltitle("Share of the fall" "(total = 100%)") center(`_gc') sgra(`sgra') egra(`egra') gopts(`options');
+if (`_gtype' == 5) _dasp_gdec fall, values(`_gv') names(`_gn') start(100) end(`=100*`tfgt'') first("No income") last("All sources") sort ytitle(`"`_gy'"') sgra(`sgra') egra(`egra') gopts(`options');
+};
 tempname  Variableo;
 qui gen  `Variableo'=`Variable';
 

@@ -26,17 +26,19 @@ cap program drop opth ;
 program define opth, rclass ; 
 version 9.2;
 args w y m alpha ;                    
+qui count if `w' != 0 & `w' < .;
+local NN = r(N);
 qui su `y' [aw=`w'], detail   ; 
  if (`r(skewness)'>6) local m = 2  ;
 local h  = 0 ;
-      if (`m'==1)  local h = 4.7*_N^-0.5*`r(sd)'*`alpha'^(0.1) ; // is equal to25
+      if (`m'==1)  local h = 4.7*`NN'^-0.5*`r(sd)'*`alpha'^(0.1) ; // is equal to25
 else if  (`m'==2) {;
 local inter=(`r(p75)'-`r(p25)');
 tempvar ly;
 gen `ly'=ln(`y');
 qui sum `ly' [aw=`w'];
 local ls=`r(sd)';
-local h = _N^-0.5 * `inter' * (3.76 + 14.7 *`ls')/((1+1.09*0.0001*`ls')^(7268+15323*`alpha'));
+local h = `NN'^-0.5 * `inter' * (3.76 + 14.7 *`ls')/((1+1.09*0.0001*`ls')^(7268+15323*`alpha'));
 };  // is equal to26               
 return scalar h = `h';
 end;
@@ -200,7 +202,13 @@ end;
 cap program drop dpolag;
 program define dpolag, rclass sortpreserve;
 
-syntax varlist (min=1 max=1) [, HGroup(varname) HSize(varname) ALpha(real 0.5) FAst(int 0) DEC(int 3) OPtion(int 1)];
+syntax varlist (min=1 max=1) [, HGroup(varname) HSize(varname) ALpha(real 0.5) FAst(int 0) DEC(int 3) OPtion(int 1) DGRA(int 0) SGRA(string) EGRA(string) GVAL(string) *];
+_dasp_gask, dgra(`dgra') sgra(`sgra') egra(`egra') types(1 2 3 4) `options';
+local _gask = r(ask); local _gtype = r(type);
+if (!inlist("`gval'", "", "legend", "graph")) {;
+di as err "gval() must be legend or graph: where the values are written";
+exit 198;
+};
 /* the observations with a missing value are left out, with a warning; the command then runs on the others */
 qui _dasp_left `varlist' `hsize' `hgroup', count;
 if (r(N) > 0) {;
@@ -238,7 +246,7 @@ local grlab`i' = label[`i'];
 restore;
 preserve;
 qui tabulate `hgroup', matrow(gn);
-svmat int gn;
+svmat long gn;
 global indica=r(r);
 tokenize `varlist';
 };
@@ -455,7 +463,7 @@ tempname table;
 	_dasp_tab numcolor yellow yellow . yellow yellow ;
 	_dasp_tab numfmt %16.0g  %16.`dec'f  %16.`dec'f %16.`dec'f %16.`dec'f;
 	      _dasp_tab sep, top;
-	_dasp_tab titles "Group  " "Population"  "Income "  "polarization" "Ratio R" ;
+	_dasp_tab titles "Group  " "Population"  "Income "  "Polarization" "Ratio R" ;
 	_dasp_tab titles "       " "Share     "  "Share  "  "index   "     " " ;
 	_dasp_tab sep, mid;
 	local nalt = "ddd";
@@ -466,7 +474,7 @@ tempname table;
              };
 _dasp_tab sep,bot;
 
-	 di _n as text "{col 4} Intra-Group polarization";
+	 di _n as text "{col 4} Intra-group polarization";
 
 
 tempname table;
@@ -476,8 +484,8 @@ tempname table;
 	_dasp_tab numcolor yellow yellow . yellow yellow yellow;
 	_dasp_tab numfmt %16.0g  %16.`dec'f  %16.`dec'f %16.`dec'f %16.`dec'f %16.`dec'f;
 	      _dasp_tab sep, top;
-	_dasp_tab titles "Group  " "Absolute     "  "Relative    "  "The deficit"    "The surplus"   "The ratio ";
-	_dasp_tab titles "       " "Contribution "  "Contribution"  "Component (D) " " Component (S) "  " (D/S)";
+	_dasp_tab titles "Group  " "Absolute     "  "Relative    "  "Deficit "    "Surplus "   "Ratio ";
+	_dasp_tab titles "       " "Contribution "  "Contribution"  "(D) " "(S) "  "(D/S)";
 	_dasp_tab sep, mid;
 	local nalt = "ddd";
 	forvalues i=1/`nobsa_1'{;
@@ -491,6 +499,7 @@ tempname table;
 		 _dasp_tab row "Total" `ABSC'[`nobsa']  `RELC'[`nobsa'] _dg_D_Cont[`nobsa'] _dg_S_Cont[`nobsa'] _dg_RATIO_DS[`nobsa'];	        
              _dasp_tab sep,bot;
 
+if (`_gask') _dasp_gpart, type(`_gtype') gval(`gval') n($indica) rel(`RELC') names(`Variable') share(`POPS') sname("Share of the population") extra("Between the groups" `REL_CR'[2]) iname("DER index") value("`=strtrim(string(`tder', "%6.3f"))'") sgra(`sgra') egra(`egra') gopts(`options');
 drop __fker;
 drop _fker;
 

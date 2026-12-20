@@ -81,7 +81,7 @@ local grlab`i' = label[`i'];
 restore;
 qui tabulate `hgroup', matrow(gn);
 cap drop gn1;
-svmat int gn;
+svmat long gn;
 global indica=r(r);
 local
 tokenize `varlist';

@@ -145,7 +145,7 @@ local ineq=log(`ws3'/`ws2')-`ws1'/`ws2';
 
 
 if ( `theta' ==  1) {;
-gen   `vec_a' = `fw'*`1'*log(`1');    
+qui gen   `vec_a' = cond(`1'==0, 0, `fw'*`1'*log(`1'));    
 qui sum  `vec_a', meanonly; local  ws1 = `r(mean)';              
 local ineq=(`ws1'/`ws3')-log(`ws3'/`ws2');
 };
@@ -162,13 +162,24 @@ end;
 capture program drop dsineqg;
 program define dsineqg, eclass;
 syntax varlist (min=1 max=1) [, HGroup(varname) HSize(varname) 
-INDEX(string) EPSilon(real 0.5) THETA(real 0.5)  DEC(int 6) ] ;
+INDEX(string) EPSilon(real 0.5) THETA(real 0.5)  DEC(int 6) DGRA(int 0) SGRA(string) EGRA(string) GVAL(string) *] ;
+local _full0 `"`0'"';
+if ("`hgroup'"=="") {;
+di as err "option hgroup() is required: the variable of the groups";
+exit 198;
+};
+_dasp_gask, dgra(`dgra') sgra(`sgra') egra(`egra') types(1 2 3 4) `options';
+local _gask = r(ask); local _gtype = r(type);
+if (!inlist("`gval'", "", "legend", "graph")) {;
+di as err "gval() must be legend or graph: where the values are written";
+exit 198;
+};
 /* the observations with a missing value are left out, with a warning; the command then runs on the others */
 qui _dasp_left `varlist' `hsize' `hgroup', count;
 if (r(N) > 0) {;
 preserve;
 _dasp_left `varlist' `hsize' `hgroup';
-dsineqg `0';
+dsineqg `_full0';
 exit;
 };
 if ("`hgroup'"!="") _dasp_hgnum `hgroup';
@@ -178,6 +189,30 @@ timer on 1;
 
 
 if ("`index'"=="")           local index="gini";
+if (!inlist("`index'", "gini", "atk", "cvar", "ge")) {;
+di as err "index(`index') is not an index of dsineqg: write gini, atk, cvar or ge";
+exit 198;
+};
+if ("`index'"=="atk" & `epsilon' < 0) {;
+di as err "epsilon(`epsilon'): the aversion to inequality is 0 or more";
+exit 198;
+};
+/* the incomes for which the index is not defined (the logarithm of 0...) are left out */
+if (inlist("`index'", "atk", "ge")) {;
+ local _q = cond("`index'"=="atk", 1-`epsilon', `theta');
+ tempvar _und;
+ qui gen byte `_und' = cond(`_q' <= 0, `varlist' <= 0, cond(`_q' == 1 & "`index'"=="ge" | `_q' != int(`_q'), `varlist' < 0, 0));
+ qui count if `_und';
+ if (r(N) > 0) {;
+  local _n = r(N);
+  qui count if `_und' & `varlist' == 0;
+  di as text "{err:Warning} : `_n' observation" cond(`_n' > 1, "s", "") " left out: `varlist' is " cond(r(N)==`_n', "equal to 0", cond(r(N)==0, "negative", "0 or negative")) ", and the index is not defined for this value";
+  preserve;
+  qui drop if `_und';
+  dsineqg `_full0';
+  exit;
+ };
+};
 
 
 
@@ -199,7 +234,7 @@ local grlab`tem' = label[`i'];
 restore;
 preserve;
 qui tabulate `hgroup', matrow(gn);
-svmat int gn;
+svmat long gn;
 global indica=r(r);
 
 tokenize `varlist';
@@ -246,28 +281,6 @@ local ll=0;
  tokenize `varlist';
 
 
-
-if ("`index'"=="atk" & `epsilon' == 1) {;
-tempvar mark;
-qui gen `mark'=1;
-forvalues j=1/$indica {;
-qui replace `mark' = 0 if `1'==0;
-};
-qui count if `mark'==0;
-if `r(N)'>0 dis "Warning: `r(N)' will be omitted: Atkinson index (epsilon==`epsilon') is not defined with zero values."; 
-qui drop if `mark'==0;
-}; 
-
-if ("`index'"=="ge" & (`theta' == 0 | `theta' == 0 ) ) {;
-tempvar mark;
-qui gen `mark'=1;
-forvalues j=1/$indica {;
-qui replace `mark' = 0 if `1'==0;
-};
-qui count if `mark'==0;
-if `r(N)'>0 dis "Warning: `r(N)' will be omitted: Generalized entropy index (theta==0) is not defined with zero values."; 
-qui drop if `mark'==0;
-}; 
 
 qui svyset ;
 if ( "`r(settings)'"==", clear") qui svyset _n, vce(linearized);
@@ -352,6 +365,8 @@ local rintra = `intra' / `vindex' ;
 
 
 
+qui count;
+if (r(N) < $indica + 3) qui set obs `=$indica + 3';
 shapar $indica;
 
 
@@ -480,6 +495,31 @@ if "`index'"== "cvar" local kindex = "Coefficient of Variation";
     _dasp_tab numcolor white yellow yellow   ;
     _dasp_tab row "Total" `vindex'  1.0;
 	_dasp_tab sep, bot;
+tempname _R;
+matrix `_R' = J($indica, 2, 0);
+forvalues k=1/$indica {;
+ matrix `_R'[`k',1] = `ABSC'[`k'];
+ matrix `_R'[`k',2] = `RELC'[`k'];
+};
+matrix colnames `_R' = Absolute Relative;
+if (`_gask') {;
+tempname _gd; matrix `_gd' = J($indica+1, 1, 0); local _gn "";
+forvalues k=1/$indica {;
+ matrix `_gd'[`k',1] = 100*`RELC'[`k'];
+ local _gn `"`_gn' "`=regexr(`Group'[`k'], "^[0-9]+: ", "")'""';
+};
+matrix `_gd'[$indica+1,1] = 100*`rinter'; local _gn `"`_gn' "Between the groups""';
+local _gc `""`=cond("`index'"=="ge", "Entropy index", "`kindex'")'" "`=strtrim(string(`vindex', "%6.3f"))'""';
+if (`_gtype' == 1) _dasp_gdec hbar, values(`_gd') names(`_gn') unit("%") vfmt("%5.1f") xtitle("Contribution (total = 100%)") sgra(`sgra') egra(`egra') gopts(`options');
+if (`_gtype' == 2) _dasp_gdec square, gval(`gval') values(`_gd') names(`_gn') ltitle("Contribution" "(total = 100%)") sgra(`sgra') egra(`egra') gopts(`options');
+if (`_gtype' == 3) _dasp_gdec donut, pie gval(`gval') values(`_gd') names(`_gn') ltitle("Contribution" "(total = 100%)") sgra(`sgra') egra(`egra') gopts(`options');
+if (`_gtype' == 4) _dasp_gdec donut, gval(`gval') values(`_gd') names(`_gn') ltitle("Contribution" "(total = 100%)") center(`_gc') sgra(`sgra') egra(`egra') gopts(`options');
+};
+ereturn clear;
+ereturn scalar total = `vindex';
+ereturn scalar between = `inter';
+ereturn scalar within = `intra';
+ereturn matrix groups = `_R';
 
 
 

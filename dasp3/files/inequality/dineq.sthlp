@@ -27,6 +27,7 @@ help for {hi:dineq }{right:Dialog box:  {bf:{dialog dineq}}}
 {cmd:P3(}{it:real}{cmd:)}
 {cmd:P4(}{it:real}{cmd:)}
 {cmd:ETHIC(}{it:string}{cmd:)}
+ {cmd:DGRA(}{it:int}{cmd:)} {cmd:SRES(}{it:string}{cmd:)} {cmd:SGRA(}{it:string}{cmd:)} {cmd:EGRA(}{it:string}{cmd:)} {cmd:GCOL(}{it:string}{cmd:)} {cmd:INTErval} {cmd:KEEPorder} {cmd:noVALues}
 ]
 
 {p}where {p_end}
@@ -80,6 +81,26 @@ help for {hi:dineq }{right:Dialog box:  {bf:{dialog dineq}}}
 {p 3 4}  {cmdab:sr:}  Share ratio index.{p_end}
 
 
+
+{title:Options of the graph:}
+
+{p 2 8} {cmd:dgra}   The type of the graph of the differences: 1 for a point and a line, the difference and its confidence interval; 2 for horizontal bars; 3 for vertical bars. With groups, the population is apart. By default, no graph. {p_end}
+
+{p 2 8} {cmd:interval}   With dgra(2) or dgra(3), the confidence intervals are drawn on the bars too. {p_end}
+
+{p 2 8} {cmd:sres}   To keep the estimates in a Stata file, indicate its name. The command {help indgraph} compares several of these files in one graph, for example two years. {p_end}
+
+{p 2 8} {cmd:sgra}   To save the graph in Stata format (*.gph), indicate the name of the file. {p_end}
+
+{p 2 8} {cmd:egra}   To export the graph (*.png, *.pdf, *.eps...), indicate the name of the file. {p_end}
+
+{p 2 8} {cmd:gcol}   The colours: gcol(soft), by default; gcol(vivid); or gcol(gray), for printing. A number from 1 to 100 is their intensity, and 100 the full colour: gcol(soft 60), or gcol(60) for the vivid colours. {p_end}
+
+{p 2 8} {cmd:keeporder}   The groups in the order of their codes. By default, the largest estimate comes first. {p_end}
+
+{p 2 8} {cmd:novalues}   Without the numbers at the right of the intervals. {p_end}
+
+{p 2 4} With a graph, the options of {help twoway} are accepted, for example title() or ytitle(). {p_end}
 
 {title:Specific options of indices:}
 {p 0 4} {cmdab:Concentration and absolute concentration indices} {p_end}
@@ -147,6 +168,12 @@ sysuse bkf98I, replace
 dineq exppc exppc, hsize1(size) cond1(sex==1) hsize2(size) cond2(sex==2) theta(0) test(0) inisave(myexample) index(entropy)
 {txt}      ({stata "dasp_examples ex_dineq_02"    :example 2: click to run in command window})
 {txt}      ({stata "dasp_examples ex_dineq_db_02 ":example 2: click to run in dialog box})
+
+
+{p 0 4}  {cmd:With a graph:}  The results of the groups, in a graph. {p_end}
+
+dineq exppc exppcz, file1(data94) file2(data98) hsize1(size) hsize2(size) hgroup(gse) dgra(2)
+
 
 {title:Authors}
 Abdelkrim Araar

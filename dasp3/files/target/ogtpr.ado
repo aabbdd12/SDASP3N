@@ -115,7 +115,7 @@ restore;
 
 qui tabulate `hgroup', matrow(gn);
 cap drop gn1;
-svmat int gn;
+svmat long gn;
 global indica=r(r);
 tokenize `varlist';
 };

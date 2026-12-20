@@ -166,7 +166,7 @@ local grlab`tem' = label[`i'];
 restore;
 preserve;
 qui tabulate `hgroup', matrow(gn);
-svmat int gn;
+svmat long gn;
 global indica=r(r);
 tokenize `varlist';
 };

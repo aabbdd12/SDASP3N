@@ -476,7 +476,7 @@ BEGIN
                                         
 SPINNER  sp_dec    10       25      50    .,                    /*
                 */ label("Decimals")                            /*
-                */ min(0) default(3) max(12)                            /*
+                */ min(0) default(6) max(12)                            /*
                 */ option(dec)
 
 TEXT     sp_txt  70      25      200      .,                            /*

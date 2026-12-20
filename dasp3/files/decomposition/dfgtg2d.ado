@@ -366,8 +366,22 @@ capture program drop _dfgtg2d_run;
 program define _dfgtg2d_run, eclass;
 version 9.2;
 syntax  namelist(min=2 max=2) [, FILE1(string) FILE2(string) HSize1(string) HSize2(string) HGroup(string)
-ALpha(real 0)  PLINE(real 10000)  type(string) DEC(int 6) DSTE(int 1) REF(int 1)];
-if ("`hgroup'"!="") _dasp_hgnum `hgroup';
+ALpha(real 0)  PLINE(real 0)  type(string) DEC(int 6) DSTE(int 1) REF(int 1) DGRA(int 0) SGRA(string) EGRA(string) *];
+_dasp_gask, dgra(`dgra') sgra(`sgra') egra(`egra') `options';
+local _gask = r(ask);
+if ("`hgroup'"=="") {;
+di as err "option hgroup() is required: the variable of the groups";
+exit 198;
+};
+if (`pline'<=0) {;
+di as err "option pline() is required: the poverty line, a positive number";
+exit 198;
+};
+if (`alpha'<0) {;
+di as err "alpha() must be 0 or more";
+exit 198;
+};
+_dasp_hgnum `hgroup';
 /* The two distributions are copied in two frames, dropped at the end of the command (an error too). */
 tempname _dasp_f1 _dasp_f2;
 tempfile _dasp_m1 _dasp_m2;
@@ -455,7 +469,7 @@ local grlab`tem' = label[`i'];
 };
 restore;preserve;
 qui tabulate `hgroup', matrow(gn);
-svmat int gn;
+svmat long gn;
 global indica=r(r);
 tokenize `list';
 };
@@ -556,7 +570,7 @@ qui replace `Variable' = "Population" in `kk1';
         _dasp_tab strcolor . . yellow . . . ;
         _dasp_tab numcolor yellow yellow . yellow  yellow   yellow  ;
         _dasp_tab numfmt %16.0g  %16.`dec'f  %16.`dec'f %16.`dec'f %16.`dec'f %16.`dec'f ;
-        di _n as text "{col 4} Decomposition of the FGT index by groups";
+        di _n as text "{col 4} Decomposition of the change in the FGT index by groups";
        if ("`hweight'"!="") di as text     "{col 5}Sampling weight :  `hweight'";
        if ("`hgroup'"!="")  di as text     "{col 5}Group variable  :  `hgroup'";
                             di  as text "{col 5}Parameter alpha : "  %5.2f `alpha'       ;
@@ -653,7 +667,8 @@ local grlab`tem' = label[`i'];
 restore;
 preserve;
 qui tabulate `hgroup', matrow(gn);
-svmat int gn;
+qui levelsof `hgroup', local(_codes1);
+svmat long gn;
 global indica=r(r);
 tokenize `list';
 };
@@ -680,14 +695,14 @@ tempvar hsia1;
 qui gen `hsia1'  = `hs1'; 
 
 forvalues j = 1/$indica {;
-local k = gn1[`j'];
+local k = `j'; local _code : word `j' of `_codes1';
 tempvar hsi1`k' num1`k';
-                            qui gen    `hsi1`k''  =`hs1'*(`hgroup'==`k');
+                            qui gen    `hsi1`k''  =`hs1'*(`hgroup'==`_code');
 if (`alpha' == 0)           qui gen    `num1`k'' = `hsi1`k''*(`pline'> `1');
-if (`alpha' ~= 0)           qui gen    `num1`k'' = `hsi1`k''*(1-`1'/`pline')^`alpha'  if (`pline'>`1');
+if (`alpha' ~= 0)           qui gen    `num1`k'' = cond(`pline'>`1', `hsi1`k''*(1-`1'/`pline')^`alpha', 0);
 
 
-dfgtg2 `1' ,   hs(`hs1')  hgroup(`hgroup') pl(`pline') al(`alpha')  gnumber(`k');
+dfgtg2 `1' ,   hs(`hs1')  hgroup(`hgroup') pl(`pline') al(`alpha')  gnumber(`_code');
 
 local k1= (`k'-1)*2+1;
 local k2= (`k'-1)*2+2;
@@ -746,7 +761,15 @@ local grlab`tem' = label[`i'];
 restore;
 preserve;
 qui tabulate `hgroup', matrow(gn);
-svmat int gn;
+qui levelsof `hgroup', local(_codes2);
+local _o1 : list _codes1 - _codes2; local _o2 : list _codes2 - _codes1;
+if ("`_o1'`_o2'" != "") {;
+if ("`_o1'" != "") di as err "group(s) `_o1' of `hgroup': only in the first distribution";
+if ("`_o2'" != "") di as err "group(s) `_o2' of `hgroup': only in the second distribution";
+di as err "the two distributions must have the same groups";
+exit 198;
+};
+svmat long gn;
 global indica=r(r);
 tokenize `list';
 };
@@ -803,11 +826,11 @@ qui gen `STE6'=0;
 tempvar hsia2;
 qui gen `hsia2'  = `hs2'; 
 forvalues j = 1/$indica {;
-local k = gn1[`j'];
+local k = `j'; local _code : word `j' of `_codes1';
 tempvar hsi2`k' num2`k';
-                            qui gen    `hsi2`k''  =`hs2'*(`hgroup'==`k');
+                            qui gen    `hsi2`k''  =`hs2'*(`hgroup'==`_code');
 if (`alpha' == 0)           qui gen    `num2`k'' = `hsi2`k''*(`pline'> `2');
-if (`alpha' ~= 0)           qui gen    `num2`k'' = `hsi2`k''*(1-`2'/`pline')^`alpha'  if (`pline'>`2');
+if (`alpha' ~= 0)           qui gen    `num2`k'' = cond(`pline'>`2', `hsi2`k''*(1-`2'/`pline')^`alpha', 0);
 
 
 qui svy: mean `hsia2' `hsi2`k'' `num2`k'';
@@ -1121,7 +1144,7 @@ local sc3`k'  = 0;
 
 
 
-dfgtg2 `2' ,   hs(`hs2') hgroup(`hgroup') pl(`pline') al(`alpha') gnumber(`k');
+dfgtg2 `2' ,   hs(`hs2') hgroup(`hgroup') pl(`pline') al(`alpha') gnumber(`_code');
 
 local k1= (`k'-1)*2+1;
 local k2= (`k'-1)*2+2;
@@ -1155,8 +1178,8 @@ local cont1=`cont1'+`c1`k'';
 local cont2=`cont2'+`c2`k'';
 local cont3=`cont3'+`c3`k'';
 
-local label`k'  : label (`hgroup') `k';
-if ( "`label`k''" == "") local label`k'   = "Group: `k'";
+local label`k'  : label (`hgroup') `_code';
+if ( "`label`k''" == "") local label`k'   = "Group: `_code'";
 qui replace `Variable' = "`label`k''" in `k1';
 
 local ll=max(`ll',length("`label`k''"));
@@ -1193,7 +1216,7 @@ tempname table;
         _dasp_tab strcolor . . yellow . . . ;
         _dasp_tab numcolor yellow yellow . yellow  yellow   yellow  ;
         _dasp_tab numfmt %16.0g  %16.`dec'f  %16.`dec'f %16.`dec'f %16.`dec'f %16.`dec'f ;
-        di _n as text "{col 4} Decomposition of the FGT index by groups";
+        di _n as text "{col 4} Decomposition of the change in the FGT index by groups";
        if ("`hweight'"!="") di as text     "{col 5}Sampling weight :  `hweight'";
        if ("`hgroup'"!="")  di as text     "{col 5}Group variable  :  `hgroup'";
                             di  as text "{col 5}Parameter alpha : "  %5.2f `alpha'       ;
@@ -1258,6 +1281,17 @@ _dasp_tab sep,bot;
 
 };
 
+if (`_gask') {;
+tempname _gv; local _gk = $indica + 1 + (`ref' != 0); matrix `_gv' = J(1, `_gk', 0); local _gn "";
+forvalues k=1/$indica {;
+matrix `_gv'[1,`k'] = 100*`EST4'[(`k'-1)*2+1];
+local _gn `"`_gn' "`=`Variable'[(`k'-1)*2+1]'""';
+};
+matrix `_gv'[1,$indica+1] = 100*`cont2'; local _gn `"`_gn' "Population shares""';
+if (`ref' != 0) {; matrix `_gv'[1,$indica+2] = 100*`cont3'; local _gn `"`_gn' "Interaction""'; };
+_dasp_gfgt `alpha';
+_dasp_gdec fall, values(`_gv') names(`_gn') start(`=100*`EST'[`kk1']') end(`=100*`EST2'[`kk1']') change ytitle(`"`r(change)'"') sgra(`sgra') egra(`egra') gopts(`options');
+};
 restore;
 
 

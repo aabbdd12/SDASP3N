@@ -63,6 +63,7 @@ end;
 capture program drop iprop;
 program define iprop, eclass;
 version 9.2;
+_dasp_gpick `0';
 syntax varlist(min=1)[, HSize(varname)   CONF(string)
 LEVEL(real 95) DEC(int 6)  
 ];
@@ -71,7 +72,7 @@ qui _dasp_left `varlist' `hsize', count;
 if (r(N) > 0) {;
 preserve;
 _dasp_left `varlist' `hsize';
-iprop `0';
+iprop `_full0';
 exit;
 };
 
@@ -110,7 +111,7 @@ restore;
 preserve;
 tokenize `varlist' , parse(,);
 qui tabulate `1', matrow(gn);
-svmat int gn;
+svmat long gn;
 global indica=r(r);
 };
 
@@ -133,7 +134,7 @@ restore;
 
 preserve;
 qui tabulate `1', matrow(gn);
-svmat int gn;
+svmat long gn;
 global indica=r(r);
 tokenize `varlist';
 
@@ -235,6 +236,11 @@ if ("`hgroup'"!="") {;
   _dasp_tab sep,bot;
 };
 
+if (`"`_gind'"' != "") {;
+global dasp_gind `"`_gind'"';
+local _gp 0; if ("`hgroup'"!="") local _gp `kk';
+_dasp_gindv `Variable' `Estimate' `STE' `LB' `UB', n(`1kk') pop(`_gp') gvar(`1') iname("Proportion (%)") fac(100) level(`level') conf(`conf') positive;
+};
 cap ereturn clear;
 local kk =$indica + 1;
 qui keep in 1/`kk';

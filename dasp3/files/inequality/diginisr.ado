@@ -315,8 +315,15 @@ program define diginisr, eclass;
 version 9.2;
 syntax varlist(min=1)[, HSize(varname)  HGroup(varname)  APPR(string) TYPE(string) CONF(string)
 LEVEL(real 95) DEC(int 6) DSTE(int 1) 
-XFIL(string) XSHE(string) XLAN(string) XTIT(string) MODREP(string)
+XFIL(string) XSHE(string) XLAN(string) XTIT(string) MODREP(string) DGRA(int 0) SGRA(string) EGRA(string) GVAL(string) *
 ];
+_dasp_gask, dgra(`dgra') sgra(`sgra') egra(`egra') types(1 2 3 4) `options';
+local _gask = r(ask); local _gtype = r(type);
+if (!inlist("`gval'", "", "legend", "graph")) {;
+di as err "gval() must be legend or graph: where the values are written";
+exit 198;
+};
+
 
 
 if ("`conf'"=="")          local conf="ts";
@@ -351,7 +358,7 @@ local grlab`tem' = label[`i'];
 restore;
 preserve;
 qui tabulate `hgroup', matrow(gn);
-svmat int gn;
+svmat long gn;
 global indica=r(r);
 tokenize `varlist';
 };
@@ -647,6 +654,15 @@ qui gen  `Variableo'=`Variable2';
 
 };
 
+
+local _gv = cond("`type'" == "abs", strtrim(string($gini, "%12.1fc")), strtrim(string($gini, "%6.3f")));
+local _gi = cond("`type'" == "abs", "Absolute Gini", "Gini index");
+if ("`appr'" == "ara") {;
+if (`_gask') _dasp_gpart, type(`_gtype') gval(`gval') n($indica) rel(`RELC') names(`Variable2') iname("`_gi'") value("`_gv'") sgra(`sgra') egra(`egra') gopts(`options');
+};
+else {;
+if (`_gask') _dasp_gpart, type(`_gtype') gval(`gval') n($indica) step(2) rel(`RELC') names(`Variable') `=cond("`type'" == "abs", "", "share(`INCS')")' sname("Share of the income") iname("`_gi'") value("`_gv'") sgra(`sgra') egra(`egra') gopts(`options');
+};
 
 local rnam;
 

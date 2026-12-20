@@ -51,16 +51,16 @@ tempvar vec_a vec_b vec_c vec_d vec_e vec_f;
 	          );  
 	   cap matrix drop gra2;
 	   global xx = $sv3-($sv1^`theta')*($sv2^(1-`theta'));
-         global zz = $sv6-($sv4^`theta')*($sv5^(-`theta'));
+         global zz = $sv6-($sv4^`theta')*($sv5^(1-`theta'));
  
          matrix gra2 = 
                 (
 			(-`theta'*($sv1^(`theta'-1))*($sv2^(1-`theta')))/$zz \
 			(-(1-`theta')*($sv1^`theta')*($sv2^(-`theta')))/$zz \
 			1/$zz \
-			`theta'*($sv5^(-`theta'))*($sv4^(`theta'-1))*$xx/($zz^2) \
-			-`theta'*($sv5^(-`theta'-1))*($sv4^`theta')*$xx/($zz^2) \
-			-$xx/($zz^2)              
+			`theta'*($sv5^(1-`theta'))*($sv4^(`theta'-1))*$xx/(($zz)^2) \
+			(1-`theta')*($sv5^(-`theta'))*($sv4^`theta')*$xx/(($zz)^2) \
+			-$xx/(($zz)^2)              
 	          );                             
         
         };
@@ -109,9 +109,9 @@ tempvar vec_a vec_b vec_c vec_d vec_e vec_f;
                 (($sv2)/($sv1*$sv5))/$zz \
                 (log($sv1)-log($sv2)-1)/($sv5*$zz) \
                 -(1/$sv5)/$zz \
-                -((1/$sv4)*$xx)/($zz^2) \
-                (log($sv5)+1-log($sv4))*$xx2/($zz2^2) \
-                (1/$sv5)*$xx/($zz^2) 
+                -((1/$sv4)*$xx)/(($zz)^2) \
+                (log($sv5)+1-log($sv4))*$xx2/(($zz2)^2) \
+                (1/$sv5)*$xx/(($zz)^2) 
                 );
             
         };
@@ -119,10 +119,10 @@ tempvar vec_a vec_b vec_c vec_d vec_e vec_f;
 
                 qui gen `vec_a'=`v3'*`v2';       
                 qui gen `vec_b'=`v3';             
-                qui gen `vec_c'=`v3'*`v2'*log(`v2');
+                qui gen `vec_c'=cond(`v2'==0, 0, `v3'*`v2'*log(`v2'));
                 qui gen `vec_d'=`v1'*`v2';  
                 qui gen `vec_e'=`v1';             
-                qui gen `vec_f'=`v1'*`v2'*log(`v2');                    
+                qui gen `vec_f'=cond(`v2'==0, 0, `v1'*`v2'*log(`v2'));                    
  		 qui svy: mean `vec_a' `vec_b' `vec_c' `vec_d' `vec_e' `vec_f' ;
 	         matrix _aa=e(b);
 	    	 global sv1=el(_aa,1,1);
@@ -158,9 +158,9 @@ tempvar vec_a vec_b vec_c vec_d vec_e vec_f;
 				(1/$sv4)*(log($sv2)-1-log($sv1))/$zz\
 				($sv1/($sv4*$sv2))/$zz\
 				(1/$sv4)/$zz\
-				(log($sv4)+1-log($sv5))*$xx2/($zz2^2)\
-				-(1/$sv5)*$xx/($zz^2)\
-				-(1/$sv4)*$xx/($zz^2)
+				(log($sv4)+1-log($sv5))*$xx2/(($zz2)^2)\
+				-(1/$sv5)*$xx/(($zz)^2)\
+				-(1/$sv4)*$xx/(($zz)^2)
 				);
                 
             };
@@ -228,8 +228,8 @@ $ws2/($ws1*$ws4)\
 -($ws2*$ws3)/($ws1*$ws4^2)
 );
 cap matrix drop _zz;
-matrix _zz=`theta'*`est22'^(`theta'-1)*gra'*mat*gra;
-local std22= el(_zz,1,1)^0.5;  
+matrix _zz=gra'*mat*gra;
+local std22= abs(`theta')*(($ws2*$ws3)/($ws1*$ws4))^(`theta'-1)*el(_zz,1,1)^0.5;  
 
 
 if ( `theta' !=  0 & `theta' != 1 ) {;
@@ -258,7 +258,7 @@ local std= el(_zz,1,1)^0.5;
 
 
 if ( `theta' ==  0) {;
-gen   `vec_a' = `hs'*log(`1');       
+qui gen   `vec_a' = `hs'*log(`1');       
 qui svy: mean `vec_a' `vec_b' `vec_c';
 cap drop matrix _aa;
 matrix _aa=e(b);
@@ -283,7 +283,7 @@ local std= el(_zz,1,1)^0.5;
 
 
 if ( `theta' ==  1) {;
-gen   `vec_a' = `hs'*`1'*log(`1');      
+qui gen   `vec_a' = cond(`1'==0, 0, `hs'*`1'*log(`1'));      
 qui svy: mean `vec_a' `vec_b' `vec_c';
 cap drop matrix _aa;
 matrix _aa=e(b);
@@ -393,9 +393,9 @@ if ( `theta' ==  1) {;
 tempvar tmp gra1;
 qui gen `tmp' = -(1/`2')*(`1'/`mu') ; qui sum `tmp' [aw=`sw']; 
 tempvar tmp2 gra2;
-qui gen `tmp2' = (-(`1'/`mu'^2)*log(`1'/`2')) ; qui sum `tmp2' [aw=`sw']; 
+qui gen `tmp2' = cond(`1'==0, 0, (-(`1'/`mu'^2)*log(`1'/`2'))) ; qui sum `tmp2' [aw=`sw']; 
 tempvar tmp3 gra3;
-qui gen `tmp3' = -(`1'/`mu'^2)*log(`1'/`mu') -1/`mu'*(`1'/`mu'); 
+qui gen `tmp3' = cond(`1'==0, 0, -(`1'/`mu'^2)*log(`1'/`mu') -1/`mu'*(`1'/`mu')); 
 qui gen `gra1' = .;
 qui gen `gra2' = .;
 qui gen `gra3' = .;
@@ -405,10 +405,10 @@ qui sum  `tmp2' [aw=`hs'*`sw'] ;
 qui replace `gra2' =r(mean)  ;
 qui sum  `tmp3' [aw=`hs'*`sw'] ; 
 qui replace `gra3' =r(mean)  ;
-gen `vec_a' = `hs'*((`1'/`mu')*log(`1'/`2')  + `gra1'*(`1'-`2') + `gra2'*(`1'-`mu') ) ;
+gen `vec_a' = `hs'*(cond(`1'==0, 0, (`1'/`mu')*log(`1'/`2'))  + `gra1'*(`1'-`2') + `gra2'*(`1'-`mu') ) ;
 gen `vec_b' = `hs';
-gen `vec_c' = `hs'*((`1'/`mu')*log(`1'/`mu') + `gra3'*(`1'-`mu')) ; 
-gen `vec_d' = `hs'*((`1'/`mu')*log(`1'/`mu') + `gra3'*(`1'-`mu')) ; 
+gen `vec_c' = `hs'*(cond(`1'==0, 0, (`1'/`mu')*log(`1'/`mu')) + `gra3'*(`1'-`mu')) ; 
+gen `vec_d' = `hs'*(cond(`1'==0, 0, (`1'/`mu')*log(`1'/`mu')) + `gra3'*(`1'-`mu')) ; 
 replace `vec_c' = `vec_c'-`vec_a';
 };
 
@@ -509,8 +509,18 @@ program define dentropyg, eclass;
 version 9.2;
 syntax varlist(min=1 max=1)[, HSize(varname) HGroup(varname) THETA(real 0) 
  STE(string) dec(int 6) LEVEL(real 95) DSTE(int 1)
-XFIL(string) XSHE(string) XLAN(string) XTIT(string) MODREP(string)
+XFIL(string) XSHE(string) XLAN(string) XTIT(string) MODREP(string) DGRA(int 0) SGRA(string) EGRA(string) GVAL(string) *
 ];
+if ("`hgroup'"=="") {;
+di as err "option hgroup() is required: the variable of the groups";
+exit 198;
+};
+_dasp_gask, dgra(`dgra') sgra(`sgra') egra(`egra') types(1 2 3 4) `options';
+local _gask = r(ask); local _gtype = r(type);
+if (!inlist("`gval'", "", "legend", "graph")) {;
+di as err "gval() must be legend or graph: where the values are written";
+exit 198;
+};
 /* the observations with a missing value are left out, with a warning; the command then runs on the others */
 qui _dasp_left `varlist' `hsize' `hgroup', count;
 if (r(N) > 0) {;
@@ -536,7 +546,7 @@ local grlab`tem' = label[`i'];
 restore;
 preserve;
 qui tabulate `hgroup', matrow(gn);
-svmat int gn;
+svmat long gn;
 global indica=r(r);
 tokenize `varlist';
 };
@@ -567,14 +577,17 @@ qui gen `STE4'=0;
 tempvar _ths;
 qui gen `_ths'=1;
 if ( "`hsize'"!="") qui replace `_ths'=`hsize';
-/* theta = 0 (mean log deviation) needs positive incomes: the others are left out of every part, the weights of the
-   groups included (DASP 3.10; before, they left the within-group parts but stayed in the weights). */
-if (`theta'==0) {;
- qui count if `1' <= 0 & `_ths' > 0 & `_ths' < .;
- if (r(N) > 0) {;
-  di as text "{col 5}Note: theta(0) needs positive incomes; " r(N) " observations with `1' <= 0 are left out.";
-  qui replace `_ths' = 0 if `1' <= 0;
- };
+/* the incomes for which the index is not defined (the logarithm of 0, a negative income to a power that is not 2, 3...) are left out of every part, the weights of the groups included */
+tempvar _und;
+qui gen byte `_und' = cond(`theta' <= 0, `1' <= 0, cond(`theta' == 1 | `theta' != int(`theta'), `1' < 0, 0)) & `_ths' > 0;
+if (`theta' < 0 & `theta' == int(`theta')) qui replace `_und' = (`1' == 0) & `_ths' > 0;
+qui count if `_und';
+if (r(N) > 0) {;
+ local _n = r(N);
+ qui count if `_und' & `1' == 0;
+ di as text "{err:Warning} : `_n' observation" cond(`_n' > 1, "s", "") " left out: `1' is " cond(r(N)==`_n', "equal to 0", cond(r(N)==0, "negative", "0 or negative")) ", and the index is not defined for this value";
+ qui replace `_ths' = 0 if `_und';
+ qui replace `1' = 1 if `_und';
 };
 _dasp_wvar;
 if ( "`r(settings)'"==", clear") qui svyset _n, vce(linearized);
@@ -777,6 +790,19 @@ _dasp_tab row `Variable'[`kk6'] `EST'[`kk6']  `EST2'[`kk6']  "---" `EST3'[`kk6']
 
 
 	_dasp_tab sep,bot;
+if (`_gask') {;
+tempname _gd _g2; matrix `_gd' = J($indica+1, 1, 0); matrix `_g2' = J($indica+1, 1, .); local _gn "";
+forvalues k=1/$indica {;
+ matrix `_gd'[`k',1] = 100*`EST4'[(`k'-1)*2+1]; matrix `_g2'[`k',1] = 100*`EST2'[(`k'-1)*2+1];
+ local _gn `"`_gn' "`=regexr(`Variable'[(`k'-1)*2+1], "^[0-9]+: ", "")'""';
+};
+matrix `_gd'[$indica+1,1] = 100*`EST4'[`kk3']; local _gn `"`_gn' "Between the groups""'; matrix `_g2' = `_gd', `_g2';
+local _gc `""Entropy index" "`=strtrim(string(`EST'[`kk5'], "%6.3f"))'""';
+if (`_gtype' == 1) _dasp_gdec hbar, values(`_g2') names(`_gn') bars("Contribution to the index" "Share of the population") unit("%") vfmt("%5.1f") xtitle("% (the total of each series is 100%)") sgra(`sgra') egra(`egra') gopts(`options');
+if (`_gtype' == 2) _dasp_gdec square, gval(`gval') values(`_gd') names(`_gn') ltitle("Contribution" "(total = 100%)") sgra(`sgra') egra(`egra') gopts(`options');
+if (`_gtype' == 3) _dasp_gdec donut, pie gval(`gval') values(`_gd') names(`_gn') ltitle("Contribution" "(total = 100%)") sgra(`sgra') egra(`egra') gopts(`options');
+if (`_gtype' == 4) _dasp_gdec donut, gval(`gval') values(`_gd') names(`_gn') ltitle("Contribution" "(total = 100%)") center(`_gc') sgra(`sgra') egra(`egra') gopts(`options');
+};
 
 
 //===============

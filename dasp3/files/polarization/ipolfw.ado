@@ -165,7 +165,7 @@ local grlab`tem' = label[`i'];
 restore;
 preserve;
 qui tabulate `hgroup', matrow(gn);
-svmat int gn;
+svmat long gn;
 global indica=r(r);
 tokenize `varlist';
 };
@@ -288,6 +288,10 @@ if ("`hgroup'"!="") {;
 };
 
 
+if (`"$dasp_gind"' != "") {;
+local _gp 0; if ("`hgroup'"!="") local _gp `kk';
+_dasp_gindv `Variable' `Estimate' `STE' `LB' `UB', n(`1kk') pop(`_gp') gvar(`hgroup') iname("Foster-Wolfson polarization index") fac(1) level(`level') conf(`conf') positive;
+};
 cap ereturn clear;
 local kk =$indica + 1;
 qui keep in 1/`kk';

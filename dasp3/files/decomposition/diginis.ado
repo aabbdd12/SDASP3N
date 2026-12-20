@@ -4,7 +4,13 @@ capture program drop diginis;
 program define diginis, eclass;
 version 9.2;
 syntax varlist(min=1)[, ETHIC(string) HSize(varname)  HGroup(varname)  APPR(string) SAPPR(string) TYPE(string) CONF(string)
-LEVEL(real 95) DEC(int 6) DSTE(int 1)  XFIL(string) XSHE(string) XLAN(string) XTIT(string) MODREP(string)];
+LEVEL(real 95) DEC(int 6) DSTE(int 1)  XFIL(string) XSHE(string) XLAN(string) XTIT(string) MODREP(string) DGRA(int 0) SGRA(string) EGRA(string) GVAL(string) *];
+_dasp_gask, dgra(`dgra') sgra(`sgra') egra(`egra') types(1 2 3 4) `options';
+local _gask = r(ask); local _gtype = r(type);
+if (!inlist("`gval'", "", "legend", "graph")) {;
+di as err "gval() must be legend or graph: where the values are written";
+exit 198;
+};
 /* the observations with a missing value are left out, with a warning; the command then runs on the others */
 qui _dasp_left `varlist' `hsize' `hgroup', count;
 if (r(N) > 0) {;

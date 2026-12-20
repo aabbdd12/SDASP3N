@@ -18,7 +18,8 @@ help for {hi:dfgtg2d }{right:Dialog box:  {bf:{dialog dfgtg2d}}}
 {cmd:REF(}{it:string}{cmd:)} 
 {cmd:DEC(}{it:int}{cmd:)}
 {cmd:DSTE(}{it:int}{cmd:)}
-]
+ {cmd:DGRA(}{it:int}{cmd:)} {cmd:SGRA(}{it:string}{cmd:)} {cmd:EGRA(}{it:string}{cmd:)} {cmd:GCOL(}{it:string}{cmd:)}
+ ]
 
 {p}where {p_end}
 
@@ -64,12 +65,24 @@ help for {hi:dfgtg2d }{right:Dialog box:  {bf:{dialog dfgtg2d}}}
 {p 0 4} {cmdab:dste}    To display the standard errors, between parentheses under the estimates: dste(1), by default. With dste(0), they are not displayed. {p_end}
 
 
+{p 2 8} {cmd:dgra}   Select "1" to display the graph of the decomposition: one bar for the poverty component of each group, then the population component, and their sum, the change in the index. By default, no graph. {p_end}
+
+{p 2 8} {cmd:sgra}   To save the graph in Stata format (*.gph), indicate the name of the file. {p_end}
+
+{p 2 8} {cmd:egra}   To export the graph (*.png, *.pdf, *.eps...), indicate the name of the file. {p_end}
+
+{p 2 8} {cmd:gcol}   The colours: gcol(soft), by default; gcol(vivid); or gcol(gray), for printing. A number from 1 to 100 is their intensity, and 100 the full colour: gcol(soft 60), or gcol(60) for the vivid colours. {p_end}
+
+{p 2 4} With a graph, the options of {help twoway} are accepted, for example title() or ytitle(). To draw your own results in the same way, see {help decgraph}. {p_end}
+
 {title:Examples}
 sysuse bkf94I,  replace
 save file_1994, replace
 sysuse bkf98I,  replace
 save file_1998, replace
 dfgtg2d exppc exppcz, file1(file_1994.dta) hsize1(size) file2(file_1998.dta) hsize2(size) alpha(0) pline(40000) hgroup(sex) ref(0)
+dfgtg2d exppc exppcz, file1(file_1994.dta) hsize1(size) file2(file_1998.dta) hsize2(size) alpha(0) pline(41099) hgroup(zone) ref(0) dgra(1)
+
 
 {title:Authors}
 Abdelkrim Araar

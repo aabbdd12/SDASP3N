@@ -39,9 +39,16 @@ end;
 capture program drop dsginis;
 program define dsginis, eclass;
 version 9.2;
-syntax varlist(min=1)[, HSize(varname)  HGroup(varname) DEC(int 6) APPR(string) SAPPR(string) * 
-XFIL(string) XSHE(string) XLAN(string) XTIT(string) MODREP(string)
+syntax varlist(min=1)[, HSize(varname)  HGroup(varname) DEC(int 6) APPR(string) SAPPR(string) ETHIC(string) TYPE(string) CONF(string) LEVEL(real 95) DSTE(int 1) 
+XFIL(string) XSHE(string) XLAN(string) XTIT(string) MODREP(string) DGRA(int 0) SGRA(string) EGRA(string) GVAL(string) *
 ];
+_dasp_gask, dgra(`dgra') sgra(`sgra') egra(`egra') types(1 2 3 4) `options';
+local _gask = r(ask); local _gtype = r(type);
+if (!inlist("`gval'", "", "legend", "graph")) {;
+di as err "gval() must be legend or graph: where the values are written";
+exit 198;
+};
+
 
 
 timer clear 1;
@@ -212,6 +219,8 @@ _dasp_tab vars level_1-level_$indica, names(Source) first("Sources") rows($indic
 }; 
 
 
+
+if (`_gask') _dasp_gpart, type(`_gtype') gval(`gval') n($indica) step(2) rel(`RELC') names(`Variable') share(`INCS') sname("Share of the income") iname("Gini index") value("`=strtrim(string(`tgini', "%6.3f"))'") sgra(`sgra') egra(`egra') gopts(`options');
 
 tempname  Variableo;
 qui gen  `Variableo'=`Variable';

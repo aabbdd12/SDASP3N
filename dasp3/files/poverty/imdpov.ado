@@ -528,7 +528,7 @@ restore;
 if ("`hgroup'"!="") {;
 preserve;
 qui tabulate `hgroup', matrow(gn);
-svmat int gn;
+svmat long gn;
 global indicag=r(r);
 tokenize `myvarl';
 };

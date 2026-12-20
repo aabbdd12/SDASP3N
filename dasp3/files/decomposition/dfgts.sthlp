@@ -17,6 +17,7 @@ help for {hi:dfgts }{right:Dialog box:  {bf:{dialog dfgts}}}
 {cmd:XFIL(}{it:string}{cmd:)}
 {cmd:XSHE(}{it:string}{cmd:)}
 {cmd:MODREP(}{it:string}{cmd:)}
+ {cmd:DGRA(}{it:int}{cmd:)} {cmd:GVAL(}{it:string}{cmd:)} {cmd:SGRA(}{it:string}{cmd:)} {cmd:EGRA(}{it:string}{cmd:)} {cmd:GCOL(}{it:string}{cmd:)}
  ]
  
 
@@ -54,9 +55,22 @@ Without any source, the FGT index is equal to 1. The decomposition is performed 
 
 {p 2 8} {cmd:modrep}   Add the option modrep(modify) to modify the Excel file instead of replacing it. {p_end}
 
+{p 2 8} {cmd:dgra}   The type of the graph of the decomposition: 1 for a histogram, 2 for squares (the area is the share), 3 for a pie, 4 for a ring, 5 for a waterfall, one bar for each source, from 100% (no income) to the index. By default, no graph. {p_end}
+
+{p 2 8} {cmd:gval}   Where the shares are written: gval(legend), in the legend; or gval(graph), on the graph. A part that is too small for its number keeps it in the legend. By default, on the graph with the squares, and in the legend with the others. {p_end}
+
+{p 2 8} {cmd:sgra}   To save the graph in Stata format (*.gph), indicate the name of the file. {p_end}
+
+{p 2 8} {cmd:egra}   To export the graph (*.png, *.pdf, *.eps...), indicate the name of the file. {p_end}
+
+{p 2 8} {cmd:gcol}   The colours: gcol(soft), by default; gcol(vivid); or gcol(gray), for printing. A number from 1 to 100 is their intensity, and 100 the full colour: gcol(soft 60), or gcol(60) for the vivid colours. {p_end}
+
+{p 2 4} With a graph, the options of {help twoway} are accepted, for example title() or ytitle(). To draw your own results in the same way, see {help decgraph}. {p_end}
+
 {title:Examples}
 sysuse Nigeria_2004I, replace
 dfgts source1-source6, hsize(hhsize) alpha(0) pline(10000)
+dfgts source1-source6, hsize(hhsize) alpha(0) pline(15000) dgra(5)
 
 
 {title:Authors}

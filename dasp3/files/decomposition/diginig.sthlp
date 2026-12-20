@@ -16,7 +16,8 @@ help for {hi:diginig }{right:Dialog box:  {bf:{dialog diginig}}}
 {cmd:MODREP(}{it:string}{cmd:)}
 {cmd:DEC(}{it:int}{cmd:)}
 {cmd:DSTE(}{it:int}{cmd:)}
-]
+ {cmd:DGRA(}{it:int}{cmd:)} {cmd:GVAL(}{it:string}{cmd:)} {cmd:SGRA(}{it:string}{cmd:)} {cmd:EGRA(}{it:string}{cmd:)} {cmd:GCOL(}{it:string}{cmd:)}
+ ]
  
 
 {p}where {p_end}
@@ -53,9 +54,24 @@ help for {hi:diginig }{right:Dialog box:  {bf:{dialog diginig}}}
 {p 2 8} {cmd:modrep}   Add the option modrep(modify) to modify the Excel file instead of replacing it. {p_end}
 
 
+{p 2 8} {cmd:dgra}   The type of the graph of the decomposition: 1 for a histogram, 2 for squares (the area is the share), 3 for a pie, 4 for a ring. The graph shows the contribution of each group, the part between the groups and the overlap; the histogram also gives the share of each group in the population. By default, no graph. {p_end}
+
+{p 2 8} {cmd:gval}   Where the shares are written: gval(legend), in the legend; or gval(graph), on the graph. A part that is too small for its number keeps it in the legend. By default, on the graph with the squares, and in the legend with the others. {p_end}
+
+{p 2 8} {cmd:sgra}   To save the graph in Stata format (*.gph), indicate the name of the file. {p_end}
+
+{p 2 8} {cmd:egra}   To export the graph (*.png, *.pdf, *.eps...), indicate the name of the file. {p_end}
+
+{p 2 8} {cmd:gcol}   The colours: gcol(soft), by default; gcol(vivid); or gcol(gray), for printing. A number from 1 to 100 is their intensity, and 100 the full colour: gcol(soft 60), or gcol(60) for the vivid colours. {p_end}
+
+{p 2 4} With a graph, the options of {help twoway} are accepted, for example title() or ytitle(). To draw your own results in the same way, see {help decgraph}. {p_end}
+
 {title:Examples}
 sysuse bkf98I, replace
 diginig exppc, hgroup(gse) hsize(size) dec(4)
+
+sysuse bkf94I, clear
+diginig exppc, hgroup(zone) hsize(size) dgra(4)
 
 {title:Reference(s)}
 {p 4 4 2} Araar Abdelkrim (2006). {browse "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=877147":On the Decomposition of the Gini Coefficient: an Exact Approach, with an Illustration Using Cameroonian Data}, Mimeo, CIRPEE and PEP, Universite Laval. {p_end}

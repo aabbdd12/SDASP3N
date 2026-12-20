@@ -98,3 +98,11 @@ f files/auxiliaries/_dasp_tabest.ado
 f files/auxiliaries/_dasp_ineqchk.ado
 f files/auxiliaries/_dasp_ties.ado
 f files/auxiliaries/_dasp_ethic.ado
+f files/auxiliaries/_dasp_gdec.ado
+f files/auxiliaries/_dasp_gask.ado
+f files/auxiliaries/_dasp_gfgt.ado
+f files/auxiliaries/_dasp_gcol.ado
+f files/auxiliaries/_dasp_gpick.ado
+f files/auxiliaries/_dasp_gind.ado
+f files/auxiliaries/_dasp_gindf.ado
+f files/auxiliaries/_dasp_gindv.ado

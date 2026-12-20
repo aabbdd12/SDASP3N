@@ -2,6 +2,7 @@
 capture program drop dipov;
 program define dipov, eclass;
 version 9.2;
+_dasp_gpick `0';
 syntax  namelist(min=2 max=2) [, FILE1(string) FILE2(string) HSize1(string) HSize2(string)
 ALpha(real 0)  COND1(string) COND2(string) HGroup(string)
 PLINE1(string) OPL1(string) PROP1(real 50) PERC1(real 0.4)
@@ -65,6 +66,12 @@ disst `0';
 */
 /*set trace on ;*/
 set tracedepth 3;
+if (`"`_gind'"' != "") {;
+ local _gn = "Difference in the " + cond("`index'"=="ede", "EDE index", cond("`index'"=="watts", "Watts index", "Sen-Shorrocks-Thon index")); local _gf 1;
+ if (inlist("`index'", "", "fgt")) {; _dasp_gfgt `alpha'; local _gn = subinstr(`"`r(change)'"', "Change", "Difference", 1); local _gf 100;
+  if ("`type'"=="not" & `alpha'!=0) {; local _gn "Difference in the not normalised index"; local _gf 1; }; };
+ global dasp_gind `"iname(`"`_gn'"') fac(`_gf') `_gind'"';
+};
 gen_pov_2d `0';
 
 end;

@@ -3,6 +3,7 @@
 *
 * Run the lines in their order, one block after the other.
 * The data come with DASP. If sysuse does not find them, type once: add_data_examples
+* This file saves data in the working folder.
 
 
 *------------------------------------------------------------------------------
@@ -35,6 +36,8 @@ ineq exppc, hsize(size) index(covar)
 *------------------------------------------------------------------------------
 sysuse bkf98I, clear
 ineq exppc, hsize(size) hgroup(gse sex)
+
+ineq exppc, hsize(size) hgroup(gse) dgra(1)
 
 ineq exppc, hsize(size) hgroup(gse) index(atk)
 

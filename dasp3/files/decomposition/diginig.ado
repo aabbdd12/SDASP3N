@@ -359,17 +359,33 @@ program define diginig, rclass;
 syntax varlist (min=1 max=1) [, 
 HGroup(varname) HSize(varname)  STE(string) dec(int 4)
 LEVEL(real 95) DSTE(int 1) TYPE(string)
-XFIL(string) XSHE(string) XLAN(string) XTIT(string) MODREP(string)];
+XFIL(string) XSHE(string) XLAN(string) XTIT(string) MODREP(string) DGRA(int 0) SGRA(string) EGRA(string) GVAL(string) *];
+local _full0 `"`0'"';
+if ("`hgroup'"=="") {;
+di as err "option hgroup() is required: the variable of the groups";
+exit 198;
+};
+_dasp_gask, dgra(`dgra') sgra(`sgra') egra(`egra') types(1 2 3 4) `options';
+local _gask = r(ask); local _gtype = r(type);
+if (!inlist("`gval'", "", "legend", "graph")) {;
+di as err "gval() must be legend or graph: where the values are written";
+exit 198;
+};
 /* the observations with a missing value are left out, with a warning; the command then runs on the others */
 qui _dasp_left `varlist' `hsize' `hgroup', count;
 if (r(N) > 0) {;
 preserve;
 _dasp_left `varlist' `hsize' `hgroup';
-diginig `0';
+diginig `_full0';
 return add;
 exit;
 };
 if ("`hgroup'"!="") _dasp_hgnum `hgroup';
+if (!inlist("`type'", "", "nor", "abs")) {;
+di as err "type(`type') is not an index of diginig: write nor (the Gini index) or abs (the absolute Gini index)";
+exit 198;
+};
+if ("`type'" == "nor") local type "";
 
 #delim cr;
 version 9.2
@@ -394,7 +410,7 @@ local grlab`tem' = label[`i']
 restore
 preserve
 qui tabulate `hgroup', matrow(gn)
-svmat int gn
+svmat long gn
 global indica=r(r)
 tokenize `varlist'
 }
@@ -462,7 +478,6 @@ local rcon=0;
 local nobsa=$indica+1
 forvalues k = 1/$indica {
 local kk = gn1[`k']
-if ( "`grlab`k''" == "") local grlab`k' = "Group_`kk'"
 local ttt=gn1[`k']
 
 local k1= (`k'-1)*2+1
@@ -526,7 +541,7 @@ qui replace `EST5'      = `acon'/`gini' in `kk1';
 
 
 
-qui digini2 `_muk', hw(`hweight') hs(`hsize') hgroup(`hgroup') gnumber(1) type(`type');
+qui digini2 `_muk', hw(`hweight') hs(`hsize') hgroup(`hgroup') gnumber(`=gn1[1]') type(`type');
 local betw=`r(gini)';
 
 qui replace `Variable' = "Between"  in `kk3';
@@ -597,27 +612,15 @@ if ("`type'"=="abs")   local tind ="Absolute ";
 
 _dasp_tab numcolor white yellow yellow  yellow yellow yellow ;
 _dasp_tab row `Variable'[`kk1'] "---"  "---" "---" `EST4'[`kk1'] `EST5'[`kk1'];
-if (`dste'==1){;
-_dasp_tab numcolor white green   green green green green ;
-_dasp_tab row `Variable'[`kk2'] "---"  "---"  "---"  "---"  "---";
-};
 
 
 
 
 _dasp_tab numcolor white yellow yellow  yellow yellow yellow ;
 _dasp_tab row `Variable'[`kk3'] "---"  "---" "---" `EST4'[`kk3'] `EST5'[`kk3'];
-if (`dste'==1){;
-_dasp_tab numcolor white green   green green green green ;
-_dasp_tab row `Variable'[`kk4'] "---"  "---"  "---"  "---"  "---";
-};
 
 _dasp_tab numcolor white yellow yellow  yellow yellow yellow ;
 _dasp_tab row `Variable'[`kk5'] "---"  "---" "---" `EST4'[`kk5'] `EST5'[`kk5'];
-if (`dste'==1){;
-_dasp_tab numcolor white green   green green green green ;
-_dasp_tab row `Variable'[`kk6'] "---"  "---"  "---"  "---"  "---";
-};
 
               
   _dasp_tab sep, mid;
@@ -630,6 +633,19 @@ _dasp_tab row `Variable'[`kk8'] `EST'[`kk8']  `EST2'[`kk8']  `EST3'[`kk8'] `EST4
 
 
 	_dasp_tab sep,bot;
+if (`_gask') {;
+tempname _gd _g2; matrix `_gd' = J($indica+2, 1, 0); matrix `_g2' = J($indica+2, 1, .); local _gn "";
+forvalues k=1/$indica {;
+ matrix `_gd'[`k',1] = 100*`EST5'[(`k'-1)*2+1]; matrix `_g2'[`k',1] = 100*`EST2'[(`k'-1)*2+1];
+ local _gn `"`_gn' "`=regexr(`Variable'[(`k'-1)*2+1], "^[0-9]+: ", "")'""';
+};
+matrix `_gd'[$indica+1,1] = 100*`EST5'[`kk3']; matrix `_gd'[$indica+2,1] = 100*`EST5'[`kk5']; local _gn `"`_gn' "Between the groups" "Overlap""'; matrix `_g2' = `_gd', `_g2';
+local _gc `""`=cond("`type'"=="abs", "Absolute Gini", "Gini index")'" "`=strtrim(string(`gini', cond("`type'"=="abs", "%12.1fc", "%6.3f")))'""';
+if (`_gtype' == 1) _dasp_gdec hbar, values(`_g2') names(`_gn') bars("Contribution to the index" "Share of the population") unit("%") vfmt("%5.1f") xtitle("% (the total of each series is 100%)") sgra(`sgra') egra(`egra') gopts(`options');
+if (`_gtype' == 2) _dasp_gdec square, gval(`gval') values(`_gd') names(`_gn') ltitle("Contribution" "(total = 100%)") sgra(`sgra') egra(`egra') gopts(`options');
+if (`_gtype' == 3) _dasp_gdec donut, pie gval(`gval') values(`_gd') names(`_gn') ltitle("Contribution" "(total = 100%)") sgra(`sgra') egra(`egra') gopts(`options');
+if (`_gtype' == 4) _dasp_gdec donut, gval(`gval') values(`_gd') names(`_gn') ltitle("Contribution" "(total = 100%)") center(`_gc') sgra(`sgra') egra(`egra') gopts(`options');
+};
 
 
 //===============
@@ -730,6 +746,10 @@ local xfil = "`1'";
  
 };
 
+return scalar total   = `gini';
+return scalar within  = `acon';
+return scalar between = `betw';
+return scalar overlap = `residue';
 //===============
 
 end;

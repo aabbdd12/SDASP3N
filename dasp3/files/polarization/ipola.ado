@@ -2,6 +2,7 @@
 capture program drop ipola;
 program define ipola, eclass;
 version 9.2;
+_dasp_gpick `0';
 syntax varlist (min=1) [, 
 HSize(varname)  HGroup(varname)
 CONF(string) LEVEL(real 95) DEC(int 6)
@@ -15,7 +16,7 @@ qui _dasp_left `varlist' `hsize' `hgroup', count;
 if (r(N) > 0) {;
 preserve;
 _dasp_left `varlist' `hsize' `hgroup';
-ipola `0';
+ipola `_full0';
 exit;
 };
 if ("`hgroup'"!="") _dasp_hgnum `hgroup';
@@ -50,6 +51,13 @@ if ("`hgroup'"!="") _dasp_hgnum `hgroup';
   qui asdbsave_dasp `0' diabox(ipola);
   };
 
+if (`"`_gind'"' != "") {;
+ if !inlist("`index'", "der", "fw") {;
+  di as err "dgra(): the graph is for index(der) and index(fw)";
+  exit 198;
+ };
+ global dasp_gind `"`_gind'"';
+};
 if "`index'" == "der"  {;
 ipolder   `0' ;
 };

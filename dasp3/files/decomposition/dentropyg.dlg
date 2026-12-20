@@ -14,7 +14,7 @@
 VERSION 15.0
 
 INCLUDE _std_xlarge
-DEFINE  _dlght 380
+DEFINE  _dlght 430
 DEFINE  _dlgwd 890
 INCLUDE header
 
@@ -155,6 +155,92 @@ CHECKBOX   chk_opd     +240    @    150    .,                   ///
 
 END
 
+LIST li_gc
+BEGIN
+  Soft
+  Vivid
+  Grey, for printing
+END
+LIST li_gcv
+BEGIN
+  soft
+  vivid
+  gray
+END
+
+SCRIPT gr_on
+BEGIN
+  gra.cb_gc.enable
+  gra.cb_gv.enable
+  gra.cb_gt.enable
+  gra.sp_gi.enable
+  gra.fnamegs.enable
+  gra.fnamege.enable
+END
+SCRIPT gr_off
+BEGIN
+  gra.cb_gc.disable
+  gra.cb_gv.disable
+  gra.cb_gt.disable
+  gra.sp_gi.disable
+  gra.fnamegs.disable
+  gra.fnamege.disable
+END
+
+LIST li_gt
+BEGIN
+  Histogram
+  Squares
+  Pie
+  Ring
+END
+LIST li_gtv
+BEGIN
+  1
+  2
+  3
+  4
+END
+LIST li_gv
+BEGIN
+  Automatic
+  In the legend
+  On the graph
+END
+LIST li_gvv
+BEGIN
+  auto
+  legend
+  graph
+END
+
+DIALOG gra,  tabtitle("Graph")
+BEGIN
+GROUPBOX gb_gr   10   10   720   145,  label("Graph of the decomposition: ")
+CHECKBOX ck_gr   20   +25  150   .,  label("Display the graph") default(0) onclickon(script gr_on) onclickoff(script gr_off)
+TEXT     tx_gt   200  @    50    .,  label("Type:")
+COMBOBOX cb_gt   250  @    230   .,  dropdownlist contents(li_gt) values(li_gtv) default(1)
+TEXT     tx_gv   500  @    50    .,  label("Values:")
+COMBOBOX cb_gv   555  @    160   .,  dropdownlist contents(li_gv) values(li_gvv) default(auto) option(gval)
+TEXT     tx_gs   20   +40  70    .,  label("Save:")
+FILE     fnamegs 100  @    380   .,  label("Browse...") save option(sgra) filter("Stata Graph (*.gph)|*.gph|All Files (*.*)|*.*")
+TEXT     tx_gc   500  @    55    .,  label("Colours:")
+COMBOBOX cb_gc   555  @    160   .,  dropdownlist contents(li_gc) values(li_gcv) default(soft)
+TEXT     tx_ge   20   +35  70    .,  label("Export:")
+FILE     fnamege 100  @    380   .,  label("Browse...") save option(egra) filter("PNG (*.png)|*.png|PDF (*.pdf)|*.pdf|EPS (*.eps)|*.eps|Enhanced MetaFile (*.emf)|*.emf")
+TEXT     tx_gi   500  @    70    .,  label("Intensity:")
+SPINNER  sp_gi   575  @    60    .,  min(1) max(100) default(100)
+TEXT     tx_gj   640  @    70    .,  label("% (max 100)")
+TEXT     tx_gn   10   175  600   .,  label("The next tabs change the axes, the titles and the look of this graph.")
+END
+
+INCLUDE gr_yaxis
+INCLUDE gr_xaxis
+INCLUDE gr_titles
+INCLUDE gr_legend
+INCLUDE gr_overall
+
+
 
 
 LIST cb_modrep
@@ -281,7 +367,29 @@ BEGIN
 					
 	
 			
-			if !resop.sp_dec.isdefault() {
+			if gra.ck_gr {
+put " dgra("
+put gra.cb_gt
+put ") "
+if !gra.cb_gv.isdefault() {
+optionarg gra.cb_gv
+}
+optionarg gra.fnamegs
+optionarg gra.fnamege
+if !gra.cb_gc.isdefault() | !gra.sp_gi.isdefault() {
+put " gcol(" gra.cb_gc
+if !gra.sp_gi.isdefault() {
+put " " gra.sp_gi
+}
+put ") "
+}
+put " " /program gr_yaxis_output
+put " " /program gr_xaxis_output
+put " " /program gr_titles_output
+put " " /program gr_legend_output
+put " " /program gr_overall_output
+}
+if !resop.sp_dec.isdefault() {
 			optionarg resop.sp_dec
 			}
 					

@@ -125,7 +125,7 @@ local ineq=log(`ws3'/`ws2')-`ws1'/`ws2';
 
 
 if ( `theta' ==  1) {;
-gen   `vec_a' = `fw'*`1'*log(`1');    
+qui gen   `vec_a' = cond(`1'==0, 0, `fw'*`1'*log(`1'));    
 qui sum  `vec_a', meanonly; local  ws1 = `r(mean)';              
 local ineq=(`ws1'/`ws3')-log(`ws3'/`ws2');
 };
@@ -148,8 +148,14 @@ EPSilon(real 0.5)
 THETA(real 0.5)
 scale(string)
 DEC(int 6) 
-METHOD(string)
+METHOD(string) DGRA(int 0) SGRA(string) EGRA(string) GVAL(string) *
 ];
+_dasp_gask, dgra(`dgra') sgra(`sgra') egra(`egra') types(1 2 3 4) `options';
+local _gask = r(ask); local _gtype = r(type);
+if (!inlist("`gval'", "", "legend", "graph")) {;
+di as err "gval() must be legend or graph: where the values are written";
+exit 198;
+};
 /* the observations with a missing value are left out, with a warning; the command then runs on the others */
 qui _dasp_left `varlist' `hsize' `hgroup', count;
 if (r(N) > 0) {;
@@ -166,6 +172,16 @@ preserve;
 if ("`conf'"=="")            local conf="ts";
 if ("`method'"=="")          local method="mean";
 if ("`index'"=="")           local index="gini";
+if ("`method'"=="") local method="mean";
+if (!inlist("`index'", "gini", "atk", "cvar", "ge")) {;
+di as err "index(`index') is not an index of dsineqs: write gini, atk, cvar or ge";
+exit 198;
+};
+if (!inlist("`method'", "mean", "zero")) {;
+di as err "method(`method') is not a method: write mean or zero, what replaces a source that is left out";
+exit 198;
+};
+
 if ("`scale'"=="")           local scale="normal";
 
 
@@ -174,28 +190,6 @@ local ll=0;
  tokenize `varlist';
 _nargs    `varlist';
 
-
-if ("`index'"=="atk" & `epsilon' == 1) {;
-tempvar mark;
-qui gen `mark'=1;
-forvalues j=1/$indica {;
-qui replace `mark' = 0 if ``j''==0;
-};
-qui count if `mark'==0;
-if `r(N)'>0 dis "Warning: `r(N)' will be omitted: Atkinson index (epsilon==`epsilon') is not defined with zero values."; 
-qui drop if `mark'==0;
-}; 
-
-if ("`index'"=="ge" & (`theta' == 0 | `theta' == 0 ) ) {;
-tempvar mark;
-qui gen `mark'=1;
-forvalues j=1/$indica {;
-qui replace `mark' = 0 if ``j''==0;
-};
-qui count if `mark'==0;
-if `r(N)'>0 dis "Warning: `r(N)' will be omitted: Generalized entropy index (theta==0) is not defined with zero values."; 
-qui drop if `mark'==0;
-}; 
 
 qui svyset ;
 if ( "`r(settings)'"==", clear") qui svyset _n, vce(linearized);
@@ -217,6 +211,13 @@ qui replace `fw'=`fw'*`hs';
 
 
 
+if (inlist("`index'", "atk", "ge") & "`scale'" != "log") {;
+local _cmp "";
+forvalues j=1/$indica {; local _cmp `_cmp' ``j''; };
+_dasp_shleft `_cmp', fw(`fw') q(`=cond("`index'"=="atk", 1-`epsilon', `theta')') `=cond("`method'"=="zero", "zero", "")';
+};
+qui count;
+if (r(N) < 2*$indica+2) qui set obs `=2*$indica+2';
 shapar $indica;
 tempvar tinco   ;
 gen    `tinco'=0 ;
@@ -324,9 +325,10 @@ local ll = 20;
         _dasp_tab strcolor . . yellow .  ;
         _dasp_tab numcolor yellow yellow . yellow ;
         _dasp_tab numfmt %16.0g  %16.`dec'f  %16.`dec'f %16.`dec'f ;
+           local _in = cond("`index'"=="gini", "Gini index", cond("`index'"=="atk", "Atkinson index", cond("`index'"=="ge", "Entropy index", "Coefficient of variation")));
            di _n as text "{col 4} Decomposition of the inequality index by income components (using the Shapley value).";
            di as text  "{col 5}Execution  time :    "  %10.2f `ptime' " second(s)";
-           di  as text "{col 5}ineq index      :    "  %10.6f `tineq'       ;
+           di  as text "{col 5}`_in'" _col(21) ":    "  %10.6f `tineq'       ;
        if ("`hsize'"!="")   di as text     "{col 5}Household size  :  `hsize'";
        if ("`hweight'"!="") di as text     "{col 5}Sampling weight :  `hweight'";
         _dasp_tab sep, top;
@@ -360,6 +362,14 @@ di _n as text "{col 5}Marginal contributions";
 _dasp_tab vars level_1-level_$indica, names(Source) first("Sources") rows($indica) fmt(%18.6f);
 
 }; 
+if (`_gask') _dasp_gpart, type(`_gtype') gval(`gval') n($indica) step(2) rel(`RELC') names(`Variable') `=cond("`scale'"=="log", "", "share(`INCS')")' sname("Share of the income") iname("`_in'") value("`=strtrim(string(`tineq', "%6.3f"))'") sgra(`sgra') egra(`egra') gopts(`options');
+tempname _R; matrix `_R' = J($indica, 3, 0);
+forvalues k=1/$indica {;
+ local k1 = (`k'-1)*2+1;
+ matrix `_R'[`k',1] = `INCS'[`k1']; matrix `_R'[`k',2] = `ABSC'[`k1']; matrix `_R'[`k',3] = `RELC'[`k1'];
+};
+matrix colnames `_R' = Share Absolute Relative; cap matrix rownames `_R' = `varlist';
+ereturn clear; ereturn scalar total = `tineq'; ereturn matrix sources = `_R';
 
 end;  
 
