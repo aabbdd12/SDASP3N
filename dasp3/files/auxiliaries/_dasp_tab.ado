@@ -172,7 +172,7 @@ void _dt_num(real scalar c, real scalar x)
 	external struct _dt_tab scalar _dt_T
 	if (c > _dt_T.nc) return
 	_dt_T.N[rows(_dt_T.N), c] = x
-	_dt_T.S[rows(_dt_T.S), c] = strtrim(strofreal(x, _dt_T.F[c]))
+	_dt_T.S[rows(_dt_T.S), c] = strtrim(strofreal((strtoreal(strofreal(x, _dt_T.F[c])) == 0 ? 0 : x), _dt_T.F[c]))
 }
 // the degrees of freedom of the interval: the bound is the estimate + t x the standard error
 real scalar _dt_df(real scalar crit, real scalar a)

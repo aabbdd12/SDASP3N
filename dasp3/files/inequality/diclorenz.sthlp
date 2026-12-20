@@ -73,7 +73,7 @@ by default. {p_end}
 
 {p 0 4} {cmdab:type}    Select option "gen" to compute the difference between the generalized Lorenz/concentration curves. {p_end}
 
-{p 0 4} {cmdab:partition}    The points where the curve is computed. By default, partition(100): 100 intervals of the same width, so 101 points between min() and max(). Another number gives another precision. {p_end}
+{p 0 4} {cmdab:partition}    The points where the curve is computed. By default, partition(100): 100 intervals of the same width, so 101 points between min() and max(). In the dialog box, a range given in the tab X axis goes to the minimum and the maximum of the tab Main. Another number gives another precision. {p_end}
 
 {p 0 4} {cmdab:lres}    If option "1" is selected, the points of the curves are shown in a table, with the standard error, t and the confidence interval of the difference. Use partition() for a short table, for example partition(10). {p_end}
 

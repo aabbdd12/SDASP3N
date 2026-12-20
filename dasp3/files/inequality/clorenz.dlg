@@ -360,6 +360,7 @@ END
 INCLUDE gr_line_options
 INCLUDE gr_yaxis
 INCLUDE gr_xaxis
+INCLUDE dasp_xrange
 INCLUDE gr_titles
 INCLUDE gr_legend
 INCLUDE gr_overall
@@ -389,6 +390,7 @@ RESET res1
 
 PROGRAM command
 BEGIN
+	call program dasp_xrange
 	put "clorenz "
 	require  main.vl_var
 	varlist [main.vl_var]

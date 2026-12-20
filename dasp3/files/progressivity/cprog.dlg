@@ -18,83 +18,118 @@ INCLUDE header
 
 DIALOG main, label("DASP 3.10 | Progressivity curves --> cprog command")  tabtitle("Main")
 
-
 BEGIN
-  
- GROUPBOX intvar       10     10    430  220,                      ///
+
+  GROUPBOX intvar       10     10    430  240,                      ///
            label("Variables of interest: ")
-           
-          
-           
-  TEXT     tx_var1      20    +25    150      .,                 ///
-           label("Component(s):   ")  
-		   
-  VARLIST  vl_com      150    @     280      .,                 
-            
-  
- TEXT     tx_var22     20    +25    150      .,                 ///
-           label("Type of component(s):")            
- 
- COMBOBOX  cb_type      150    @     280      .,                 ///
+  TEXT     tx_l1    20    +25    150      .,                 ///
+           label("Component(s):   ")
+  VARLIST  vl_com      150    @     280      .,
+  TEXT     tx_l2    20    +25    150      .,                 ///
+           label("Type of component(s):")
+  COMBOBOX cb_type      150    @     280      .,                 ///
             dropdownlist                                          ///
-            contents(cb_type)  values(cb_type_val) option(type)  	
-  			
-  TEXT     tx_var21      20    +25    150      .,                 ///
-           label("Ranking variable:  ")  
-		   
+            contents(cb_type)  values(cb_type_val) option(type)
+  TEXT     tx_l3    20    +25    150      .,                 ///
+           label("Gross income:  ")
   VARNAME  vn_rank      150    @     280      .,                 ///
-  option(rank)
-
-  CHECKBOX ck_ethic   150    110     280      .,                 ///
+           option(rank)
+  CHECKBOX ck_ethic     150    +25     280      .,                 ///
            label("Same rank for equal values") default(0)
- 		
-           
-  TEXT     tx_var2      20    160    150      .,                 ///
-           label("Size  variable:   ")  
+  TEXT     tx_l4    20    +25    150      .,                 ///
+           label("Size variable:   ")
   VARNAME  vn_hhs      150    @     280      .,                 ///
-           option(hsize) 
-		   		        
-  TEXT     tx_var4      20    +25    150      .,                 ///
-           label("Group  variable:   ") 
+           option(hsize)
+  TEXT     tx_l5    20    +25    150      .,                 ///
+           label("Group variable:   ")
   VARNAME  vn_hhg      150    @     280      .,                 ///
-           option(hgroup)            
+           option(hgroup)
 
-
-		 
-  GROUPBOX chk_per  450    10  430 220,                         ///
-           label("Approach(s)")
-           
-  TEXT txt_varap     +10    +25    130      .,                 ///  
-             label("Approach:   ")                             ///      
-          
-  COMBOBOX  cb_appr     +130    @     260      .,                  ///
+  GROUPBOX chk_per0  450    10  430 240,                         ///
+           label("Type of curve(s)")
+  TEXT     tx_l6    460    35    120      .,                 ///
+           label("Approach:   ")
+  COMBOBOX cb_appr      600     @     240      .,                  ///
             dropdownlist                                          ///
-            contents(cb_appr)  values(cb_appr_val) option(appr)   default(tr)   
-            
-           
+            contents(cb_appr)  values(cb_appr_val) option(appr)   default(tr)
+  TEXT     tx_l7    460    +25    120      .,                 ///
+           label("Draw:")
+  COMBOBOX cb_gt      600     @     240      .,                  ///
+            dropdownlist                                          ///
+            contents(cb_gt)  values(cb_gt_val) option(dci)         ///
+            default(no)   onselchangelist(cond_change)
+  TEXT     tx_l8    460    +25    135      .,                 ///
+           label("Confidence level in (%) : ")
+  SPINNER  sp_level    600       @      240         .,               ///
+           label("Confidence level") min(10) default(95) max(99) option(level)
+  TEXT     tx_l9    460    +25    135      .,                 ///
+           label("Confidence interval   : ")
+  COMBOBOX cb_ci       600    @   240      .,                 ///
+            contents(cb_ci) values(cb_ci_val)              ///
+            dropdownlist default(ts)   option(conf)
 
-           
-  CHECKBOX  chk_per1  460    140  420 80,                         ///
-  groupbox label("Range of percentiles (p): ")         ///
-  onclickon(script ran_inon)                                           ///
-  onclickoff(script ran_inoff) 
-
-  
-   
-   TEXT    tx_min   +30    160    100      .,                    ///
-           label("Minimum:   ") 		                ///
-    		
-   TEXT    tx_max   +200    @   100      .,                 ///
-           label("Maximum:   ") 
-           
-   EDIT    ed_min   490    180    100      .,                 ///
-           default(0.0) option(min)	  	             ///
-       		
-   EDIT    ed_max   +200   @      100      .,                 ///
-           default(1.0) option(max) 	
-   
-   
+  GROUPBOX chk_per  460    +25  410 105,                         ///
+           label("Parameters: ")
+  TEXT     tx_l10    600    +25    80      .,                 ///
+           label("Minimum:   ")
+  TEXT     tx_l11    750    @    80      .,                 ///
+           label("Maximum:   ")
+  TEXT     tx_l12    470    +20    130      .,                 ///
+           label("Range of percentiles (p):   ")
+  EDIT     ed_min   600    @     90      .,                 ///
+           default(0) option(min)
+  EDIT     ed_max   750    @     90      .,                 ///
+           default(1) option(max)
+  TEXT     tx_l13    470    +30    125      .,                 ///
+           label("Intervals (#, or all): ")
+  EDIT     ed_part  600    @     90      .,                 ///
+           default(100) option(partition)
 END
+
+LIST cb_gt
+BEGIN
+  Lines of curves
+  Confidence intervals of curves
+END
+
+LIST cb_gt_val
+BEGIN
+  no
+  yes
+END
+
+LIST cond_change
+BEGIN
+  script ci_off
+  script ci_on
+END
+
+SCRIPT ci_off
+BEGIN
+  main.sp_level.disable
+  main.cb_ci.disable
+END
+
+SCRIPT ci_on
+BEGIN
+  main.sp_level.enable
+  main.cb_ci.enable
+END
+
+LIST cb_ci
+BEGIN
+  Two-sided
+  Lower-bounded
+  Upper-bounded
+END
+
+LIST cb_ci_val
+BEGIN
+  ts
+  lb
+  ub
+END
+
 
 
 
@@ -124,17 +159,7 @@ BEGIN
 END
 
 
-SCRIPT ran_inon
-BEGIN
-  main.ed_min.enable 
-  main.ed_max.enable
-END
 
-SCRIPT ran_inoff
-BEGIN
-  main.ed_min.disable 
-  main.ed_max.disable
-END
 
 
 
@@ -192,6 +217,7 @@ END
 INCLUDE gr_line_options
 INCLUDE gr_yaxis
 INCLUDE gr_xaxis
+INCLUDE dasp_xrange
 INCLUDE gr_titles
 INCLUDE gr_legend
 INCLUDE gr_overall
@@ -203,10 +229,12 @@ RESET res1
 
 PROGRAM command
 BEGIN
+	call program dasp_xrange
 	put "cprog "
 	require  main.vl_com
 	varlist [main.vl_com]
 	beginoptions
+			require main.vn_rank
 			optionarg main.vn_rank
 
 			if main.ck_ethic {
@@ -216,6 +244,18 @@ BEGIN
 			optionarg main.vn_hhg
 			optionarg main.cb_type
 			optionarg main.cb_appr
+			if !main.cb_gt.isdefault() {
+				optionarg main.cb_gt
+				if !main.sp_level.isdefault() {
+					optionarg main.sp_level
+				}
+				if !main.cb_ci.isdefault() {
+					optionarg main.cb_ci
+				}
+			}
+			if !main.ed_part.isdefault() {
+				optionarg main.ed_part
+			}
 		
 			if !main.ed_min.isdefault() {
 			optionarg main.ed_min

@@ -2106,3 +2106,164 @@ void _dk_tovars(string rowvector v)
 	rmexternal("_dk_C")
 }
 end
+mata:
+/* ==== progressivity: the indices of iprog, the curves of cprog and cprogtb =============================
+   the Gini index of Y (R = Y) or its concentration index with the ranks of R: the mean of N over the mean of X; N is also the
+   linearised form of the numerator. W = size x sampling weight, H = size. ethic(balanced): the same rank for the same value of R */
+void _dk_conc(real colvector Y, real colvector H, real colvector W, real colvector R, real colvector N, real colvector X)
+{
+	real colvector o, y, f, F, G, c, d, s
+	real matrix T
+	real scalar n, t, mu, xi, j, a, b
+	n = rows(Y)
+	o = order((R, (1::n)), (1, 2)); y = Y[o]; f = W[o]
+	F = runningsum(f); G = runningsum(f :* y); t = F[n]; mu = G[n] / t
+	c = mu :+ y :* ((2 :* F - f) :/ t :- 1) - (2 :* G - f :* y) :/ t
+	s = J(n, 1, 0)
+	if (st_global("DASP_ETHIC") == "balanced") {
+		T = panelsetup(R[o], 1)
+		for (j = 1; j <= rows(T); j++) {
+			a = T[j, 1]; b = T[j, 2]
+			if (a == b) continue
+			c[|a \ b|] = mu :+ y[|a \ b|] :* ((F[a] - f[a] + F[b]) / t - 1) :- (G[a] - f[a] * y[a] + G[b]) / t
+			s[|a \ b|] = J(b - a + 1, 1, 1)
+		}
+	}
+	xi = quadsum(f :* c) / t
+	d = c + (y :- mu) + (2 / t) :* ((G[n] :- G + f :* y) - (F[n] :- F + f) :* y) :- xi
+	if (any(s)) d = s :* (2 :* c :- xi) + (1 :- s) :* d
+	N = J(n, 1, 0); N[o] = d
+	N = H :* N; X = 2 :* H :* Y
+}
+
+/* iprog: for each row of the table, the index of Z2 minus that of Z1, both with the ranks of r. v1, v2: the variables;
+   g: the group variable (one row for each value of gn, then the population); mat = (estimate, standard error) */
+void _dk_iprog(string rowvector v1, string rowvector v2, string scalar r, string scalar h, string scalar f, string scalar g,
+	real matrix gn, string scalar mat)
+{
+	struct _dk_des scalar D
+	real colvector R, H, W, m, N1, X1, N2, X2, G, n1, x1, s, Y1, Y2
+	real matrix Z1, Z2, M
+	real rowvector e, se
+	real scalar k, K, c
+	D = _dk_desget(_dk_known((v1, v2, r, h, f, g)), 1)
+	Z1 = st_data(D.sel, v1); Z2 = st_data(D.sel, v2); R = st_data(D.sel, r); H = st_data(D.sel, h); W = st_data(D.sel, f)
+	K = (g == "" ? cols(v1) : rows(gn) + 1)
+	G = (g == "" ? J(0, 1, .) : st_data(D.sel, g))
+	M = J(K, 2, .)
+	for (k = 1; k <= K; k++) {
+		c = (g == "" ? k : 1)
+		m = (g == "" | k == K ? J(rows(R), 1, 1) : G :== (k <= rows(gn) ? gn[k] : .))
+		if (g == "") m = J(rows(R), 1, 1)
+		s = selectindex(m)
+		if (rows(s) == 0) continue
+		N1 = J(rows(R), 1, 0); X1 = N1; N2 = N1; X2 = N1; n1 = .; x1 = .
+		Y1 = Z1[s, c]; Y2 = Z2[s, c]
+		_dk_conc(Y1, H[s], W[s], R[s], n1, x1); N1[s] = n1; X1[s] = x1
+		_dk_conc(Y2, H[s], W[s], R[s], n1, x1); N2[s] = n1; X2[s] = x1
+		e = .; se = .
+		_dk_ratio(D, N1, X1, N2, X2, "dif", 1, e, se)
+		M[k, .] = (e, se)
+	}
+	st_matrix(mat, M)
+}
+
+/* a curve of progressivity is a sum of normalised concentration curves, all ranked by R (the gross income).
+   One row of M for each of them: its coefficient, then a and b: the curve of the variable a R + Z b' */
+real colvector _dk_prsum(real colvector R, real matrix Z, real colvector W, real matrix M, real colvector P)
+{
+	real colvector L
+	real scalar m
+	L = J(rows(P), 1, 0)
+	for (m = 1; m <= rows(M); m++) L = L + M[m, 1] :* _dk_lgrid(M[m, 2] :* R + Z * M[|m, 3 \ m, cols(M)|]', R, W, "nor", P)
+	return(L)
+}
+
+/* the points: q = 1: one curve for each variable of zs; q = 2: one curve from the two variables; g: one curve for each group
+   (with that of the population if pop = 1) */
+void _dk_cvprog(string rowvector zs, real scalar q, real matrix M, string scalar r, string scalar w, string scalar g, real scalar pop,
+	real scalar mn, real scalar mx, real scalar part)
+{
+	external real matrix _dk_C
+	real matrix Z
+	real colvector R, W, G, gv, P, s, u
+	real scalar k, K, pass
+	Z = st_data(., zs); R = st_data(., r); W = st_data(., w)
+	gv = J(0, 1, .); G = gv
+	if (g != "") { G = st_data(., g); gv = uniqrows(select(G, G :< .)); }
+	K = (g == "" ? (q == 1 ? cols(Z) : 1) : rows(gv) + pop)
+	P = J(0, 1, .)
+	for (pass = (part ? 2 : 1); pass <= 2; pass++) {
+		if (pass == 2) {
+			P = _dk_points(P, mn, mx, part)
+			_dk_C = P, J(rows(P), K, .)
+		}
+		for (k = 1; k <= K; k++) {
+			s = (rows(gv) & !(pop & k == 1) ? selectindex(G :== gv[k - pop]) : (1::rows(R)))
+			if (rows(s) == 0) continue
+			if (pass == 1) {
+				if (k > 1 & !rows(gv)) continue
+				u = runningsum(W[s][order((R[s], (1::rows(s))), (1, 2))])
+				P = P \ u :/ u[rows(u)]
+			}
+			else _dk_C[., k+1] = _dk_prsum(R[s], (q == 1 ? Z[s, (rows(gv) ? 1 : k)] : Z[s, .]), W[s], M, P)
+		}
+	}
+}
+
+/* one curve with its confidence interval: mat = (p, ordinate, standard error, lower bound, upper bound) at np shares. The quantiles and
+   the ordinates come from the observations with a weight (the group), the standard errors from the whole design */
+void _dk_svprog(string rowvector zs, real matrix M, string scalar h, string scalar f, string scalar r, real scalar mn, real scalar mx,
+	real scalar tt, string scalar mat, real scalar np)
+{
+	struct _dk_des scalar D
+	real matrix Z, E, N, U, V
+	real colvector R, H, W, P, Q, L, s, y, x
+	real rowvector SE, c, v, R1
+	real scalar a, b, B, m, i, t, j, rc, bw
+	string rowvector nm
+	string scalar cmd
+	D = _dk_desget(_dk_known((zs, h, f, r)), 1)
+	P = mn :+ (0::np-1) :* ((mx - mn) / (np - 1))
+	Z = st_data(D.sel, zs); R = st_data(D.sel, r); H = st_data(D.sel, h); W = st_data(D.sel, f)
+	s = selectindex(W :> 0)
+	Q = _dk_qgrid(R[s], W[s], P, mn)
+	bw = _dk_band(r, f, rows(s))
+	E = J(np, cols(Z), .)
+	for (i = 1; i <= cols(Z); i++) E[., i] = _dk_est(R[s], Z[s, i], W[s], Q, bw, "nw", "npr", J(0, 1, .))
+	L = _dk_prsum(R[s], Z[s, .], W[s], M, P)
+	SE = J(1, np, .)
+	B = (D.fast ? _dk_block(rows(R)) : 1)
+	if (!D.fast) {
+		nm = st_tempname(2 * rows(M))
+		(void) st_addvar("double", nm)
+	}
+	for (a = 1; a <= np; a = a + B) {
+		b = min((np, a + B - 1)); U = J(rows(R), b - a + 1, 0); cmd = "svy: ratio"
+		for (m = 1; m <= rows(M); m++) {
+			c = M[|m, 3 \ m, cols(M)|]
+			y = M[m, 2] :* R + Z * c'; v = (M[m, 2] :* Q[|a \ b|] + E[|a, 1 \ b, cols(E)|] * c')'
+			N = _dk_lnum(y, H, R, P[|a \ b|]', Q[|a \ b|]', v, "nor"); x = H :* y
+			if (D.fast) {
+				t = quadsum(D.W :* x); R1 = quadcross(D.W, N) :/ t
+				U = U + M[m, 1] :* (D.W :* (N - x * R1)) :/ t
+			}
+			else {
+				st_store(D.sel, nm[2 * m - 1], N); st_store(D.sel, nm[2 * m], x)
+				cmd = cmd + " (a" + strofreal(m) + ": " + nm[2 * m - 1] + "/" + nm[2 * m] + ")"
+			}
+		}
+		if (D.fast) SE[|a \ b|] = sqrt(_dk_dvar(D, U))
+		else {
+			rc = _stata(cmd, 1)
+			if (!rc) { V = st_matrix("e(V)"); SE[a] = sqrt(M[., 1]' * V * M[., 1]); }
+		}
+	}
+	if (!D.fast) st_dropvar(nm)
+	/* at p = 0 and at p = 1 the curve is 0 whatever the sample */
+	for (j = 1; j <= np; j = j + np - 1) {
+		if (P[j] == 0 | P[j] == 1) { SE[j] = 0; L[j] = 0; }
+	}
+	st_matrix(mat, (P, L, SE', L - tt :* SE', L + tt :* SE'))
+}
+end

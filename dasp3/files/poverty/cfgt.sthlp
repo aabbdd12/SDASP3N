@@ -48,7 +48,7 @@ by default. {p_end}
 
 {p 0 4} {cmdab:min}    To set the minimum value for the range of the horizontal (poverty line) axis. {p_end}
  
-{p 0 4} {cmdab:max}    To set the maximum value for the range of the horizontal (poverty line) axis. By default, the curves go from the lowest to the highest value of the first variable; it is better to choose a highest line, the rich households being far on the right. {p_end}
+{p 0 4} {cmdab:max}    To set the maximum value for the range of the horizontal (poverty line) axis. By default, it is the 95th percentile of the welfare variable (the highest one, with several variables). {p_end}
  
 {p 0 4} {cmdab:dif}     If option "c1" is selected, the differences between the first curve and the others are displayed. This option is for the curves without confidence intervals; {help dicfgt} gives the confidence interval of a difference. {p_end}
 
@@ -61,7 +61,7 @@ by default. {p_end}
 
 
  
-{p 0 4} {cmdab:partition}    The points where the curves are computed. By default, partition(100): 100 intervals of the same width, so 101 points between min() and max(). Another number gives another precision. partition(all): every point of the data, so the exact curve; it is for the curves without confidence intervals. {p_end}
+{p 0 4} {cmdab:partition}    The points where the curves are computed. By default, partition(100): 100 intervals of the same width, so 101 points between min() and max(). In the dialog box, a range given in the tab X axis goes to the minimum and the maximum of the tab Main. Another number gives another precision. partition(all): every point of the data, so the exact curve; it is for the curves without confidence intervals. {p_end}
 
 {p 0 4} {cmdab:gcol}    The colours of the curves: vivid (the default), soft or gray, and an intensity from 1 to 100, for example gcol(gray). The options of Stata lcolor(), lpattern() and lwidth() change the lines one by one, in the order of the legend: lcolor(gs9 navy red). {p_end}
 

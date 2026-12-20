@@ -32,12 +32,7 @@ if (`alpha' < 0) {
 tokenize `varlist'
 local K : word count `varlist'
 qui summarize `1'
-if ("`min'" == "") local min = cond("`dci'" == "yes", 0, r(min))
-if ("`max'" == "") local max = r(max)
-if (`max' <= `min') {
-	di as err "max() must be greater than min()"
-	exit 198
-}
+if ("`min'" == "") local min = cond(r(min) < 0, r(min), 0)
 * the names of the curves
 if ("`hgroup'" != "") {
 	qui levelsof `hgroup', local(gl)
@@ -70,6 +65,20 @@ quietly {
 	if ("`hsize'" != "") replace `hs' = `hsize'
 	gen double `fw' = `hs'
 	if ("`w'" != "") replace `fw' = `fw'*`w'
+	* without max(): the highest of the 95th percentiles of the variables, so that the curves are not in a corner of the graph
+	local nomax = ("`max'" == "")
+	if (`nomax') {
+		local max = .
+		foreach v of local varlist {
+			_pctile `v' [aw = `fw'], percentiles(95)
+			local max = cond(`max' >= ., r(r1), max(`max', r(r1)))
+		}
+		if (`max' > 0 & `max' < .) local max = round(`max', 10^floor(log10(`max')))     // a round number: 271,290 gives 300,000
+	}
+	if (`max' <= `min') {
+		noi di as err "max() must be greater than min()"
+		exit 198
+	}
 	local nor = ("`type'" == "nor")
 	local ys ""
 	if ("`dci'" != "yes") {
@@ -138,7 +147,7 @@ if ("`dif'" == "c1") {
 if (`lres' == 1) _dasp_cvlist `lines', x(_corx) low(`low') upp(`upp') level(`level') dec(`dec')
 if (`dgra' != 0 | `"`sgra'`egra'"' != "") {
 	_dasp_curve `lines', x(_corx) title("`title'") `sub' ytitle("`ytitle'") xtitle("Poverty line (z)") min(`min') max(`max') `ref' ///
-		low(`low') upp(`upp') conf(`conf') level(`level') `=cond(`alpha' == 0 & `part' == 0, "stair", "")' sgra(`"`sgra'"') egra(`"`egra'"') opts(`options')
+		low(`low') upp(`upp') conf(`conf') level(`level') `=cond(`alpha' == 0 & `part' == 0, "stair", "")' `=cond(`nomax', "xlab(#6)", "")' sgra(`"`sgra'"') egra(`"`egra'"') opts(`options')
 }
 return scalar points = _N
 return scalar min = `min'

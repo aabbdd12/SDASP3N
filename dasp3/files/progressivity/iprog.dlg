@@ -56,9 +56,9 @@ BEGIN
            option(hsize) 
 		   		        
   TEXT     tx_var4      20    +25    250      .,                 ///
-           label("Grouping variable of observations:   ") 
+           label("Group variable:   ") 
   VARNAME  vn_hhg      210    @     230      .,                 ///
-           option(gobs)            
+           option(hgroup)            
 
 
   GROUPBOX percentile 460    10    430 60,                      ///
@@ -179,6 +179,7 @@ BEGIN
 	require  main.vl_com
 	varlist [main.vl_com]
 	beginoptions
+			require main.vn_rank
 			optionarg main.vn_rank
 
 			if main.ck_ethic {

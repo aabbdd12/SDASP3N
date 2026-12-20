@@ -1,0 +1,33 @@
+/*
+  dasp_xrange.idlg (DASP 3.10): one range for a curve.
+  The range given in the tab X axis (button "Axis scale properties", lower and upper limit) goes to the minimum and the maximum
+  of the tab Main, where the curve is computed; it is then taken out of the options of the axis.
+  Use: INCLUDE dasp_xrange after gr_xaxis, and "put /program dasp_xrange" at the beginning of PROGRAM command,
+  before main.ed_min and main.ed_max are written.
+*/
+PROGRAM dasp_xrange
+BEGIN
+	call create STRING xr_s
+	call create STRING xr_lo
+	call create STRING xr_up
+	call create ARRAY  xr_a
+	call create ARRAY  xr_b
+	if xaxisScaleResults.contains("range(") {
+		call xaxisScaleResults.tokenizeOnStr xr_a "range("
+		call xr_s.setvalue class xr_a[2]
+		call xr_s.tokenizeOnChars xr_b " )"
+		call xr_lo.setvalue class xr_b[1]
+		call xr_up.setvalue class xr_b[2]
+		call main.ed_min.setvalue class xr_lo.value
+		call main.ed_max.setvalue class xr_up.value
+		call xr_s.setvalue class xr_a[1]
+		call xaxisScaleResults.setvalue ""
+		if xr_s.contains("log") {
+			call xaxisScaleResults.append "log "
+		}
+		if xr_s.contains("reverse") {
+			call xaxisScaleResults.append "reverse "
+		}
+		call program xaxis_checkScaleResults
+	}
+END

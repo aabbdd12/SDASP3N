@@ -10,7 +10,7 @@ capture program drop _dasp_curve
 program define _dasp_curve
 version 15
 syntax varlist(numeric), X(varname) TITle(string asis) YTITle(string asis) XTITle(string asis) MIN(string) MAX(string) ///
-	[SUBtitle(string asis) REF(varname) LOw(varlist) UPp(varlist) CONF(string) LEVel(string) POP STAIR FRAME SGRA(string) EGRA(string) ///
+	[SUBtitle(string asis) REF(varname) LOw(varlist) UPp(varlist) CONF(string) LEVel(string) POP STAIR FRAME XLAB(string) SGRA(string) EGRA(string) ///
 	DIF AOPTS(string asis) BOPTS(string asis) LOPTS(string asis) ROPTS(string asis) OPTs(string asis)]
 local ylist `varlist'
 local K : word count `ylist'
@@ -159,11 +159,12 @@ local lg `"`leg' size(small)"'
 if (!strpos(`"`options'"', "order(")) local lg `"`lg' order(`order')"'
 if (`: word count `order'' == 1 & !strpos(`"`options'"', "legend(")) local lg off
 local m5 = (`max' - `min')/5
+if ("`xlab'" == "") local xlab "`min'(`m5')`max'"
 if (`"`subtitle'"' != "") local subtitle `"subtitle(`subtitle')"'
 local fr ""
 if ("`frame'" != "") local fr "ilcolor(black) ilwidth(vthin) ilpattern(solid) ilalign(outside)"
 twoway `g', legend(`lg') title(`title') `subtitle' ytitle(`ytitle', margin(r=2)) xtitle(`xtitle') ///
-	xscale(range(`min' `max')) xlabel(`min'(`m5')`max', labsize(small) nogrid) ylabel(, labsize(small) angle(horizontal) nogrid) ///
+	xscale(range(`min' `max')) xlabel(`xlab', labsize(small) nogrid) ylabel(, labsize(small) angle(horizontal) nogrid) ///
 	plotregion(margin(zero) `fr') graphregion(fcolor(white) margin(medlarge)) `options'
 if (`"`sgra'"' != "") graph save `"`sgra'"', replace
 if (`"`egra'"' != "") {

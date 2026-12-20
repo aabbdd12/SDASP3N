@@ -1040,6 +1040,7 @@ INCLUDE dasp_gr_res_opts
 INCLUDE gr_line_options
 INCLUDE gr_yaxis
 INCLUDE gr_xaxis
+INCLUDE dasp_xrange
 INCLUDE gr_titles
 INCLUDE gr_legend
 INCLUDE gr_overall
@@ -1067,6 +1068,7 @@ END
 
 PROGRAM command
 BEGIN
+	call program dasp_xrange
 	put "diclorenz  "
 	
 INCLUDE comon1
