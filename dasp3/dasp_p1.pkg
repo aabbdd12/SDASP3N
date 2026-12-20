@@ -116,3 +116,4 @@ f files/auxiliaries/_dasp_cdom.ado
 f files/auxiliaries/_dasp_dcv.ado
 f files/auxiliaries/_dasp_mean.ado
 f files/auxiliaries/_dasp_joint.ado
+f files/auxiliaries/_dasp_pp.ado

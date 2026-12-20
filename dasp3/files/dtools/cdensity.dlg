@@ -18,9 +18,11 @@ BEGIN
   VARNAME  vn_hhg    150    @     280    .,  option(hgroup)
   TEXT     tx_l36    20     +30   130    .,  label("Population base:")
   COMBOBOX cb_hhg    150    @     280    .,  dropdownlist contents(cb_hhg) values(cb_hhg_val) default(1) option(popb) 
-  GROUPBOX gb2       10     180   430    130,  label("Bandwidth and correction: ")
+  GROUPBOX gb2       10     180   430    160,  label("Bandwidth and correction: ")
   CHECKBOX ck_width  20     205   210    .,  label("Bandwidth (not the default one):") default(0) onclickon(main.en_width.enable) onclickoff(main.en_width.disable)
   EDIT     en_width  240    @     190    .,  numonly option(band)
+  CHECKBOX ck_ad     20     +30   210    .,  label("Adaptive bandwidth, sensitivity:") default(0) onclickon(main.en_ad.enable) onclickoff(main.en_ad.disable)
+  EDIT     en_ad     240    @     190    .,  numonly default(0.5)
   CHECKBOX chk_var2  20     +30   210    .,  label("Boundary-bias correction:") default(0) onclickon(program main_bias) onclickoff(program main_bias)
   COMBOBOX cb_bias   240    @     190    .,  dropdownlist contents(cb_bias) values(cb_bias_val) default(renor) option(bcor) onselchange(program main_bias)
   TEXT     tx_l37    40     +30   190    .,  label("Order of the correction:")
@@ -161,6 +163,10 @@ BEGIN
 		}
 		if main.ck_width {
 			optionarg main.en_width
+		}
+		if main.ck_ad {
+			require main.en_ad
+			put "adapt(" main.en_ad ") "
 		}
 		if main.chk_var2 {
 			optionarg main.cb_bias

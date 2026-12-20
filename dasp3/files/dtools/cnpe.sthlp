@@ -7,7 +7,7 @@ help for {hi:cnpe }{right:Dialog box:  {bf:{dialog cnpe}}}
 
 {title:Nonparametric regression}
 
-{p 8 12}{cmd:cnpe}  {it:varlist}{cmd:,} {cmd:XVAR(}{it:varname}{cmd:)} [ {cmd:HSize(}{it:varname}{cmd:)} {cmd:HGroup(}{it:varname}{cmd:)} {cmd:MIN(}{it:real}{cmd:)} {cmd:MAX(}{it:real}{cmd:)} {cmd:PARTition(}{it:string}{cmd:)} {cmd:POP(}{it:string}{cmd:)} {cmd:TYPE(}{it:string}{cmd:)} {cmd:APProach(}{it:string}{cmd:)} {cmd:RTYPE(}{it:string}{cmd:)} {cmd:BAND(}{it:string}{cmd:)} {cmd:XVAL(}{it:real}{cmd:)} {cmd:VGEN(}{it:string}{cmd:)} {cmd:DCI(}{it:string}{cmd:)} {cmd:LEVEL(}{it:real}{cmd:)} {cmd:CONF(}{it:string}{cmd:)} {cmd:DIF(}{it:string}{cmd:)} {cmd:GCOL(}{it:string}{cmd:)} {cmd:LRES(}{it:int}{cmd:)} {cmd:DEC(}{it:int}{cmd:)} {cmd:SRES(}{it:string}{cmd:)} {cmd:DGRA(}{it:int}{cmd:)} {cmd:SGRA(}{it:string}{cmd:)} {cmd:EGRA(}{it:string}{cmd:)} ] {p_end}
+{p 8 12}{cmd:cnpe}  {it:varlist}{cmd:,} {cmd:XVAR(}{it:varname}{cmd:)} [ {cmd:HSize(}{it:varname}{cmd:)} {cmd:HGroup(}{it:varname}{cmd:)} {cmd:MIN(}{it:real}{cmd:)} {cmd:MAX(}{it:real}{cmd:)} {cmd:PARTition(}{it:string}{cmd:)} {cmd:POP(}{it:string}{cmd:)} {cmd:TYPE(}{it:string}{cmd:)} {cmd:APProach(}{it:string}{cmd:)} {cmd:RTYPE(}{it:string}{cmd:)} {cmd:BAND(}{it:string}{cmd:)} {cmd:ADAPT(}{it:string}{cmd:)} {cmd:FAST(}{it:int}{cmd:)} {cmd:XVAL(}{it:real}{cmd:)} {cmd:VGEN(}{it:string}{cmd:)} {cmd:DCI(}{it:string}{cmd:)} {cmd:LEVEL(}{it:real}{cmd:)} {cmd:CONF(}{it:string}{cmd:)} {cmd:SCATter(}{it:string}{cmd:)} {cmd:DOTSize(}{it:string}{cmd:)} {cmd:DIF(}{it:string}{cmd:)} {cmd:GCOL(}{it:string}{cmd:)} {cmd:LRES(}{it:int}{cmd:)} {cmd:DEC(}{it:int}{cmd:)} {cmd:SRES(}{it:string}{cmd:)} {cmd:DGRA(}{it:int}{cmd:)} {cmd:SGRA(}{it:string}{cmd:)} {cmd:EGRA(}{it:string}{cmd:)} ] {p_end}
 
 {syntab :Y-Axis, X-Axis, Title, Caption, Legend, Overall}
 {synopt :{it:{help twoway_options}}}any of the options documented in 
@@ -22,7 +22,7 @@ help for {hi:cnpe }{right:Dialog box:  {bf:{dialog cnpe}}}
 
 {p}Two approaches: the local linear one (lle, the default) fits a polynomial around each x, by weighted least squares of Y on 1, (x_i - x) and (x_i - x)^2/2; the estimate is the constant, and the derivative is the first slope. The one of Nadaraya and Watson (nw) is the weighted mean of Y. The local linear approach is better near the bounds of the data. {p_end}
 
-{p}The confidence interval is that of the regression, with the variance sum(wK (Y - m)^2)/(sqrt(2) (sum wK)^2); it does not use the clusters of the sample. The default bandwidth is that of Silverman (0.9 min(sd, iqr/1.34) n^(-1/5); for the derivative, 1.00927 and n^(-1/7)); the bandwidths used are kept in r(band). A curve stops at the lowest and at the highest X of its households: there is no estimate outside the data. {p_end}
+{p}The confidence interval uses the sampling design given by {help svyset}: the weights, the strata and the clusters. At each x, the standard error is the one of svy: regress (of svy: mean, with nw) with the weights wK; the bandwidth is taken as known. The default bandwidth is that of Silverman (0.9 min(sd, iqr/1.34) n^(-1/5); for the derivative, 1.00927 and n^(-1/7)); the bandwidths used are kept in r(band). A curve stops at the lowest and at the highest X of its households: there is no estimate outside the data. {p_end}
 
 
 {title:Options}
@@ -48,6 +48,14 @@ help for {hi:cnpe }{right:Dialog box:  {bf:{dialog cnpe}}}
 {p 0 4} {cmdab:rtype}    The horizontal axis: "lvl" (the default), the values of X; "prc", the percentiles of X: min() and max() are then between 0 and 1. {p_end}
 
 {p 0 4} {cmdab:band}    The bandwidth h. By default, that of Silverman, computed with all the households, the same one for all the curves. band(group): one bandwidth for each group, computed with its own households. {p_end}
+
+{p 0 4} {cmdab:adapt}    The adaptive bandwidth: each household has its own one, h (f(x_i)/G)^(-a), larger where the data are rare and smaller where they are many; f is a first density with the bandwidth h, G its geometric mean, and a the sensitivity. Write adapt(yes) for a = 0.5 (Abramson, 1982), or a number between 0 (the same bandwidth for all, the default) and 1. {p_end}
+
+{p 0 4} {cmdab:fast}    The way to compute the sums; the results are the same. 1: the fast way, for many points. 0: pair by pair. By default, the faster of the two. {p_end}
+
+{p 0 4} {cmdab:scatter}    The points (X, Y) of the observations behind the curves. Select "yes" (5,000 points at most, chosen at random), "all", or another number. With yes or a number, the highest 1% of Y is not shown if it crushes the curves. When Y has few values (a number of persons), the points are moved a little up or down, so that they do not hide each other. A note under the graph tells it; the curves always use all the observations. {p_end}
+
+{p 0 4} {cmdab:dotsize}    The size of these points, for example dotsize(tiny) or dotsize(0.5). {p_end}
 
 {p 0 4} {cmdab:xval}    One value of X (or one percentile, with rtype(prc)): the estimate at this value, in a table, without a graph. {p_end}
 
@@ -82,10 +90,13 @@ cnpe N T B, xvar(X) max(60000)
 cnpe T B, xvar(X) max(60000) type(dnp)
 sysuse bkf94I, clear
 cnpe size, xvar(exppc) hgroup(zone) max(200000) dci(yes)
+cnpe size, xvar(exppc) hgroup(zone) max(200000) band(group) adapt(yes) scatter(yes)
 cnpe size, xvar(exppc) xval(41099) dci(yes)
 
 
 {title:References}
+{p 4 8}Abramson, I. S. (1982), On bandwidth variation in kernel estimates: a square root law, {it:Annals of Statistics}, 10, 1217-1223.{p_end}
+{p 4 8}Fan, J. and I. Gijbels (1992), Variable bandwidth and local linear regression smoothers, {it:Annals of Statistics}, 20, 2008-2036.{p_end}
 {p 4 8}Fan, J. and I. Gijbels (1996), {it:Local Polynomial Modelling and Its Applications}, Chapman and Hall.{p_end}
 {p 4 8}Haerdle, W. (1990), {it:Applied Nonparametric Regression}, Cambridge University Press.{p_end}
 

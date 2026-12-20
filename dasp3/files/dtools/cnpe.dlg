@@ -18,7 +18,7 @@ BEGIN
   VARNAME  vn_hhs    150    @     280    .,  option(hsize)
   TEXT     tx_l18    20     +30   130    .,  label("Group variable:")
   VARNAME  vn_hhg    150    @     280    .,  option(hgroup)
-  GROUPBOX gb2       10     175   430    195,  label("Estimation: ")
+  GROUPBOX gb2       10     175   430    225,  label("Estimation: ")
   TEXT     tx_l43    20     200   210    .,  label("Draw:")
   COMBOBOX cb_reg    240    @     190    .,  dropdownlist contents(cb_reg) values(cb_reg_val) default(npr) option(type) 
   TEXT     tx_l44    20     +30   210    .,  label("Approach:")
@@ -27,13 +27,15 @@ BEGIN
   COMBOBOX cb_bw     240    @     190    .,  dropdownlist contents(cb_bw) values(cb_bw_val) default(0) option(band) onselchange(program main_bw)
   TEXT     tx_l46    40     +30   190    .,  label("Its value:")
   EDIT     en_width  240    @     190    .,  numonly
+  CHECKBOX ck_ad     20     +30   210    .,  label("Adaptive bandwidth, sensitivity:") default(0) onclickon(main.en_ad.enable) onclickoff(main.en_ad.disable)
+  EDIT     en_ad     240    @     190    .,  numonly default(0.5)
   CHECKBOX chk_op4   20     +30   400    .,  label("New variable(s): the predicted value of each household") default(0)
   CHECKBOX ck_ci     450    10    430    110,  groupbox label("Confidence intervals of the curves: ") default(0) onclickon(script ci_on) onclickoff(script ci_off)
   TEXT     tx_l47    460    +25   190    .,  label("Confidence level in (%):")
   SPINNER  sp_level  660    @     210    .,  min(10) default(95) max(99) option(level)
   TEXT     tx_l48    460    +30   190    .,  label("Type of interval:")
   COMBOBOX cb_ci     660    @     210    .,  dropdownlist contents(cb_ci) values(cb_ci_val) default(ts) option(conf) 
-  GROUPBOX gb3       450    130   430    215,  label("Parameters: ")
+  GROUPBOX gb3       450    130   430    245,  label("Parameters: ")
   TEXT     tx_l49    460    155   190    .,  label("X axis:")
   COMBOBOX cb_rtype  660    @     210    .,  dropdownlist contents(cb_rtype) values(cb_rtype_val) default(lvl) option(rtype) 
   TEXT     tx_l50    660    +25   100    .,  label("Minimum:")
@@ -47,6 +49,8 @@ BEGIN
   EDIT     ed_val    660    @     210    .,  option(xval)
   TEXT     tx_l52    460    +30   190    .,  label("Difference:")
   COMBOBOX cb_dif    660    @     210    .,  dropdownlist contents(cb_dif) values(cb_dif_val) default(no) option(dif) 
+  TEXT     tx_l53    460    +30   190    .,  label("Points of the observations:")
+  COMBOBOX cb_sc     660    @     210    .,  dropdownlist contents(cb_sc) values(cb_sc_val) default(no) option(scatter) 
 END
 
 LIST cb_ci
@@ -85,6 +89,20 @@ LIST cb_dif_val
 BEGIN
   no
   c1
+END
+
+LIST cb_sc
+BEGIN
+  No
+  Yes (5,000 at most)
+  All
+END
+
+LIST cb_sc_val
+BEGIN
+  no
+  yes
+  all
 END
 
 LIST cb_reg
@@ -223,6 +241,13 @@ BEGIN
 		}
 		if !main.cb_dif.isdefault() {
 			optionarg main.cb_dif
+		}
+		if !main.cb_sc.isdefault() {
+			optionarg main.cb_sc
+		}
+		if main.ck_ad {
+			require main.en_ad
+			put "adapt(" main.en_ad ") "
 		}
 		if main.cb_bw.iseq("group") {
 			put "band(group) "

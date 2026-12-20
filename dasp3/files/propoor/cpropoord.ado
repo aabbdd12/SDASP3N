@@ -1,267 +1,93 @@
-/*************************************************************************/
-/* DASP  : Distributive Analysis Stata Package  (version 2.3)            */
-/*************************************************************************/
-/* Conceived and programmed by Dr. Araar Abdelkrim   (2006-2012)          */
-/* Universite Laval, Quebec, Canada                                      */
-/* email : aabd@ecn.ulaval.ca                                            */
-/* Phone : 1 418 656 7507                                                */
-/*************************************************************************/
-
-
-#delim ;
-set more off;
-capture program drop cpropoord;
-program define cpropoord, rclass;
-version 9.2;
-syntax  namelist(min=2 max=2) [, 
-FILE1(string) FILE2(string) 
-HSize1(string) HSize2(string) 
- APP(string) TYPE(string) DEC(int 6) CRV(int 1)
-COND1(string) COND2(string) 
-LEVEL(real 95)  CONF(string) LRES(int 0) SRES(string) 
-MIN(real 0) MAX(real 1) DGRA(int 1) DHOL(int 1) SGRA(string) EGRA(string) NONA(string) SMOOTH(string) BAND(string)  *];
-/* The two distributions are copied in two frames, dropped at the end of the command (an error too). */
-tempname _dasp_f1 _dasp_f2;
-tempfile _dasp_m1 _dasp_m2;
-_dasp_files `_dasp_f1' `_dasp_f2' `"`_dasp_m1'"' `"`_dasp_m2'"' `"`file1'"' `"`file2'"' "`: word 1 of `namelist'' `hsize1'" "`: word 2 of `namelist'' `hsize2'";
-
-
-preserve;
-
-if ("`conf'"=="")      local conf="ts";
-if ("`nona'"=="anon")  local nona="";
-if ("`smooth'"=="")  local smooth="yes";
-
-  _get_gropts , graphopts(`options') getallowed(conf_area_opts conf_line_opts dif_line_opts hor_line_opts);
-        local options `"`s(graphopts)'"';
-        local conf_area_opts `"`s(conf_area_opts)'"';
-        local conf_line_opts `"`s(conf_line_opts)'"';
-        local dif_line_opts `"`s(dif_line_opts)'"';
-        local hor_line_opts `"`s(hor_line_opts)'"';
-qui count;
-if (`r(N)'<101) qui set obs 101;
-
-
-if ("`app'"=="")    local app="abs";
-
-if ("`crv'"=="")    local crv=1;
-
-local order = 1;
-if (`crv' > 3 )  {;
-local order = 2;
-local crv =`crv'-3;
-};
-
-cap matrix drop RES;
-
-dis "ESTIMATION IN PROGRESS";
-
-cpropoordi `namelist', file1(`file1')  file2(`file2') hsize1(`hsize1') hsize2(`hsize2')
-order(`order') min(`min') max(`max') cond1(`cond1') cond2(`cond2') 
-conf(`conf') level(`level') dec(`dec') crv(`crv') nona(`nona') smooth(`smooth') band(`band');
-
-local gr=r(gr);
-
-dis "END: WAIT FOR THE GRAPH...";
-
-
-
-
-cap drop _corx;  
-cap drop _dif;    
-cap drop  _lb;    
-cap drop  _ub;   
-mat colnames RES	= _corx _dif _lb _ub; 
-
-svmat RES, name(col) ;
-
-if (`min' == 0) {;
-qui replace _corx =  0    in 1;
-qui replace _dif  =  0    in 1;
-qui replace _lb   =  0    in 1;
-qui replace _ub   =  0    in 1;
-};
-
-local m5 = (`max'-`min')/5;
-gen _nl=0;
-
-qui keep in 1/101;
-
-gen _gr=`gr';
-                   local mylist = "_corx _dif _lb _ub";
-if("`conf'"=="lb") local mylist = "_corx _dif _lb";
-if("`conf'"=="ub") local mylist = "_corx _dif _ub"; 
-
-if( `lres' == 1) {;
-set more off;
-list `mylist';
-};
-
-local drhline = "";
-if (`dhol'==1) local drhline           "(line   _nl _corx,  sort clcolor(gs9) lpattern(solid) `hor_line_opts' )";
-               local drgline           "(line   _gr _corx,  sort clcolor(blue) lpattern(longdash))";
-			   
-
-quietly {;
-
-if (`dgra'!=0) {;
-                           local sapp= "absolute";
-if (`crv'==3 | `crv'==6 )  local sapp= "relative";
-
-                           local fstr= "Non-anonymous ";
-
-						   
-if ("`nona'"=="")      local fstr = "Anonymous "; 
-				       local ref = "";
-if ("`nona'"~="")      local ref = "Ref. period = `nona' | ";
-
-
-if (`order'==1) {;
-                      if (`crv'==1) local estima = "Q{subscript:2}(p) - Q{subscript:1}(p)";
-                      if (`crv'==2) local estima = "( Q{subscript:2}(p) - Q{subscript:1}(p) ) / Q{subscript:1}(p) ";
-                      if (`crv'==3) local estima = "Q_2(p) /Q{subscript:1}(p) - {&mu}{subscript:2}/{&mu}{subscript:1} ";
-                    };
-
-if (`order'==2) {;
-                      if (`crv'==1) local estima = "GL{subscript:2}(p) - GL{subscript:1}(p)";
-                      if (`crv'==2) local estima = "(GL{subscript:2}(p) - GL{subscript:1}(p) ) / GL{subscript:2}(p) ";
-                      if (`crv'==3) local estima = "GL{subscript:2}(p)/GL{subscript:1}(p) - {&mu}{subscript:2}/{&mu}{subscript:1} ";
-                    };
- 
-
-local tit  = "`fstr'`sapp' propoor curves"; // 
-local stit = "( `ref' Order : s=`order' | Dif. = `estima')";
-
-if("`conf'"=="ts") {;
-twoway 
-(rarea _lb _ub _corx, sort blcolor(ltbluishgray) 
-fcolor(red) 
-fintensity(10) 
-lcolor(none) 
-legend(order(1 "Confidence Interval"))
-`conf_area_opts'
-) 
-(line _dif _corx, sort 
-lcolor(black) 
-lpattern(solid) 
-legend(order(1 "Confidence interval (`level' %)" 2 "Estimated difference" 3 "Growth in average"))
-title("`tit'")
-subtitle("`stit'", size(small))
-xtitle("Percentiles (p)") 
-plotregion(margin(zero))
-xscale(range(`min' `max'))
-xlabel(`min'(`m5')`max', labsize(small))
-ylabel(, labsize(small))
-`dif_line_opts'
-`options'
-)
-`drgline'
-`drhline'
-
-,
-graphregion(fcolor(white))
-plotregion(margin(zero))
- xlabel(, nogrid)
- ylabel(, nogrid)
-; 
-};
-
-if("`conf'"=="lb") {;
-
-twoway 
-(
-line  _dif _corx,
-title("`tit'")
-subtitle("`stit'", size(small))
-xtitle("Percentiles (p)") 
-xscale(range(`min' `max'))
-xlabel(`min'(`m5')`max')
-plotregion(margin(zero))
-graphregion(fcolor(white))
-lcolor(black) 
-lpattern(solid)
-legend(
-label(1 "Difference")
-label(2 "Lower bound of `level'% confidence interval")
-label(3 "Null horizontal line")
-)
-`options'
-`dif_line_opts'
-plotregion(margin(zero))
-legend(size(small))
- xlabel(, nogrid)
- ylabel(, nogrid)
-)
-
-( line  _lb _corx, 
-lcolor(black) 
-lpattern(dash)
-`conf_line_opts')
-`drhline'
-;
-};
-
-if("`conf'"=="ub") {;
-
-twoway
-(
-line  _dif _corx,
-lcolor(black) 
-lpattern(solid)
-title("`tit'")
-subtitle("`stit'", size(small) )
-xtitle("Percentiles (p)") 
-xscale(range(`min' `max'))
-xlabel(`min'(`m5')`max')
-plotregion(margin(zero))
-graphregion(fcolor(white)) 
-legend(
-label(1 "Difference")
-label(2 "Upper bound of `level'% confidence interval")
-label(3 "Null horizontal line")
-)
-
-`options'
-`dif_line_opts'
-)
-(line  _ub _corx, 
-`conf_line_opts'
-lcolor(black) 
-lpattern(dash)
-)
-
-`drhline'
-;
-};
-
-
-
-
-
-
-};
-cap matrix drop _xx;
-if( "`sres'" ~= "") {;
-keep  `mylist';
-save `"`sres'"', replace;
-};
-
-if( "`sgra'" ~= "") {;
-graph save `"`sgra'"', replace;
-};
-
-if( "`egra'" ~= "") {;
-graph export `"`egra'"', replace;
-};
-
-};
-
-qui restore;
-
-end;
-
-
-
-
-
-
+*! cpropoord: the dual pro-poor curves, with the quantiles or the generalised Lorenz curves of two distributions (DASP 3.10)
+*! Conceived and programmed by Dr. Araar Abdelkrim, Universite Laval, Quebec, Canada (2006-2026)
+*  The points are computed by _dasp_pp (_dasp_kern.mata: _dk_ppdual); the graph is drawn by _dasp_curve. gicur calls this program.
+capture program drop cpropoord
+program define cpropoord, rclass
+version 15
+syntax namelist(min=2 max=2) [, FILE1(string) FILE2(string) HSize1(string) HSize2(string) COND1(string) COND2(string) ///
+	CRV(int 1) APP(string) TYPE(string) NONA(string) SMOOTH(string) BAND(real -1) MIN(string) MAX(string) PARTition(string) ///
+	LEVEL(real 95) CONF(string) LRES(int 0) DEC(string) SRES(string) DGRA(int 1) DHOL(int 1) SGRA(string) EGRA(string) GIC *]
+if (!inrange(`crv', 1, 6)) {
+	di as err "crv() must be 1, 2, 3 (with the quantiles) or 4, 5, 6 (with the generalised Lorenz curves)"
+	exit 198
+}
+local order = 1 + (`crv' > 3)
+local c = `crv' - 3*(`crv' > 3)
+if ("`nona'" == "anon") local nona ""
+if (!inlist("`nona'", "", "initial", "final")) {
+	di as err "nona(`nona') is not possible: write initial or final"
+	exit 198
+}
+if ("`smooth'" == "") local smooth yes
+if (!inlist("`smooth'", "yes", "no")) {
+	di as err "smooth(`smooth') is not possible: write yes or no"
+	exit 198
+}
+if (`"`min'"' == "") local min 0
+if (`"`max'"' == "") local max 1
+if ("`conf'" == "") local conf ts
+_dasp_cvchk, conf(`conf') dci(yes) level(`level') partition(`partition') min(`min') max(`max') low(0) upp(1)
+local part = r(part)
+if (`part' == 0) {
+	di as err "partition() must be a number with the confidence intervals"
+	exit 198
+}
+local np = `part' + 1
+_get_gropts, graphopts(`options') getallowed(conf_area_opts conf_line_opts dif_line_opts hor_line_opts)
+local options `"`s(graphopts)'"'
+foreach o in conf_area_opts conf_line_opts dif_line_opts hor_line_opts {
+	local `o' `"`s(`o')'"'
+}
+_dasp_pp `namelist', what(dual) file1(`file1') file2(`file2') hsize1(`hsize1') hsize2(`hsize2') cond1(`cond1') cond2(`cond2') ///
+	min(`min') max(`max') np(`np') order(`order') crv(`c') nona(`nona') smooth(`=("`smooth'" == "yes")') band(`band') level(`level') conf(`conf')
+local gr = r(gr)
+return scalar gr = `gr'
+preserve
+quietly {
+	drop _all
+	svmat double _pp
+	matrix drop _pp
+	rename (_pp1 _pp2 _pp3 _pp4 _pp5) (_corx _dif _std _lb _ub)
+}
+local mylist "_corx _dif _std `=cond("`conf'"=="ub", "", "_lb")' `=cond("`conf'"=="lb", "", "_ub")'"
+label variable _corx "Percentiles (p)"
+label variable _dif "Estimated difference"
+label variable _std "Standard error"
+label variable _lb "Lower bound (`level'%)"
+label variable _ub "Upper bound (`level'%)"
+if (`lres' == 1) _dasp_cvlist _dif, x(_corx) ste(_std) `=cond("`conf'"=="ub", "", "low(_lb)")' `=cond("`conf'"=="lb", "", "upp(_ub)")' level(`level') dec(`dec')
+* the line of reference: the growth of the mean for a growth curve (crv 2 and 5), else no difference
+tempvar nl
+if (`c' == 2) {
+	qui gen double `nl' = `gr'
+	label variable `nl' "Growth of the mean"
+	local rl `"ref(`nl') refleg ropts(lcolor(navy) lpattern(longdash) `hor_line_opts')"'
+}
+else {
+	qui gen double `nl' = 0
+	label variable `nl' "No difference"
+	if (`dhol' == 1) local rl `"ref(`nl') ropts(`hor_line_opts')"'
+}
+local e = cond(`order' == 1, "Q", "GL")
+local f1 "`e'{subscript:1}(p)"
+local f2 "`e'{subscript:2}(p)"
+local fo = cond(`c' == 1, "`f2' - `f1'", cond(`c' == 2, "`f2'/`f1' - 1", "`f2'/`f1' - μ{subscript:2}/μ{subscript:1}"))
+local yt = cond(`c' == 1, "Difference", cond(`c' == 2, "Growth rate", "Difference of growth"))
+if ("`gic'" != "") local ti "Growth incidence curve"
+else local ti "`=cond("`nona'" == "", "", "Non-anonymous ")'`=cond(`c' == 3, "relative", "absolute")' pro-poor curve"
+local ti = upper(substr("`ti'", 1, 1)) + substr("`ti'", 2, .)
+local st "`=cond("`nona'" == "", "", "Reference: the `nona' period; ")'`=cond("`gic'" != "", "", "`=cond("`nona'" == "", "O", "o")'rder s = `order': ")'`fo'"
+* no standard error (nona at the order 1 without smooth): the curve alone
+qui count if _std < .
+local band = cond(r(N), "low(_lb) upp(_ub)", "")
+if (`dgra' != 0 | `"`sgra'`egra'"' != "") {
+	_dasp_curve _dif, dif x(_corx) `band' conf(`conf') level(`level') title("`ti'") subtitle("`st'") ///
+		ytitle("`yt'") xtitle("Percentiles (p)") min(`min') max(`max') `rl' sgra(`"`sgra'"') egra(`"`egra'"') ///
+		aopts(`conf_area_opts') bopts(`conf_line_opts') lopts(`dif_line_opts') opts(`options')
+}
+if (`"`sres'"' != "") {
+	keep `mylist'
+	label data "`=cond("`gic'" != "", "gicur", "cpropoord")': the points of the curve"
+	qui save `"`sres'"', replace
+}
+end

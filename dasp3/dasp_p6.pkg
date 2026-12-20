@@ -30,15 +30,12 @@ f files/progressivity/iprog.dlg
 f files/progressivity/iprog.sthlp
 
 
-f files/propoor/capropoor.ado
 f files/propoor/cpropoord.ado
 f files/propoor/cpropoord.dlg
 f files/propoor/cpropoord.sthlp
-f files/propoor/cpropoordi.ado
 f files/propoor/cpropoorp.ado
 f files/propoor/cpropoorp.dlg
 f files/propoor/cpropoorp.sthlp
-f files/propoor/crpropoor.ado
 f files/propoor/gicur.ado
 f files/propoor/gicur.dlg
 f files/propoor/gicur.sthlp

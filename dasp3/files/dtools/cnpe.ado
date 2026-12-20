@@ -4,7 +4,7 @@
 capture program drop cnpe
 program define cnpe, rclass
 version 15
-syntax varlist(min=1 numeric) [, XVAR(varname numeric) HWeight(varname) HSize(varname numeric) HGroup(varname) BAND(string) TYPE(string) APProach(string) ///
+syntax varlist(min=1 numeric) [, XVAR(varname numeric) HWeight(varname) HSize(varname numeric) HGroup(varname) BAND(string) ADAPT(string) FAST(string) SCATter(string) DOTSize(string) TYPE(string) APProach(string) ///
 	MIN(string) MAX(string) RTYPE(string) XVAL(string) CONF(string) LEVEL(real 95) DCI(string) PARTition(string) POP(string) DIF(string) ///
 	LRES(int 0) DEC(string) SRES(string) VGEN(string) DGRA(int 1) SGRA(string) EGRA(string) *]
 if ("`xvar'" == "") {
@@ -17,7 +17,38 @@ foreach o in pop vgen {
 		exit 198
 	}
 }
+if (!inlist("`fast'", "", "0", "1")) {
+	di as err "fast() must be 1 (the fast way) or 0 (pair by pair); the results are the same"
+	exit 198
+}
+* the adaptive bandwidth: yes (the sensitivity 0.5), or a sensitivity between 0 and 1
+if (inlist("`adapt'", "", "no")) local adapt 0
+if ("`adapt'" == "yes") local adapt 0.5
+capture confirm number `adapt'
+if (!_rc) capture assert inrange(`adapt', 0, 1)
+if (_rc) {
+	di as err "adapt() must be yes, or the sensitivity: a number between 0 (one bandwidth) and 1"
+	exit 198
+}
 if ("`type'" == "") local type npr
+* the points of the households: yes (5,000 at most, chosen at random), all, or another number
+if ("`scatter'" == "no") local scatter ""
+if ("`scatter'" != "") {
+	local nsc 5000
+	if (!inlist("`scatter'", "yes", "all")) {
+		capture confirm integer number `scatter'
+		if (!_rc) capture assert `scatter' > 0
+		if (_rc) {
+			di as err "scatter() must be yes, all, or the highest number of points"
+			exit 198
+		}
+		local nsc `scatter'
+	}
+	if ("`type'" != "npr" | ("`dif'" != "" & "`dif'" != "no")) {
+		di as text "(scatter(): the points are those of Y and X; this graph is shown without them)"
+		local scatter ""
+	}
+}
 if ("`type'" == "ksd") local approach nw
 if ("`approach'" == "") local approach lle
 if ("`rtype'" == "") local rtype lvl
@@ -72,6 +103,7 @@ local K : word count `varlist'
 /* vgen(yes): the predicted value of each observation, in new variables; then the observations with a missing value are left out, with a warning */
 if ("`vgen'" == "yes") {
 	_dasp_kern
+	mata: _dk_setfast(`=cond("`fast'" == "", ".", "`fast'")')
 	tempvar fw
 	qui gen double `fw' = 1
 	if ("`hsize'" != "") qui replace `fw' = `hsize'
@@ -102,7 +134,7 @@ if ("`vgen'" == "yes") {
 			local rr = cond("`type'" == "dnp", "1.00927, -1/7", ".9, -1/5")
 			if (`band' != 0) local bw `band'
 			else mata: st_local("bw", strofreal(_dk_silvar("`xvar'", "`v'", "`=cond(`bandg', "`wg'", "`fw'")'", `rr'), "%21.0g"))
-			mata: _dk_npgen("`v'", "`xvar'", "`wg'", `bw', "`approach'", "`type'", "`nv'")
+			mata: _dk_npgen("`v'", "`xvar'", "`wg'", `bw', "`approach'", "`type'", "`nv'", `adapt')
 			local l = cond("`type'" == "dnp", "dE[`v'|`xvar']/d`xvar'", cond("`type'" == "ksd", "SD[`v'|`xvar']", "E[`v'|`xvar']"))
 			if ("`hgroup'" != "") {
 				local lg : label (`hgroup') `g'
@@ -149,6 +181,7 @@ forvalues k = 1/`K' {
 	}
 }
 _dasp_kern
+mata: _dk_setfast(`=cond("`fast'" == "", ".", "`fast'")')
 local ci = ("`dci'" == "yes")
 quietly {
 	svyset
@@ -183,7 +216,7 @@ quietly {
 }
 tempname H
 mata: _dk_cvnpe(tokens("`varlist'"), "`xvar'", "`fw'", "`hgroup'", `withp', "`rtype'", "`approach'", "`type'", `=cond(`point', "`xval'", "`min'")', ///
-	`=cond(`point', "`xval'", "`max'")', `=cond(`point', -1, `part')', `band', `bandg', `ci', "`H'")
+	`=cond(`point', "`xval'", "`max'")', `=cond(`point', -1, `part')', `band', `bandg', `ci', "`H'", `adapt')
 local yy = cond(`K' == 1 | `grp', "`y1'", "Y")
 local en = cond("`type'" == "dnp", "dE[`yy'|`xvar']/d`xvar'", cond("`type'" == "ksd", "SD[`yy'|`xvar']", "E[`yy'|`xvar']"))
 local ap = cond("`type'" == "ksd", "kernel", cond("`approach'" == "nw", "Nadaraya-Watson", "local linear"))
@@ -197,6 +230,7 @@ if (`point') {
 	di as text "{col 5}Approach         :  `ap'"
 	if ("`hsize'" != "") di as text "{col 5}Household size   :  `hsize'"
 	if ("`w'" != "") di as text "{col 5}Sampling weight  :  `w'"
+	if (`adapt' > 0) di as text "{col 5}Bandwidth        :  adaptive, sensitivity `=string(`adapt')'"
 	if ("`dec'" == "") local dec = cond("`type'" == "dnp", 6, 4)
 	local f %18.`dec'f
 	_dasp_tab new, col(`=3 + 3*`ci'') group(`hgroup') level(`level')
@@ -220,6 +254,11 @@ if (`point') {
 	exit
 }
 * ------------------------------------------------------------------------------------------------ the curves
+if ("`scatter'" != "" & (`dgra' != 0 | `"`sgra'`egra'"' != "")) {
+	tempname sc
+	mata: _dk_scat(tokens("`varlist'"), "`xvar'", "`fw'", "`hgroup'", `withp', "`rtype'", `min', `max', `=cond("`scatter'" == "all", c(maxlong), `nsc')', `=("`scatter'" == "all")', "`sc'")
+}
+else local scatter ""
 quietly {
 	local ys ""
 	local se ""
@@ -272,8 +311,25 @@ if ("`dif'" == "c1") {
 }
 if (`lres' == 1) _dasp_cvlist `lines', x(_corx) low(`low') upp(`upp') level(`level') dec(`dec')
 if (`dgra' != 0 | `"`sgra'`egra'"' != "") {
+	local sca ""
+	if ("`scatter'" != "") {
+		* the points, in new observations under those of the curves: _scg (the curve), _scx, _scy
+		local n0 = _N
+		mata: _dk_tovars2(("_scg", "_scx", "_scy"))
+		local sca "scat(_scg _scx _scy) dots(`dotsize')"
+		local no ""
+		if (`sc'_n < `sc'_N) local no "`=strtrim(string(`sc'_n, "%12.0fc"))' of the `=strtrim(string(`sc'_N, "%12.0fc"))' observations, chosen at random."
+		if (`sc'_c < .) local no "`no' The highest 1% of Y is not shown."
+		if ("`no'" != "") local no `""Points: `=strtrim("`no'")'""'
+		if (`sc'_d > 0) local no `"`no' "The points are moved a little up or down, so that they do not hide each other.""'
+		if (`"`no'"' != "" & !strpos(`" `options'"', " note(")) local sca `"`sca' snote(`no')"'
+	}
 	_dasp_curve `lines', x(_corx) title("`t'") `sub' ytitle("`en'") xtitle("`xt'") min(`min') max(`max') `ref' ///
-		low(`low') upp(`upp') conf(`conf') level(`level') `=cond(`withp' & "`dif'" == "", "pop", "")' `=cond(`nomax' | ("`rtype'" == "prc" & "`min'`max'" != "01"), "xlab(#6)", "")' sgra(`"`sgra'"') egra(`"`egra'"') opts(`options')
+		low(`low') upp(`upp') conf(`conf') level(`level') `=cond(`withp' & "`dif'" == "", "pop", "")' `=cond(`nomax' | ("`rtype'" == "prc" & "`min'`max'" != "01"), "xlab(#6)", "")' sgra(`"`sgra'"') egra(`"`egra'"') opts(`options') `sca'
+	if ("`scatter'" != "") {
+		qui keep in 1/`n0'
+		drop _scg _scx _scy
+	}
 }
 return scalar points = _N
 return scalar min = `min'

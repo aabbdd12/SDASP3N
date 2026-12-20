@@ -5,7 +5,7 @@ program define _dasp_dcv, rclass
 version 15
 gettoken cmd 0 : 0
 syntax varlist(min=1 numeric) [, HSize(varname numeric) HGroup(varname) TYPE(string) DIF(string) DCI(string) CONF(string) LEVEL(real 95) ///
-	MIN(string) MAX(string) PARTition(string) BAND(real 0) BCOR(string) BORDER(int 1) POPB(int 1) XVAL(string) ///
+	MIN(string) MAX(string) PARTition(string) BAND(real 0) ADAPT(string) FAST(string) BCOR(string) BORDER(int 1) POPB(int 1) XVAL(string) ///
 	LRES(int 0) DEC(string) SRES(string) DGRA(int 1) SGRA(string) EGRA(string) *]
 /* the observations with a missing value are left out, with a warning; the command then runs on the others */
 qui _dasp_left `varlist' `hsize' `hgroup', count
@@ -36,6 +36,7 @@ if ("`dci'" == "yes" & "`dif'" != "") {
 	di as err "dif() is for the curves without confidence intervals"
 	exit 198
 }
+if ("`cmd'" != "cdensity") local adapt 0
 if ("`cmd'" == "cdensity") {
 	if ("`bcor'" == "") local bcor no
 	if (!inlist("`bcor'", "no", "renor", "reflec")) {
@@ -48,6 +49,23 @@ if ("`cmd'" == "cdensity") {
 	}
 	if (!inlist(`popb', 1, 2)) {
 		di as err "popb() must be 1 (the population of the group) or 2 (the whole population)"
+		exit 198
+	}
+	if (!inlist("`fast'", "", "0", "1")) {
+		di as err "fast() must be 1 (the fast way) or 0 (pair by pair); the results are the same"
+		exit 198
+	}
+	* the adaptive bandwidth: yes (the sensitivity 0.5), or a sensitivity between 0 and 1
+	if (inlist("`adapt'", "", "no")) local adapt 0
+	if ("`adapt'" == "yes") local adapt 0.5
+	capture confirm number `adapt'
+	if (!_rc) capture assert inrange(`adapt', 0, 1)
+	if (_rc) {
+		di as err "adapt() must be yes, or the sensitivity: a number between 0 (one bandwidth) and 1"
+		exit 198
+	}
+	if (`adapt' > 0 & "`bcor'" == "renor") {
+		di as err "with adapt(), the correction at the bounds is the reflection: bcor(reflec)"
 		exit 198
 	}
 	if (`band' < 0) {
@@ -89,6 +107,7 @@ forvalues k = 1/`K' {
 	}
 }
 _dasp_kern
+mata: _dk_setfast(`=cond("`fast'" == "", ".", "`fast'")')
 preserve
 quietly {
 	svyset
@@ -120,13 +139,14 @@ tempname H
 local what = cond("`cmd'" == "c_quantile", "quantile", cond("`cmd'" == "cdf", "cdf", "density"))
 * ------------------------------------------------------------------------------------------------ the density at one value: a table
 if (`point' & "`cmd'" == "cdensity") {
-	mata: _dk_cvtool("density", tokens("`varlist'"), "`fw'", "`hgroup'", "`type'", `xval', `xval' + 1, 2, `band', "`bcor'", `border', `popb', "`H'")
+	mata: _dk_cvtool("density", tokens("`varlist'"), "`fw'", "`hgroup'", "`type'", `xval', `xval' + 1, 2, `band', "`bcor'", `border', `popb', "`H'", `adapt')
 	tempname D
 	mata: st_matrix("`D'", _dk_C[|1, 2 \ 1, .|]'); rmexternal("_dk_C")
 	di _n as text in white "{col 5}Estimate         :  `=cond("`type'" == "dde", "derivative of the density", "density")' at `xval'"
 	if ("`hsize'" != "") di as text "{col 5}Household size   :  `hsize'"
 	if ("`w'" != "") di as text "{col 5}Sampling weight  :  `w'"
 	if ("`hgroup'" != "") di as text "{col 5}Variable         :  `1'"
+	if (`adapt' > 0) di as text "{col 5}Bandwidth        :  adaptive, sensitivity `=string(`adapt')'"
 	mata: st_local("m", strofreal(max(abs(st_matrix("`D'")))))
 	if ("`dec'" == "") local dec = min(12, max(4, cond(`m' > 0, 4 - floor(log10(`m')), 4)))
 	_dasp_tab new, col(3) group(`hgroup')
@@ -154,7 +174,7 @@ quietly {
 		local dci no
 	}
 	if ("`dci'" != "yes") {
-		mata: _dk_cvtool("`what'", tokens("`varlist'"), "`fw'", "`hgroup'", "`type'", `min', `max', `part', `band', "`bcor'", `border', `popb', "`H'")
+		mata: _dk_cvtool("`what'", tokens("`varlist'"), "`fw'", "`hgroup'", "`type'", `min', `max', `part', `band', "`bcor'", `border', `popb', "`H'", `adapt')
 		drop _all
 		mata: _dk_tovars(tokens("_corx `ys'"))
 	}

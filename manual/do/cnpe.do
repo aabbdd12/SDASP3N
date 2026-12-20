@@ -26,3 +26,6 @@ cnpe T B, xvar(X) xval(30000) type(dnp)
 *------------------------------------------------------------------------------
 sysuse bkf94I, clear
 cnpe size, xvar(exppc) hgroup(zone) max(200000) dci(yes)
+
+cnpe size, xvar(exppc) hgroup(zone) max(200000) dci(yes) ///
+    band(group) adapt(yes) scatter(yes)

@@ -503,6 +503,10 @@ version 9.2;
 syntax  namelist(min=2 max=2) [, FILE1(string) FILE2(string) HSize1(string) 
 HSize2(string) ALpha(real 0) PLINE(real 0)  COND1(string) COND2(string) 
  type(string) CONF(string) LEVEL(real 95) DEC(int 6) boot(string)];
+if (`pline' <= 0) {;
+di as err "pline() is required: the poverty line, above 0";
+exit 198;
+};
 /* The two distributions are copied in two frames, dropped at the end of the command (an error too). */
 tempname _dasp_f1 _dasp_f2;
 tempfile _dasp_m1 _dasp_m2;
@@ -913,15 +917,15 @@ local lb_eg  = ".";
       _dasp_tab sep, top;
 	_dasp_tab titles "Pro-poor indices" "Estimate"  "STE "  "  LB  " "  UB  " ;
 	_dasp_tab sep, mid;
-      _dasp_tab row "Growth rate(g)"              el(_resg,1,1)  el(_resg,1,2) `lb_eg' `ub_eg' ;
+      _dasp_tab row "Growth rate (G)"              el(_resg,1,1)  el(_resg,1,2) `lb_eg' `ub_eg' ;
       _dasp_tab sep, mid;
       _dasp_tab row "Ravallion & Chen (2003) index" el(_res0,1,1)  el(_res0,1,2) `lb_e0' `ub_e0' ;
-      _dasp_tab row "Ravallion & Chen (2003) - g  " el(_res00,1,1)  el(_res00,1,2) `lb_e00' `ub_e00' ;
+      _dasp_tab row "Ravallion & Chen (2003) - G  " el(_res00,1,1)  el(_res00,1,2) `lb_e00' `ub_e00' ;
 	_dasp_tab sep, mid;
       _dasp_tab row "Kakwani & Pernia (2000) index" el(_res1,1,1)  el(_res1,1,2) `lb_e1' `ub_e1' ; 
       _dasp_tab sep,mid;
       _dasp_tab row "PEGR index"                    el(_res2,1,1)  el(_res2,1,2) `lb_e2' `ub_e2' ;  
-      _dasp_tab row "  PEGR - g  "                    el(_res3,1,1)  el(_res3,1,2) `lb_e3' `ub_e3' ;
+      _dasp_tab row "  PEGR - G  "                    el(_res3,1,1)  el(_res3,1,2) `lb_e3' `ub_e3' ;
       _dasp_tab sep,bot;
  cap matrix drop _res0;
  cap matrix drop _res00;

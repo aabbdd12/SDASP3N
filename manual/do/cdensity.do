@@ -37,3 +37,11 @@ cdensity u, min(0) max(1) ylabel(0(.5)1.5)
 cdensity u, min(0) max(1) ylabel(0(.5)1.5) bcor(renor) border(2)
 cdensity u, xval(0)
 cdensity u, xval(0) bcor(renor) border(2)
+
+
+*------------------------------------------------------------------------------
+* A bandwidth for each household
+*------------------------------------------------------------------------------
+sysuse bkf94I, clear
+cdensity exppc, hsize(size) hgroup(zone) max(400000)
+cdensity exppc, hsize(size) hgroup(zone) max(400000) adapt(yes)

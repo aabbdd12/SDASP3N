@@ -1,248 +1,70 @@
-/*************************************************************************/
-/* DASP  : Distributive Analysis Stata Package  (version 2.3)            */
-/*************************************************************************/
-/* Conceived and programmed by Dr. Araar Abdelkrim   (2006-2012)          */
-/* Universite Laval, Quebec, Canada                                      */
-/* email : aabd@ecn.ulaval.ca                                            */
-/* Phone : 1 418 656 7507                                                */
-/*************************************************************************/
-
-
-#delim ;
-
-capture program drop cpropoorp;
-program define cpropoorp, rclass;
-version 9.2;
-syntax  namelist(min=2 max=2) [, 
-FILE1(string) FILE2(string) 
-HSize1(string) HSize2(string) 
-ORDER(real 1) APP(string) CONS(real 0) TYPE(string) DEC(int 6)
-COND1(string) COND2(string)
-LEVEL(real 95)  CONF(string) LRES(int 0) SRES(string) 
-MIN(string) MAX(string) DGRA(int 1) DHOL(int 1) SGRA(string) EGRA(string) *];
-/* The two distributions are copied in two frames, dropped at the end of the command (an error too). */
-tempname _dasp_f1 _dasp_f2;
-tempfile _dasp_m1 _dasp_m2;
-_dasp_files `_dasp_f1' `_dasp_f2' `"`_dasp_m1'"' `"`_dasp_m2'"' `"`file1'"' `"`file2'"' "`: word 1 of `namelist'' `hsize1'" "`: word 2 of `namelist'' `hsize2'";
-
-
-preserve;
-
-if ("`conf'"=="")  local conf="ts";
-
-  _get_gropts , graphopts(`options') getallowed(conf_area_opts conf_line_opts dif_line_opts hor_line_opts);
-        local options `"`s(graphopts)'"';
-        local conf_area_opts `"`s(conf_area_opts)'"';
-        local conf_line_opts `"`s(conf_line_opts)'"';
-        local dif_line_opts `"`s(dif_line_opts)'"';
-        local hor_line_opts `"`s(hor_line_opts)'"';
-qui count;
-if (`r(N)'<101) qui set obs 101;
-
-
-
-local alpha = `order'-1;
-
-if ("`app'"=="")    local app="abs";
-if ("`app'"=="abs") local type ="not";
-if ("`app'"=="rel") local type ="nor";
-
-if (`"`min'"'=="") local min=0;
-if (`"`max'"'=="") {;
-dis as error "option max() required: the highest poverty line of the curve";
-exit 198;
-};
-cap matrix drop RES;
-
-dis "ESTIMATION IN PROGRESS";
-if ("`app'"=="abs") {;
-capropoor `namelist', file1(`file1')  file2(`file2') hsize1(`hsize1') hsize2(`hsize2')
-alpha(`alpha') min(`min') max(`max') cond1(`cond1') cond2(`cond2') 
-cons(`cons') type(`type') conf(`conf') level(`level') dec(`dec');
-};
-
-if ("`app'"=="rel") {;
-crpropoor `namelist', file1(`file1')  file2(`file2') hsize1(`hsize1') hsize2(`hsize2')
-alpha(`alpha') min(`min') max(`max') cond1(`cond1') cond2(`cond2') 
- type(`type') conf(`conf') level(`level') dec(`dec');
-};
-dis "END: WAIT FOR THE GRAPH...";
-
-
-
-
-cap drop _pline;  
-cap drop _dif;    
-cap drop  _lb;    
-cap drop  _ub;   
-mat colnames RES	= _pline _dif _lb _ub; 
-svmat RES, name(col) ;
-
-
-local m5 = (`max'-`min')/5;
-gen _nl=0;
-qui keep in 1/101;
-
-                   local mylist = "_pline _dif _lb _ub";
-if("`conf'"=="lb") local mylist = "_pline _dif _lb";
-if("`conf'"=="ub") local mylist = "_pline _dif _ub"; 
-
-if( `lres' == 1) {;
-set more off;
-list `mylist';
-};
-
-local drhline = "";
-if (`dhol'==1) local drhline ="(line   _nl _pline,  sort clcolor(gs9) lpattern(solid) `hor_line_opts' 
-)";
-quietly {;
-
-if (`dgra'!=0) {;
-                     local sapp   = "Absolute";
-if ("`app'"=="rel")  local sapp   = "Relative";
-                     local estima = "P{subscript:2}(z+cons., {&alpha}=s-1)  - P{subscript:1}(z, {&alpha}=s-1)";
-if ("`app'"=="rel")  local estima = "P{subscript:2}( ({&mu}{subscript:2}/{&mu}{subscript:1})z, {&alpha}=s-1) - P{subscript:1}(z,{&alpha}=s-1)";
-
-local tit  = "`sapp' propoor curve"; // 
-local stit = "(Order : s=`order' | Dif. = `estima')";
-
-if("`conf'"=="ts") {;
-twoway 
-(rarea _lb _ub _pline, sort blcolor(ltbluishgray) 
-fcolor(red) 
-fintensity(20) 
-lcolor(none) 
-legend(order(1 "Confidence Interval"))
-`conf_area_opts'
-) 
-(line _dif _pline, sort 
-lcolor(black) 
-lpattern(solid) 
-legend(order(1 "Confidence interval (`level' %)" 2 "Estimated difference"))
-title("`tit'")
-subtitle("`stit'", size(small))
-xtitle("Poverty line (z)") 
-plotregion(margin(zero))
-xscale(range(`min' `max'))
-xlabel(`min'(`m5')`max', labsize(small))
-ylabel(, labsize(small))
-
-plotregion(margin(zero))
-legend(size(small))
-graphregion(fcolor(white)) 
- xlabel(, nogrid)
- ylabel(, nogrid)
- graphregion(margin(medlarge))
-`dif_line_opts'
-`options'
-)
-`drhline'
-; 
-};
-
-if("`conf'"=="lb") {;
-
-twoway 
-(
-line  _dif _pline,
-title("`tit'")
-subtitle("`stit'", size(small))
-xtitle("Poverty line (z)") 
-xscale(range(`min' `max'))
-xlabel(`min'(`m5')`max')
-plotregion(margin(zero))
-lcolor(black) 
-lpattern(solid)
-legend(
-label(1 "Difference")
-label(2 "Lower bound of `level'% confidence interval")
-label(3 "Null horizontal line")
-)
-
-plotregion(margin(zero))
-legend(size(small))
-graphregion(fcolor(white)) 
- xlabel(, nogrid)
- ylabel(, nogrid)
- graphregion(margin(medlarge))
-`options'
-`dif_line_opts'
-)
-( line  _lb _pline, 
-lcolor(black) 
-lpattern(dash)
-`conf_line_opts')
-`drhline'
-;
-};
-
-if("`conf'"=="ub") {;
-
-twoway
-(
-line  _dif _pline,
-lcolor(black) 
-lpattern(solid)
-title("`tit'")
-subtitle("`stit'", size(small) )
-xtitle("Poverty line (z)") 
-xscale(range(`min' `max'))
-xlabel(`min'(`m5')`max')
-plotregion(margin(zero))
-legend(
-label(1 "Difference")
-label(2 "Upper bound of `level'% confidence interval")
-label(3 "Null horizontal line")
-)
-
-plotregion(margin(zero))
-legend(size(small))
-graphregion(fcolor(white)) 
- xlabel(, nogrid)
- ylabel(, nogrid)
- graphregion(margin(medlarge))
-`options'
-`dif_line_opts'
-)
-(line  _ub _pline, 
-`conf_line_opts'
-lcolor(black) 
-lpattern(dash)
-)
-
-`drhline'
-;
-};
-
-
-
-
-
-
-};
-cap matrix drop _xx;
-if( "`sres'" ~= "") {;
-keep  `mylist';
-save `"`sres'"', replace;
-};
-
-if( "`sgra'" ~= "") {;
-graph save `"`sgra'"', replace;
-};
-
-if( "`egra'" ~= "") {;
-graph export `"`egra'"', replace;
-};
-
-};
-
-
-
-qui restore;
-
-end;
-
-
-
-
-
+*! cpropoorp: the primal pro-poor curves, the difference of two FGT curves (DASP 3.10)
+*! Conceived and programmed by Dr. Araar Abdelkrim, Universite Laval, Quebec, Canada (2006-2026)
+*  The points are computed by _dasp_pp (_dasp_kern.mata: _dk_ppprim); the graph is drawn by _dasp_curve.
+capture program drop cpropoorp
+program define cpropoorp, rclass
+version 15
+syntax namelist(min=2 max=2) [, FILE1(string) FILE2(string) HSize1(string) HSize2(string) COND1(string) COND2(string) ///
+	ORDER(real 1) APP(string) CONS(real 0) TYPE(string) MIN(string) MAX(string) PARTition(string) LEVEL(real 95) CONF(string) ///
+	LRES(int 0) DEC(string) SRES(string) DGRA(int 1) DHOL(int 1) SGRA(string) EGRA(string) *]
+if ("`app'" == "") local app abs
+if (!inlist("`app'", "abs", "rel")) {
+	di as err "app(`app') is not possible: write abs (absolute) or rel (relative)"
+	exit 198
+}
+if (`order' < 1 | `order' != int(`order')) {
+	di as err "order() must be 1, 2, 3...: the order s of the curve, whose FGT index has alpha = s - 1"
+	exit 198
+}
+if ("`app'" == "rel" & `cons' != 0) di as text "(cons() is for the absolute curve: it is not used with app(rel))"
+if (`"`min'"' == "") local min 0
+if (`"`max'"' == "") {
+	di as err "max() is required: the highest poverty line of the curve"
+	exit 198
+}
+if ("`conf'" == "") local conf ts
+_dasp_cvchk, conf(`conf') dci(yes) level(`level') partition(`partition') min(`min') max(`max')
+local part = r(part)
+if (`part' == 0) {
+	di as err "partition() must be a number with the confidence intervals"
+	exit 198
+}
+local np = `part' + 1
+_get_gropts, graphopts(`options') getallowed(conf_area_opts conf_line_opts dif_line_opts hor_line_opts)
+local options `"`s(graphopts)'"'
+foreach o in conf_area_opts conf_line_opts dif_line_opts hor_line_opts {
+	local `o' `"`s(`o')'"'
+}
+_dasp_pp `namelist', what(prim) file1(`file1') file2(`file2') hsize1(`hsize1') hsize2(`hsize2') cond1(`cond1') cond2(`cond2') ///
+	min(`min') max(`max') np(`np') order(`order') app(`app') cons(`cons') level(`level') conf(`conf')
+preserve
+quietly {
+	drop _all
+	svmat double _pp
+	matrix drop _pp
+	rename (_pp1 _pp2 _pp3 _pp4 _pp5) (_pline _dif _std _lb _ub)
+}
+local mylist "_pline _dif _std `=cond("`conf'"=="ub", "", "_lb")' `=cond("`conf'"=="lb", "", "_ub")'"
+label variable _pline "Poverty line (z)"
+label variable _dif "Estimated difference"
+label variable _std "Standard error"
+label variable _lb "Lower bound (`level'%)"
+label variable _ub "Upper bound (`level'%)"
+if (`lres' == 1) _dasp_cvlist _dif, x(_pline) ste(_std) `=cond("`conf'"=="ub", "", "low(_lb)")' `=cond("`conf'"=="lb", "", "upp(_ub)")' level(`level') dec(`dec')
+tempvar nl
+qui gen double `nl' = 0
+label variable `nl' "No difference"
+local al = `order' - 1
+local p2 = cond("`app'" == "abs", cond(`cons' == 0, "z", "z + `cons'"), "z μ{subscript:2}/μ{subscript:1}")
+if (`dgra' != 0 | `"`sgra'`egra'"' != "") {
+	_dasp_curve _dif, dif x(_pline) low(_lb) upp(_ub) conf(`conf') level(`level') title("`=cond("`app'" == "abs", "Absolute", "Relative")' pro-poor curve") ///
+		subtitle("Order s = `order': P{subscript:2}(`p2') - P{subscript:1}(z), with α = `al'") ytitle("Difference") xtitle("Poverty line (z)") ///
+		min(`min') max(`max') `=cond(`dhol' == 1, "ref(`nl')", "")' sgra(`"`sgra'"') egra(`"`egra'"') ///
+		aopts(`conf_area_opts') bopts(`conf_line_opts') lopts(`dif_line_opts') ropts(`hor_line_opts') opts(`options')
+}
+if (`"`sres'"' != "") {
+	keep `mylist'
+	label data "cpropoorp: the points of the pro-poor curve"
+	qui save `"`sres'"', replace
+}
+end

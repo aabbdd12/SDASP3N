@@ -11,7 +11,7 @@ program define _dasp_curve
 version 15
 syntax varlist(numeric), X(varname) TITle(string asis) YTITle(string asis) XTITle(string asis) MIN(string) MAX(string) ///
 	[SUBtitle(string asis) REF(varname) LOw(varlist) UPp(varlist) CONF(string) LEVel(string) POP STAIR FRAME XLAB(string) SGRA(string) EGRA(string) ///
-	DIF AOPTS(string asis) BOPTS(string asis) LOPTS(string asis) ROPTS(string asis) OPTs(string asis)]
+	DIF REFLEG AOPTS(string asis) BOPTS(string asis) LOPTS(string asis) ROPTS(string asis) OPTs(string asis) SCAT(varlist min=3 max=3) DOTS(string) SNOTE(string asis)]
 local ylist `varlist'
 local K : word count `ylist'
 if ("`conf'" == "") local conf ts
@@ -82,6 +82,30 @@ foreach v in `ref' `ylist' {
 	local v`num' `v'
 }
 local nref = ("`ref'" != "")
+local ns 0
+local gs ""
+if ("`scat'" != "") {
+	tokenize `scat'
+	qui count if `3' < .
+	local np = r(N)
+	* many points: dots; few points: circles
+	local sy = cond(`np' > 1500, "msymbol(o) msize(.35)", cond(`np' > 300, "msymbol(o) msize(.6)", "msymbol(Oh) msize(small)"))
+	local tr = cond(`np' > 1500, 60, cond(`np' > 300, 50, 70))
+	if ("`dots'" != "") local sy "msymbol(o) msize(`dots')"
+	forvalues i = 1/`K' {
+		qui count if `1' == `i' & `3' < .
+		if (r(N) > 0) {
+			local ++ns
+			local num = `nref' + `i'
+			local co `"`lcolor`num''"'
+			local mc `"mcolor("`co'%`tr'") mlwidth(none)"'
+			if (strpos("`sy'", "Oh")) local mc `"mcolor("`co'%`tr'")"'
+			if (`"`co'"' == "") local mc `"pstyle(p`=mod(`i' - 1, 15) + 1') mcolor(%`tr')"'
+			local gs `"`gs' (scatter `3' `2' if `1' == `i', `sy' `mc')"'
+		}
+	}
+	if (`"`snote'"' != "") local options `"note(`snote', size(vsmall)) `options'"'
+}
 local g ""
 local leg ""
 local order ""
@@ -92,7 +116,12 @@ if ("`dif'" != "") {
 	else local cb "`c1'"
 	if (`"`lcolor'"' == "") local s`vl' `"lcolor(black) lpattern(`lpattern`vl'') lwidth(`lwidth`vl'')"'
 	local line `"(line `ylist' `x', `s`vl'' `lopts')"'
-	if ("`conf'" == "ts") {
+	if ("`low'`upp'" == "") {
+		local g `"`line'"'
+		local leg `"label(1 "Estimated difference")"'
+		local n 1
+	}
+	else if ("`conf'" == "ts") {
 		local g `"(rarea `low' `upp' `x', fcolor("`cb'%18") lcolor(%0) lwidth(none) `aopts') `line'"'
 		local leg `"label(1 "Confidence interval (`level'%)") label(2 "Estimated difference")"'
 		local n 2
@@ -101,24 +130,24 @@ if ("`dif'" != "") {
 		local b = cond("`conf'" == "lb", "`low'", "`upp'")
 		local w = cond("`conf'" == "lb", "Lower", "Upper")
 		local g `"`line' (line `b' `x', lcolor(black) lpattern(dash) `bopts')"'
-		local leg `"label(1 "Estimated difference") label(2 "`w' bound of the confidence interval (`level'%)")"'
+		local leg `"label(1 "Estimated difference") label(2 "`w' bound (`level'% confidence)")"'
 		local n 2
 	}
 	if (`nref') {
 		local g `"`g' (line `ref' `x', `s1' `ropts')"'
-		local leg `"`leg' label(3 "`t1'")"'
+		local leg `"`leg' label(`=`n' + 1' "`t1'")"'
 	}
-	local order 1 2
+	local order `=cond(`n' == 1, "1", "1 2")' `=cond("`refleg'" != "" & `nref', "`=`n' + 1'", "")'
 }
 else {
 	if (`nref') {
 		local g `"(line `ref' `x', `s1')"'
-		local leg `"label(1 "`t1'")"'
-		local order 1
+		local leg `"label(`=`ns' + 1' "`t1'")"'
+		local order `=`ns' + 1'
 	}
 	local after ""
 	local nb = max(`: word count `low'', `: word count `upp'')
-	local n `nref'
+	local n = `nref' + `ns'
 	forvalues i = 1/`K' {
 		local num = `nref' + `i'
 		local ++n
@@ -144,7 +173,7 @@ else {
 		local order `order' `n'
 	}
 	if (`nb' & `K' == 1) {
-		local txt = cond("`conf'" == "ts", `"`t`num''"', cond("`conf'" == "lb", "Lower", "Upper") + " bound of the confidence interval (`level'%)")
+		local txt = cond("`conf'" == "ts", `"`t`num''"', cond("`conf'" == "lb", "Lower", "Upper") + " bound (`level'% confidence)")
 		local ++n
 		local leg `"`leg' label(`n' `"`txt'"')"'
 		local order `order' `n'
@@ -172,7 +201,7 @@ if (`ymx' > 0 & `ymx' < 0.001) local yfm "format(%18.`=min(14, ceil(-log10(`ymx'
 if (`"`subtitle'"' != "") local subtitle `"subtitle(`subtitle')"'
 local fr ""
 if ("`frame'" != "") local fr "ilcolor(black) ilwidth(vthin) ilpattern(solid) ilalign(outside)"
-twoway `g', legend(`lg') title(`title') `subtitle' ytitle(`ytitle', margin(r=2)) xtitle(`xtitle') ///
+twoway `gs' `g', legend(`lg') title(`title') `subtitle' ytitle(`ytitle', margin(r=2)) xtitle(`xtitle') ///
 	xscale(range(`min' `max')) xlabel(`xlab', labsize(small) nogrid) ylabel(, labsize(small) angle(horizontal) nogrid `yfm') ///
 	plotregion(margin(zero) `fr') graphregion(fcolor(white) margin(medlarge)) `options'
 if (`"`sgra'"' != "") graph save `"`sgra'"', replace

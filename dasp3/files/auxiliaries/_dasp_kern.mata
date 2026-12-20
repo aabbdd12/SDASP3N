@@ -2431,28 +2431,127 @@ real matrix _dk_kmoms(real colvector X, real matrix W, real colvector P, real sc
 /* E[Y|X], its derivative (dnp) or the conditional standard deviation (ksd) at the points P: up to 201 points, _dk_est; more points, or many observations,
    the same formulas from the sums of _dk_kmoms; a point with almost no observation around it is computed pair by pair.
    pos: the observation left out of its own prediction (vgen with nw), or an empty vector */
-real colvector _dk_npe(real colvector X0, real colvector Y0, real colvector W0, real colvector P, real scalar h,
-	string scalar approach, string scalar type, real colvector pos)
+/* the sums of all the pairs: 0, pair by pair; 1, the fast way (the same numbers: _dk_lsum, _dk_vmoms); ., the faster of the two */
+void _dk_setfast(real scalar f)
 {
-	real colvector s, X, Y, W, e, r, M0, T0, w
+	external real matrix _dk_fopt
+	_dk_fopt = f
+}
+real scalar _dk_isfast(real scalar np, real scalar n)
+{
+	external real matrix _dk_fopt
+	if (rows(_dk_fopt)) if (_dk_fopt[1] < .) return(_dk_fopt[1])
+	return(!(np <= 201 & np * n <= 2e7))
+}
+/* ==== the adaptive bandwidth (Abramson 1982; Silverman 1986, 5.3) ====
+   The household i has its own bandwidth h*lam_i, lam_i = (f(x_i)/G)^(-a): f, a first density with the bandwidth h;
+   G, its geometric mean; a, the sensitivity (0: the same bandwidth for all).                                       */
+real colvector _dk_lam(real colvector X, real colvector W, real scalar h, real scalar a)
+{
+	real colvector f, g, s
+	g = J(rows(X), 1, 1)
+	s = selectindex((W :> 0) :& (W :< .) :& (X :< .))
+	if (a == 0 | rows(s) == 0) return(g)
+	f = ln(_dk_dens(X[s], W[s], X[s], h, "den", "no", 1, 1))
+	g[s] = exp(-a * (f :- quadsum(W[s] :* f) / quadsum(W[s])))
+	return(g)
+}
+/* the sums of W z^q exp(-((X_j - x)/(h lam_j))^2/2), z = (X_j - x)/h, q = 0..D, at the points P: all the pairs.
+   Few points: one by one. Many points: in small intervals of x, with the series of Taylor of the exponential
+   (Hermite polynomials) up to the precision of the computer.                                                     */
+real matrix _dk_vmoms(real colvector X, real matrix W, real colvector P, real scalar h, real colvector lam, real scalar D)
+{
+	real colvector o, p, b, u, z, e, H0, H1, H2, c, t
+	real matrix Z, A, V, T, R
+	real scalar n, k, q, i, j, l, r, L, m, mn, C
+	k = cols(W); n = rows(P); Z = J(n, k * (D + 1), .); L = 21
+	if (!_dk_isfast(n, 1)) {
+		for (i = 1; i <= n; i++) {
+			if (P[i] >= .) continue
+			z = (X :- P[i]) / h; e = exp(-0.5 * (z :/ lam) :^ 2); V = J(rows(X), D + 1, 1)
+			for (q = 1; q <= D; q++) V[., q + 1] = V[., q] :* z
+			Z[i, .] = rowshape(quadcross(V, e, W), 1)
+		}
+		return(Z)
+	}
+	o = order(P, 1); p = P[o]; b = h * lam; mn = min(b)
+	n = rows(p) - missing(p); i = 1
+	while (i <= n) {
+		/* the interval: as wide as the smallest bandwidth that counts here */
+		m = mn
+		u = selectindex(abs(X :- p[i]) :<= 9.5 * b)
+		if (rows(u) * cols(u)) m = min(b[u])
+		do {
+			C = p[i] + m / 2
+			u = selectindex(abs(X :- C) :<= 9.5 * b :+ m / 2)
+			r = (rows(u) * cols(u) ? min(b[u]) : m)
+			if (r >= m) break
+			m = r
+		} while (1)
+		j = i
+		while (j < n) {
+			if (p[j + 1] > p[i] + m) break
+			j++
+		}
+		if (!(rows(u) * cols(u))) {
+			Z[o[|i \ j|], .] = J(j - i + 1, k * (D + 1), 0)
+			i = j + 1
+			continue
+		}
+		z = (X[u] :- C) :/ b[u]; c = m :/ b[u]; V = J(rows(u), D + 1, 1); t = (X[u] :- C) / h
+		for (q = 1; q <= D; q++) V[., q + 1] = V[., q] :* t
+		/* A_l (q, the columns of W): the coefficient of ((x - C)/m)^l */
+		e = exp(-0.5 * z :^ 2); H0 = e; H1 = z :* e
+		t = (p[|i \ j|] :- C) / m; T = J(j - i + 1, 1, 1); R = J(j - i + 1, k * (D + 1), 0)
+		for (l = 0; l <= L; l++) {
+			if (l > 1) {
+				H2 = (z :* H1 - (l - 1) * H0); H0 = H1; H1 = H2
+			}
+			A = cross(V, (l ? H1 : H0) :* c :^ l / factorial(l), W[u, .])
+			R = R + T * rowshape(A, 1)
+			T = T :* t
+		}
+		/* from the powers of (X - C)/h to the powers of (X - x)/h */
+		t = -(p[|i \ j|] :- C) / h
+		for (q = D; q >= 0; q--) {
+			A = J(j - i + 1, k, 0)
+			for (r = 0; r <= q; r++) A = A + (comb(q, r) * t :^ r) :* R[|1, (q - r) * k + 1 \ ., (q - r + 1) * k|]
+			Z[o[|i \ j|], (q * k + 1)..((q + 1) * k)] = A
+		}
+		i = j + 1
+	}
+	return(Z)
+}
+real colvector _dk_npe(real colvector X0, real colvector Y0, real colvector W0, real colvector P, real scalar h,
+	string scalar approach, string scalar type, real colvector pos, | real colvector lam0)
+{
+	real colvector s, X, Y, W, e, r, M0, T0, w, lam
 	real matrix Z, M, b
-	real scalar j
+	real scalar j, ad
+	ad = (args() > 8 ? rows(lam0) > 0 : 0)
 	s = selectindex((W0 :> 0) :& (W0 :< .))
 	if (rows(s) == 0 | rows(P) == 0) return(J(rows(P), 1, .))
 	if (type == "ksd") {
-		e = _dk_npe(X0, Y0, W0, P, h, "nw", "npr", J(0, 1, .))
-		return(sqrt(rowmax((_dk_npe(X0, Y0 :^ 2, W0, P, h, "nw", "npr", J(0, 1, .)) - e :^ 2, J(rows(P), 1, 0)))))
+		lam = (ad ? lam0 : J(0, 1, .))
+		e = _dk_npe(X0, Y0, W0, P, h, "nw", "npr", J(0, 1, .), lam)
+		return(sqrt(rowmax((_dk_npe(X0, Y0 :^ 2, W0, P, h, "nw", "npr", J(0, 1, .), lam) - e :^ 2, J(rows(P), 1, 0)))))
 	}
 	X = X0[s]; Y = Y0[s]; W = W0[s]
-	if (rows(P) <= 201 & rows(P) * rows(X) <= 2e7 & !rows(pos)) return(_dk_est(X, Y, W, P, h, approach, type, J(0, 1, .)))
+	if (ad) {
+		lam = lam0[s]; W = W :/ lam
+	}
+	if (!ad & !_dk_isfast(rows(P), rows(X))) return(rows(pos) ? _dk_est(X0, Y0, W0, P, h, approach, type, pos) : _dk_est(X, Y, W, P, h, approach, type, J(0, 1, .)))
 	e = J(rows(P), 1, .)
-	Z = _dk_kmoms(X, (W, W :* Y), P, h, (approach == "nw" ? (type == "dnp") : 4))
+	j = (approach == "nw" ? (type == "dnp") : 4)
+	Z = (ad ? _dk_vmoms(X, (W, W :* Y), P, h, lam, j) : _dk_kmoms(X, (W, W :* Y), P, h, j))
 	M0 = Z[., 1]; T0 = Z[., 2]
+	/* the derivative of the weights: (X - x)/(h lam)^2 */
+	if (ad & approach == "nw" & type == "dnp") Z = _dk_vmoms(X, (W, W :* Y) :/ lam :^ 2, P, h, lam, 1)
 	if (approach == "nw") {
 		if (type == "dnp") e = (Z[., 4] :/ M0 - Z[., 3] :* T0 :/ M0:^2) :/ h
 		else {
 			if (rows(pos)) {
-				w = W0[pos]; M0 = M0 - w; T0 = T0 - w :* Y0[pos]
+				w = (ad ? W0[pos] :/ lam0[pos] : W0[pos]); M0 = M0 - w; T0 = T0 - w :* Y0[pos]
 			}
 			e = T0 :/ M0
 		}
@@ -2466,7 +2565,14 @@ real colvector _dk_npe(real colvector X0, real colvector Y0, real colvector W0, 
 		}
 	}
 	r = selectindex((P :< .) :& ((M0 :< 1e-9 * max(M0)) :| (M0 :>= .)))
-	if (rows(r)) {
+	if (rows(r) & ad) {
+		/* a household almost alone: its own value is left out before the sums */
+		if (rows(pos)) for (j = 1; j <= rows(r); j++) {
+			w = W0 :/ lam0; w[pos[r[j]]] = 0; w = editmissing(w, 0)
+			Z = _dk_vmoms(X0, (w, w :* editmissing(Y0, 0)), P[r[j]], h, lam0, 0); e[r[j]] = Z[1, 2] / Z[1, 1]
+		}
+	}
+	else if (rows(r)) {
 		if (rows(pos)) e[r] = _dk_est(X0, Y0, W0, P[r], h, approach, type, pos[r])
 		else e[r] = _dk_est(X, Y, W, P[r], h, approach, type, J(0, 1, .))
 	}
@@ -2474,15 +2580,76 @@ real colvector _dk_npe(real colvector X0, real colvector Y0, real colvector W0, 
 }
 
 /* the density (den) or its derivative (dde) at the points P, as _dk_den; more than 201 points, or many observations: the sums of _dk_kmoms */
+/* the standard errors of the regression, for the sampling design D (strata, clusters). At the point x, the estimate is a regression (or a mean)
+   with the weights a_i = W_i K_i; the household i counts for l_i r_i: l_i, its weight in the estimate, and r_i, its residual. The variance is
+   the one of the sum of the l_i r_i: the numbers are those of svy: regress (or svy: mean) with the sampling weight a_i.
+   pos: the rows of these households in the design (0: none)                                                                                  */
+real colvector _dk_dse(struct _dk_des scalar D, real colvector pos, real colvector X, real colvector Y, real colvector W, real colvector P, real scalar h,
+	string scalar approach, real colvector lam)
+{
+	real colvector se, a, u, l, s, m, v
+	real matrix U, Z, M
+	real scalar j, i, n, b, c, t
+	real rowvector V
+	string scalar z
+	n = rows(D.sel); se = J(rows(P), 1, .); b = max((1, min((rows(P), floor(2e7 / max((n, 1)))))))
+	if (!D.fast) z = st_tempname()
+	for (j = 1; j <= rows(P); j = j + b) {
+		c = min((b, rows(P) - j + 1)); U = J(n, c, 0)
+		for (i = 1; i <= c; i++) {
+			if (P[j + i - 1] >= .) {
+				U[., i] = J(n, 1, .)
+				continue
+			}
+			u = (X :- P[j + i - 1]) / h; v = (rows(lam) ? u :/ lam : u)
+			s = selectindex(abs(v) :<= 9.5)
+			if (rows(s) * cols(s) == 0) {
+				U[., i] = J(n, 1, .)
+				continue
+			}
+			u = u[s]; v = v[s]; a = (rows(lam) ? W[s] :/ lam[s] : W[s]) :* exp(-.5 * v :^ 2)
+			if (approach == "nw") {
+				t = quadsum(a); l = a / t; l = l :* (Y[s] :- quadsum(l :* Y[s]))
+			}
+			else {
+				Z = (J(rows(s), 1, 1), u, u :^ 2 / 2); M = invsym(quadcross(Z, a, Z)); m = M * quadcross(Z, a, Y[s])
+				l = a :* (Z * M[., 1]) :* (Y[s] - Z * m)
+			}
+			m = selectindex(pos[s] :> 0)
+			if (rows(m) * cols(m)) U[pos[s[m]], i] = l[m]
+		}
+		if (D.fast) {
+			V = colmissing(U) :> 0; s = selectindex(V)'
+			if (rows(s) * cols(s)) U[., s'] = J(n, rows(s), 0)
+			V = _dk_dvar(D, U)
+			if (rows(s) * cols(s)) V[s'] = J(1, rows(s), .)
+			se[|j \ j + c - 1|] = sqrt(V)'
+		}
+		else for (i = 1; i <= c; i++) {
+			/* a design that the fast way does not know (several stages, post-stratification): Stata makes the variance of the total */
+			if (missing(U[., i])) continue
+			(void) st_addvar("double", z); st_store(D.sel, z, U[., i] :/ D.W)
+			if (!_stata("svy: total " + z, 1)) se[j + i - 1] = sqrt(st_matrix("e(V)")[1, 1])
+			st_dropvar(z)
+		}
+	}
+	return(se)
+}
 real colvector _dk_dens(real colvector Y, real colvector W, real colvector P, real scalar h, string scalar type,
-	string scalar bcor, real scalar border, real scalar Wt)
+	string scalar bcor, real scalar border, real scalar Wt, | real colvector lam)
 {
 	real matrix Z
 	real colvector e
 	real rowvector c
 	real scalar j, d, ll, ul
 	ll = min(Y); ul = max(Y); d = (type == "dde")
-	if (rows(P) <= 201 & rows(P) * rows(Y) <= 2e7) return(_dk_den(Y, W, P, h, type, bcor, border, ll, ul, Wt))
+	if (args() > 8) if (rows(lam)) {
+		/* each household has its bandwidth; reflec: the part that falls outside is folded back */
+		if (bcor == "reflec") Z = _dk_vmoms(Y \ 2 * ll :- Y \ 2 * ul :- Y, (W \ W \ W) :/ (lam \ lam \ lam) :^ (1 + 2 * d), P, h, lam \ lam \ lam, d)
+		else Z = _dk_vmoms(Y, W :/ lam :^ (1 + 2 * d), P, h, lam, d)
+		return((d ? Z[., 2] :/ h : rowmax((Z[., 1], J(rows(P), 1, 0)))) :/ (h * sqrt(2 * pi()) * Wt))
+	}
+	if (!_dk_isfast(rows(P), rows(Y))) return(_dk_den(Y, W, P, h, type, bcor, border, ll, ul, Wt))
 	if (bcor == "reflec") Z = _dk_kmoms(Y \ 2 * ll :- Y \ 2 * ul :- Y, W \ W \ W, P, h, d)
 	else Z = _dk_kmoms(Y, W, P, h, d + 2 * (bcor == "renor"))
 	e = Z[., d + 1]
@@ -2524,7 +2691,7 @@ real scalar _dk_silvar(string scalar x, string scalar y, string scalar w, real s
 /* the curves of a variable: cmd = cdf, quantile (type lev, nor, abs), density (type den, dde). H: the widths of window used.
    popb = 2: the density of a group over the whole population */
 void _dk_cvtool(string scalar cmd, string rowvector ys, string scalar w, string scalar g, string scalar type, real scalar mn, real scalar mx,
-	real scalar part, real scalar band, string scalar bcor, real scalar border, real scalar popb, string scalar hs)
+	real scalar part, real scalar band, string scalar bcor, real scalar border, real scalar popb, string scalar hs, | real scalar adapt)
 {
 	external real matrix _dk_C
 	struct _dk_cv scalar S
@@ -2545,7 +2712,8 @@ void _dk_cvtool(string scalar cmd, string rowvector ys, string scalar w, string 
 		}
 		else {
 			if (band == 0) H[k] = _dk_silv(Y, W, .9, -1/5)
-			_dk_C[., k + 1] = _dk_dens(Y, W, P, H[k], type, bcor, border, (popb == 2 & rows(S.gv) ? quadsum(select(S.W, S.W :< .)) : quadsum(W)))
+			_dk_C[., k + 1] = _dk_dens(Y, W, P, H[k], type, bcor, border, (popb == 2 & rows(S.gv) ? quadsum(select(S.W, S.W :< .)) : quadsum(W)),
+				(args() > 13 & adapt > 0 & adapt < . ? _dk_lam(Y, W, H[k], adapt) : J(0, 1, .)))
 		}
 	}
 	st_matrix(hs, H)
@@ -2553,12 +2721,28 @@ void _dk_cvtool(string scalar cmd, string rowvector ys, string scalar w, string 
 
 /* the curves of cnpe: each y, or the first y for each group (the first curve: the population if pop = 1). bandg = 1: the window of each group from
    its own observations; 0: one window, from all the observations. With one point (part = -1), x = mn. ci = 1: the standard errors too, in _dk_E */
+/* 1: a simple design, without strata, clusters or finite populations */
+real scalar _dk_srs(struct _dk_des scalar D)
+{
+	if (!D.fast) return(0)
+	return(rows(D.pi) == rows(D.sel) & rows(D.si) == 1 & !any(D.fh))
+}
+/* the rows of the observations of the curve k: those of _dk_cvone */
+real colvector _dk_cvrows(struct _dk_cv scalar S, real scalar k)
+{
+	real colvector s
+	s = (S.Y[., (rows(S.gv) ? 1 : k)] :< .) :& (S.W :< .)
+	if (rows(S.gv) & !(S.pop & k == 1)) s = s :& (S.G :== S.gv[k - S.pop])
+	if (rows(S.R)) s = s :& (S.R :< .)
+	return(selectindex(s))
+}
 void _dk_cvnpe(string rowvector ys, string scalar x, string scalar w, string scalar g, real scalar pop, string scalar rtype, string scalar approach,
-	string scalar type, real scalar mn, real scalar mx, real scalar part, real scalar band, real scalar bandg, real scalar ci, string scalar hs)
+	string scalar type, real scalar mn, real scalar mx, real scalar part, real scalar band, real scalar bandg, real scalar ci, string scalar hs, | real scalar adapt)
 {
 	external real matrix _dk_C, _dk_E
 	struct _dk_cv scalar S
-	real colvector Y, W, R, P, Q, s, r0
+	struct _dk_des scalar D
+	real colvector Y, W, R, P, Q, s, r0, lam, pos
 	real scalar k, h, c, r
 	real rowvector H
 	S = _dk_cvget(ys, x, w, g, pop)
@@ -2569,14 +2753,20 @@ void _dk_cvnpe(string rowvector ys, string scalar x, string scalar w, string sca
 	else if (rtype == "prc") P = _dk_points((part ? J(0, 1, .) : _dk_xshares(S)), mn, mx, part)
 	else P = _dk_points((part ? J(0, 1, .) : S.R), mn, mx, part)
 	_dk_C = P, J(rows(P), S.K, .); H = J(1, S.K, h)
-	if (ci) _dk_E = J(rows(P), S.K, .)
+	if (ci) {
+		_dk_E = J(rows(P), S.K, .)
+		/* the design: all the observations, also for the curve of one group */
+		D = _dk_desget(J(st_nobs(), 1, 1), 1); pos = J(st_nobs(), 1, 0)
+		if (rows(D.sel)) pos[D.sel] = (1::rows(D.sel))
+	}
 	for (k = 1; k <= S.K; k++) {
 		_dk_cvone(S, k, Y, W, R)
 		if (rows(Y) == 0) continue
 		if (bandg & rows(S.gv) & !(S.pop & k == 1)) H[k] = _dk_silv(R, W, c, r)
 		Q = (rtype != "prc" ? P : (part < 0 ? _dk_qpoint(R, W, mn) : _dk_qgrid(R, W, P, mn)))
-		_dk_C[., k + 1] = _dk_npe(R, Y, W, Q, H[k], approach, type, J(0, 1, .))
-		if (ci) _dk_E[., k] = _dk_se(R, Y, W, Q, H[k])
+		lam = (args() > 15 & adapt > 0 & adapt < . ? _dk_lam(R, W, H[k], adapt) : J(0, 1, .))
+		_dk_C[., k + 1] = _dk_npe(R, Y, W, Q, H[k], approach, type, J(0, 1, .), lam)
+		if (ci) _dk_E[., k] = (approach == "nw" & !rows(lam) & _dk_srs(D) ? _dk_se(R, Y, W, Q, H[k]) : _dk_dse(D, pos[_dk_cvrows(S, k)], R, Y, W, Q, H[k], approach, lam))
 		// no data, no estimate: the curve of a group stops at its lowest and at its highest x
 		if (rtype != "prc") {
 			r0 = selectindex(Q :< min(R) :| Q :> max(R))
@@ -2602,13 +2792,14 @@ real colvector _dk_xshares(struct _dk_cv scalar S)
 }
 
 /* the value predicted at the x of each observation, in the new variable nv; nw: without the observation itself */
-void _dk_npgen(string scalar y, string scalar x, string scalar w, real scalar h, string scalar approach, string scalar type, string scalar nv)
+void _dk_npgen(string scalar y, string scalar x, string scalar w, real scalar h, string scalar approach, string scalar type, string scalar nv, | real scalar adapt)
 {
-	real colvector r, X, Y, W, P, e
+	real colvector r, X, Y, W, P, e, lam
 	r = _dk_rows(x, y, w)
 	X = st_data(r, x); Y = st_data(r, y); W = st_data(r, w); P = st_data(., x); e = J(rows(P), 1, .)
-	if (approach == "nw" & type == "npr") e[r] = _dk_npe(X, Y, W, X, h, approach, type, (1::rows(r)))
-	else e = _dk_npe(X, Y, W, P, h, approach, type, J(0, 1, .))
+	lam = (args() > 7 & adapt > 0 & adapt < . ? _dk_lam(X, W, h, adapt) : J(0, 1, .))
+	if (approach == "nw" & type == "npr") e[r] = _dk_npe(X, Y, W, X, h, approach, type, (1::rows(r)), lam)
+	else e = _dk_npe(X, Y, W, P, h, approach, type, J(0, 1, .), lam)
 	st_store(., nv, e)
 }
 
@@ -2709,5 +2900,379 @@ void _dk_joint(string scalar v1, string scalar v2, string scalar w, string scala
 	if (what == "den") F = F :/ (h1 * h2 * 2 * pi())
 	if (what == "ind") F = _dk_cdfz(X, W, a') * _dk_cdfz(Y, W, b')'
 	_dk_C = (a' # J(p2 + 1, 1, 1)), (J(p1 + 1, 1, 1) # b'), vec(F')
+}
+/* the points of the households of the curves 1..K (not the population): at most N of them, chosen at random, with x between mn and mx;
+   the variables g (the curve), x, y are stored in the new observations 1..n; returned: n, the number of households, the cut of y (or .) */
+void _dk_scat(string rowvector ys, string scalar x, string scalar w, string scalar g, real scalar pop, string scalar rtype, real scalar mn, real scalar mx,
+	real scalar N, real scalar all, string scalar out)
+{
+	external real matrix _dk_S
+	struct _dk_cv scalar S
+	real colvector Y, W, R, o, u, v
+	real matrix T
+	real scalar k, n, c, d, q
+	string scalar st
+	S = _dk_cvget(ys, x, w, g, pop); T = J(0, 3, .)
+	for (k = 1; k <= S.K; k++) {
+		if (pop & k == 1) continue
+		_dk_cvone(S, k, Y, W, R)
+		if (rows(Y) == 0) continue
+		if (rtype == "prc") {
+			o = order((R, (1::rows(R))), (1, 2)); u = runningsum(W[o]); u = u / u[rows(u)]; R[o] = u
+		}
+		T = T \ (J(rows(Y), 1, k), R, Y)
+	}
+	T = select(T, (T[., 2] :>= mn) :& (T[., 2] :<= mx) :& (T[., 3] :< .))
+	n = rows(T); c = .; d = 0
+	if (n & !all) {
+		/* some very high values would crush the curves: the highest 1% is then left out */
+		u = sort(T[., 3], 1); q = u[ceil(.99 * n)]
+		if (u[n] > q + (q - u[ceil(.01 * n)])) {
+			c = q; T = select(T, T[., 3] :<= q)
+		}
+	}
+	st = rseed(); rseed(20261)
+	if (rows(T) > N) T = T[order(runiform(rows(T), 1), 1)[|1 \ N|], .]
+	if (rows(T)) {
+		/* few different values (a number of persons): a small move at random, so that the points do not hide each other */
+		u = uniqrows(T[., 3]); v = T[., 3]
+		if (rows(u) > 1 & rows(u) <= 40 & rows(T) > 5 * rows(u)) {
+			d = min(u[|2 \ rows(u)|] - u[|1 \ rows(u) - 1|])
+			if (u[rows(u)] - u[1] > 60 * d) d = 0
+			T[., 3] = v + (runiform(rows(T), 1) :- .5) * .7 * d
+		}
+	}
+	rseed(st)
+	_dk_S = T
+	st_numscalar(out + "_n", rows(T)); st_numscalar(out + "_N", n); st_numscalar(out + "_c", c); st_numscalar(out + "_d", d)
+}
+/* these points, in new observations after those of the curves */
+void _dk_tovars2(string rowvector v)
+{
+	external real matrix _dk_S
+	real scalar n
+	n = st_nobs(); (void) st_addvar("double", v)
+	if (rows(_dk_S)) {
+		st_addobs(rows(_dk_S)); st_store((n + 1::n + rows(_dk_S)), v, _dk_S)
+	}
+	rmexternal("_dk_S")
+}
+end
+/* ==== the pro-poor curves (DASP 3.10, chapter 13): cpropoorp, cpropoord, gicur ====
+   The two distributions are in one sample (the same file: one design, the covariances are kept) or in two files (two
+   independent samples: the variances are added). With two files, stage 1 runs on the first file and keeps what the second
+   one needs (st_matrix), stage 2 runs on the second file and gives the curve.                                            */
+mata:
+/* the covariance matrix of the totals of the columns of A (one row for each observation D.sel), for the design D */
+real matrix _dk_dcov(struct _dk_des scalar D, real matrix A)
+{
+	real matrix T, M, V
+	real colvector c
+	real scalar L, L1
+	string rowvector v
+	if (!D.fast) {
+		/* a design that the fast way does not know: Stata makes the covariance of the totals */
+		v = st_tempname(cols(A)); (void) st_addvar("double", v)
+		st_store(D.sel, v, editmissing(A :/ D.W, 0))
+		V = J(cols(A), cols(A), .)
+		if (!_stata("svy: total " + invtokens(v), 1)) V = st_matrix("e(V)")
+		st_dropvar(v)
+		return(V)
+	}
+	T = panelsum(A[D.o, .], D.pi)
+	M = panelsum(T, D.si) :/ D.nh
+	T = T - M[D.hid, .]
+	c = editmissing((1 :- D.fh) :* D.nh :/ (D.nh :- 1), 0)
+	V = quadcross(T, c[D.hid], T)
+	L = rows(D.nh); L1 = sum(D.nh :== 1)
+	if (L1) {
+		if (D.sg == "certainty") return(V)
+		if (D.sg == "scaled" & L > L1) return(V :* (L / (L - L1)))
+		return(J(cols(A), cols(A), .))
+	}
+	return(V)
+}
+
+/* the bandwidth of the density of v with the weights f: 0.9 min(sd, iqr/1.34) N^(-1/5), N the observations in memory (as summarize, detail) */
+real scalar _dk_pph(real colvector v, real colvector f, real colvector sel)
+{
+	string rowvector t
+	real scalar h
+	t = st_tempname(2); (void) st_addvar("double", t)
+	st_store(sel, t, (v, f))
+	stata("quietly summarize " + t[1] + " [aw = " + t[2] + "], detail")
+	h = .9 * min((st_numscalar("r(sd)"), (st_numscalar("r(p75)") - st_numscalar("r(p25)")) / 1.34)) * st_nobs()^(-1/5)
+	st_dropvar(t)
+	return(h)
+}
+/* the density of v at the points X: Gaussian kernel, weights f */
+real colvector _dk_ppden(real colvector v, real colvector f, real colvector X, real scalar h)
+{
+	real colvector s
+	s = selectindex((f :< .) :& (v :< .))
+	return(_dk_kmoms(v[s], f[s], X, h, 0)[., 1] :/ (h * sqrt(2 * pi()) * quadsum(f[s])))
+}
+
+/* ---- the primal curves: D(z) = P2(z2) - P1(z), z2 = z + cons (app abs: FGT not normalised), or z (mu2/mu1) (app rel: FGT normalised;
+   the means are estimated, their variance enters the standard error: the derivatives of P2 with respect to mu1 and mu2)
+   stage 0: one sample (y1 and y2); stage 1: the first file; stage 2: the second file, with the matrix s1 of stage 1           */
+void _dk_ppprim(real scalar stage, string scalar y1, string scalar h1, string scalar y2, string scalar h2, string scalar f2, real rowvector Z,
+	real scalar al, string scalar app, real scalar cons, real scalar crit, string scalar s1, string scalar mat)
+{
+	struct _dk_des scalar D
+	real colvector Y1, H1, Y2, H2, F2, Ua, Ub, U1, dg, se, P1, P2, va, vb, cm, vm, s
+	real rowvector Z2, pa, pb, gm
+	real matrix N, V, S, U
+	real scalar nor, rel, mua, mub, a, b, B, j, h
+	rel = (app == "rel"); nor = (rel & al > 0)
+	D = _dk_desget(_dk_known((y1, h1, y2, h2, f2)), 1)
+	Z2 = Z; pa = J(1, cols(Z), 0); pb = pa
+	if (stage <= 1) {
+		Y1 = st_data(D.sel, y1); H1 = st_data(D.sel, h1)
+		mua = quadsum(D.W :* H1 :* Y1) / quadsum(D.W :* H1)
+		Ua = D.W :* H1 :* (Y1 :- mua) / quadsum(D.W :* H1)
+	}
+	if (stage != 1) {
+		Y2 = st_data(D.sel, y2); H2 = st_data(D.sel, h2); F2 = st_data(D.sel, f2)
+		mub = quadsum(D.W :* H2 :* Y2) / quadsum(D.W :* H2)
+		Ub = D.W :* H2 :* (Y2 :- mub) / quadsum(D.W :* H2)
+		if (stage == 2) {
+			S = st_matrix(s1); mua = S[1, 5]
+		}
+		if (rel) {
+			Z2 = Z :* (mub / mua)
+			if (al == 0) {
+				/* the headcount: its derivative is the density at the line */
+				h = _dk_pph(Y2, F2, D.sel)
+				dg = _dk_ppden(Y2, F2, Z2', h)'
+				pa = -Z :* (mub / mua^2) :* dg; pb = Z :/ mua :* dg
+			}
+			else {
+				for (j = 1; j <= cols(Z); j++) {
+					if (Z[j] == 0) continue
+					gm = mua / (mub * Z[j])
+					a = quadsum(F2 :* editmissing((1 :- Y2 :* gm) :^ (al - 1) :* Y2 :* (1 :> Y2 :* gm), 0)) / quadsum(F2)
+					pa[j] = -al / (Z[j] * mub) * a; pb[j] = al * mua / (Z[j] * mub^2) * a
+				}
+			}
+		}
+		else Z2 = Z :+ cons
+	}
+	P1 = P2 = se = J(cols(Z), 1, .); va = vb = cm = vm = P1
+	B = _dk_block(rows(D.sel))
+	for (a = 1; a <= cols(Z); a = a + B) {
+		b = min((cols(Z), a + B - 1))
+		U = J(rows(D.sel), b - a + 1, 0)
+		if (stage <= 1) {
+			N = _dk_fgap(Y1, H1, Z[|a \ b|], al, nor)
+			P1[|a \ b|] = (quadcross(D.W, N) :/ quadsum(D.W :* H1))'
+			U1 = D.W :* (N - H1 * P1[|a \ b|]') / quadsum(D.W :* H1)
+			if (stage == 1) {
+				/* the variance of P1, its covariance with mu1, the variance of mu1 */
+				for (j = a; j <= b; j++) {
+					V = _dk_dcov(D, (U1[., j - a + 1], Ua))
+					va[j] = V[1, 1]; cm[j] = V[1, 2]; vm[j] = V[2, 2]
+				}
+				continue
+			}
+			U = -U1
+		}
+		N = _dk_fgap(Y2, H2, Z2[|a \ b|], al, nor)
+		P2[|a \ b|] = (quadcross(D.W, N) :/ quadsum(D.W :* H2))'
+		U = U + D.W :* (N - H2 * P2[|a \ b|]') / quadsum(D.W :* H2) + Ub * pb[|a \ b|]
+		if (stage == 0) U = U + Ua * pa[|a \ b|]
+		for (j = a; j <= b; j++) {
+			V = _dk_dcov(D, U[., j - a + 1])
+			se[j] = V[1, 1]
+		}
+	}
+	if (stage == 1) {
+		st_matrix(mat, (P1, va, cm, vm, J(cols(Z), 1, mua)))
+		return
+	}
+	if (stage == 2) {
+		P1 = S[., 1]
+		se = se + S[., 2] - 2 :* pa' :* S[., 3] + (pa' :^ 2) :* S[., 4]
+	}
+	se = sqrt(se); s = P2 - P1
+	st_matrix(mat, (Z', s, se, s - crit :* se, s + crit :* se))
+}
+
+/* ---- the dual curves: at each percentile p, the quantile Q(p) (order 1) or the generalised Lorenz ordinate GL(p) (order 2)
+   of the two distributions; crv 1: est2 - est1; crv 2: est2/est1 - 1 (crv 2 of order 1: the growth incidence curve); crv 3:
+   est2/est1 - mu2/mu1. Q(p): the value of the first observation, in the order of the rank, whose cumulative share is p or more;
+   GL(p): the cumulative sum of the values up to this observation. The standard errors: the totals of hs y, hs and of b
+   (the influence of Q: hs (Q - (1(Q > y) - p)/f(Q)), with the density f; of GL: hs (Q p + (y - Q) 1(Q > y))), and the
+   gradients of each curve.
+   nona: "" (each distribution ranked by itself), "initial" or "final" (both ranked by the first or the second variable;
+   with smooth, the other variable is replaced by its expected value, a local regression of degree 2)                      */
+void _dk_ppd1(real colvector v, real colvector r, real colvector H, real colvector F, real colvector W, real colvector P, real scalar order,
+	real colvector sel, real colvector Q, real colvector E, real matrix A, real scalar es, real scalar em)
+{
+	real colvector o, pc, gl, f, vs
+	real scalar n, i, j, h, t
+	n = rows(v)
+	o = order((r, (1::n)), (1, 2))
+	vs = v[o]; pc = runningsum(F[o]); t = pc[n]; gl = runningsum(F[o] :* vs) / t; pc = pc / t
+	Q = E = J(rows(P), 1, .); i = 1
+	for (j = 1; j <= rows(P); j++) {
+		while (i < n) {
+			if (P[j] <= pc[i]) break
+			i++
+		}
+		Q[j] = vs[i]; E[j] = (order == 1 ? vs[i] : gl[i])
+	}
+	es = quadsum(W :* H); em = quadsum(W :* H :* v)
+	h = _dk_pph(v, F, sel)
+	f = (order == 1 ? _dk_ppden(v, F, Q, h) : J(rows(P), 1, .))
+	/* the columns: W hs y, W hs, then one column of W b for each point */
+	A = W :* H :* v, W :* H, J(n, rows(P), .)
+	for (j = 1; j <= rows(P); j++) {
+		if (order == 1) A[., j + 2] = W :* H :* (Q[j] :- ((Q[j] :> v) :- P[j]) :/ f[j])
+		else A[., j + 2] = W :* H :* (Q[j] * P[j] :+ (v :- Q[j]) :* (Q[j] :> v))
+	}
+}
+real rowvector _dk_ppgr(real scalar crv, real scalar e1, real scalar e2, real scalar es1, real scalar es2, real scalar em1, real scalar em2)
+{
+	real scalar eb1, eb2
+	eb1 = e1 * es1; eb2 = e2 * es2
+	if (crv == 1) return((0, eb1 / es1^2, -1 / es1, 0, -eb2 / es2^2, 1 / es2))
+	if (crv == 2) return((0, eb2 / (eb1 * es2), -eb2 * es1 / (es2 * eb1^2), 0, -(eb2 * es1) / (eb1 * es2^2), es1 / (es2 * eb1)))
+	return((em2 * es1 / (es2 * em1^2), eb2 / (eb1 * es2) - em2 / (em1 * es2), -eb2 * es1 / (es2 * eb1^2),
+		-es1 / (es2 * em1), -(eb2 * es1) / (eb1 * es2^2) + (em2 * es1) / (em1 * es2^2), es1 / (es2 * eb1)))
+}
+/* the standard errors of the non-anonymous curves (nona): x ranks the two distributions (R: 1 for nona(initial), 2 for nona(final));
+   the other distribution has the values yo, or their expected value given x (smooth: a local regression of degree 2, weights FS,
+   bandwidth hs). Each estimate is written as a sum over the households, the bandwidth taken as known: the quantile of x; at order 1,
+   the local regression at this quantile, as cnpe, and its slope; at order 2, the sum of yo below the quantile and the expected value
+   at the quantile; the means. The gradient of the curve times these sums gives its variance, for the sampling design D. Order 1
+   without smooth: the value of one household, without a standard error.                                                           */
+real colvector _dk_ppnse(struct _dk_des scalar D, real colvector P, real scalar order, real scalar crv, real scalar R, real scalar smooth,
+	real scalar hs, real colvector x, real colvector yo, real colvector FS, real colvector HR, real colvector HO, real colvector FR,
+	real colvector FO, real colvector ER, real colvector EO, real colvector QR, real scalar esR, real scalar esO, real scalar emR, real scalar emO)
+{
+	real colvector se, o, xs, pc, xo, fR, fO, mo, u, a, s, b, LQ, LX, LR, LO, L1, L2, M1, M2, L
+	real matrix Z, M
+	real scalar n, i, j, h, mR, mO, e1, e2, m1, m2
+	n = rows(x); se = J(rows(P), 1, .)
+	if (order == 1 & !smooth) return(se)
+	/* x at the rank p, with the weights of the other distribution */
+	o = order((x, (1::n)), (1, 2)); xs = x[o]; pc = runningsum(FO[o]); pc = pc / pc[n]
+	xo = J(rows(P), 1, .); i = 1
+	for (j = 1; j <= rows(P); j++) {
+		while (i < n) {
+			if (P[j] <= pc[i]) break
+			i++
+		}
+		xo[j] = xs[i]
+	}
+	h = _dk_pph(x, FR, D.sel); fR = _dk_ppden(x, FR, QR, h)
+	h = _dk_pph(x, FO, D.sel); fO = _dk_ppden(x, FO, xo, h)
+	if (order == 2) mo = _dk_npe(x, yo, FS, xo, hs, "lle", "npr", J(0, 1, .))
+	mR = emR / esR; mO = emO / esO
+	M1 = (R == 1 ? D.W :* HR :* (x :- mR) / esR : D.W :* HO :* (yo :- mO) / esO)
+	M2 = (R == 1 ? D.W :* HO :* (yo :- mO) / esO : D.W :* HR :* (x :- mR) / esR)
+	m1 = (R == 1 ? mR : mO); m2 = (R == 1 ? mO : mR)
+	for (j = 1; j <= rows(P); j++) {
+		if (P[j] <= 0 | P[j] >= .) continue
+		LQ = -D.W :* HR :* ((QR[j] :> x) :- P[j]) / (fR[j] * esR)
+		LX = -D.W :* HO :* ((xo[j] :> x) :- P[j]) / (fO[j] * esO)
+		if (order == 1) {
+			LR = LQ
+			u = (x :- xo[j]) / hs; s = selectindex(abs(u) :<= 9.5)
+			a = FS[s] :* exp(-.5 * u[s] :^ 2); Z = (J(rows(s), 1, 1), u[s], u[s] :^ 2 / 2)
+			M = invsym(quadcross(Z, a, Z)); b = M * quadcross(Z, a, yo[s])
+			LO = J(n, 1, 0); LO[s] = a :* (Z * M[., 1]) :* (yo[s] - Z * b)
+			LO = LO + (b[2] / hs) * LX
+		}
+		else {
+			LR = D.W :* HR :* (x :* (QR[j] :> x) :+ QR[j] * (P[j] :- (QR[j] :> x)) :- ER[j]) / esR
+			LO = D.W :* HO :* (yo :* (xo[j] :> x) :+ mo[j] * (P[j] :- (xo[j] :> x)) :- EO[j]) / esO
+		}
+		if (R == 1) {
+			e1 = ER[j]; e2 = EO[j]; L1 = LR; L2 = LO
+		}
+		else {
+			e1 = EO[j]; e2 = ER[j]; L1 = LO; L2 = LR
+		}
+		if (crv == 1) L = L2 - L1
+		else L = L2 / e1 - (e2 / e1^2) * L1
+		if (crv == 3) L = L - (M2 / m1 - (m2 / m1^2) * M1)
+		se[j] = sqrt(_dk_dcov(D, L)[1, 1])
+	}
+	return(se)
+}
+void _dk_ppdual(real scalar stage, string scalar y1, string scalar h1, string scalar f1, string scalar y2, string scalar h2, string scalar f2,
+	real colvector P, real scalar order, real scalar crv, string scalar nona, real scalar smooth, real scalar band, real scalar crit,
+	string scalar s1, string scalar mat)
+{
+	struct _dk_des scalar D
+	real colvector Y1, Y2, H1, H2, F1, F2, v1, v2, r1, r2, Q1, Q2, E1, E2, est, se, g6, sn
+	real matrix A1, A2, V, S
+	real scalar es1, es2, em1, em2, j, h, e1, e2, gr
+	D = _dk_desget(_dk_known((y1, h1, f1, y2, h2, f2)), 1)
+	es1 = em1 = es2 = em2 = h = .
+	if (stage <= 1) {
+		Y1 = st_data(D.sel, y1); H1 = st_data(D.sel, h1); F1 = st_data(D.sel, f1)
+	}
+	if (stage != 1) {
+		Y2 = st_data(D.sel, y2); H2 = st_data(D.sel, h2); F2 = st_data(D.sel, f2)
+	}
+	v1 = Y1; r1 = Y1; v2 = Y2; r2 = Y2
+	if (stage == 0 & nona == "initial") {
+		r2 = Y1
+		if (smooth) {
+			h = (band < . ? band : _dk_pph(Y1, F1, D.sel))
+			v2 = _dk_npe(Y1, Y2, F1, Y1, h, "lle", "npr", J(0, 1, .))
+		}
+	}
+	if (stage == 0 & nona == "final") {
+		r1 = Y2
+		if (smooth) {
+			h = (band < . ? band : _dk_pph(Y2, F1, D.sel))
+			v1 = _dk_npe(Y2, Y1, F1, Y2, h, "lle", "npr", J(0, 1, .))
+		}
+	}
+	if (stage <= 1) _dk_ppd1(v1, r1, H1, F1, D.W, P, order, D.sel, Q1, E1, A1, es1, em1)
+	if (stage == 1) {
+		/* for each point: the estimate, the totals, and the covariance of the three totals */
+		S = J(rows(P), 10, .)
+		for (j = 1; j <= rows(P); j++) {
+			V = _dk_dcov(D, A1[., (1, 2, j + 2)])
+			S[j, .] = (E1[j], es1, em1, V[1, 1], V[1, 2], V[1, 3], V[2, 2], V[2, 3], V[3, 3], Q1[j])
+		}
+		st_matrix(mat, S)
+		return
+	}
+	_dk_ppd1(v2, r2, H2, F2, D.W, P, order, D.sel, Q2, E2, A2, es2, em2)
+	if (stage == 2) {
+		S = st_matrix(s1); E1 = S[., 1]; es1 = S[1, 2]; em1 = S[1, 3]
+	}
+	est = se = J(rows(P), 1, .)
+	gr = (em2 / es2) / (em1 / es1) - 1
+	/* the non-anonymous curves: their own standard errors */
+	if (stage == 0 & nona != "") {
+		if (h >= .) h = (band < . ? band : _dk_pph((nona == "initial" ? Y1 : Y2), F1, D.sel))
+		if (nona == "initial") sn = _dk_ppnse(D, P, order, crv, 1, smooth, h, Y1, Y2, F1, H1, H2, F1, F2, E1, E2, Q1, es1, es2, em1, em2)
+		else sn = _dk_ppnse(D, P, order, crv, 2, smooth, h, Y2, Y1, F1, H2, H1, F2, F1, E2, E1, Q2, es2, es1, em2, em1)
+	}
+	for (j = 1; j <= rows(P); j++) {
+		e1 = E1[j]; e2 = E2[j]
+		/* at p = 0 the curves start at 0: a difference is 0, a ratio does not exist */
+		if (P[j] <= 0) {
+			if (crv == 1) est[j] = se[j] = 0
+			continue
+		}
+		est[j] = (crv == 1 ? e2 - e1 : (crv == 2 ? e2 / e1 - 1 : e2 / e1 - (em2 / es2) / (em1 / es1)))
+		g6 = _dk_ppgr(crv, e1, e2, es1, es2, em1, em2)'
+		if (stage == 0 & nona != "") se[j] = sn[j]
+		else if (stage == 0) se[j] = sqrt(_dk_dcov(D, (A1[., (1, 2, j + 2)], A2[., (1, 2, j + 2)]) * g6)[1, 1])
+		else {
+			V = _dk_dcov(D, A2[., (1, 2, j + 2)])
+			se[j] = sqrt(g6[|4 \ 6|]' * V * g6[|4 \ 6|] + g6[|1 \ 3|]' * (S[j, 4], S[j, 5], S[j, 6] \ S[j, 5], S[j, 7], S[j, 8] \ S[j, 6], S[j, 8], S[j, 9]) * g6[|1 \ 3|])
+		}
+	}
+	st_matrix(mat, (P, est, se, est - crit :* se, est + crit :* se))
+	st_local("gr", strofreal(gr, "%21.0g"))
 }
 end

@@ -36,7 +36,7 @@ BEGIN
 
             
             
-   GROUPBOX chk_per  230    +105  400 80,                         ///
+   GROUPBOX chk_per  230    +105  400 110,                         ///
            label("Parameters and options: ")         ///
 
 
@@ -58,6 +58,11 @@ BEGIN
        		
    EDIT    ed_max   520    @      80      .,                 ///
            default(1) option(max) 
+
+   TEXT    tx_part  240   +30    105      .,                 ///
+           label("Intervals: ")
+   EDIT    ed_part  350   @      80      .,                 ///
+           default(100) option(partition)
 
 
         
@@ -858,6 +863,7 @@ INCLUDE dasp_gr_res_opts
 INCLUDE gr_line_options
 INCLUDE gr_yaxis
 INCLUDE gr_xaxis
+INCLUDE dasp_xrange
 INCLUDE gr_titles
 INCLUDE gr_legend
 INCLUDE gr_overall
@@ -886,12 +892,14 @@ RESET res1
 
 PROGRAM command
 BEGIN
+	call program dasp_xrange
 	put "gicur "
 INCLUDE comon1
-		       	
-/*
             optionarg main.ed_min
 			optionarg main.ed_max
+			if !main.ed_part.isdefault() {
+				optionarg main.ed_part
+			}
 		        
 						   
 		
@@ -940,9 +948,6 @@ put " " /program gr_xaxis_output
 put " " /program gr_titles_output
 put " " /program gr_legend_output
 put " " /program gr_overall_output
-    
-			
-	*/	
 
 endoptions	
 	

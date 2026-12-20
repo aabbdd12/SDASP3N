@@ -7,7 +7,7 @@ help for {hi:cdensity }{right:Dialog box:  {bf:{dialog cdensity}}}
 
 {title:Density curves}
 
-{p 8 12}{cmd:cdensity}  {it:varlist}{cmd:,} [ {cmd:HSize(}{it:varname}{cmd:)} {cmd:HGroup(}{it:varname}{cmd:)} {cmd:MIN(}{it:real}{cmd:)} {cmd:MAX(}{it:real}{cmd:)} {cmd:PARTition(}{it:string}{cmd:)} {cmd:TYPE(}{it:string}{cmd:)} {cmd:BAND(}{it:real}{cmd:)} {cmd:BCOR(}{it:string}{cmd:)} {cmd:BORDER(}{it:int}{cmd:)} {cmd:POPB(}{it:int}{cmd:)} {cmd:XVAL(}{it:real}{cmd:)} {cmd:DIF(}{it:string}{cmd:)} {cmd:GCOL(}{it:string}{cmd:)} {cmd:LRES(}{it:int}{cmd:)} {cmd:DEC(}{it:int}{cmd:)} {cmd:SRES(}{it:string}{cmd:)} {cmd:DGRA(}{it:int}{cmd:)} {cmd:SGRA(}{it:string}{cmd:)} {cmd:EGRA(}{it:string}{cmd:)} ] {p_end}
+{p 8 12}{cmd:cdensity}  {it:varlist}{cmd:,} [ {cmd:HSize(}{it:varname}{cmd:)} {cmd:HGroup(}{it:varname}{cmd:)} {cmd:MIN(}{it:real}{cmd:)} {cmd:MAX(}{it:real}{cmd:)} {cmd:PARTition(}{it:string}{cmd:)} {cmd:TYPE(}{it:string}{cmd:)} {cmd:BAND(}{it:real}{cmd:)} {cmd:ADAPT(}{it:string}{cmd:)} {cmd:FAST(}{it:int}{cmd:)} {cmd:BCOR(}{it:string}{cmd:)} {cmd:BORDER(}{it:int}{cmd:)} {cmd:POPB(}{it:int}{cmd:)} {cmd:XVAL(}{it:real}{cmd:)} {cmd:DIF(}{it:string}{cmd:)} {cmd:GCOL(}{it:string}{cmd:)} {cmd:LRES(}{it:int}{cmd:)} {cmd:DEC(}{it:int}{cmd:)} {cmd:SRES(}{it:string}{cmd:)} {cmd:DGRA(}{it:int}{cmd:)} {cmd:SGRA(}{it:string}{cmd:)} {cmd:EGRA(}{it:string}{cmd:)} ] {p_end}
 
 {syntab :Y-Axis, X-Axis, Title, Caption, Legend, Overall}
 {synopt :{it:{help twoway_options}}}any of the options documented in 
@@ -45,7 +45,11 @@ help for {hi:cdensity }{right:Dialog box:  {bf:{dialog cdensity}}}
 
 {p 0 4} {cmdab:band}    The bandwidth h, the same one for all the curves. By default, the bandwidth of Silverman for each curve. {p_end}
 
-{p 0 4} {cmdab:bcor}    The correction near the bounds: "renor" (renormalisation) or "reflec" (reflection). {p_end}
+{p 0 4} {cmdab:adapt}    The adaptive bandwidth: each household has its own one, h (f(x_i)/G)^(-a), larger where the data are rare and smaller where they are many; f is a first density with the bandwidth h, G its geometric mean, and a the sensitivity. Write adapt(yes) for a = 0.5 (Abramson, 1982), or a number between 0 (the same bandwidth for all, the default) and 1. {p_end}
+
+{p 0 4} {cmdab:fast}    The way to compute the sums; the results are the same. 1: the fast way, for many points. 0: pair by pair. By default, the faster of the two. {p_end}
+
+{p 0 4} {cmdab:bcor}    The correction near the bounds: "renor" (renormalisation) or "reflec" (reflection). With adapt(), the reflection only. {p_end}
 
 {p 0 4} {cmdab:border}    The order of the renormalisation: 1 (the default), 2 or 3. {p_end}
 
@@ -75,10 +79,12 @@ sysuse bkf94I, clear
 cdensity exppc, hsize(size) hgroup(zone) max(200000)
 cdensity exppc, hsize(size) hgroup(zone) max(200000) popb(2) partition(500)
 cdensity exppc, hsize(size) max(200000) bcor(renor) border(2)
+cdensity exppc, hsize(size) hgroup(zone) max(200000) adapt(yes)
 cdensity exppc, hsize(size) hgroup(zone) xval(41099)
 
 
 {title:References}
+{p 4 8}Abramson, I. S. (1982), On bandwidth variation in kernel estimates: a square root law, {it:Annals of Statistics}, 10, 1217-1223.{p_end}
 {p 4 8}Bearse, P., J. Canals and P. Rilstone (2007), Efficient semiparametric estimation of duration models with unobserved heterogeneity, {it:Econometric Theory}, 23, 281-308.{p_end}
 {p 4 8}Jones, M. C. (1993), Simple boundary correction for kernel density estimation, {it:Statistics and Computing}, 3, 135-146.{p_end}
 {p 4 8}Silverman, B. W. (1986), {it:Density Estimation for Statistics and Data Analysis}, Chapman and Hall.{p_end}

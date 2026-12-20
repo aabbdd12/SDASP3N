@@ -1,105 +1,88 @@
 {smcl}
-{* August 2021}{...}
+{* December 2026}{...}
 {hline}
 {hi:DASP 3.10 : Distributive Analysis Stata Package}{right:{bf:PEP}}
 help for {hi:gicur }{right:Dialog box:  {bf:{dialog gicur}}}
 {hline}
 
-{title: Growth incidence curve} 
+{title:The growth incidence curve}
 
-{p 8 10}{cmd:gicur}  {it:varlist}  {cmd:,} [ 
-{cmd:FILE1(}{it:string}{cmd:)}  
-{cmd:FILE2(}{it:string}{cmd:)} 
-{cmd:HSIZE1(}{it:string}{cmd:)}  
-{cmd:HSIZE2(}{it:string}{cmd:)} 
-{cmd:COND1(}{it:string}{cmd:)}  
-{cmd:COND2(}{it:string}{cmd:)}  
-{cmd:MIN(}{it:real}{cmd:)} 
-{cmd:MAX(}{it:real}{cmd:)} 
-{cmd:TYPE(}{it:string}{cmd:)} 
-{cmd:LEVEL(}{it:real}{cmd:)}
-{cmd:CONF(}{it:string}{cmd:)}
-{cmd:LRES(}{it:int}{cmd:)} 
-{cmd:SRES(}{it:string}{cmd:)} 
-{cmd:DGRA(}{it:string}{cmd:)} 
-{cmd:SGRA(}{it:string}{cmd:)} 
-{cmd:EGRA(}{it:string}{cmd:)}
-]
+{p 8 12}{cmd:gicur}  {it:var1 var2}{cmd:,} [ {cmd:FILE1(}{it:string}{cmd:)} {cmd:FILE2(}{it:string}{cmd:)} {cmd:HSize1(}{it:varname}{cmd:)} {cmd:HSize2(}{it:varname}{cmd:)} {cmd:COND1(}{it:string}{cmd:)} {cmd:COND2(}{it:string}{cmd:)} {cmd:MIN(}{it:real}{cmd:)} {cmd:MAX(}{it:real}{cmd:)} {cmd:PARTition(}{it:string}{cmd:)} {cmd:LEVEL(}{it:real}{cmd:)} {cmd:CONF(}{it:string}{cmd:)} {cmd:LRES(}{it:int}{cmd:)} {cmd:DEC(}{it:int}{cmd:)} {cmd:SRES(}{it:string}{cmd:)} {cmd:DGRA(}{it:int}{cmd:)} {cmd:DHOL(}{it:int}{cmd:)} {cmd:SGRA(}{it:string}{cmd:)} {cmd:EGRA(}{it:string}{cmd:)} ] {p_end}
 
 {syntab :Y-Axis, X-Axis, Title, Caption, Legend, Overall}
 {synopt :{it:{help twoway_options}}}any of the options documented in 
 {bind:{bf:[G]} {it:twoway_options}}{p_end}
 {synoptline}
 
-{p}where {p_end}
 
-{p 8 8} {cmd:varlist} is a list of two variables of interest (variable of interest of the first distribution followed by that of the second distribution).  {p_end}
 
+
+{title:References}
+{p 4 8}Araar, A., J.-Y. Duclos, M. Audet and P. Makdissi (2009), Testing for pro-poorness of growth, with an application to Mexico, {it:Review of Income and Wealth}, 55, 853-881.{p_end}
+{p 4 8}Duclos, J.-Y. (2009), What is pro-poor?, {it:Social Choice and Welfare}, 32, 37-58.{p_end}
+{p 4 8}Ravallion, M. and S. Chen (2003), Measuring pro-poor growth, {it:Economics Letters}, 78, 93-99.{p_end}
 {title:Version} 15.0 and higher.
 
 {title:Description}
- {p}{cmd:gicur}: To estimate the growth incidence curve (see the detailed description below).{p_end}
 
-{title:Remarks:}
+{p}{cmd:gicur} draws the growth incidence curve of Ravallion and Chen (2003), with its confidence interval: the growth rate of the value of the person at the rank p, between the first distribution (before) and the second one (after). A dashed line shows the growth rate of the mean. {p_end}
 
-{p 4 7}{inp:1- Users should set their surveys' sampling design before using this module  (and save their data files). If the sampling design is not set, simple random sampling (SRS) will be automatically assigned by default.} {p_end}
-{p 4 7}{inp:2- For each of the two distributions, users can use the data file currently in memory or a stored data file.} {p_end}
+{p 4 8}{inp:GIC(p) = Q2(p)/Q1(p) - 1}{p_end}
+
+{p}Where the curve is above the line of the mean, the persons at this rank gain more than the average: the growth reduces inequality there. The curve is the dual pro-poor curve crv(2) of {help cpropoord}, which gives the other options: nona(), smooth(), band(). At p = 0 the ratio does not exist: it is not drawn. {p_end}
+
+{p}The two distributions come from one sample (one file, or the data in memory, with cond1() and cond2() for two groups, or two variables of the same households), or from two files. With one sample, the standard errors take the sampling design of {help svyset} and the covariance of the two curves, and the intervals use Student. With two files, the samples are independent: the two variances are added, and the intervals use the normal law. {p_end}
+
+{p}The results are kept in the file of sres(): the point, the curve, its standard error and the bounds of the confidence interval. {p_end}
+
 
 {title:Options}
-
 
 {p 0 4} {cmdab:file1}    The data of the first distribution: a stored file, or the name of an open frame (Stata 16 or higher). By default, the data in memory are used as they are, with the changes that are not saved. {p_end}
 
 {p 0 4} {cmdab:file2}    The data of the second distribution: a stored file, or the name of an open frame (Stata 16 or higher). By default, the data in memory are used as they are, with the changes that are not saved. {p_end}
 
-{p 0 4} {cmdab:hsize1}    Household size for the first distribution. For example, to compute poverty at the individual level, one will want to weight household-level observations by household size (in addition to sampling weights, best set in survey design).{p_end}
+{p 0 4} {cmdab:hsize1}    Household size for the first distribution, to count persons rather than households (the sampling weight comes from {help svyset}). {p_end}
 
-{p 0 4} {cmdab:hsize2}    Household size for the second distribution. For example, to compute poverty at the individual level, one will want to weight household-level observations by household size (in addition to sampling weights, best set in survey design). {p_end}
+{p 0 4} {cmdab:hsize2}    Household size for the second distribution, to count persons rather than households (the sampling weight comes from {help svyset}). {p_end}
 
-{p 0 4} {cmdab:cond1}    To set a logical expression that will capture a socio-demographic group for the first distribution (for example, zone==3). See the help for {help operator}. {p_end}
+{p 0 4} {cmdab:cond1}    A condition that selects a part of the first distribution, for example cond1(zone==1). {p_end}
 
-{p 0 4} {cmdab:cond2}    To set a logical expression that will capture a socio-demographic group for the second distribution (for example, zone==2 & education==5). See the help for {help operator}.{p_end}
+{p 0 4} {cmdab:cond2}    A condition that selects a part of the second distribution, for example cond2(zone==2). {p_end}
+
+{p 0 4} {cmdab:min}    The lowest percentile of the curve: 0 by default. {p_end}
+
+{p 0 4} {cmdab:max}    The highest percentile of the curve: 1 by default. {p_end}
+
+{p 0 4} {cmdab:partition}    The points of the curve: by default, partition(100), so 101 points between min() and max(). In the dialog box, a range given in the tab X axis goes to the minimum and the maximum of the tab Main. {p_end}
+
+{p 0 4} {cmdab:level}    The confidence level, in percent: 95 by default. {p_end}
+
+{p 0 4} {cmdab:conf}    The type of the confidence interval: "ts" (two-sided, the default), "lb" (lower bound) or "ub" (upper bound). {p_end}
+
+{p 0 4} {cmdab:lres}    If option "1" is selected, the points of the curve are shown in a table. Use partition() for a short table, for example partition(10). {p_end}
+
+{p 0 4} {cmdab:dec}    The number of decimals in the table of lres(1). {p_end}
+
+{p 0 4} {cmdab:sres}    To save the points of the curve in a Stata file, give the name of this file. {p_end}
+
+{p 0 4} {cmdab:dgra}    If option "0" is selected, the graph is not displayed. {p_end}
+
+{p 0 4} {cmdab:dhol}    If option "0" is selected, the horizontal line of reference is not drawn. {p_end}
+
+{p 0 4} {cmdab:sgra}    To save the graph in the format of Stata (*.gph), give the name of the file. {p_end}
+
+{p 0 4} {cmdab:egra}    To export the graph in another format, give the name of the file with its extension, for example fig.png, fig.pdf or fig.emf. {p_end}
 
 
-
-{p 0 4} {cmdab:min}    To set the minimum value for the range of the horizontal axis (percentiles). {p_end}
- 
-{p 0 4} {cmdab:max}    To set the maximum value for the range of the horizontal axis (percentiles). {p_end}
- 
-{p 0 4} {cmdab:lres}    If option "1" is selected, the (x,y) coordinates of the curves are listed. {p_end}
-
-{p 0 4} {cmdab:sres}    To save the coordinates of the curves in a Stata file, indicate the name of that file using this option. {p_end}
-
-{p 0 4} {cmdab:dgra}    If option "0" is selected, the graph is not displayed. By default, the graph is displayed. {p_end}
-
-{p 0 4} {cmdab:sgra}    To save the graph in Stata format (*.gph), indicate the name of the graph file using this option. {p_end}
-
-{p 0 4} {cmdab:egra}    To export the graph in an EPS or WMF format, indicate the name of the graph file using this option. {p_end}
-
-{p 0 4} {cmdab:level}   To set the confidence level of the confidence interval to be produced. {p_end}
-
-{p 0 4} {cmdab:conf}     To set the type of confidence interval desired: "ts" for two-sided, "lb" for lower-bounded and "ub" for upper-bounded.{p_end}
-
-
-{title:Detailed description:}
-
-The notation is the following:
-
-Q(p) : quantile at percentile p.
-
-                                  
-{title:[1] Growth incidence curve}    
-     	                                              
- 
-	GIC(p)  =  ( Q_2(p) - Q_1(p) ) / Q_1(p) 
-	                              
 {title:Examples}
+sysuse bkf94I, clear
+save file_1994, replace
+sysuse bkf98I, clear
+save file_1998, replace
+gicur exppc exppc, file1(file_1994) hsize1(size) file2(file_1998) hsize2(size)
+gicur exppc exppc, file1(file_1994) hsize1(size) file2(file_1998) hsize2(size) min(0.05) max(0.95) conf(lb)
 
-sysuse bkf94I, replace
-save data94, replace
-sysuse bkf98I, replace
-save data98, replace
-gicur exppc exppc, min(0) max(1) file1(data94) hsize1(size) file2(data98) hsize2(size)
 
 {title:Authors}
 Abdelkrim Araar
@@ -108,4 +91,3 @@ Jean-Yves Duclos
 
 {title:Contact}
 If you note any problems, please contact {bf:Abdelkrim Araar:} {browse "mailto:aabd@ecn.ulaval.ca"}
-
