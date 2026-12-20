@@ -19,138 +19,78 @@ INCLUDE header
 
 DIALOG main, label("DASP 3.10 | Difference/Ratio Between Consumption Dominance Curves --> cdomc2d command") tabtitle("Main")
 
-
-
 BEGIN
-  
-           
- 
-   
- GROUPBOX intvar       10     10    430  280,                      ///
+
+ GROUPBOX intvar       10     10    430  300,                      ///
            label("Variables of interest: ")
-           
-
-
-  
-  TEXT   txt_com1       20    +25     150      .,/*
- */   label("Component 1")  
-           
-  VARNAME  vn_c1      150    @     280      .,                  ///
-                     
-  
-    TEXT   txt_com2       20    +25     150      .,/*
- */   label("Component 2")  
-           
-  VARNAME  vn_c2      150    @     280      .,               
-
-  
-    TEXT     tx_var11      20    +25    180      .,                 ///
-           label("Welfare variable")  
-                   
-  VARNAME  vn_inc      150    @     280      .,                 ///
-           option(inc) 
-  
-
-
-           
-  TEXT     tx_var2      20    +25    150      .,                 ///
-           label("Size  variable:   ")  
-                   
+  TEXT     tx_l11    20    +25    130      .,                 ///
+           label("Component 1:")
+  VARNAME  vn_c1      150    @     280      .,
+  TEXT     tx_l12    20    +30    130      .,                 ///
+           label("Component 2:")
+  VARNAME  vn_c2      150    @     280      .,
+  TEXT     tx_l13    20    +30    130      .,                 ///
+           label("Welfare variable:")
+  VARNAME  vn_inc     150    @     280      .,                 ///
+           option(inc)
+  TEXT     tx_l14    20    +30    130      .,                 ///
+           label("Size variable:")
   VARNAME  vn_hs      150    @     280      .,                 ///
-           option(hsize) 
-  
-
- 
-           
-  TEXT     tx_var3      20    +25    150      .,                 ///
-           label("Group  variable:   ")  
-                   
+           option(hsize)
+  TEXT     tx_l15    20    +30    130      .,                 ///
+           label("Group variable:")
   VARNAME  vn_gr      150    @     280      .,                 ///
-           option(hgroup) 
-                   
-            
-    
+           option(hgroup)
 
-  GROUPBOX chk_per  450    10  430 280,                         ///
-           label("Parameters: ")        
-                   
-   
-      
-      TEXT  tndr     460    +35    170      .,                 ///  
-             label("Estimate:")                                   ///      
-          
-  
-   COMBOBOX  cb_dr      +170    @     230      .,                 ///
-            dropdownlist                                          ///
-            default(dif) contents(cb_dr)  values(cb_dr_val) option(est)  
-   
-   
-   TEXT txt_prc     460    +25    170      .,                 ///  
-                  label("Percentage of change in price:   ")                           
-       
-   EDIT  ed_prc    +170    @     230      .,                 ///
-              option(prc)    default(1)    
-   
-   TEXT txt_al     460    +35    170      .,                 ///  
-                  label("Order of dominance (s>=1) *:   ")                           
-       
-   EDIT  ed_ord    +170    @     230      .,                 ///
-              option(order)    default(1)    
+ GROUPBOX chk_per     450    10    430  300,                      ///
+           label("Parameters: ")
+  TEXT     tx_l16    460    +25    160      .,                 ///
+           label("Estimate:")
+  COMBOBOX cb_dr      630    @     240      .,                 ///
+           dropdownlist contents(cb_dr) values(cb_dr_val) default(dif) option(est)
+  TEXT     tx_l17    460    +30    160      .,                 ///
+           label("Change of the price (%):")
+  EDIT     ed_prc     630    @     240      .,                 ///
+           option(prc) default(1)
+  TEXT     tx_l18    460    +30    160      .,                 ///
+           label("Order of dominance (s):")
+  EDIT     ed_ord     630    @     60       .,                 ///
+           option(order) default(1)
+  TEXT     tx_l19    700    @    170      .,                 ///
+           label("s = alpha + 1")
+  TEXT     tx_l20    460    +30    160      .,                 ///
+           label("CD curves:")
+  COMBOBOX cb_cnor    630    @     240      .,                 ///
+           dropdownlist contents(cb_cnor) values(cb_cnor_val) default(no) option(cnor)
+  RADIO    rad_bu3    460    +35   160      .,                 ///
+           first label("One poverty line (z):") onclickon(script rb_3)
+  EDIT     ed_pline   630    @     240      .,                 ///
+           option(pline) default(10000)
+  TEXT     tx_min     630    +25   110      .,                 ///
+           label("Minimum:")
+  TEXT     tx_max     760    @     110      .,                 ///
+           label("Maximum:")
+  RADIO    rad_bu4    460    +20   160      .,                 ///
+           last label("Range of poverty lines:") onclickon(script rb_4)
+  EDIT     ed_min     630    @     110      .,                 ///
+           default(0) option(min)
+  EDIT     ed_max     760    @     110      .,                 ///
+           default(10000) option(max)
+  TEXT     tx_l21    460    +30    160      .,                 ///
+           label("Number of intervals:")
+  EDIT     ed_part    630    @     110      .,                 ///
+           default(100) option(partition)
 
-    
-    TEXT  tncost     460    +35    170      .,                 ///  
-             label("Normalized by the cost:")                                   ///      
-          
-  
-   COMBOBOX  cb_cnor      +170    @     230      .,                 ///
-            dropdownlist                                          ///
-            default(no) contents(cb_cnor)  values(cb_cnor_val) option(cnor)  
-			
-
-
-
-   RADIO    rad_bu3      460    +45     170      .,/*
- */ first label("Poverty line (z)")  onclickon(script rb_3)
- 
-
-           
-    EDIT  ed_pline      +170   @     230      .,                  ///
-                  option(pline)   default(10000)
-
-
-   TEXT    tx_min   630    +25    80      .,                    ///
-           label("Minimum:   ") 		                ///
-    		
-   TEXT    tx_max   740    @       80      .,                 ///
-           label("Maximum:   ") 
-           
-
-      RADIO    rad_bu4      460    +20     140      .,/*
- */ last label("Range of pov. line")    onclickon(script rb_4)                 
-   
-   EDIT    ed_min   630    @     80      .,                 ///
-           default(0) option(min)	  	             ///
-       		
-   EDIT    ed_max   740    @      80      .,                 ///
-           default(10000) option(max) 	
-   
-   TEXT txt_rm1     460    +35    280      .,                 ///  
-                  label("*: The order of dominance s = alpha+1 ")  
-   
- 
-        DEFINE _x 700
-     DEFINE _y 350
-     
+  DEFINE _x 700
+  DEFINE _y 350
   INCLUDE _bu_svyset
-  
+
 END
-
-
 
 LIST cb_cnor
 BEGIN
-  Not normalized
-  Normalized
+  Not normalised
+  Normalised by the mean
 END
 
 LIST cb_cnor_val
@@ -179,6 +119,7 @@ END
 
 SCRIPT rb_3
 BEGIN
+main.ed_part.disable
 main.ed_pline.enable
 main.ed_min.disable
 main.ed_max.disable
@@ -190,6 +131,7 @@ END
 
 SCRIPT rb_4
 BEGIN
+main.ed_part.enable
 main.ed_pline.disable
 main.ed_min.enable
 main.ed_max.enable
@@ -204,13 +146,13 @@ BEGIN
 					
 SPINNER  sp_dec    10       25      50	  .,		        /*
    		*/ label("Decimals")				/*
-   		*/ min(0) default(9) max(12)				/*
+   		*/ min(0) default(0) max(12)				/*
   		*/ option(dec)
 
-TEXT     sp_txt  70      25      160	  .,		                /*
-   		*/ label("Number of decimals")	
+TEXT     sp_txt  70      25      220	  .,		                /*
+   		*/ label("Number of decimals (0: automatic)")	
 
-CHECKBOX   chk_opd     +240    @    150    .,                   ///
+CHECKBOX   chk_opd     +260    @    200    .,                   ///
              label("Display standard errors") option(dste) default(1)
    		
 
@@ -382,6 +324,7 @@ END
 INCLUDE gr_line_options
 INCLUDE gr_yaxis
 INCLUDE gr_xaxis
+INCLUDE dasp_xrange
 INCLUDE gr_titles
 INCLUDE gr_legend
 INCLUDE gr_overall
@@ -391,6 +334,7 @@ HELP hlp1,   view("help cdomc2d")
 RESET res1
 PROGRAM command
 BEGIN
+	call program dasp_xrange
 	put "cdomc2d "
 	require  main.vn_c1
 	varlist [main.vn_c1]
@@ -410,6 +354,9 @@ BEGIN
 			optionarg main.ed_pline
 			optionarg main.ed_min
 			optionarg main.ed_max
+			if !main.ed_part.isdefault() {
+				optionarg main.ed_part
+			}
 
            	if !main.cb_dr.isdefault()    {
                                                          optionarg main.cb_dr

@@ -61,6 +61,10 @@ followed by the two variables of interest for the second distribution).  {p_end}
 by default. {p_end}
 {p 4 7} 2- For each of the two distributions, users can use the data file currently in memory or a stored data file. {p_end}
 
+{p 4 7} 3- The command shows how many points of the grid have less poverty in the first distribution, and in the second one, with the number of points where the difference is significant. Distribution 1 dominates when the difference P2 - P1 is never negative. These numbers are kept in r(): n_pos, n_lb, n_neg, n_ub, n_nil and n_grid. {p_end}
+
+{p 4 7} 4- When the lowest poverty line of a dimension is negative (for example, a height measured in standard deviations), the poverty gap of this dimension is not divided by the line. {p_end}
+
 {title:Options}
 
 

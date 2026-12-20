@@ -10,7 +10,7 @@ capture program drop _dasp_dbd
 program define _dasp_dbd, rclass
 version 15
 syntax [varlist(default=none numeric)], MODE(string) PART1(int) PART2(int) [H1(varname) H2(varname) ///
-	AL1(real 0) AL2(real 0) TT(real 0) ZZZ(real 0) TGR(int 1)]
+	AL1(real 0) AL2(real 0) TT(real 0) ZZZ(real 0) TGR(int 1) NOR1(int 1) NOR2(int 1)]
 if "`mode'" == "diff" {
 	mata: _dbd_diff(`part1', `part2', `zzz', `tgr')
 	return scalar ok = 1
@@ -34,7 +34,7 @@ if `stages' > 1 & "`fpc'" != "" exit
 if "`wtype'" != "" & "`wtype'" != "pweight" exit
 if "`su'" == "_n" local su ""
 mata: st_local("ok", strofreal(_dbd_grid("`varlist'", "`h1'", "`h2'", `al1', `al2', `part1', `part2', ///
-	"`mode'", "`w'", "`su'", "`st'", "`fpc'", `tt', `tgr')))
+	"`mode'", "`w'", "`su'", "`st'", "`fpc'", `tt', `tgr', `nor1', `nor2')))
 return scalar ok = `ok'
 end
 
@@ -61,20 +61,20 @@ real colvector _dbd_codes(string scalar v, real scalar n)
 }
 
 /* The functions of the two dimensions at every point of the grid: ((z - x)/z)^alpha if x < z, else 0. */
-real matrix _dbd_g(real colvector x, real rowvector z, real scalar al)
+real matrix _dbd_g(real colvector x, real rowvector z, real scalar al, real scalar nor)
 {
 	real matrix C, G, Zm, Xm
 	Zm = J(rows(x), 1, z); Xm = J(1, cols(z), x)
 	C = (Zm :> Xm)
 	if (al == 0) return(C)
-	G = ((Zm :- Xm) :/ Zm) :^ al
+	G = (nor ? (Zm :- Xm) :/ Zm : Zm :- Xm) :^ al
 	return(editmissing(G :* C, 0))
 }
 
 /* The PSU totals of the linearized ratio at every point of the grid, summed into the stratified variance. */
 real scalar _dbd_grid(string scalar vars, string scalar h1, string scalar h2, real scalar al1, real scalar al2,
 	real scalar p1, real scalar p2, string scalar mode, string scalar w, string scalar su, string scalar st,
-	string scalar fpc, real scalar tt, real scalar tgr)
+	string scalar fpc, real scalar tt, real scalar tgr, real scalar nor1, real scalar nor2)
 {
 	real colvector H1, H2, W, PSU, STR, F, sel, o, t1, t2
 	real matrix X, A1, B1, A2, B2, R1, R2, N1, N2, T, S1, S2, V, D, E, SD, LB, UB
@@ -93,9 +93,9 @@ real scalar _dbd_grid(string scalar vars, string scalar h1, string scalar h2, re
 	STR = (st != "" ? _dbd_codes(st, n) : J(n, 1, 1))
 	F = (fpc != "" ? st_data(., fpc) : J(n, 1, 0))
 	/* a point at zero with a negative welfare and alpha > 0: the loop drops that observation at that point only */
-	if ((al1 > 0 & min(t1) <= 0 & min(X[., 1]) < 0) | (al2 > 0 & min(t2) <= 0 & min(X[., 2]) < 0)) return(0)
+	if ((nor1 & al1 > 0 & min(t1) <= 0 & min(X[., 1]) < 0) | (nor2 & al2 > 0 & min(t2) <= 0 & min(X[., 2]) < 0)) return(0)
 	if (two) {
-		if ((al1 > 0 & min(t1) <= 0 & min(X[., 3]) < 0) | (al2 > 0 & min(t2) <= 0 & min(X[., 4]) < 0)) return(0)
+		if ((nor1 & al1 > 0 & min(t1) <= 0 & min(X[., 3]) < 0) | (nor2 & al2 > 0 & min(t2) <= 0 & min(X[., 4]) < 0)) return(0)
 	}
 	sel = (H1 :< .) :& (W :< .) :& (PSU :< .) :& (STR :< .) :& (F :< .)
 	if (two) sel = sel :& (H2 :< .)
@@ -106,13 +106,13 @@ real scalar _dbd_grid(string scalar vars, string scalar h1, string scalar h2, re
 	X = X[o, .]; H1 = H1[o]; H2 = H2[o]; W = W[o]; PSU = PSU[o]; STR = STR[o]; F = F[o]
 	n = rows(W)
 	/* the estimates: numerators of all the points in one product */
-	A1 = (W :* H1) :* _dbd_g(X[., 1], t1, al1)
-	B1 = _dbd_g(X[., 2], t2, al2)
+	A1 = (W :* H1) :* _dbd_g(X[., 1], t1, al1, nor1)
+	B1 = _dbd_g(X[., 2], t2, al2, nor2)
 	X1 = sum(W :* H1)
 	R1 = (A1' * B1) / X1
 	if (two) {
-		A2 = (W :* H2) :* _dbd_g(X[., 3], t1, al1)
-		B2 = _dbd_g(X[., 4], t2, al2)
+		A2 = (W :* H2) :* _dbd_g(X[., 3], t1, al1, nor1)
+		B2 = _dbd_g(X[., 4], t2, al2, nor2)
 		X2 = sum(W :* H2)
 		R2 = (A2' * B2) / X2
 	}

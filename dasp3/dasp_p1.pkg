@@ -111,3 +111,5 @@ f files/auxiliaries/_dasp_cvchk.ado
 f files/auxiliaries/_dasp_cvlist.ado
 f files/auxiliaries/dasp_xrange.idlg
 f files/auxiliaries/_dasp_prog.ado
+f files/auxiliaries/_dasp_dom.ado
+f files/auxiliaries/_dasp_cdom.ado

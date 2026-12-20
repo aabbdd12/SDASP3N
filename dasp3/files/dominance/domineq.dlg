@@ -260,12 +260,14 @@ LIST cb_nor
 BEGIN
   Lorenz curve(s)
   Generalised Lorenz curve(s)
+  Absolute Lorenz curve(s)
 END
 
 LIST cb_nor_val
 BEGIN
   nor
   gen
+  abs
 END
 
 LIST dt_src

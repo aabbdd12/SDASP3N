@@ -586,7 +586,7 @@ real matrix _dk_fder(real colvector Y, real colvector H, real rowvector Z, real 
 void _dk_svcd(string scalar y, string scalar h1, string scalar m1, string scalar x1, real scalar hh1,
 	string scalar h2, string scalar m2, string scalar x2, real scalar hh2, string scalar what, real scalar sgn,
 	real scalar byz, real scalar mn, real scalar mx, real scalar al, real scalar nor, real scalar ci,
-	real scalar tt, string scalar mat)
+	real scalar tt, string scalar mat, | real scalar np)
 {
 	struct _dk_des scalar D
 	real colvector Y, H1, X1, H2, X2, M1, M2
@@ -602,11 +602,12 @@ void _dk_svcd(string scalar y, string scalar h1, string scalar m1, string scalar
 		H2 = st_data(D.sel, h2); X2 = st_data(D.sel, x2)
 		M2 = (m2 == "" ? J(rows(Y), 1, sgn) : sgn :* st_data(D.sel, m2))
 	}
-	Z = mn :+ (0..100) :* ((mx - mn) / 100)
-	EST = J(1, 101, .); SE = EST; e = .; s = .
+	if (np >= .) np = 101
+	Z = (np == 1 ? mn : mn :+ (0..np-1) :* ((mx - mn) / (np - 1)))
+	EST = J(1, np, .); SE = EST; e = .; s = .
 	B = _dk_block(rows(Y))
-	for (a = 1; a <= 101; a = a + B) {
-		b = min((101, a + B - 1))
+	for (a = 1; a <= np; a = a + B) {
+		b = min((np, a + B - 1))
 		N1 = _dk_fder(Y, H1 :* M1, Z[|a \ b|], al, nor, hh1)
 		if (byz) N1 = N1 :* Z[|a \ b|]
 		if (what != "one") N2 = _dk_fder(Y, H2 :* M2, Z[|a \ b|], al, nor, hh2)
@@ -2265,5 +2266,157 @@ void _dk_svprog(string rowvector zs, real matrix M, string scalar h, string scal
 		if (P[j] == 0 | P[j] == 1) { SE[j] = 0; L[j] = 0; }
 	}
 	st_matrix(mat, (P, L, SE', L - tt :* SE', L + tt :* SE'))
+}
+end
+mata:
+/* ---------------------------------------------------------------------------------------------------------------------
+   Dominance (dompov, domineq): the ranges where the difference between two curves keeps its sign.
+   On the segment i, for x after X[i] and up to X[i+1], the difference is A[i] + B[i] h + C[i] h^2, with h = x - X[i]:
+   a step for the headcount, a line for the poverty gap and for the Lorenz curves, a parabola for the squared gap.
+   So the points where the curves cross are exact: they are the roots of these expressions, not points of a grid. */
+
+/* The ranges between mn and mx: from, to, sign of the difference (1, -1, or 0 where the curves are the same). */
+real matrix _dk_domr(real colvector X, real colvector A, real colvector B, real colvector C, real colvector SC, real scalar pw,
+	real scalar mn, real scalar mx)
+{
+	real colvector H, d, q, r1, r2, s, i, h, x, t, e, v, k
+	real matrix L, R
+	real scalar n, m
+	n = rows(X)
+	H = (n > 1 ? X[|2 \ n|] - X[|1 \ n-1|] : J(0, 1, .)) \ (mx > X[n] ? mx - X[n] : 0)
+	/* the roots inside each segment */
+	d = B:^2 - 4 :* A :* C
+	q = -(B + (2 :* (B :>= 0) :- 1) :* sqrt(d :* (d :> 0))) :/ 2
+	r1 = (C :!= 0) :* editmissing(q :/ C, 0) + (C :== 0) :* editmissing(-A :/ B, 0)
+	r2 = (C :!= 0) :* editmissing(A :/ q, 0)
+	L = (1::n), J(n, 1, 0)
+	s = selectindex((d :>= 0) :& (r1 :> 0) :& (r1 :< H)); if (rows(s)) L = L \ (s, r1[s])
+	s = selectindex((d :>= 0) :& (r2 :> 0) :& (r2 :< H)); if (rows(s)) L = L \ (s, r2[s])
+	if (rows(L) > n) L = L[order(L, (1, 2)), .]
+	i = L[., 1]; h = L[., 2]
+	x = X[i] + h
+	m = rows(x)
+	t = (m > 1 ? x[|2 \ m|] : J(0, 1, .)) \ (mx > x[m] ? mx : x[m])
+	/* the sign in the middle of each interval */
+	e = h + (t - x) :/ 2
+	v = A[i] + e :* (B[i] + e :* C[i])
+	s = sign(v) :* (abs(v) :> 1e-12 :* SC[i] :* (pw ? abs(X[i] + e):^pw : 1))
+	x = x :* (x :> mn) + mn :* (x :<= mn)
+	t = t :* (t :< mx) + mx :* (t :>= mx)
+	k = selectindex(t :> x)
+	if (rows(k) == 0) return(J(0, 3, .))
+	x = x[k]; t = t[k]; s = s[k]
+	/* a range where the curves are the same and that has no width, in the precision of the numbers, is only a crossing */
+	if (sum(B :!= 0)) {
+		k = selectindex((s :!= 0) :| (t - x :> 1e-9 * max(abs((mn, mx)))))
+		if (rows(k) == 0) return((mn, mx, 0))
+		x = x[k]; t = t[k]; s = s[k]
+	}
+	m = rows(s)
+	k = (m > 1 ? selectindex(1 \ (s[|2 \ m|] :!= s[|1 \ m-1|])) : 1)
+	R = x[k], J(rows(k), 1, .), s[k]
+	R[., 2] = (rows(k) > 1 ? x[k[|2 \ rows(k)|]] : J(0, 1, .)) \ t[m]
+	return(R)
+}
+
+/* One distribution: the value, its weight and, for a concentration curve, the ranking variable. */
+void _dk_domget(string scalar y, string scalar w, string scalar r, real scalar k)
+{
+	external real matrix _dk_d1, _dk_d2
+	real matrix M
+	M = st_data(., (y, w))
+	M = M, (r == "" ? M[., 1] : st_data(., r))
+	M = select(M, (rowmissing(M) :== 0) :& (M[., 2] :!= 0))
+	if (rows(M)) M = M[order((M[., 3], M[., 1], (1::rows(M))), (1, 2, 3)), .]
+	if (k == 1) _dk_d1 = M
+	else _dk_d2 = M
+	st_numscalar("_dk_dn", rows(M))
+}
+
+/* Poverty dominance: al = order - 1. The difference is P2 - P1 (not normalised by the line: its sign is the same). */
+void _dk_dompov(real scalar al, real scalar mn0, real scalar mx0, string scalar out)
+{
+	external real matrix _dk_d1, _dk_d2
+	real colvector Y, W1, W2, F, S, Q, D, G, u, o, z
+	real scalar n, s1, s2, mn, mx
+	real matrix R
+	n = rows(_dk_d1)
+	Y = _dk_d1[., 1] \ _dk_d2[., 1]
+	W1 = _dk_d1[., 2] \ J(rows(_dk_d2), 1, 0)
+	W2 = J(n, 1, 0) \ _dk_d2[., 2]
+	n = rows(Y)
+	o = order(Y, 1)
+	Y = Y[o]; W1 = W1[o]; W2 = W2[o]
+	s1 = quadsum(W1); s2 = quadsum(W2)
+	u = (n > 1 ? selectindex((Y[|2 \ n|] :!= Y[|1 \ n-1|]) \ 1) : 1)
+	F = quadrunningsum(W1)[u] :/ s1
+	D = quadrunningsum(W2)[u] :/ s2
+	G = (F :> D) :* F + (F :<= D) :* D
+	D = D - F
+	if (al >= 1) S = (quadrunningsum(W2 :* Y) :/ s2 - quadrunningsum(W1 :* Y) :/ s1)[u]
+	if (al == 2) Q = (quadrunningsum(W2 :* Y :* Y) :/ s2 - quadrunningsum(W1 :* Y :* Y) :/ s1)[u]
+	Y = Y[u]
+	z = J(rows(Y), 1, 0)
+	mn = (mn0 < . ? mn0 : min((0, Y[1])))
+	mx = (mx0 < . ? mx0 : Y[rows(Y)])
+	if (al == 0) R = _dk_domr(Y, D, z, z, G, 0, mn, mx)
+	if (al == 1) R = _dk_domr(Y, Y :* D - S, D, z, G, 1, mn, mx)
+	if (al == 2) R = _dk_domr(Y, Y :* (Y :* D - 2 :* S) + Q, 2 :* (Y :* D - S), D, G, 2, mn, mx)
+	st_numscalar("_dk_dmn", mn); st_numscalar("_dk_dmx", mx); st_numscalar("_dk_dy1", Y[1])
+	_dk_domout(R, out)
+}
+
+/* The Lorenz or concentration curve of one distribution: the shares p, the ordinates; the origin is the first point. */
+real matrix _dk_domlor(real matrix M, string scalar type)
+{
+	real colvector P, L
+	P = quadrunningsum(M[., 2]); L = quadrunningsum(M[., 2] :* M[., 1])
+	if (type == "abs") L = (L - P :* (L[rows(L)] / P[rows(P)])) :/ P[rows(P)]
+	else L = L :/ (type == "gen" ? P[rows(P)] : L[rows(L)])
+	P = P :/ P[rows(P)]
+	return((0 \ P), (0 \ L))
+}
+
+/* A curve at the points p (sorted), by linear interpolation between its own points. */
+real colvector _dk_domint(real matrix C, real colvector p)
+{
+	real matrix T
+	real colvector i, o
+	T = (C[., 1] \ p), (J(rows(C), 1, 0) \ J(rows(p), 1, 1))
+	o = order(T, (1, 2))
+	i = runningsum(T[o, 2] :== 0)
+	i = select(i, T[o, 2])
+	i = i - (i :== rows(C))
+	return(C[i, 2] + (C[i :+ 1, 2] - C[i, 2]) :* (p - C[i, 1]) :/ (C[i :+ 1, 1] - C[i, 1]))
+}
+
+/* Inequality dominance: the difference is curve 2 - curve 1, between p = 0 and p = 1. */
+void _dk_domineq(string scalar type, string scalar out)
+{
+	external real matrix _dk_d1, _dk_d2
+	real matrix C1, C2
+	real colvector p, D, B, z
+	real scalar n
+	C1 = _dk_domlor(_dk_d1, type); C2 = _dk_domlor(_dk_d2, type)
+	p = uniqrows(C1[., 1] \ C2[., 1])
+	D = _dk_domint(C2, p) - _dk_domint(C1, p)
+	n = rows(p)
+	D[n] = (type == "gen" ? D[n] : 0)
+	B = ((D[|2 \ n|] - D[|1 \ n-1|]) :/ (p[|2 \ n|] - p[|1 \ n-1|])) \ 0
+	z = J(n, 1, 0)
+	_dk_domout(_dk_domr(p, D, B, z, J(n, 1, max(abs(C1[., 2] \ C2[., 2]))), 0, 0, 1), out)
+}
+
+/* The table of the ranges (400 rows at most) and the number of intersections. */
+void _dk_domout(real matrix R, string scalar out)
+{
+	real colvector s
+	real scalar n
+	st_numscalar("_dk_dr", rows(R))
+	s = select(R[., 3], R[., 3] :!= 0)
+	n = rows(s)
+	st_numscalar("_dk_di", (n > 1 ? sum(s[|2 \ n|] :!= s[|1 \ n-1|]) : 0))
+	st_matrix(out, rows(R) > 400 ? R[|1, 1 \ 400, 3|] : R)
+	rmexternal("_dk_d1"); rmexternal("_dk_d2")
 }
 end

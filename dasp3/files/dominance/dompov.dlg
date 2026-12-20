@@ -32,20 +32,21 @@ BEGIN
                
             
               
-  GROUPBOX chk_per  230    240  360 110,                         ///
-           label("Dominance order (s): ")         ///
-  
-           
-       
-  COMBOBOX dom_or    +10   +25     340      .,                  ///
+  GROUPBOX chk_per  230    240  440 115,                         ///
+           label("Parameters: ")
+  TEXT     tx_or     240    +25     150      .,                  ///
+            label("Order of dominance (s):")
+  COMBOBOX dom_or    400     @      260      .,                  ///
             contents(dom_order)   values(dom_order_val)  option(order) ///
-            dropdownlist 
-  TEXT     tx_rm1    @   +20     340      .,                  ///
-            label("The parameter s = alpha + 1 ")         ///
-                                          
-          
-     
- 
+            dropdownlist
+  TEXT     tx_rm1    400    +20     260      .,                  ///
+            label("s = alpha + 1")
+  TEXT     tx_zz     240    +30     150      .,                  ///
+            label("Poverty lines (from, to):")
+  EDIT     ed_zmin   400     @      120      .,                  ///
+            option(zmin)
+  EDIT     ed_zmax   540     @      120      .,                  ///
+            option(zmax)
 END
 
 
@@ -64,9 +65,9 @@ END
 
 LIST dom_order
 BEGIN
-  First order
-  Second order
-  Third order
+  First order (poverty headcount)
+  Second order (poverty gap)
+  Third order (squared poverty gap)
 END
 
 LIST dom_order_val
@@ -218,6 +219,8 @@ INCLUDE comon1
                         
 
                        optionarg main.dom_or
+			optionarg main.ed_zmin
+			optionarg main.ed_zmax
 
                                       
                                        if !resop.sp_dec.isdefault() {

@@ -1,80 +1,67 @@
 {smcl}
-{* August 2021}{...}
+{* December 2026}{...}
 {hline}
 {hi:DASP 3.10 : Distributive Analysis Stata Package}{right:{bf:PEP}}
 help for {hi:domineq }{right:Dialog box:  {bf:{dialog domineq}}}
 {hline}
 
-{title: Inequality dominance} 
+{title:Inequality dominance}
 
-{p 8 10}{cmd:domineq}  {it:varlist}  {cmd:,} [ 
-{cmd:FILE1(}{it:string}{cmd:)}  
-{cmd:FILE2(}{it:string}{cmd:)} 
-{cmd:RANK1(}{it:varname}{cmd:)}  
-{cmd:RANK2(}{it:varname}{cmd:)} 
-{cmd:HSIZE1(}{it:string}{cmd:)}  
-{cmd:HSIZE2(}{it:string}{cmd:)} 
-{cmd:COND1(}{it:string}{cmd:)}  
-{cmd:COND2(}{it:string}{cmd:)}  
-{cmd:TYPE(}{it:string}{cmd:)}
-{cmd:DEC(}{it:int}{cmd:)}
-{cmd:ETHIC(}{it:string}{cmd:)}
-]
-
-{p}where {p_end}
-
-{p 8 8} {cmd:varlist} is a list of two variables (variables of interest for the first and the second distributions).  {p_end}
+{p 8 12}{cmd:domineq}  {it:var1 var2}{cmd:,} [ {cmd:FILE1(}{it:string}{cmd:)} {cmd:FILE2(}{it:string}{cmd:)} {cmd:HSize1(}{it:varname}{cmd:)} {cmd:HSize2(}{it:varname}{cmd:)} {cmd:COND1(}{it:string}{cmd:)} {cmd:COND2(}{it:string}{cmd:)} {cmd:RANK1(}{it:varname}{cmd:)} {cmd:RANK2(}{it:varname}{cmd:)} {cmd:TYPE(}{it:string}{cmd:)} {cmd:ETHIC(}{it:string}{cmd:)} {cmd:DEC(}{it:int}{cmd:)} ] {p_end}
 
 {title:Version} 15.0 and higher.
 
 {title:Description}
- {p}{cmd:domineq}: can be used to: {p_end}
- 
-{p 4 8}{inp:. Test for inequality dominance using Lorenz curves;}{p_end}
-{p 4 8}{inp:. Test for progressivity based on Lorenz and concentration curves.}{p_end}
- 
 
-{title:Remark(s)}
-{p 4 6}{inp:1-} Users should set their surveys' sampling design before using this module 
- (and save their data files). If the sampling design is not set, simple random sampling (SRS) will be automatically assigned 
-by default. {p_end}
- {p 4 6}{inp:2- For each of the two distributions, users can use the data file currently in memory or a stored data file.} {p_end}
+{p}{cmd:domineq} compares two Lorenz curves, or two concentration curves, for all the percentiles, and gives the percentiles at which they cross. {it:var1} is the variable of the first curve, {it:var2} that of the second one. {p_end}
 
- {p 4 6}{inp:3- This module is based on Araar's (2006) theoretical developments.} {p_end}
+{p}When the Lorenz curve of distribution 1 is below that of distribution 2 for all the percentiles, distribution 1 is more unequal: this is true for the Gini index and for all the usual indices of inequality. With type(gen), the distribution with the higher generalised Lorenz curve has more welfare. {p_end}
+
+{p}With rank1() or rank2(), the curve is a concentration curve: for example, the concentration curve of a tax below the Lorenz curve of the gross income shows a progressive tax. {p_end}
+
+{p}The table has one row for each range of percentiles with the same ranking. The results are kept in r(): r(n_inter), the number of intersections, and r(ranges), the matrix of the ranges (from, to, the lower curve: 1, 2, or 0 for the same curves). {p_end}
+
+
 {title:Options}
-
 
 {p 0 4} {cmdab:file1}    The data of the first distribution: a stored file, or the name of an open frame (Stata 16 or higher). By default, the data in memory are used as they are, with the changes that are not saved. {p_end}
 
 {p 0 4} {cmdab:file2}    The data of the second distribution: a stored file, or the name of an open frame (Stata 16 or higher). By default, the data in memory are used as they are, with the changes that are not saved. {p_end}
 
-{p 0 4} {cmdab:hsize1}    Household size for the first distribution. For example, to compute inequality at the individual level, one will want to weight household-level observations by household size (in addition to sampling weights, best set in survey design).{p_end}
+{p 0 4} {cmdab:hsize1}    Household size for the first distribution, to count persons rather than households (the sampling weight comes from {help svyset}). {p_end}
 
-{p 0 4} {cmdab:hsize2}    Household size for the second distribution. For example, to compute inequality at the individual level, one will want to weight household-level observations by household size (in addition to sampling weights, best set in survey design). {p_end}
+{p 0 4} {cmdab:hsize2}    Household size for the second distribution, to count persons rather than households (the sampling weight comes from {help svyset}). {p_end}
 
-{p 0 4} {cmdab:rank1}    To set the ranking variable for the first distribution. {p_end}
+{p 0 4} {cmdab:cond1}    A condition that selects a part of the first distribution, for example cond1(zone==1). {p_end}
 
-{p 0 4} {cmdab:rank2}    To set the ranking variable for the second distribution.{p_end}
+{p 0 4} {cmdab:cond2}    A condition that selects a part of the second distribution, for example cond2(zone==2). {p_end}
+
+{p 0 4} {cmdab:rank1}    The variable that ranks the households of the first distribution: its curve is then a concentration curve. {p_end}
+
+{p 0 4} {cmdab:rank2}    The variable that ranks the households of the second distribution. {p_end}
+
+{p 0 4} {cmdab:type}    The curves: "nor" (the default), the Lorenz curves; "gen", the generalised Lorenz curves (the Lorenz curve times the mean); "abs", the absolute Lorenz curves (the shares of the gaps to the mean). {p_end}
 
 {p 0 4} {cmdab:ethic}    The households with the same value of the ranking variable. By default, they keep the order of the data. With ethic(balanced), they receive the same rank: the share of the population with a lower value, plus half of the share of the population with this value. They share their ethical weights: the result does not depend on the order of the data. {p_end}
 
-{p 0 4} {cmdab:cond1}    To set a logical expression that will capture a socio-demographic group for the first distribution (for example, zone==3). See the help for {help operator}. {p_end}
-
-{p 0 4} {cmdab:cond2}    To set a logical expression that will capture a socio-demographic group for the second distribution (for example, zone==2 & education==5). See the help for {help operator}.{p_end}
-
-{p 0 4} {cmdab:dec}    To set the number of decimals used in the display of results. {p_end}
+{p 0 4} {cmdab:dec}    The number of decimals in the table: 3 by default. {p_end}
 
 
 {title:Examples}
-
-sysuse bkf94I,  replace
+sysuse bkf94I, clear
 save file_1994, replace
-sysuse bkf98I,  replace
+sysuse bkf98I, clear
 save file_1998, replace
-domineq exppc exppcz, file1(file_1994.dta) hsize1(size) file2(file_1998.dta) hsize2(size) type(nor)
+domineq exppc exppcz, file1(file_1994) hsize1(size) file2(file_1998) hsize2(size)
+domineq exppc exppcz, file1(file_1994) hsize1(size) file2(file_1998) hsize2(size) type(gen)
+sysuse can6, clear
+domineq X N
+domineq T X, rank1(X)
 
-{title:Reference(s)}
-{p 4 4 2} Araar Abdelkrim (2006).{browse "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=938555": Poverty, Inequality & Stochastic Dominance, the Theory and Practice: Illustration with Burkina Faso Surveys},  CIRPEE, WP:34-06, Laval University.{p_end}
+
+{title:Reference}
+{p 4 8}Araar, Abdelkrim (2006), {browse "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=938555":Poverty, Inequality and Stochastic Dominance, Theory and Practice: Illustration with Burkina Faso Surveys}, CIRPEE Working Paper 06-34, Universite Laval.{p_end}
+
 
 
 {title:Authors}
@@ -84,5 +71,3 @@ Jean-Yves Duclos
 
 {title:Contact}
 If you note any problems, please contact {bf:Abdelkrim Araar:} {browse "mailto:aabd@ecn.ulaval.ca"}
-
-
