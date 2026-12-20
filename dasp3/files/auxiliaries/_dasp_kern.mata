@@ -5,80 +5,6 @@
    of order 1 to 3, reflection).
    clorenz, diclorenz, cfgt, dicfgt, cdomc, cdomc2d, itargetg, itargetc: the estimates of a curve and their
    standard errors for the sampling design, all the points in one pass; ogtpr: the optimal transfers.
-   clorenz, diclorenz, cfgt, dicfgt, cdomc, cdomc2d, itargetg, itargetc: the estimates of a curve and their
-   standard errors for the sampling design, all the points in one pass; ogtpr: the optimal transfers.
-   clorenz, diclorenz, cfgt, dicfgt, cdomc, cdomc2d, itargetg, itargetc: the estimates of a curve and their
-   standard errors for the sampling design, all the points in one pass; ogtpr: the optimal transfers.
-   clorenz, diclorenz, cfgt, dicfgt, cdomc, cdomc2d, itargetg, itargetc: the estimates of a curve and their
-   standard errors for the sampling design, all the points in one pass; ogtpr: the optimal transfers.
-   clorenz, diclorenz, cfgt, dicfgt, cdomc, cdomc2d, itargetg, itargetc: the estimates of a curve and their
-   standard errors for the sampling design, all the points in one pass; ogtpr: the optimal transfers.
-   clorenz, diclorenz, cfgt, dicfgt, cdomc, cdomc2d, itargetg, itargetc: the estimates of a curve and their
-   standard errors for the sampling design, all the points in one pass; ogtpr: the optimal transfers.
-   clorenz, diclorenz, cfgt, dicfgt, cdomc, cdomc2d, itargetg, itargetc: the estimates of a curve and their
-   standard errors for the sampling design, all the points in one pass; ogtpr: the optimal transfers.
-   clorenz, diclorenz, cfgt, dicfgt, cdomc, cdomc2d, itargetg, itargetc: the estimates of a curve and their
-   standard errors for the sampling design, all the points in one pass; ogtpr: the optimal transfers.
-   clorenz, diclorenz, cfgt, dicfgt, cdomc, cdomc2d, itargetg, itargetc: the estimates of a curve and their
-   standard errors for the sampling design, all the points in one pass; ogtpr: the optimal transfers.
-   clorenz, diclorenz, cfgt, dicfgt, cdomc, cdomc2d, itargetg, itargetc: the estimates of a curve and their
-   standard errors for the sampling design, all the points in one pass; ogtpr: the optimal transfers.
-   clorenz, diclorenz, cfgt, dicfgt, cdomc, cdomc2d, itargetg, itargetc: the estimates of a curve and their
-   standard errors for the sampling design, all the points in one pass; ogtpr: the optimal transfers.
-   clorenz, diclorenz, cfgt, dicfgt, cdomc, cdomc2d, itargetg, itargetc: the estimates of a curve and their
-   standard errors for the sampling design, all the points in one pass; ogtpr: the optimal transfers.
-   clorenz, diclorenz, cfgt, dicfgt, cdomc, cdomc2d, itargetg, itargetc: the estimates of a curve and their
-   standard errors for the sampling design, all the points in one pass; ogtpr: the optimal transfers.
-   clorenz, diclorenz, cfgt, dicfgt, cdomc, cdomc2d, itargetg, itargetc: the estimates of a curve and their
-   standard errors for the sampling design, all the points in one pass; ogtpr: the optimal transfers.
-   clorenz, diclorenz, cfgt, dicfgt, cdomc, cdomc2d, itargetg, itargetc: the estimates of a curve and their
-   standard errors for the sampling design, all the points in one pass; ogtpr: the optimal transfers.
-   clorenz, diclorenz, cfgt, dicfgt, cdomc, cdomc2d, itargetg, itargetc: the estimates of a curve and their
-   standard errors for the sampling design, all the points in one pass; ogtpr: the optimal transfers.
-   clorenz, diclorenz, cfgt, dicfgt, cdomc, cdomc2d, itargetg, itargetc: the estimates of a curve and their
-   standard errors for the sampling design, all the points in one pass; ogtpr: the optimal transfers.
-   clorenz, diclorenz, cfgt, dicfgt, cdomc, cdomc2d, itargetg, itargetc: the estimates of a curve and their
-   standard errors for the sampling design, all the points in one pass; ogtpr: the optimal transfers.
-   clorenz, diclorenz, cfgt, dicfgt, cdomc, cdomc2d, itargetg, itargetc: the estimates of a curve and their
-   standard errors for the sampling design, all the points in one pass; ogtpr: the optimal transfers.
-   clorenz, diclorenz, cfgt, dicfgt, cdomc, cdomc2d, itargetg, itargetc: the estimates of a curve and their
-   standard errors for the sampling design, all the points in one pass; ogtpr: the optimal transfers.
-   clorenz, diclorenz, cfgt, dicfgt, cdomc, cdomc2d, itargetg, itargetc: the estimates of a curve and their
-   standard errors for the sampling design, all the points in one pass; ogtpr: the optimal transfers.
-   clorenz, diclorenz, cfgt, dicfgt, cdomc, cdomc2d, itargetg, itargetc: the estimates of a curve and their
-   standard errors for the sampling design, all the points in one pass; ogtpr: the optimal transfers.
-   clorenz, diclorenz, cfgt, dicfgt, cdomc, cdomc2d, itargetg, itargetc: the estimates of a curve and their
-   standard errors for the sampling design, all the points in one pass; ogtpr: the optimal transfers.
-   clorenz, diclorenz, cfgt, dicfgt, cdomc, cdomc2d, itargetg, itargetc: the estimates of a curve and their
-   standard errors for the sampling design, all the points in one pass; ogtpr: the optimal transfers.
-   clorenz, diclorenz, cfgt, dicfgt, cdomc, cdomc2d, itargetg, itargetc: the estimates of a curve and their
-   standard errors for the sampling design, all the points in one pass; ogtpr: the optimal transfers.
-   clorenz, diclorenz, cfgt, dicfgt, cdomc, cdomc2d, itargetg, itargetc: the estimates of a curve and their
-   standard errors for the sampling design, all the points in one pass; ogtpr: the optimal transfers.
-   clorenz, diclorenz, cfgt, dicfgt, cdomc, cdomc2d, itargetg, itargetc: the estimates of a curve and their
-   standard errors for the sampling design, all the points in one pass; ogtpr: the optimal transfers.
-   clorenz, diclorenz, cfgt, dicfgt, cdomc, cdomc2d, itargetg, itargetc: the estimates of a curve and their
-   standard errors for the sampling design, all the points in one pass; ogtpr: the optimal transfers.
-   clorenz, diclorenz, cfgt, dicfgt, cdomc, cdomc2d, itargetg, itargetc: the estimates of a curve and their
-   standard errors for the sampling design, all the points in one pass; ogtpr: the optimal transfers.
-   clorenz, diclorenz, cfgt, dicfgt, cdomc, cdomc2d, itargetg, itargetc: the estimates of a curve and their
-   standard errors for the sampling design, all the points in one pass; ogtpr: the optimal transfers.
-   clorenz, diclorenz, cfgt, dicfgt, cdomc, cdomc2d, itargetg, itargetc: the estimates of a curve and their
-   standard errors for the sampling design, all the points in one pass; ogtpr: the optimal transfers.
-   clorenz, diclorenz, cfgt, dicfgt, cdomc, cdomc2d, itargetg, itargetc: the estimates of a curve and their
-   standard errors for the sampling design, all the points in one pass; ogtpr: the optimal transfers.
-   clorenz, diclorenz, cfgt, dicfgt, cdomc, cdomc2d, itargetg, itargetc: the estimates of a curve and their
-   standard errors for the sampling design, all the points in one pass; ogtpr: the optimal transfers.
-   clorenz, diclorenz, cfgt, dicfgt, cdomc, cdomc2d, itargetg, itargetc: the estimates of a curve and their
-   standard errors for the sampling design, all the points in one pass; ogtpr: the optimal transfers.
-   clorenz, diclorenz, cfgt, dicfgt, cdomc, cdomc2d, itargetg, itargetc: the estimates of a curve and their
-   standard errors for the sampling design, all the points in one pass; ogtpr: the optimal transfers.
-   clorenz, diclorenz, cfgt, dicfgt, cdomc, cdomc2d, itargetg, itargetc: the estimates of a curve and their
-   standard errors for the sampling design, all the points in one pass; ogtpr: the optimal transfers.
-   clorenz, diclorenz, cfgt, dicfgt, cdomc, cdomc2d, itargetg, itargetc: the estimates of a curve and their
-   standard errors for the sampling design, all the points in one pass; ogtpr: the optimal transfers.
-   clorenz, diclorenz, cfgt, dicfgt, cdomc, cdomc2d, itargetg, itargetc: the estimates of a curve and their
-   standard errors for the sampling design, all the points in one pass; ogtpr: the optimal transfers.
    Each function does in one pass what the earlier version did with one Stata command per point. */
 
 mata:
@@ -2418,5 +2344,370 @@ void _dk_domout(real matrix R, string scalar out)
 	st_numscalar("_dk_di", (n > 1 ? sum(s[|2 \ n|] :!= s[|1 \ n-1|]) : 0))
 	st_matrix(out, rows(R) > 400 ? R[|1, 1 \ 400, 3|] : R)
 	rmexternal("_dk_d1"); rmexternal("_dk_d2")
+}
+end
+mata:
+/* ==== the distributive tools (chapter 12): means and shares, cdf, quantiles, densities, regressions, surfaces ==========
+   the ratios sum(w N)/sum(w X) with the standard errors of svy: ratio, the whole design for each one. v1 and v2: the names of
+   the variables, N and X in turn; with v2, the second ratios too and the differences.
+   out: one row for each ratio: est, se (one distribution); est1, se1, est2, se2, est2 - est1, se (two) */
+void _dk_mratio(string rowvector v1, string rowvector v2, string scalar out)
+{
+	struct _dk_des scalar D
+	real scalar k, K, two
+	real rowvector e, s
+	real matrix R, N1, X1, N2, X2
+	two = (cols(v2) > 0); K = cols(v1) / 2
+	D = _dk_desget(_dk_known((v1, v2)), 1)
+	R = J(K, (two ? 6 : 2), .); e = .; s = .
+	for (k = 1; k <= K; k++) {
+		N1 = st_data(D.sel, v1[2 * k - 1]); X1 = st_data(D.sel, v1[2 * k])
+		_dk_ratio(D, N1, X1, J(0, 0, .), J(0, 1, .), "one", 1, e, s)
+		R[k, 1] = e; R[k, 2] = s
+		if (!two) continue
+		N2 = st_data(D.sel, v2[2 * k - 1]); X2 = st_data(D.sel, v2[2 * k])
+		_dk_ratio(D, N2, X2, J(0, 0, .), J(0, 1, .), "one", 1, e, s)
+		R[k, 3] = e; R[k, 4] = s
+		_dk_ratio(D, N1, X1, N2, X2, "dif", 1, e, s)
+		R[k, 5] = e; R[k, 6] = s
+	}
+	st_matrix(out, R)
+}
+
+/* two samples: M1 = (est1, se1) and M2 = (est2, se2) give (est1, se1, est2, se2, est2 - est1, se), in M1 */
+void _dk_difmat(string scalar m1, string scalar m2)
+{
+	real matrix A, B
+	A = st_matrix(m1); B = st_matrix(m2)
+	st_matrix(m1, (A, B, B[., 1] - A[., 1], sqrt(A[., 2]:^2 + B[., 2]:^2)))
+}
+/* M = (est, se) gives (est, se, est - tt se, est + tt se) */
+void _dk_addci(string scalar m, real scalar tt)
+{
+	real matrix A
+	A = st_matrix(m)
+	st_matrix(m, (A, A[., 1] - tt * A[., 2], A[., 1] + tt * A[., 2]))
+}
+
+/* ---- the points of a curve: a grid of part intervals, or the different values of the data between mn and mx (part = 0) */
+real colvector _dk_gpts(struct _dk_cv scalar S, real scalar mn, real scalar mx, real scalar part)
+{
+	return(_dk_points((part ? J(0, 1, .) : (rows(S.gv) ? S.Y[., 1] : vec(S.Y))), mn, mx, part))
+}
+
+/* the share of the weight with Y <= z, at each z of Z (increasing) */
+real colvector _dk_cdfz(real colvector Y, real colvector W, real colvector Z)
+{
+	real colvector o, y, c, R
+	real scalar i, j, n
+	o = order(Y, 1); y = Y[o]; c = runningsum(W[o], 1); n = rows(y); i = 0
+	R = J(rows(Z), 1, 0)
+	if (n == 0) return(J(rows(Z), 1, .))
+	for (j = 1; j <= rows(Z); j++) {
+		while (i < n) {
+			if (y[i + 1] > Z[j]) break
+			i++
+		}
+		if (i) R[j] = (i == n ? 1 : c[i] / c[n])
+	}
+	return(R)
+}
+
+/* the sums of W z^q exp(-z^2/2), z = (X_j - x)/h, q = 0..D, at the points P (any order), from all the pairs (_dk_lsum) */
+real matrix _dk_kmoms(real colvector X, real matrix W, real colvector P, real scalar h, real scalar D)
+{
+	real colvector A, o, g, pos
+	real matrix B, T, Z
+	real scalar n
+	n = rows(X)
+	A = X \ P; B = W \ J(rows(P), cols(W), 0)
+	o = order(A, 1); T = panelsetup(A[o], 1)
+	Z = _dk_lsum(A[o][T[., 1]], panelsum(B[o, .], T), h, D)
+	g = J(rows(A), 1, 0); g[T[., 1]] = J(rows(T), 1, 1)
+	pos = J(rows(A), 1, .); pos[o] = runningsum(g)
+	return(Z[pos[|n + 1 \ rows(A)|], .])
+}
+
+/* E[Y|X], its derivative (dnp) or the conditional standard deviation (ksd) at the points P: up to 201 points, _dk_est; more points, or many observations,
+   the same formulas from the sums of _dk_kmoms; a point with almost no observation around it is computed pair by pair.
+   pos: the observation left out of its own prediction (vgen with nw), or an empty vector */
+real colvector _dk_npe(real colvector X0, real colvector Y0, real colvector W0, real colvector P, real scalar h,
+	string scalar approach, string scalar type, real colvector pos)
+{
+	real colvector s, X, Y, W, e, r, M0, T0, w
+	real matrix Z, M, b
+	real scalar j
+	s = selectindex((W0 :> 0) :& (W0 :< .))
+	if (rows(s) == 0 | rows(P) == 0) return(J(rows(P), 1, .))
+	if (type == "ksd") {
+		e = _dk_npe(X0, Y0, W0, P, h, "nw", "npr", J(0, 1, .))
+		return(sqrt(rowmax((_dk_npe(X0, Y0 :^ 2, W0, P, h, "nw", "npr", J(0, 1, .)) - e :^ 2, J(rows(P), 1, 0)))))
+	}
+	X = X0[s]; Y = Y0[s]; W = W0[s]
+	if (rows(P) <= 201 & rows(P) * rows(X) <= 2e7 & !rows(pos)) return(_dk_est(X, Y, W, P, h, approach, type, J(0, 1, .)))
+	e = J(rows(P), 1, .)
+	Z = _dk_kmoms(X, (W, W :* Y), P, h, (approach == "nw" ? (type == "dnp") : 4))
+	M0 = Z[., 1]; T0 = Z[., 2]
+	if (approach == "nw") {
+		if (type == "dnp") e = (Z[., 4] :/ M0 - Z[., 3] :* T0 :/ M0:^2) :/ h
+		else {
+			if (rows(pos)) {
+				w = W0[pos]; M0 = M0 - w; T0 = T0 - w :* Y0[pos]
+			}
+			e = T0 :/ M0
+		}
+	}
+	else {
+		for (j = 1; j <= rows(P); j++) {
+			M = (Z[j, 1], Z[j, 3], Z[j, 5] / 2 \ Z[j, 3], Z[j, 5], Z[j, 7] / 2 \ Z[j, 5] / 2, Z[j, 7] / 2, Z[j, 9] / 4)
+			if (hasmissing(M)) continue
+			b = invsym(M) * (Z[j, 2] \ Z[j, 4] \ Z[j, 6] / 2)
+			e[j] = (type == "dnp" ? b[2] / h : b[1])
+		}
+	}
+	r = selectindex((P :< .) :& ((M0 :< 1e-9 * max(M0)) :| (M0 :>= .)))
+	if (rows(r)) {
+		if (rows(pos)) e[r] = _dk_est(X0, Y0, W0, P[r], h, approach, type, pos[r])
+		else e[r] = _dk_est(X, Y, W, P[r], h, approach, type, J(0, 1, .))
+	}
+	return(e)
+}
+
+/* the density (den) or its derivative (dde) at the points P, as _dk_den; more than 201 points, or many observations: the sums of _dk_kmoms */
+real colvector _dk_dens(real colvector Y, real colvector W, real colvector P, real scalar h, string scalar type,
+	string scalar bcor, real scalar border, real scalar Wt)
+{
+	real matrix Z
+	real colvector e
+	real rowvector c
+	real scalar j, d, ll, ul
+	ll = min(Y); ul = max(Y); d = (type == "dde")
+	if (rows(P) <= 201 & rows(P) * rows(Y) <= 2e7) return(_dk_den(Y, W, P, h, type, bcor, border, ll, ul, Wt))
+	if (bcor == "reflec") Z = _dk_kmoms(Y \ 2 * ll :- Y \ 2 * ul :- Y, W \ W \ W, P, h, d)
+	else Z = _dk_kmoms(Y, W, P, h, d + 2 * (bcor == "renor"))
+	e = Z[., d + 1]
+	if (bcor == "renor") {
+		for (j = 1; j <= rows(P); j++) {
+			c = _dk_renor(P[j], ll, ul, h, border)
+			e[j] = (P[j] < ll | P[j] > ul ? 0 : c[1] * Z[j, d + 1] - c[2] * Z[j, d + 2] + c[3] / 2 * Z[j, d + 3])
+		}
+	}
+	if (d) e = e :/ h
+	else e = rowmax((e, J(rows(P), 1, 0)))
+	return(e :/ (h * sqrt(2 * pi()) * Wt))
+}
+
+/* the bandwidth of Silverman from the data of a curve (moments of summarize [aw], detail); rate: the exponent of n */
+real scalar _dk_silv(real colvector X, real colvector W, real scalar c, real scalar rate)
+{
+	real scalar a, s, n, sw, m
+	string scalar t, w
+	real colvector r
+	n = rows(X); t = st_tempname(); w = st_tempname()
+	(void) st_addvar("double", (t, w))
+	r = (1::n)
+	st_store(r, (t, w), (X, W))
+	stata("qui su " + t + " [aw=" + w + "], detail")
+	a = (st_numscalar("r(p75)") - st_numscalar("r(p25)")) / 1.34
+	s = st_numscalar("r(sd)")
+	st_dropvar((t, w))
+	return(c * (a < s ? a : s) * n^rate)
+}
+
+real scalar _dk_silvar(string scalar x, string scalar y, string scalar w, real scalar c, real scalar rate)
+{
+	real colvector r
+	r = _dk_rows(x, y, w)
+	return(_dk_silv(st_data(r, x), st_data(r, w), c, rate))
+}
+
+/* the curves of a variable: cmd = cdf, quantile (type lev, nor, abs), density (type den, dde). H: the widths of window used.
+   popb = 2: the density of a group over the whole population */
+void _dk_cvtool(string scalar cmd, string rowvector ys, string scalar w, string scalar g, string scalar type, real scalar mn, real scalar mx,
+	real scalar part, real scalar band, string scalar bcor, real scalar border, real scalar popb, string scalar hs)
+{
+	external real matrix _dk_C
+	struct _dk_cv scalar S
+	real colvector Y, W, R, P
+	real scalar k, m
+	real rowvector H
+	S = _dk_cvget(ys, "", w, g, 0)
+	P = (cmd == "quantile" ? _dk_points((part ? J(0, 1, .) : _dk_shares(S)), mn, mx, part) : _dk_gpts(S, mn, mx, part))
+	_dk_C = P, J(rows(P), S.K, .); H = J(1, S.K, band)
+	for (k = 1; k <= S.K; k++) {
+		_dk_cvone(S, k, Y, W, R)
+		if (rows(Y) == 0) continue
+		if (cmd == "cdf") _dk_C[., k + 1] = _dk_cdfz(Y, W, P)
+		else if (cmd == "quantile") {
+			m = quadsum(W :* Y) / quadsum(W)
+			R = _dk_qgrid(Y, W, P, mn)
+			_dk_C[., k + 1] = (type == "nor" ? R :/ m : (type == "abs" ? R :- m : R))
+		}
+		else {
+			if (band == 0) H[k] = _dk_silv(Y, W, .9, -1/5)
+			_dk_C[., k + 1] = _dk_dens(Y, W, P, H[k], type, bcor, border, (popb == 2 & rows(S.gv) ? quadsum(select(S.W, S.W :< .)) : quadsum(W)))
+		}
+	}
+	st_matrix(hs, H)
+}
+
+/* the curves of cnpe: each y, or the first y for each group (the first curve: the population if pop = 1). bandg = 1: the window of each group from
+   its own observations; 0: one window, from all the observations. With one point (part = -1), x = mn. ci = 1: the standard errors too, in _dk_E */
+void _dk_cvnpe(string rowvector ys, string scalar x, string scalar w, string scalar g, real scalar pop, string scalar rtype, string scalar approach,
+	string scalar type, real scalar mn, real scalar mx, real scalar part, real scalar band, real scalar bandg, real scalar ci, string scalar hs)
+{
+	external real matrix _dk_C, _dk_E
+	struct _dk_cv scalar S
+	real colvector Y, W, R, P, Q, s, r0
+	real scalar k, h, c, r
+	real rowvector H
+	S = _dk_cvget(ys, x, w, g, pop)
+	s = selectindex(rowmissing((S.W, S.R)) :== 0)
+	c = (type == "dnp" ? 1.00927 : .9); r = (type == "dnp" ? -1/7 : -1/5)
+	h = (band ? band : _dk_silv(S.R[s], S.W[s], c, r))
+	if (part < 0) P = mn
+	else if (rtype == "prc") P = _dk_points((part ? J(0, 1, .) : _dk_xshares(S)), mn, mx, part)
+	else P = _dk_points((part ? J(0, 1, .) : S.R), mn, mx, part)
+	_dk_C = P, J(rows(P), S.K, .); H = J(1, S.K, h)
+	if (ci) _dk_E = J(rows(P), S.K, .)
+	for (k = 1; k <= S.K; k++) {
+		_dk_cvone(S, k, Y, W, R)
+		if (rows(Y) == 0) continue
+		if (bandg & rows(S.gv) & !(S.pop & k == 1)) H[k] = _dk_silv(R, W, c, r)
+		Q = (rtype != "prc" ? P : (part < 0 ? _dk_qpoint(R, W, mn) : _dk_qgrid(R, W, P, mn)))
+		_dk_C[., k + 1] = _dk_npe(R, Y, W, Q, H[k], approach, type, J(0, 1, .))
+		if (ci) _dk_E[., k] = _dk_se(R, Y, W, Q, H[k])
+		// no data, no estimate: the curve of a group stops at its lowest and at its highest x
+		if (rtype != "prc") {
+			r0 = selectindex(Q :< min(R) :| Q :> max(R))
+			if (rows(r0)*cols(r0)) {
+				_dk_C[r0, k + 1] = J(rows(r0), 1, .)
+				if (ci) _dk_E[r0, k] = J(rows(r0), 1, .)
+			}
+		}
+	}
+	st_matrix(hs, H)
+}
+real colvector _dk_xshares(struct _dk_cv scalar S)
+{
+	real colvector Y, W, R, P
+	real scalar k
+	P = J(0, 1, .)
+	for (k = 1; k <= S.K; k++) {
+		_dk_cvone(S, k, Y, W, R)
+		W = runningsum(W[order((R, (1::rows(R))), (1, 2))])
+		P = P \ W :/ W[rows(W)]
+	}
+	return(P)
+}
+
+/* the value predicted at the x of each observation, in the new variable nv; nw: without the observation itself */
+void _dk_npgen(string scalar y, string scalar x, string scalar w, real scalar h, string scalar approach, string scalar type, string scalar nv)
+{
+	real colvector r, X, Y, W, P, e
+	r = _dk_rows(x, y, w)
+	X = st_data(r, x); Y = st_data(r, y); W = st_data(r, w); P = st_data(., x); e = J(rows(P), 1, .)
+	if (approach == "nw" & type == "npr") e[r] = _dk_npe(X, Y, W, X, h, approach, type, (1::rows(r)))
+	else e = _dk_npe(X, Y, W, P, h, approach, type, J(0, 1, .))
+	st_store(., nv, e)
+}
+
+/* the cdf and the quantile curves with their standard errors for the sampling design: mat = (x, est, se, lower, upper) at np points.
+   cdf: H (Y <= z) over H. quantile: Q(p), with the scores (p - (Y <= q)) H / f(q), f the density of the group at q;
+   nor: Q(p)/mean, abs: Q(p) - mean, the mean being estimated too */
+void _dk_svtool(string scalar cmd, string scalar y, string scalar h, string scalar f, string scalar type, real scalar mn, real scalar mx,
+	real scalar tt, string scalar mat, real scalar np)
+{
+	struct _dk_des scalar D
+	real colvector Y, H, W, P, Q, F, s, L
+	real rowvector SE, e, z, u
+	real matrix N
+	real scalar a, b, B, m
+	D = _dk_desget(_dk_known((y, h, f)), 1)
+	Y = st_data(D.sel, y); H = st_data(D.sel, h); W = st_data(D.sel, f); s = selectindex(W :> 0)
+	P = mn :+ (0::np - 1) :* ((mx - mn) / (np - 1))
+	SE = J(1, np, .); e = .; z = .; B = _dk_block(rows(Y))
+	if (cmd == "cdf") L = _dk_cdfz(Y[s], W[s], P)
+	else {
+		Q = _dk_qgrid(Y[s], W[s], P, mn); m = quadsum(W[s] :* Y[s]) / quadsum(W[s])
+		F = _dk_dens(Y[s], W[s], Q, _dk_silv(Y[s], W[s], .9, -1/5), "den", "no", 1, quadsum(W[s]))
+		L = (type == "nor" ? Q :/ m : (type == "abs" ? Q :- m : Q))
+	}
+	for (a = 1; a <= np; a = a + B) {
+		b = min((np, a + B - 1)); u = P[|a \ b|]'
+		if (cmd == "cdf") N = H :* (J(1, b - a + 1, Y) :<= J(rows(Y), 1, u))
+		else {
+			N = (J(rows(Y), 1, u) - (J(1, b - a + 1, Y) :<= J(rows(Y), 1, Q[|a \ b|]'))) :/ F[|a \ b|]'
+			if (type == "nor") N = N :/ m - (Y :- m) * (Q[|a \ b|]' :/ m^2)
+			if (type == "abs") N = N :- (Y :- m)
+			N = H :* editmissing(N, 0)
+		}
+		_dk_ratio(D, N, H, J(0, 0, .), J(0, 1, .), "one", 1, e, z)
+		SE[|a \ b|] = z
+	}
+	st_matrix(mat, (P, L, SE', L - tt :* SE', L + tt :* SE'))
+}
+
+/* the shares of the quantile groups: y, its total by group of r (the variable that ranks); the groups: the households whose cumulated weight is in
+   ((k-1)/K, k/K]. out: for each group the share and its standard error; cum: the groups 1 to k. gr: the variable that receives the group */
+void _dk_quinsh(string scalar y, string scalar r, string scalar h, string scalar f, real scalar K, real scalar cum, string scalar out, string scalar gr)
+{
+	struct _dk_des scalar D
+	real colvector Y, R, H, W, o, c, G, s, L
+	real rowvector P, Q, V, e, z
+	real matrix N
+	real scalar n, k
+	D = _dk_desget(_dk_known((y, r, h, f)), 1)
+	Y = st_data(D.sel, y); R = st_data(D.sel, r); H = st_data(D.sel, h); W = st_data(D.sel, f)
+	n = rows(Y); o = order((R, (1::n)), (1, 2))
+	c = runningsum(W[o]); c = c :/ c[n]
+	G = J(n, 1, 1); s = J(n, 1, 1)
+	for (k = 2; k <= K; k++) s = s + (c :> (k - 1) / K + 1e-12)
+	s[n] = K; G[o] = s
+	if (gr != "") st_store(D.sel, gr, G)
+	L = J(K, 1, .)
+	for (k = 1; k <= K; k++) L[k] = quadsum(W :* Y :* (cum ? G :<= k : G :== k)) / quadsum(W :* Y)
+	P = (0..K) :/ K; s = selectindex(W :> 0)
+	Q = _dk_qgrid(R[s], W[s], P', 0)'
+	if (y == r) V = Q
+	else V = _dk_est(R[s], Y[s], W[s], Q', _dk_silv(R[s], W[s], .9, -1/5), "nw", "npr", J(0, 1, .))'
+	N = _dk_lnum(Y, H, R, P, Q, V, "nor")
+	N[., 1] = J(n, 1, 0); N[., K + 1] = H :* Y
+	N = (cum ? N[|1, 2 \ ., .|] : N[|1, 2 \ ., .|] - N[|1, 1 \ ., K|])
+	e = .; z = .
+	_dk_ratio(D, N, H :* Y, J(0, 0, .), J(0, 1, .), "one", 1, e, z)
+	if (cum) z[K] = 0
+	st_matrix(out, (L, z'))
+}
+
+/* the joint density (band h1, h2) or the joint distribution of two variables on a grid: the variables v3 = (x, y, z), one row for each point,
+   the first coordinate outside. f(x, y) = sum w K1 K2 / (2 pi h1 h2 sum w): one product of matrices */
+void _dk_joint(string scalar v1, string scalar v2, string scalar w, string scalar what, real scalar h1, real scalar h2, real scalar mn1, real scalar mx1,
+	real scalar p1, real scalar mn2, real scalar mx2, real scalar p2)
+{
+	external real matrix _dk_C
+	real colvector r, X, Y, W
+	real rowvector a, b
+	real matrix A, B, F
+	real scalar i, j, n, S, step
+	r = _dk_rows(v1, v2, w); W = st_data(r, w); r = select(r, W :> 0)
+	X = st_data(r, v1); Y = st_data(r, v2); W = st_data(r, w); n = rows(r); S = quadsum(W)
+	a = mn1 :+ (0..p1) :* ((mx1 - mn1) / p1); b = mn2 :+ (0..p2) :* ((mx2 - mn2) / p2)
+	F = J(p1 + 1, p2 + 1, 0); step = max((1000, floor(8e6 / (p1 + p2 + 2))))
+	for (i = 1; i <= n; i = j + 1) {
+		j = min((n, i + step - 1))
+		A = J(1, p1 + 1, X[|i \ j|]); B = J(1, p2 + 1, Y[|i \ j|])
+		if (what == "den") {
+			A = exp(-0.5 :* ((A :- a) :/ h1):^2); B = exp(-0.5 :* ((B :- b) :/ h2):^2)
+		}
+		else {
+			A = (A :<= a); B = (B :<= b)
+		}
+		F = F + cross(A, W[|i \ j|], B)
+	}
+	F = F :/ S
+	if (what == "den") F = F :/ (h1 * h2 * 2 * pi())
+	if (what == "ind") F = _dk_cdfz(X, W, a') * _dk_cdfz(Y, W, b')'
+	_dk_C = (a' # J(p2 + 1, 1, 1)), (J(p1 + 1, 1, 1) # b'), vec(F')
 }
 end

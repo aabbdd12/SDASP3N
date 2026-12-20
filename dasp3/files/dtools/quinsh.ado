@@ -1,114 +1,114 @@
-*! version 1.0.0  21nov2008
-/**************************************/
-/* By   : Araar Abdelkrim  (2005)     */
-/* Universite Laval, Quebec, Canada   */
-/* email : aabd@ecn.ulaval.ca         */
-/* Phone : 1 418 656 7507             */
-/* module: quinsh                     */
-/* Date  : 21-11-2008                 */
-/**************************************/
-
-#delim ;
-capture program drop quinsh;
-program define quinsh, rclass sortpreserve;
-version 9.0;
-syntax varlist(min=1)[,  hsize(varname) PARtition(int 4) DEC(int 6) DGRaph(int 0) type(string) vname(string)];
-/* the observations with a missing value are left out, with a warning; the command then runs on the others */
-qui _dasp_left `varlist' `hsize', count;
-if (r(N) > 0) {;
-preserve;
-_dasp_left `varlist' `hsize';
-quinsh `0';
-return add;
-exit;
-}; 
-tokenize `varlist';
-qui sort `1', stable;
-local hweight=""; 
-_dasp_wvar; 
-local hweight=`"`e(wvar)'"';
-cap ereturn clear;
-tempvar fw;
-qui gen `fw'=1;
-if ("`hsize'"~="")   qui replace `fw' = `hsize';
-if ("`hweight'"~="")       qui replace `fw'=`fw'*`hweight';
-tempvar perc;
-qui     gen `perc' =  sum(`fw');
-qui replace `perc' = `perc'/`perc'[_N];
-cap drop _qgr;
-gen _qgr=1;
-
-local pas = 1/`partition';
-local step1=0;
-local step2=`pas';
-forvalues i=1/`partition'{;
-qui replace _qgr=`i' if ((`perc'>`step1') & (`perc'<=`step2'));
-local step1=`step2';
-local step2=`step1'+`pas';
-local po = `i';
-};
-qui count;
-qui replace _qgr=`po' in `r(N)';
-
-tempvar q_in_sh; gen `q_in_sh' = 0;
-qui sum `1' [aw=`fw']; local su = `r(sum)';
-tempvar mlab;
-gen `mlab'="Quant_Group_";
-if `partition'== 4 qui  replace `mlab'="Quartile_";
-if `partition'== 5 qui  replace `mlab'="Quintile_";
-if `partition'== 10 qui replace `mlab'="Decile_";
-
-                        local qgroup ="Quantiles Groups (`partition' Partitions)";
-if `partition'== 4      local qgroup="Quartiles";
-if `partition'== 5      local qgroup="Quintiles";
-if `partition'== 10     local qgroup="Deciles"; 
-
-forvalues i=1/`partition'{;
-                      qui sum `1' [aw=`fw'] if _qgr==`i'; 
-if ("`type'"=="cum")  qui sum `1' [aw=`fw'] if _qgr<=`i'; 
-qui replace `q_in_sh' = `r(sum)'/`su' in `i';
-
-local z=""; if (`i'<=9 & `partition' > 9) local z="0";
-qui replace `mlab' = `mlab'[`i']+"`z'"+"`i'" in `i';
-};
-
-				local title = "Income share" ;
-if ("`type'"=="cum")	local title = "Cumulative income share" ;
-
-tempname table;
-	_dasp_tab new, col(2) group(`hgroup') level(`level');
-	_dasp_tab width  20|24  ;
-	_dasp_tab strcolor . .  ;
-	_dasp_tab numcolor yellow yellow  ;
-	_dasp_tab numfmt %16.0g  %16.`dec'f  ;
-       if ("`hsize'"!="")   di as text     "{col 5}Household size  :  `hsize'";
-       if ("`hweight'"!="") di as text     "{col 5}Sampling weight :  `hweight'";
-      _dasp_tab sep, top;
-	_dasp_tab titles "Group  " "`title'" ;
-	_dasp_tab sep, mid;
-	forvalues i=1/`partition'{;
-           		_dasp_tab row `mlab'[`i'] `q_in_sh'[`i']; 
-	};
-     _dasp_tab sep,bot;
-
-#delim ;
-if (`dgraph'==1) {;
-preserve;
-qui keep in 1/`partition';
-sort `q_in_sh', stable;
-graph hbar (asis) `q_in_sh',
-                over(`mlab', sort((first) `q_in_sh')  descending) stack
-                title( "`title' by `qgroup'") bar(1, fcolor(blue%40) fintensity(inten20) lcolor(white))  graphregion(fcolor(white) margin(medlarge))
-                 ;
-restore;
-};
-if ("`vname'" ~="") {;
-cap drop `vname';
-gen `vname' = _qgr;
-};
-cap drop _qgr;
-end;
-
-
-
-
+*! quinsh: the shares of the quantile groups, with their standard errors (DASP 3.10)
+*! Conceived and programmed by Dr. Araar Abdelkrim, Universite Laval, Quebec, Canada (2006-2026)
+capture program drop quinsh
+program define quinsh, rclass
+version 15
+* dgraph(1) of the former versions: horizontal bars
+local 0 : subinstr local 0 "dgraph(1)" "dgra(2)"
+local 0 : subinstr local 0 "dgraph(0)" ""
+_dasp_gpick `0'
+syntax varlist(min=1 numeric) [, HSize(varname numeric) RANK(varname numeric) PARtition(int 4) TYPE(string) VNAME(string) CONF(string) LEVEL(real 95) DEC(int 4)]
+if (!inlist("`type'", "", "cum", "nor")) {
+	di as err "type(`type') is not possible: write type(cum) for the cumulative shares"
+	exit 198
+}
+if (!inrange(`partition', 2, 100)) {
+	di as err "partition() must be between 2 and 100: the number of groups"
+	exit 198
+}
+if ("`conf'" == "") local conf ts
+if (!inlist("`conf'", "ts", "lb", "ub")) {
+	di as err "conf(`conf') is not possible: write ts (two-sided), lb (lower bound) or ub (upper bound)"
+	exit 198
+}
+if ("`vname'" != "") {
+	confirm name `vname'
+	if (`: word count `vname'' > 1) {
+		di as err "vname(): one name"
+		exit 198
+	}
+	if ("`rank'" == "" & `: word count `varlist'' > 1) {
+		di as err "vname() needs one variable, or the option rank(): the groups are those of one variable"
+		exit 198
+	}
+}
+_dasp_kern
+local cum = ("`type'" == "cum")
+tempvar hs fw gr
+qui svyset
+local w "`r(wvar)'"
+qui _dasp_left `varlist' `hsize' `rank', count
+if (r(N) > 0) {
+	tempvar out
+	qui gen byte `out' = 0
+	foreach v in `varlist' `hsize' `rank' `w' {
+		qui replace `out' = 1 if missing(`v')
+	}
+	di as text "Warning : " as res r(N) as text " observation`=cond(r(N) == 1, "", "s")' with missing values left out"
+}
+quietly {
+	svyset
+	if ("`r(settings)'" == ", clear") svyset _n, vce(linearized)
+	gen double `hs' = 1
+	if ("`hsize'" != "") replace `hs' = `hsize'
+	if ("`out'" != "") replace `hs' = . if `out'
+	gen double `fw' = `hs'
+	if ("`w'" != "") replace `fw' = `fw'*`w'
+	if ("`vname'" != "") gen int `gr' = .
+	_dasp_df
+	local tt = invttail(r(N_units) - r(N_strata), (100 - `level')/100/cond("`conf'" == "ts", 2, 1))
+}
+local s = cond(`partition' == 4, "Quartile", cond(`partition' == 5, "Quintile", cond(`partition' == 10, "Decile", "Group")))
+foreach v of local varlist {
+	capture assert `v' >= 0 if `hs' < .
+	if (_rc) di as text "Note: `v' has negative values: a share can be negative, or greater than 1."
+}
+di _n as text in white "{col 5}Estimate          :  " cond(`cum', "cumulative shares", "shares") " of the `=lower("`s'")'s`=cond("`s'" == "Group", " (`partition' groups of the same population)", "")'"
+if ("`rank'" != "") di as text "{col 5}Ranking variable  :  `rank'"
+if ("`hsize'" != "") di as text "{col 5}Household size    :  `hsize'"
+if ("`w'" != "") di as text "{col 5}Sampling weight   :  `w'"
+_dasp_tab new, col(5) level(`level')
+_dasp_tab numfmt . %18.`dec'f %18.`dec'f %18.`dec'f %18.`dec'f
+_dasp_tab titles "`s'" "Estimate" "STE" "LB" "UB"
+local K : word count `varlist'
+local req `"`_gind'"'
+if (`"`req'"' != "") {
+	tempname P
+	tempfile F
+	postfile `P' str80 nam str32 gvar double(code kind sec est se lb ub) using `F'
+}
+tempname M
+local i 0
+foreach v of local varlist {
+	local ++i
+	tempname S
+	mata: _dk_quinsh("`v'", "`=cond("`rank'" != "", "`rank'", "`v'")'", "`hs'", "`fw'", `partition', `cum', "`S'", "`=cond("`vname'" != "" & `i' == 1, "`gr'", "")'")
+	matrix colnames `S' = `v' se_`i'
+	matrix `M' = (nullmat(`M'), `S')
+	if (`K' > 1) _dasp_tab section "`v'"
+	if (`"`req'"' != "" & `K' > 1) post `P' ("`v'") ("`v'") (.) (0) (`i') (.) (.) (.) (.)
+	forvalues k = 1/`partition' {
+		local n "`s' `k'"
+		local lb = cond("`conf'" == "ub", ., `S'[`k', 1] - `tt'*`S'[`k', 2])
+		local ub = cond("`conf'" == "lb", ., `S'[`k', 1] + `tt'*`S'[`k', 2])
+		_dasp_tab row "`n'" `S'[`k',1] `S'[`k',2] `lb' `ub'
+		if (`"`req'"' != "") post `P' ("`n'") ("`v'") (`k') (1) (`i') (`S'[`k', 1]) (`S'[`k', 2]) (`lb') (`ub')
+	}
+}
+_dasp_tab sep, bot
+if ("`vname'" != "") {
+	capture drop `vname'
+	rename `gr' `vname'
+	label variable `vname' "`s's of `=cond("`rank'" != "", "`rank'", "`varlist'")'"
+	di as text "(new variable: `vname', the `=lower("`s'")' of each observation)"
+}
+if (`"`req'"' != "") {
+	postclose `P'
+	preserve
+	qui use `F', clear
+	_dasp_gindf, iname("`=cond(`cum', "Cumulative share", "Share")' of the total (%)") fac(100) level(`level') conf(`conf') keeporder `req'
+	restore
+}
+return matrix shares = `M'
+return scalar partition = `partition'
+end

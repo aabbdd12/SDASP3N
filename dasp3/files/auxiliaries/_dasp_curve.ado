@@ -160,11 +160,20 @@ if (!strpos(`"`options'"', "order(")) local lg `"`lg' order(`order')"'
 if (`: word count `order'' == 1 & !strpos(`"`options'"', "legend(")) local lg off
 local m5 = (`max' - `min')/5
 if ("`xlab'" == "") local xlab "`min'(`m5')`max'"
+* very small values, as those of a density: 0.00001 and not 1.000e-05
+local yfm ""
+local ymx 0
+foreach v of local ylist {
+	qui summarize `v'
+	if (r(N) > 0) local ymx = max(`ymx', abs(r(min)), abs(r(max)))
+}
+if (`ymx' > 0 & `ymx' < 0.001) local yfm "format(%18.`=min(14, ceil(-log10(`ymx'/4)))'f)"
+
 if (`"`subtitle'"' != "") local subtitle `"subtitle(`subtitle')"'
 local fr ""
 if ("`frame'" != "") local fr "ilcolor(black) ilwidth(vthin) ilpattern(solid) ilalign(outside)"
 twoway `g', legend(`lg') title(`title') `subtitle' ytitle(`ytitle', margin(r=2)) xtitle(`xtitle') ///
-	xscale(range(`min' `max')) xlabel(`xlab', labsize(small) nogrid) ylabel(, labsize(small) angle(horizontal) nogrid) ///
+	xscale(range(`min' `max')) xlabel(`xlab', labsize(small) nogrid) ylabel(, labsize(small) angle(horizontal) nogrid `yfm') ///
 	plotregion(margin(zero) `fr') graphregion(fcolor(white) margin(medlarge)) `options'
 if (`"`sgra'"' != "") graph save `"`sgra'"', replace
 if (`"`egra'"' != "") {

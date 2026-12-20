@@ -12,6 +12,7 @@ local dif  = el(_ms_pop, 1, 5)
 local sdif = el(_ms_pop, 1, 6)
 #delimit ;
 if ("`test'" ~= "") {;
+       local _ft = cond(max(abs(`dif'), `sdif') >= 1000, "%14.2f", "%10.6f");
        local name1 = upper("D2_`index'");
        local name2 = upper("D1_`index'");
 
@@ -40,9 +41,9 @@ if ("`test'" ~= "") {;
                 abbrev(`"`name1'"',16) as txt ///
                 " - " as res abbrev(`"`name2')"',16)  ;   
 						 
-                dis  _col(2) as txt  "- The estimate   (ma)       " as res _col(44) " =" %10.6f  `dif'  ; 
-				dis  _col(2) as txt  "- The test value (m0)       " as res _col(44) " =" %10.6f  `test'  ; 
-				dis  _col(2) as txt  "- The STE             " as res _col(44) " ="  %10.5f  `sdif'  ; 
+                dis  _col(2) as txt  "- The estimate   (ma)       " as res _col(44) " =" `_ft'  `dif'  ; 
+				dis  _col(2) as txt  "- The test value (m0)       " as res _col(44) " =" `_ft'  `test'  ; 
+				dis  _col(2) as txt  "- The STE             " as res _col(44) " =" `_ft'  `sdif'  ; 
 				dis  _col(2) as txt  "- The t-student -(ma-m0)/ste- of the test" as res _col(44)" =  "%10.4f  `t' ;
 			    dis  _col(2) as txt  "- The degree of freedom " as res _col(44)" =  "%10.0f  `df' ;
 

@@ -29,7 +29,7 @@ DIALOG res,  tabtitle("Graphical Results")
     
     FILE  fnamegs      80    @     340      .,                 ///
     label ("Browse...")    save option(sgra)                   ///
-    filter("Stata Gragh (*.gph)|*.gph|All Files (*.*)|*.*")
+    filter("Stata Graph (*.gph)|*.gph|All Files (*.*)|*.*")
     
     TEXT  chk_op5     20    +25    40      .,                 ///  
                    label("Export:")                                  ///      
@@ -37,7 +37,7 @@ DIALOG res,  tabtitle("Graphical Results")
         
         FILE  fnamege      80    @     340      .,                 ///
         label ("Browse...")    save option(egra)                   ///
-        filter("MetaFile (*.wmf)|*.wmf|EPS (*.eps)|*.eps")
+        filter("PNG (*.png)|*.png|PDF (*.pdf)|*.pdf|EPS (*.eps)|*.eps|Enhanced MetaFile (*.emf)|*.emf")
     
     
 END

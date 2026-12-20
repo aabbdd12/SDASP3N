@@ -1,57 +1,66 @@
 {smcl}
-{* August 2021}{...}
+{* December 2026}{...}
 {hline}
 {hi:DASP 3.10 : Distributive Analysis Stata Package}{right:{bf:PEP}}
-help for {hi:quinsh }
+help for {hi:quinsh }{right:Dialog box:  {bf:{dialog quinsh}}}
 {hline}
 
-{title: Income share and cumulative income share by quantile groups} 
+{title:Shares of the quantile groups}
 
-{p 8 10}{cmd:quinsh}  {it:varname}  {cmd:,} [ 
-{cmd:HSize(}{it:varname}{cmd:)}
-{cmd:PARtition(}{it:int}{cmd:)}
-{cmd:TYPE(}{it:string}{cmd:)}
-{cmd:VNAME(}{it:string}{cmd:)}
-{cmd:DEC(}{it:string}{cmd:)}
-{cmd:DGRaph(}{it:string}{cmd:)}]
- 
-
+{p 8 12}{cmd:quinsh}  {it:varlist}{cmd:,} [ {cmd:HSize(}{it:varname}{cmd:)} {cmd:RANK(}{it:varname}{cmd:)} {cmd:PARtition(}{it:int}{cmd:)} {cmd:TYPE(}{it:string}{cmd:)} {cmd:VNAME(}{it:string}{cmd:)} {cmd:LEVEL(}{it:real}{cmd:)} {cmd:CONF(}{it:string}{cmd:)} {cmd:DEC(}{it:int}{cmd:)} {cmd:DGRA(}{it:int}{cmd:)} {cmd:SGRA(}{it:string}{cmd:)} {cmd:EGRA(}{it:string}{cmd:)} {cmd:SRES(}{it:string}{cmd:)} {cmd:GCOL(}{it:string}{cmd:)} ] {p_end}
 
 {title:Version} 15.0 and higher.
 
 {title:Description}
-{cmd:quinsh}  estimates the income share and cumulative income share by percentile groups. For instance, if the indicated group partition is 5, income shares are provided by quintiles.  
 
-{p}Users should set their surveys' sampling design before using this module (and save their data files). If the sampling design is not set, simple random sampling (SRS) will be automatically assigned 
-by default. 
-{p_end}
+{p}{cmd:quinsh} divides the population, from the poorest to the richest, into groups of the same size (quartiles, quintiles, deciles...), and estimates the share of the total that each group receives, with its standard error. {p_end}
+
+{p}With rank(), the groups are those of another variable: for example, the share of a tax or of a transfer in each quintile of the income. {p_end}
+
+{p}The limits of the groups are estimated from the sample; the standard errors take it into account. A household is not divided between two groups. The results are kept in r(shares). {p_end}
+
 
 {title:Options}
 
-{p 0 4} {cmdab:hsize}        Household size. For example, to compute individual-based income shares, one will want to weight household-level observations by household size (in addition to sampling weights, best set in survey design). {p_end}
+{p 0 4} {cmdab:hsize}    The size of the household, to count persons and not households. The sampling weight comes from {help svyset}. {p_end}
 
-{p 0 4} {cmdab:partition}       Indicate the number of group partitions. For instance, 5 for quintiles, 10 for deciles, etc. {p_end}
+{p 0 4} {cmdab:rank}    The variable that makes the groups. By default, each variable makes its own groups. {p_end}
 
-{p 0 4} {cmdab:type}       Select the option type(cum) to estimate cumulative income shares. {p_end}
+{p 0 4} {cmdab:partition}    The number of groups: 4 by default (quartiles); 5 for the quintiles, 10 for the deciles. {p_end}
 
-{p 0 4} {cmdab:vname}   Indicate the name of the variable that contains the group indicator to be generated. {p_end}
+{p 0 4} {cmdab:type}    Select "cum" for the cumulative shares: the share of all the groups up to this one. {p_end}
 
-{p 0 4} {cmdab:dec}          To set the number of decimals used in the display of results. {p_end}
+{p 0 4} {cmdab:vname}    The name of a new variable: the number of the group of each household. {p_end}
 
-{p 0 4} {cmdab:dgraph}          Indicate 1 if you would like to plot a bar graph of income shares. {p_end}
+{p 0 4} {cmdab:level}    The confidence level, in percent: 95 by default. {p_end}
+
+{p 0 4} {cmdab:conf}    The type of the confidence interval: "ts" (two-sided, the default), "lb" (lower bound) or "ub" (upper bound). {p_end}
+
+{p 0 4} {cmdab:dec}    The number of decimals in the table: by default, 4, or 2 for large numbers. {p_end}
+
+{p 0 4} {cmdab:dgra}    The graph of the estimates: 1, points with their confidence intervals; 2, horizontal bars; 3, vertical bars. By default, no graph. The option {cmd:interval} draws the confidence intervals on the bars; {cmd:keeporder} keeps the order of the groups. {p_end}
+
+{p 0 4} {cmdab:sgra}    To save the graph in the format of Stata (*.gph), give the name of the file. {p_end}
+
+{p 0 4} {cmdab:egra}    To export the graph in another format, give the name of the file with its extension, for example fig.png, fig.pdf or fig.emf. {p_end}
+
+{p 0 4} {cmdab:sres}    To save the estimates in a Stata file, give its name; the command {help indgraph} draws several files in one graph. {p_end}
+
+{p 0 4} {cmdab:gcol}    The colours: soft (the default), vivid or gray, and an intensity from 1 to 100, for example gcol(gray 80). {p_end}
 
 
 {title:Examples}
-sysuse bkf98I, replace
-quinsh exppcz, hsize(size) partition(10) dgraph(1)
+sysuse bkf94I, clear
+quinsh exppc, hsize(size) partition(5)
+quinsh exppc, hsize(size) partition(10) type(cum)
+sysuse can6, clear
+quinsh X T B, rank(X) partition(5) dgra(3)
 
 
 {title:Authors}
 Abdelkrim Araar
 Jean-Yves Duclos
 
+
 {title:Contact}
 If you note any problems, please contact {bf:Abdelkrim Araar:} {browse "mailto:aabd@ecn.ulaval.ca"}
-
-
-

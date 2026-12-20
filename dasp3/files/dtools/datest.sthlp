@@ -1,49 +1,49 @@
 {smcl}
-{* August 2021}{...}
+{* December 2026}{...}
 {hline}
 {hi:DASP 3.10 : Distributive Analysis Stata Package}{right:{bf:PEP}}
 help for {hi:datest }{right:Dialog box:  {bf:{dialog datest}}}
 {hline}
 
-{title: Hypothesis testing} 
+{title:Test of an estimate}
 
-{p 8 10}{cmd:datest}  {it:#}  {cmd:,} [ 
-{cmd:est(}{it:real}{cmd:)} 
-{cmd:ste(}{it:real}{cmd:)} 
-{cmd:slevel(}{it:real}{cmd:)}
-{cmd:df(}{it:real}{cmd:)} 
-{cmd:dist(}{it:string}{cmd:)} 
- ]
- 
-
-{p}where {p_end}
-{p 8 8} {cmd:#} is the hypothesized value (H0: est = #). {p_end}
-
+{p 8 12}{cmd:datest}  {it:#}{cmd:,} {cmd:EST(}{it:real}{cmd:)} {cmd:STE(}{it:real}{cmd:)} [ {cmd:SLEVEL(}{it:real}{cmd:)} {cmd:DIST(}{it:string}{cmd:)} {cmd:DF(}{it:int}{cmd:)} {cmd:CONF(}{it:string}{cmd:)} {cmd:DGRA(}{it:int}{cmd:)} {cmd:SGRA(}{it:string}{cmd:)} {cmd:EGRA(}{it:string}{cmd:)} ] {p_end}
 
 {title:Version} 15.0 and higher.
 
 {title:Description}
-The command {cmd:datest} performs classical hypothesis testing.
 
+{p}{cmd:datest} tests an estimate from two numbers: the estimate and its standard error, read in a table or in a report. {it:#} is the value to test. The command needs no data. {p_end}
+
+{p}The statistic is (estimate - #)/standard error. The three tests are shown, each one with its probability: the estimate is not greater than #, it is equal to #, it is not lower than #. H0 is rejected when the probability is lower than the level of significance. {p_end}
+
+{p}The results are kept in r(): r(z) or r(t), r(p), r(p_l), r(p_u), r(lb) and r(ub). {p_end}
 
 
 {title:Options}
 
-{p 0 4} {cmdab:est}    Estimated value. {p_end}
+{p 0 4} {cmdab:est}    The estimate. This option is required. {p_end}
 
-{p 0 4} {cmdab:ste}   Standard error of the estimate. {p_end}
+{p 0 4} {cmdab:ste}    Its standard error. This option is required. {p_end}
 
-{p 0 4} {cmdab:slevel}      To indicate the level of the test (in %). {p_end}
+{p 0 4} {cmdab:slevel}    The level of significance, in percent: 5 by default. {p_end}
 
-{p 0 4} {cmdab:dist}       By default the asymptotic distribution of the estimator is supposed to be normal. Select the option dist(tstud) for the Student's t distribution. {p_end}
+{p 0 4} {cmdab:dist}    The distribution: "norm" (the default), the normal one; "tstud", Student. {p_end}
 
-{p 0 4} {cmdab:df}       If the Student's t distribution is selected, the user can specify its degrees of freedom. {p_end}
+{p 0 4} {cmdab:df}    The degrees of freedom of Student. With this option, dist(tstud) is not needed. {p_end}
+
+{p 0 4} {cmdab:conf}    The type of the confidence interval: "ts" (two-sided, the default), "lb" (lower bound) or "ub" (upper bound). {p_end}
+
+{p 0 4} {cmdab:dgra}    If option "1" is selected, the graph: the distribution of the estimate, the part outside the confidence interval, and the value tested. {p_end}
+
+{p 0 4} {cmdab:sgra}    To save the graph in the format of Stata (*.gph), give the name of the file. {p_end}
+
+{p 0 4} {cmdab:egra}    To export the graph in another format, give the name of the file with its extension, for example fig.png, fig.pdf or fig.emf. {p_end}
 
 
 {title:Examples}
-datest 10.4, est(10) ste(0.8) slevel(10)  dgr(1)
-
-
+datest 0.40, est(0.4446) ste(0.0161)
+datest 0.40, est(0.4446) ste(0.0161) df(429) dgra(1)
 
 
 {title:Authors}

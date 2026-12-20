@@ -1,281 +1,53 @@
-/* 
-  cnpe.dlg
-*/  
-
+/* cnpe.dlg: the dialog box of cnpe (DASP 3.10). Conceived and programmed by Dr. Araar Abdelkrim, Universite Laval, Quebec, Canada */
 
 VERSION 15.0
 
 INCLUDE _std_xlarge
-DEFINE  _dlght 460
+DEFINE  _dlght 450
 DEFINE  _dlgwd 890
 INCLUDE header
 
-DIALOG main, label("DASP 3.10 | Non-parametric regression --> cnpe command") tabtitle("Main")
-
-
+DIALOG main, label("DASP 3.10 | Nonparametric regression --> cnpe command") tabtitle("Main")
 BEGIN
-
-   
- GROUPBOX intvar       10     10    430  260,                      ///
-           label("Variable(s) of interest: ")
-           
-  TEXT     tx_var111     20    +35    150      .,                 ///
-           label("Y:   ")  
-  
-  VARLIST  vl_var 150     @   280   .,                   ///
-           label("Variables")
-		   
-  TEXT     tx_x  20      +30   150    .,                   ///
-           label("X:")
-           
-  VARNAME  var_x 150      @   280   .,                   ///
-           label("Variable")   option(xvar) 		   
-           
-  TEXT     tx_var2      20    +35    150      .,                 ///
-           label("Size  variable:   ")  
-  VARNAME  vn_hhs      150    @     280      .,                 ///
-           option(hsize)      
- 
-  TEXT     tx_var4      20    +35    150      .,                 ///
-           label("Group  variable:   ") 
-  VARNAME  vn_hhg      150    @     280      .,                 ///
-           option(hgroup)            
-
-		   
-GROUPBOX percentileg   450    10  430 120,                         ///
-           label("Type of curve(s)")
-  
- 
-    
-    TEXT  txt0g     460    +25    160     .,                 ///  
-               label("Draw")  
-
-    COMBOBOX  cb_gt      +160    @     240      .,                  ///
-             dropdownlist                                          ///
-             contents(cb_gt)  values(cb_gt_val)      ///
-             default(no)   onselchangelist(cond_change)  option(dci) 
-
-    TEXT     sp_txtg  460      +25      120      .,                            /*
-                */ label("Confidence level in (%) : ")  
-                
-    SPINNER  sp_level    +160       @      240         .,                    /*
-                */ label("Confidence level")                            /*
-                */ min(10) default(95) max(99)                          /*
-                */ option(level)      
-
-TEXT     ci_txtg  460      +25      120    .,                            /*
-                */ label("Confidence interval   : ")    
-                
-COMBOBOX cb_ci       +160    @   240      .,                 ///
-            contents(cb_ci) values(cb_ci_val)              ///
-            dropdownlist default(ts)   option(conf)  onselchangelist(cd_change)         
-
-                        
-
-						
- 
- 
-  GROUPBOX percentile   450    +45  430 80,                         ///
-             label("Options:")
-             
-    CHECKBOX chk_var1     460    +25    160      .,                 ///  
-               label("Regression:   ")                                   ///      
-    onclickon(main.cb_reg.enable)                                 ///
-    onclickoff(main.cb_reg.disable)       
-    
-	COMBOBOX  cb_reg      +160    @     240      .,                 ///
-              dropdownlist                                          ///
-              contents(cb_reg)  values(cb_reg_val) option(type)  
-           
-     CHECKBOX chk_var2     460    +25    150      .,                 ///  
-               label("Approach:   ")                             ///      
-    onclickon(main.cb_apr.enable)                                  ///
-    onclickoff(main.cb_apr.disable)           
-    
-	COMBOBOX  cb_apr      +160    @     240      .,                  ///
-              dropdownlist                                          ///
-              contents(cb_apr)  values(cb_apr_val) option(approach)  
-   
-   
-  GROUPBOX chk_per  450    +45  430 120,                         ///
-           label("Parameters: ")         ///
-  
-    TEXT     tx_rtype  460   +25      150     .,                 /*
-                */ label("Type of range:")                      /*
-                */
-     COMBOBOX cb_rtype +160      @         240       .,        ///
-        contents(rt_contents)                                ///
-        values(rt_values)                                    ///
-        onselchangelist(rt_change)                             ///
-        dropdownlist  option(rtype) default(lvl)
-  
- 
- RADIO    rad_bu3      460    +25     160      .,/*
- */ first label("X value")  onclickon(script rb_3)
- 
-
-    EDIT  ed_val      +160    @     240      .,                  ///
-                  option(xval)   default(10000)
-
-
-   TEXT    tx_min   620    +25    80      .,                    ///
-           label("Minimum:   ")                                 ///
-                
-   TEXT    tx_max   760    @       80      .,                 ///
-           label("Maximum:   ") 
-           
-
-      RADIO    rad_bu4      460    +20     160      .,/*
- */ last label("Range:")    onclickon(script rb_4)                 
-   
-   EDIT    ed_min   +160    @     100      .,                 ///
-           default(0) option(min)                            ///
-                
-   EDIT    ed_max   +140    @      100      .,                 ///
-           default(10000) option(max)   
-		   
-		   
-           
-   CHECKBOX ck_width  450    +35  430 80,		///
-		 label(`"Override "optimal" bandwidth"')               ///
-		 groupbox						///
-		 option("width")					///
-        onclickoff(main.en_width.disable)                      ///
-                 onclickon(main.en_width.enable)                    ///
-                 default(0)
-  TEXT     tx_width  460   +25      160     .,			/*
-		*/ label("Bandwidth of kernel:")			/*
-		*/
-  EDIT     en_width  +160    @       240   .,			/*
-		*/ label("Bandwidth of kernel")				/*
-		*/ numonly						/*
-		*/ option("band") default(1.0)					/*
-		*/           
-   
+  GROUPBOX gb1       10     10    430    155,  label("Variables of interest: ")
+  TEXT     tx_l41    20     35    130    .,  label("Y:")
+  VARLIST  vl_var    150    @     280    .,  label("Variables")
+  TEXT     tx_l42    20     +30   130    .,  label("X:")
+  VARNAME  var_x     150    @     280    .,  option(xvar)
+  TEXT     tx_l17    20     +30   130    .,  label("Size variable:")
+  VARNAME  vn_hhs    150    @     280    .,  option(hsize)
+  TEXT     tx_l18    20     +30   130    .,  label("Group variable:")
+  VARNAME  vn_hhg    150    @     280    .,  option(hgroup)
+  GROUPBOX gb2       10     175   430    195,  label("Estimation: ")
+  TEXT     tx_l43    20     200   210    .,  label("Draw:")
+  COMBOBOX cb_reg    240    @     190    .,  dropdownlist contents(cb_reg) values(cb_reg_val) default(npr) option(type) 
+  TEXT     tx_l44    20     +30   210    .,  label("Approach:")
+  COMBOBOX cb_apr    240    @     190    .,  dropdownlist contents(cb_apr) values(cb_apr_val) default(lle) option(approach) 
+  TEXT     tx_l45    20     +30   210    .,  label("Bandwidth:")
+  COMBOBOX cb_bw     240    @     190    .,  dropdownlist contents(cb_bw) values(cb_bw_val) default(0) option(band) onselchange(program main_bw)
+  TEXT     tx_l46    40     +30   190    .,  label("Its value:")
+  EDIT     en_width  240    @     190    .,  numonly
+  CHECKBOX chk_op4   20     +30   400    .,  label("New variable(s): the predicted value of each household") default(0)
+  CHECKBOX ck_ci     450    10    430    110,  groupbox label("Confidence intervals of the curves: ") default(0) onclickon(script ci_on) onclickoff(script ci_off)
+  TEXT     tx_l47    460    +25   190    .,  label("Confidence level in (%):")
+  SPINNER  sp_level  660    @     210    .,  min(10) default(95) max(99) option(level)
+  TEXT     tx_l48    460    +30   190    .,  label("Type of interval:")
+  COMBOBOX cb_ci     660    @     210    .,  dropdownlist contents(cb_ci) values(cb_ci_val) default(ts) option(conf) 
+  GROUPBOX gb3       450    130   430    215,  label("Parameters: ")
+  TEXT     tx_l49    460    155   190    .,  label("X axis:")
+  COMBOBOX cb_rtype  660    @     210    .,  dropdownlist contents(cb_rtype) values(cb_rtype_val) default(lvl) option(rtype) 
+  TEXT     tx_l50    660    +25   100    .,  label("Minimum:")
+  TEXT     tx_l51    770    @     100    .,  label("Maximum:")
+  RADIO    rad_bu4   460    +20   190    .,  first label("Range (blank: automatic):") onclickon(script rb_4)
+  EDIT     ed_min    660    @     100    .,  option(min)
+  EDIT     ed_max    770    @     100    .,  option(max)
+  TEXT     tx_l19    460    +30   190    .,  label("Intervals (#, or all):")
+  EDIT     ed_part   660    @     210    .,  option(partition) default(100)
+  RADIO    rad_bu3   460    +30   190    .,  last label("One value of X (a table):") onclickon(script rb_3)
+  EDIT     ed_val    660    @     210    .,  option(xval)
+  TEXT     tx_l52    460    +30   190    .,  label("Difference:")
+  COMBOBOX cb_dif    660    @     210    .,  dropdownlist contents(cb_dif) values(cb_dif_val) default(no) option(dif) 
 END
-
-LIST rt_values
-BEGIN
-        lvl
-        prc
-END
-
-LIST rt_contents
-BEGIN
-Level
-Percentile 
-END
-
-LIST cb_reg
-BEGIN
-  Non-parametric regression
-  Derivatives of nonparametric regression
-END
-
-LIST cb_reg_val
-BEGIN
-  npr
-  dnp
-END
-
-LIST cb_apr
-BEGIN
-  Local linear approach
-  Nadaraya-Watson approach
-
-END
-
-LIST cb_apr_val
-BEGIN
- lle
- nw
-END
-
-
-
-
-SCRIPT PREINIT
-BEGIN
-        create BOOLEAN has_ty1
-        create BOOLEAN has_ty2
-
-        create BOOLEAN has_cond1
-        create BOOLEAN has_cond2  
-        create BOOLEAN has_cond3
-        create BOOLEAN has_cond4        
-END
-
-
-
-
-
- 
-
-LIST cond_change
-BEGIN
-        script cond1
-        script cond2
-END
-
-
-SCRIPT cond1
-BEGIN
-        has_cond1.settrue
-        has_cond2.setfalse
-        program check_conds
-END
-
-SCRIPT cond2
-BEGIN
-        has_cond1.setfalse
-        has_cond2.settrue
-        program check_conds
-END
-
-
-
-
-PROGRAM check_conds
-BEGIN
-
-if (has_cond1){
-call main.sp_txtg.hide
-call main.sp_level.hide
-call main.ci_txtg.hide
-call main.cb_ci.hide
-call main.cb_reg.enable
-call main.chk_var1.enable
-}
-
-if (has_cond2){
-call main.sp_txtg.show
-call main.sp_level.show
-call main.ci_txtg.show
-call main.cb_ci.show
-call main.cb_reg.setvalue no
-call main.cb_reg.disable
-call main.chk_var1.disable
- 
-}
-END
-
-
-
-
-
-
-LIST cb_gt
-BEGIN
-  Lines of curves
-  Confidence intervals of curves
-END
-
-LIST cb_gt_val
-BEGIN
-  no
-  yes
-END
-
 
 LIST cb_ci
 BEGIN
@@ -284,7 +56,6 @@ BEGIN
   Upper-bounded
 END
 
-
 LIST cb_ci_val
 BEGIN
   ts
@@ -292,184 +63,190 @@ BEGIN
   ub
 END
 
-
-
-
-
-LIST rt_change
+SCRIPT ci_on
 BEGIN
-        script ty1
-        script ty2
+  main.sp_level.enable
+  main.cb_ci.enable
 END
 
-SCRIPT ty1
+SCRIPT ci_off
 BEGIN
-        has_ty1.settrue
-        has_ty2.setfalse
-        program check_tys
+  main.sp_level.disable
+  main.cb_ci.disable
 END
 
-SCRIPT ty2
+LIST cb_dif
 BEGIN
-        has_ty1.setfalse
-        has_ty2.settrue
-                program check_tys
-
+  No
+  With the first curve
 END
 
-
-
-PROGRAM check_tys
+LIST cb_dif_val
 BEGIN
-        if has_ty1  {
-                      call main.ed_min.setvalue "0" 
-                                          call main.ed_max.setvalue "10000" 
-                                          call main.ed_val.setvalue "10000"  
-                     }
-       if !has_ty1 {
-                      call main.ed_min.setvalue "0" 
-                                          call main.ed_max.setvalue "1"  
-                                          call main.ed_val.setvalue "0.5" 
-                     }  
-
+  no
+  c1
 END
 
-SCRIPT rb_3
+LIST cb_reg
 BEGIN
-main.ed_val.enable
-main.ed_min.disable
-main.ed_max.disable
+  The regression E[Y|X]
+  Its derivative
+  The conditional std. deviation
+END
+
+LIST cb_reg_val
+BEGIN
+  npr
+  dnp
+  ksd
+END
+
+LIST cb_apr
+BEGIN
+  Local linear
+  Nadaraya-Watson
+END
+
+LIST cb_apr_val
+BEGIN
+  lle
+  nw
+END
+
+LIST cb_bw
+BEGIN
+  Automatic, the same one
+  Automatic, one for each group
+  Given by the user
+END
+
+LIST cb_bw_val
+BEGIN
+  0
+  group
+  v
+END
+
+LIST cb_rtype
+BEGIN
+  The values of X
+  The percentiles of X
+END
+
+LIST cb_rtype_val
+BEGIN
+  lvl
+  prc
 END
 
 SCRIPT rb_4
 BEGIN
-main.ed_val.disable
-main.ed_min.enable
-main.ed_max.enable
+  main.ed_min.enable
+  main.ed_max.enable
+  main.ed_part.enable
+  main.ed_val.disable
 END
 
-
-
-
-
-
-DIALOG res,  tabtitle("Graphical Results")
-  BEGIN
-    GROUPBOX gb1 10     10    430  80,                      ///
-             label("Coordinates: ")
-             
-    CHECKBOX   chk_op1        20    +25    60    .,                   ///
-             label("List:")      
-             
-    TEXT  txt2     20    +25    40      .,                 ///  
-               label("Save:")                                 
-    
-    FILE  fnamec      80    @     340      .,                 ///
-    label ("Browse...")    save option(sres)    
-    
-    
-	  GROUPBOX gb3 10     100    430  80,                      ///
-             label("Generate a new variable(s) containing the smoothed values ")
-             
-    CHECKBOX   chk_op4        20    +25    160    .,                   ///
-             label("Generate new variables")   default(0)  
-			 
-    
-    GROUPBOX gb2     10     200    430  120,                      ///
-             label("Graph: ")
-             
-    CHECKBOX   chk_op3     20    +25    60    .,                   ///
-             label("Display:") default(1)
-             
-             
-    TEXT  txt4     20    +25    40      .,                 ///  
-               label("Save:")                                  ///      
-         
-    
-    FILE  fnamegs      80    @     340      .,                 ///
-    label ("Browse...")    save option(sgra)                   ///
-    filter("Stata Gragh (*.gph)|*.gph|All Files (*.*)|*.*")
-    
-    TEXT  chk_op5     20    +25    40      .,                 ///  
-                   label("Export:")                                  ///      
-            
-        
-        FILE  fnamege      80    @     340      .,                 ///
-        label ("Browse...")    save option(egra)                   ///
-        filter("MetaFile (*.wmf)|*.wmf|EPS (*.eps)|*.eps")
-    
-    
-END
-
-LIST yes_no
+SCRIPT rb_3
 BEGIN
-  yes
-  no
+  main.ed_min.disable
+  main.ed_max.disable
+  main.ed_part.disable
+  main.ed_val.enable
 END
 
+PROGRAM main_bw
+BEGIN
+  if main.cb_bw.iseq("v") {
+    call main.en_width.enable
+  }
+  if !main.cb_bw.iseq("v") {
+    call main.en_width.disable
+  }
+END
 
+SCRIPT POSTINIT
+BEGIN
+  program main_bw
+END
 
-
+INCLUDE dasp_gr_res_opts
 INCLUDE gr_yaxis
 INCLUDE gr_xaxis
+INCLUDE dasp_xrange
 INCLUDE gr_titles
 INCLUDE gr_legend
 INCLUDE gr_overall
 
 HELP hlp1,   view("help cnpe")
 RESET res1
+
 PROGRAM command
 BEGIN
+	call program dasp_xrange
 	put "cnpe "
-	require  main.vl_var
-	varlist [main.vl_var]
+	require main.vl_var
+	varlist main.vl_var
 	beginoptions
-		       
-                        optionarg main.var_x
-						
-                        optionarg main.vn_hhs
-                        optionarg main.vn_hhg
-                        optionarg main.cb_reg
-                        optionarg main.cb_apr
-						optionarg main.cb_gt
-						optionarg main.cb_ci
-                        optionarg main.ed_min
-                        optionarg main.ed_max
-                        optionarg main.ed_val
-                        optionarg main.en_width
-                        optionarg res.fnamec
-                        optionarg res.fnamegs
-                        optionarg res.fnamege
-						
-                           if !main.cb_rtype.isdefault() {
-                        optionarg main.cb_rtype
-                        }
-						
-                        if res.chk_op1 {
-                                                
-                                                put "lres("
-                                                put res.chk_op1
-                                                put ")"
-                                       }
-                                       
-                        if !res.chk_op3 {
-                                                
-                                                put "dgra("
-                                                put res.chk_op3
-                                                put ")"
-                                       } 
-
-                         if res.chk_op4 {
-                                                
-                                                put " vgen(yes)"
-                                        }               
-			            put " " /program gr_yaxis_output
-put " " /program gr_xaxis_output
-put " " /program gr_titles_output
-put " " /program gr_legend_output
-put " " /program gr_overall_output
-		       
-			
+		require main.var_x
+		optionarg main.var_x
+		optionarg main.vn_hhs
+		optionarg main.vn_hhg
+		if !main.cb_reg.isdefault() {
+			optionarg main.cb_reg
+		}
+		if !main.cb_apr.isdefault() {
+			optionarg main.cb_apr
+		}
+		if !main.cb_rtype.isdefault() {
+			optionarg main.cb_rtype
+		}
+		if main.ck_ci {
+			put "dci(yes) "
+		if !main.sp_level.isdefault() {
+			optionarg main.sp_level
+		}
+		if !main.cb_ci.isdefault() {
+			optionarg main.cb_ci
+		}
+		}
+		if main.rad_bu4 {
+			optionarg main.ed_min
+			optionarg main.ed_max
+		if !main.ed_part.isdefault() {
+			optionarg main.ed_part
+		}
+		}
+		if main.rad_bu3 {
+			require main.ed_val
+			optionarg main.ed_val
+		}
+		if !main.cb_dif.isdefault() {
+			optionarg main.cb_dif
+		}
+		if main.cb_bw.iseq("group") {
+			put "band(group) "
+		}
+		if main.cb_bw.iseq("v") {
+			require main.en_width
+			put "band(" main.en_width ") "
+		}
+		if main.chk_op4 {
+			put "vgen(yes) "
+		}
+		optionarg res.fnamec
+		optionarg res.fnamegs
+		optionarg res.fnamege
+		if res.chk_op1 {
+			put "lres(1) "
+		}
+		if !res.chk_op3 {
+			put "dgra(0) "
+		}
+		put " " /program gr_yaxis_output
+		put " " /program gr_xaxis_output
+		put " " /program gr_titles_output
+		put " " /program gr_legend_output
+		put " " /program gr_overall_output
 	endoptions
-	
 END

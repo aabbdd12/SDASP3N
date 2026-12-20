@@ -266,7 +266,7 @@ void _dt_draw()
 
 	// the widths
 	w = J(1, nc, 0)
-	for (i=1; i<=n; i++) for (j=2; j<=nc; j++) if (K[i] == "D" | (K[i] == "T" & i < first & !(e & i == T & j >= e+4))) w[j] = max((w[j], udstrlen(S[i,j])))
+	for (i=1; i<=n; i++) for (j=2; j<=nc; j++) if (K[i] == "D" | (K[i] == "T" & i < first & !(e & i == T & (j == e+4 | j == e+5)))) w[j] = max((w[j], udstrlen(S[i,j])))
 	if (e) {
 		w[e] = max((w[e], 8)); w[e+2] = max((w[e+2], 7)); w[e+3] = max((w[e+3], 6))
 		w[e+4] = max((w[e+4], 9)); w[e+5] = max((w[e+5], 9))

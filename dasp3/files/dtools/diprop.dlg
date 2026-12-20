@@ -1,190 +1,36 @@
-/*************************************************************************/
-/* DASP  : Distributive Analysis Stata Package                           */
-/*************************************************************************/
-/* Conceived and programmed by Dr. Araar Abdelkrim  (2006-26)            */
-/* Universite Laval, Quebec, Canada                                      */
-/* email : aabd@ecn.ulaval.ca                                            */
-/* Phone : 1 418 656 7507                                                */
-/*************************************************************************/
+/* diprop.dlg: the dialog box of diprop (DASP 3.10). Conceived and programmed by Dr. Araar Abdelkrim, Universite Laval, Quebec, Canada */
 
-
-VERSION 15
+VERSION 15.0
 SYNCHRONOUS_ONLY
 
-
-POSITION . . 890 420
-
-  DEFINE col10  10
-  DEFINE line10  10
-   
-  DEFINE col11  20
-  DEFINE col20  450
-  DEFINE vposds 340
-  
-
+INCLUDE _std_xlarge
+DEFINE  _dlght 430
+DEFINE  _dlgwd 900
+INCLUDE header
 
 DIALOG main, label("DASP 3.10 | Difference between proportions --> diprop command") tabtitle("Main")
-
-
 BEGIN
-
- GROUPBOX intvar       col10     line10    430  160,                      ///
-           label("Distribution 1: ")
-           
-  COMBOBOX  fi_d1        col11   +25     120      .,                  ///
-            contents(dt_src)  values(dt_src_val)  dropdownlist                         ///
-            onselchange(program data_change1)  default(1)         
-                     
-           
-  FILE  file_d1      150    @     280      .,                 ///
-    label ("Browse...")    save option(file1)                      ///
-    filter(Stata files (*.dta)|*.dta|All files (*.*)|*.*) onchange(program getLevels)
-    
-
-
-  
-    
-
-
-           
-  TEXT     tx_var2      20    +25    150      .,                 ///
-           label("Size  variable:   ")  
-  
-  COMBOBOX  en_hhs_d1   150    @     280        .,      ///
-        dropdown contents(levels)  option(hsize1)  
-           
- 
-  VARNAME  vn_hhs_d1      150    @     280      .,                 ////
-           option(hsize1) 
-
-
-           
-  CHECKBOX    chk_cd1     20    +25    120      .,                 ///  
-             label("Condition(s)    ")                            ///
-             onclickon(program cd1_on)                             ///
-             onclickoff(program cd1_off)  default(0)     
-             
-  
- EDIT     ed_d1c1        150    @    280      .,               ///  
-  option(cond1)
- 
- 
- 
- 
- 
- GROUPBOX intvar2 460     line10    430  160,                      ///
-            label("Distribution 2: ")
-            
-   
-
-               
-               
-  COMBOBOX  fi_d2        470   +25     120      .,              ///
-            contents(dt_src)  values(dt_src_val) dropdownlist                ///
-            onselchange(program data_change2)  default(1)              
-                        
-              
-    FILE  file_d2      600    @     280      .,      onchange(program getLevels2)           ///
-    label ("Browse...")    option(file2)                        ///
-    filter(Stata files (*.dta)|*.dta|All files (*.*)|*.*)
-    
-
-
-   
-            
-   TEXT     tx_var4      470    +25    150      .,                 ///
-            label("Size  variable:   ")  
-                        
-   COMBOBOX     en_hhs_d2      600    @     280      .,                 ///
-            option(hsize2)      dropdown contents(levels2) 
-        
-                
-   VARNAME  vn_hhs_d2      600    @     280      .,                 ///
-            option(hsize2) 
-            
-             
-
-       CHECKBOX    chk_cd2     470    +25    120      .,                 ///  
-              label("Condition(s)    ")                            ///
-              onclickon(program cd2_on)                             ///
-              onclickoff(program cd2_off)  default(0)     
-              
-
-   
-  EDIT     ed_d2c1        600    @    280      .,               ///     
-   option(cond2)
-            
-     
-            
-           
-
-            
-            
-   GROUPBOX chk_per  230    240  360 130,                         ///
-           label("Parameters and options: ")         ///
-  
-  
-     TEXT     tx_varg      +10    +25    110      .,                 ///
-           label("Group  variable:   ") 
- 
-         COMBOBOX  en_gr_d1     330    @     250        .,      ///
-        dropdown contents(levels_gr)  option(hgroup)
-           
-  
-      VARNAME  vn_gr_d1     330     @     250      .,                 ///
-      option(hgroup)
-           
-                   
-
-
-                               
-          
-
-               
-            
-                     
-     
- 
+  GROUPBOX gb1       10     10    430    130,  label("Distribution 1: ")
+  COMBOBOX fi_d1     20     +25   120    .,  contents(dt_src) values(dt_src_val) dropdownlist onselchange(program data_change) default(1)
+  FILE     file_d1   150    @     280    .,  label("Browse...") option(file1) filter("Stata files (*.dta)|*.dta|All files (*.*)|*.*") onchange(program getLevels1)
+  TEXT     tx_l99    20     +30   130    .,  label("Size variable:")
+  COMBOBOX en_hhs_d1 150    @     280    .,  dropdown contents(levels1) option(hsize1)
+  VARNAME  vn_hhs_d1 150    @     280    .,  option(hsize1)
+  CHECKBOX chk_cd1   20     +30   130    .,  label("Condition(s):") default(0) onclickon(main.ed_d1c1.enable) onclickoff(main.ed_d1c1.disable)
+  EDIT     ed_d1c1   150    @     280    .,  option(cond1)
+  GROUPBOX gb2       450    10    430    130,  label("Distribution 2: ")
+  COMBOBOX fi_d2     460    +25   120    .,  contents(dt_src) values(dt_src_val) dropdownlist onselchange(program data_change) default(1)
+  FILE     file_d2   590    @     280    .,  label("Browse...") option(file2) filter("Stata files (*.dta)|*.dta|All files (*.*)|*.*") onchange(program getLevels2)
+  TEXT     tx_l100   460    +30   130    .,  label("Size variable:")
+  COMBOBOX en_hhs_d2 590    @     280    .,  dropdown contents(levels2) option(hsize2)
+  VARNAME  vn_hhs_d2 590    @     280    .,  option(hsize2)
+  CHECKBOX chk_cd2   460    +30   130    .,  label("Condition(s):") default(0) onclickon(main.ed_d2c1.enable) onclickoff(main.ed_d2c1.disable)
+  EDIT     ed_d2c1   590    @     280    .,  option(cond2)
+  GROUPBOX gb3       10     150   870    60,  label("Common variable of categories: ")
+  TEXT     tx_l101   20     +25   130    .,  label("Categories:")
+  VARNAME  vn_gr     150    @     280    .,  label("Groups")
+  COMBOBOX ed_gr     150    @     280    .,  dropdown contents(levels_gr)
 END
-
-
-
-/*
-
-LIST dt_src
-BEGIN
-  Data in memory
-  Data in file
-END
-
-*/
-
-
-
-LIST dom_order
-BEGIN
-  First order
-  Second order
-  Third order
-END
-
-LIST dom_order_val
-BEGIN
-  1
-  2
-  3
-END
-
-LIST li_num
-BEGIN
-  1
-  2
-END
-
-
-
-
-
 
 LIST dt_src
 BEGIN
@@ -198,360 +44,264 @@ BEGIN
   2
 END
 
-
-PROGRAM data_change1
+LIST levels1
 BEGIN
-        
-if   main.fi_d1.isdefault()  {
-                               call main.file_d1.hide
-                               call main.vn_hhs_d1.show
-
-                                                           
-                               call main.en_hhs_d1.hide
-
-                               
-                               
-                              }
-                                                          
-if  !main.fi_d1.isdefault()  {
-                              call main.file_d1.show
-                                                          
-                               call main.vn_hhs_d1.hide  
-
-                                                                                                                   
-                               call main.en_hhs_d1.show
-
-
-                              }
-                                                          
-if main.fi_d1.isdefault() & main.fi_d2.isdefault() {
-	call main.vn_gr_d1.show
-	call main.en_gr_d1.hide
-}
-if !main.fi_d1.isdefault() | !main.fi_d2.isdefault() {
-	call main.vn_gr_d1.hide
-	call main.en_gr_d1.show
-}
-if !main.fi_d1.isdefault() & main.file_d1 & isLoading1 & isLoading2 {
-	put "GetLevels_DB " main.file_d1 " , ndb(diprop) gro(en_gr_d1)"
-	if main.fi_d2.isdefault() {
-		put " memory"
-	}
-	if !main.fi_d2.isdefault() & main.file_d2 {
-		put " other(" main.file_d2 ")"
-	}
-	stata hidden
-}
-if main.fi_d1.isdefault() & !main.fi_d2.isdefault() & main.file_d2 & isLoading1 & isLoading2 {
-	put "GetLevels_DB " main.file_d2 " , ndb(diprop) gro(en_gr_d1) memory"
-	stata hidden
-}
-END
-
-PROGRAM data_change2
-BEGIN
-        
-
-if   main.fi_d2.isdefault()  {
-                               call main.file_d2.hide
-                                                           
-                   
-                               call main.vn_hhs_d2.show
-                                                        
-                                                           
-                          
-                               call main.en_hhs_d2.hide
-                                                        
-                               
-                               
-                              }
-if  !main.fi_d2.isdefault()  {
-                              call main.file_d2.show
-                                                          
-                              call main.vn_hhs_d2.hide
-                       
-                                                
-                              
-                           
-                              call main.en_hhs_d2.show
-                                                
-                              }         
-if main.fi_d1.isdefault() & main.fi_d2.isdefault() {
-	call main.vn_gr_d1.show
-	call main.en_gr_d1.hide
-}
-if !main.fi_d1.isdefault() | !main.fi_d2.isdefault() {
-	call main.vn_gr_d1.hide
-	call main.en_gr_d1.show
-}
-if !main.fi_d1.isdefault() & main.file_d1 & isLoading1 & isLoading2 {
-	put "GetLevels_DB " main.file_d1 " , ndb(diprop) gro(en_gr_d1)"
-	if main.fi_d2.isdefault() {
-		put " memory"
-	}
-	if !main.fi_d2.isdefault() & main.file_d2 {
-		put " other(" main.file_d2 ")"
-	}
-	stata hidden
-}
-if main.fi_d1.isdefault() & !main.fi_d2.isdefault() & main.file_d2 & isLoading1 & isLoading2 {
-	put "GetLevels_DB " main.file_d2 " , ndb(diprop) gro(en_gr_d1) memory"
-	stata hidden
-}
-END
-
-
-
-PROGRAM cd1_on
-BEGIN
-        
-
-                call main.ed_d1c1.enable
-
-
-END
-
-PROGRAM cd1_off
-BEGIN
-        
-                call main.ed_d1c1.disable
-
-                
-END
-
-
-PROGRAM cd2_on
-BEGIN
-        
-
-                call main.ed_d2c1.enable         
-
-END
-
-PROGRAM cd2_off
-BEGIN
-        
- call main.ed_d2c1.disable
-END
-
-
-
-LIST variables
-BEGIN
-        // intentionally empty
-        // this list will be populated by d1_work.ado
-END
-
-LIST levels
-BEGIN
-        // intentionally empty
-        // this list will be populated by d1_work.ado
-END
-
-LIST levels_gr
-BEGIN
-	// the variables of the two distributions, given by GetLevels_DB.ado
 END
 
 LIST levels2
 BEGIN
-        // intentionally empty
-        // this list will be populated by d1_work.ado
 END
 
-
-
-PROGRAM getLevels
+LIST levels_gr
 BEGIN
-        if main.file_d1 & isLoading1 {
-                put "GetLevels_DB " main.file_d1 " , mia( en_hhs_d1) ndb(diprop) gro(en_gr_d1)"
-		if main.fi_d2.isdefault() {
-			put " memory"
-		}
-		if !main.fi_d2.isdefault() & main.file_d2 {
-			put " other(" main.file_d2 ")"
-		}
-                stata hidden
-        }
+END
+
+SCRIPT PREINIT
+BEGIN
+  create BOOLEAN isLoading
+  isLoading.setfalse
+END
+
+SCRIPT POSTINIT
+BEGIN
+  isLoading.settrue
+  program data_change
+END
+
+PROGRAM getLevels1
+BEGIN
+  if main.file_d1 & isLoading {
+    put "GetLevels_DB " main.file_d1 " , mia(en_hhs_d1) ndb(diprop)"
+    stata hidden
+    call program getGroups
+  }
 END
 
 PROGRAM getLevels2
 BEGIN
-        if main.file_d2 & isLoading2 {
-                put "GetLevels_DB " main.file_d2 " , mia( en_hhs_d2) ndb(diprop) gro(en_gr_d1)"
-		if main.fi_d1.isdefault() {
-			put " memory"
-		}
-		if !main.fi_d1.isdefault() & main.file_d1 {
-			put " other(" main.file_d1 ")"
-		}
-                stata hidden
-        }
+  if main.file_d2 & isLoading {
+    put "GetLevels_DB " main.file_d2 " , mia(en_hhs_d2) ndb(diprop)"
+    stata hidden
+    call program getGroups
+  }
 END
 
-
-
-
-
-
-SCRIPT PREINIT
+PROGRAM getGroups
 BEGIN
-        create BOOLEAN has_cond11
-        create BOOLEAN has_cond12
-        create BOOLEAN has_cond13
-       create BOOLEAN has_cond21
-        create BOOLEAN has_cond22
-        create BOOLEAN has_cond23
-        create BOOLEAN has_cond1
-        create BOOLEAN has_cond2
-        create BOOLEAN has_cond3
-        create BOOLEAN has_cond4        
-                    create BOOLEAN isLoading1
-             isLoading1.settrue
-            create BOOLEAN isLoading2
-             isLoading2.settrue
-            program initialize
+  if !main.fi_d1.isdefault() & main.file_d1 & isLoading {
+    put "GetLevels_DB " main.file_d1 " , ndb(diprop) gro(ed_gr)"
+    if main.fi_d2.isdefault() {
+      put " memory"
+    }
+    if !main.fi_d2.isdefault() & main.file_d2 {
+      put " other(" main.file_d2 ")"
+    }
+    stata hidden
+  }
+  if main.fi_d1.isdefault() & !main.fi_d2.isdefault() & main.file_d2 & isLoading {
+    put "GetLevels_DB " main.file_d2 " , ndb(diprop) gro(ed_gr) memory"
+    stata hidden
+  }
 END
 
-
-
-SCRIPT POSTINIT
+PROGRAM data_change
 BEGIN
-        .isLoading1.settrue
-        .isLoading2.settrue
-        program getLevels
-        program getLevels2
+  if main.fi_d1.isdefault() {
+    call main.file_d1.hide
+    call main.en_hhs_d1.hide
+    call main.vn_hhs_d1.show
+  }
+  if !main.fi_d1.isdefault() {
+    call main.vn_hhs_d1.hide
+    call main.file_d1.show
+    call main.en_hhs_d1.show
+  }
+  if main.fi_d2.isdefault() {
+    call main.file_d2.hide
+    call main.en_hhs_d2.hide
+    call main.vn_hhs_d2.show
+  }
+  if !main.fi_d2.isdefault() {
+    call main.vn_hhs_d2.hide
+    call main.file_d2.show
+    call main.en_hhs_d2.show
+  }
+  if main.fi_d1.isdefault() & main.fi_d2.isdefault() {
+    call main.vn_gr.show
+    call main.ed_gr.hide
+  }
+  if !main.fi_d1.isdefault() | !main.fi_d2.isdefault() {
+    call main.vn_gr.hide
+    call main.ed_gr.show
+    call program getGroups
+  }
 END
 
-
-/*
-PROGRAM main_rb
+DIALOG confop,  tabtitle("Confidence interval")
 BEGIN
-if main.rb_a1  {
-call main.ed_pl1.enable
-call main.prop1.disable
-call main.ofthe1.disable
-call main.cb_pl1.disable
-call main.ofpr1.disable
-call main.perc1.disable
-}
-
-if !main.rb_a1  {
-call main.ed_pl1.disable
-call main.prop1.enable
-call main.ofthe1.enable
-call main.cb_pl1.enable
-call main.ofpr1.enable
-call main.perc1.enable
-}
-
-if main.rb_a2  {
-call main.ed_pl2.enable
-
-call main.prop2.disable
-call main.ofthe2.disable
-call main.cb_pl2.disable
-call main.ofpr2.disable
-call main.perc2.disable
-}
-
-if !main.rb_a2  {
-call main.ed_pl2.disable
-call main.prop2.enable
-call main.ofthe2.enable
-call main.cb_pl2.enable
-call main.ofpr2.enable
-call main.perc2.enable
-}
-
+  TEXT     tx_l1     10     25    170    .,  label("Confidence level in (%):")
+  SPINNER  sp_level  190    @     60     .,  min(10) default(95) max(99) option(level)
+  TEXT     tx_l2     10     +30   170    .,  label("Confidence interval:")
+  COMBOBOX cb_ci     190    @     200    .,  dropdownlist contents(cb_ci) values(cb_ci_val) default(ts) option(conf) 
 END
-*/
 
+LIST cb_ci
+BEGIN
+  Two-sided
+  Lower-bounded
+  Upper-bounded
+END
 
-
+LIST cb_ci_val
+BEGIN
+  ts
+  lb
+  ub
+END
 
 DIALOG resop,  tabtitle("Results")
-
 BEGIN
-                                        
-SPINNER  sp_dec    10       25      50    .,                    /*
-                */ label("Decimals")                            /*
-                */ min(0) default(6) max(12)                            /*
-                */ option(dec)
-
-TEXT     sp_txt  70      25      200      .,                            /*
-                */ label("Number of decimals")  
-
-CHECKBOX   chk_opd     +240    @    150    .,                   ///
-             label("Display standard errors") option(dste) default(1)
-                
-
-
+  SPINNER  sp_dec    10     25    50     .,  min(0) default(0) max(12) option(dec)
+  TEXT     tx_l3     70     @     260    .,  label("Number of decimals (0: automatic)")
 END
 
+LIST li_gc
+BEGIN
+  Soft
+  Vivid
+  Grey, for printing
+END
+LIST li_gcv
+BEGIN
+  soft
+  vivid
+  gray
+END
 
+LIST li_gt
+BEGIN
+  Points and confidence intervals
+  Horizontal bars
+  Vertical bars
+END
+LIST li_gtv
+BEGIN
+  1
+  2
+  3
+END
+
+SCRIPT gr_on
+BEGIN
+  gra.cb_gc.enable
+  gra.cb_gt.enable
+  gra.ck_ko.enable
+  gra.ck_it.enable
+  gra.sp_gi.enable
+  gra.fnamegs.enable
+  gra.fnamege.enable
+END
+SCRIPT gr_off
+BEGIN
+  gra.cb_gc.disable
+  gra.cb_gt.disable
+  gra.ck_ko.disable
+  gra.ck_it.disable
+  gra.sp_gi.disable
+  gra.fnamegs.disable
+  gra.fnamege.disable
+END
+
+DIALOG gra,  tabtitle("Graph")
+BEGIN
+GROUPBOX gb_gr   10   10   720   215,  label("Graph of the estimates: ")
+CHECKBOX ck_gr   20   +25  150   .,  label("Display the graph") default(0) onclickon(script gr_on) onclickoff(script gr_off)
+TEXT     tx_gt   200  @    50    .,  label("Type:")
+COMBOBOX cb_gt   250  @    230   .,  dropdownlist contents(li_gt) values(li_gtv) default(1)
+CHECKBOX ck_ko   500  @    220   .,  label("Keep the order of the groups") default(0)
+CHECKBOX ck_it   250  +30  230   .,  label("Confidence intervals on the bars") default(0)
+TEXT     tx_gs   20   +35  70    .,  label("Save:")
+FILE     fnamegs 100  @    380   .,  label("Browse...") save option(sgra) filter("Stata Graph (*.gph)|*.gph|All Files (*.*)|*.*")
+TEXT     tx_gc   500  @    55    .,  label("Colours:")
+COMBOBOX cb_gc   555  @    160   .,  dropdownlist contents(li_gc) values(li_gcv) default(soft)
+TEXT     tx_ge   20   +35  70    .,  label("Export:")
+FILE     fnamege 100  @    380   .,  label("Browse...") save option(egra) filter("PNG (*.png)|*.png|PDF (*.pdf)|*.pdf|EPS (*.eps)|*.eps|Enhanced MetaFile (*.emf)|*.emf")
+TEXT     tx_gi   500  @    70    .,  label("Intensity:")
+SPINNER  sp_gi   575  @    60    .,  min(1) max(100) default(100)
+TEXT     tx_gj   640  @    70    .,  label("% (max 100)")
+TEXT     tx_gf   20   +35  70    .,  label("Estimates:")
+FILE     fnamegf 100  @    380   .,  label("Browse...") save option(sres) filter("Stata data (*.dta)|*.dta|All Files (*.*)|*.*")
+TEXT     tx_gh   500  @    210   .,  label("a file for the command indgraph")
+TEXT     tx_gn   10   240  700   .,  label("The next tabs change the axes, the titles and the look of this graph.")
+END
+
+INCLUDE gr_yaxis
+INCLUDE gr_xaxis
+INCLUDE gr_titles
+INCLUDE gr_legend
+INCLUDE gr_overall
 
 HELP hlp1,   view("help diprop")
 RESET res1
-OK ok1,      label("OK")
-CANCEL can1, label("Cancel")
-SUBMIT sub1, label("Submit")
-COPY copy1
 
 PROGRAM command
 BEGIN
-        put "diprop "
-
-if main.fi_d1.isdefault() & main.fi_d2.isdefault() {
-        require  main.vn_gr_d1
-        varlist  main.vn_gr_d1
-        }
-if !main.fi_d1.isdefault() | !main.fi_d2.isdefault() {
-        require  main.en_gr_d1
-        varlist  main.en_gr_d1
-        }
-        
-                           
-beginoptions
-                        
-                       
-                      
-                        
-                        optionarg main.file_d1
-                        optionarg main.vn_hhs_d1
-                        optionarg main.en_hhs_d1
-                                                
-                    
-                                                
-                        if !main.chk_cd1.isdefault() {
-                        optionarg main.ed_d1c1
-                        }
-                        
-                        optionarg main.file_d2
-                        optionarg main.vn_hhs_d2
-                        optionarg main.en_hhs_d2
-                                                
-                        if !main.chk_cd2.isdefault() {
-                         optionarg main.ed_d2c1
-                        }         
-
-                        
-
-                    
-
-                                      
-                                       if !resop.sp_dec.isdefault() {
-                                       optionarg resop.sp_dec
-                                      }
-			if !resop.chk_opd.isdefault() {
-			optionarg resop.chk_opd
-			}
-									  
-			
-
-                                                                                
-
-endoptions      
-        
+	put "diprop "
+	if main.fi_d1.isdefault() & main.fi_d2.isdefault() {
+		require main.vn_gr
+		varlist main.vn_gr
+	}
+	if !main.fi_d1.isdefault() | !main.fi_d2.isdefault() {
+		require main.ed_gr
+		varlist main.ed_gr
+	}
+	beginoptions
+		optionarg main.file_d1
+		optionarg main.vn_hhs_d1
+		optionarg main.en_hhs_d1
+		if main.chk_cd1 {
+			optionarg main.ed_d1c1
+		}
+		optionarg main.file_d2
+		optionarg main.vn_hhs_d2
+		optionarg main.en_hhs_d2
+		if main.chk_cd2 {
+			optionarg main.ed_d2c1
+		}
+if gra.ck_gr {
+put " dgra("
+put gra.cb_gt
+put ") "
+if gra.ck_it & !gra.cb_gt.isdefault() {
+put " interval "
+}
+optionarg gra.fnamegs
+optionarg gra.fnamege
+if gra.ck_ko {
+put " keeporder "
+}
+if !gra.cb_gc.isdefault() | !gra.sp_gi.isdefault() {
+put " gcol(" gra.cb_gc
+if !gra.sp_gi.isdefault() {
+put " " gra.sp_gi
+}
+put ") "
+}
+put " " /program gr_yaxis_output
+put " " /program gr_xaxis_output
+put " " /program gr_titles_output
+put " " /program gr_legend_output
+put " " /program gr_overall_output
+}
+optionarg gra.fnamegf
+		if !resop.sp_dec.isdefault() {
+			optionarg resop.sp_dec
+		}
+		if !confop.sp_level.isdefault() {
+			optionarg confop.sp_level
+		}
+		if !confop.cb_ci.isdefault() {
+			optionarg confop.cb_ci
+		}
+	endoptions
 END
-

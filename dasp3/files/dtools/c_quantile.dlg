@@ -1,13 +1,4 @@
-/*************************************************************************/
-/* DASP  : Distributive Analysis Stata Package  (version 2.3)            */
-/*************************************************************************/
-/* Conceived and programmed by Dr. Araar Abdelkrim  (2006-2012)          */
-/* Universite Laval, Quebec, Canada                                      */
-/* email : aabd@ecn.ulaval.ca                                            */
-/* Phone : 1 418 656 7507                                                */
-/*************************************************************************/ 
-/* cfgt.dlg                                                              */
-/*************************************************************************/ 
+/* c_quantile.dlg: the dialog box of c_quantile (DASP 3.10). Conceived and programmed by Dr. Araar Abdelkrim, Universite Laval, Quebec, Canada */
 
 VERSION 15.0
 
@@ -16,91 +7,58 @@ DEFINE  _dlght 430
 DEFINE  _dlgwd 890
 INCLUDE header
 
-
-DIALOG main, label("DASP 3.10 | Quantile and normalized quantile curves --> c_quantile command")  tabtitle("Main")
-
-
+DIALOG main, label("DASP 3.10 | Quantile curves --> c_quantile command") tabtitle("Main")
 BEGIN
-  
- GROUPBOX intvar       10     10    430  140,                      ///
-           label("Variables of interest: ")
-           
-  
-  TEXT     tx_var111     20    +35    150      .,                 ///
-           label("Welfare variable(s):   ")  
-  
-  VARLIST  vl_var 150     @   280   .,                   ///
-           label("Variables")
-           
-  TEXT     tx_var2      20    +35    150      .,                 ///
-           label("Size  variable:   ")  
-  VARNAME  vn_hhs      150    @     280      .,                 ///
-           option(hsize)      
- 
-  TEXT     tx_var4      20    +35    150      .,                 ///
-           label("Group  variable:   ") 
-  VARNAME  vn_hhg      150    @     280      .,                 ///
-           option(hgroup)            
-
-
-		  
-		   
-  GROUPBOX percentile 450    10    430 80,                      ///
-           label("Type of curve(s)")
-           
-  CHECKBOX chk_var1     460    +25    140      .,                 ///  
-             label("Type:   ")                                   ///      
-  onclickon(main.cb_type.enable)                                 ///
-  onclickoff(main.cb_type.disable)           
-  
-  COMBOBOX  cb_type      +140    @     260      .,                 ///
-            dropdownlist                                          ///
-            contents(cb_type)  values(cb_type_val) option(type)  
-            
-  CHECKBOX chk_var2     460    +25    140      .,                 ///  
-             label("Difference:   ")                             ///      
-  onclickon(main.cb_dif.enable)                                  ///
-  onclickoff(main.cb_dif.disable)           
-  COMBOBOX  cb_dif      +140    @     260      .,                  ///
-            dropdownlist                                          ///
-            contents(cb_dif)  values(cb_dif_val) option(dif)     
-            
-           
-  CHECKBOX chk_per  450    140  430 80,                         ///
-           groupbox label("Range of percentiles (p): ")         ///
-  onclickon(script ran_inon)                                           ///
-  onclickoff(script ran_inoff) 
-   
-   TEXT    tx_min   500    160    100      .,                    ///
-           label("Minimum:   ")                                 ///
-                
-   TEXT    tx_max   +150    @   100      .,                 ///
-           label("Maximum:   ") 
-           
-   EDIT    ed_min   500    180    100      .,                 ///
-           default(0.0) option(min)                          ///
-                
-   EDIT    ed_max   +150    @      100      .,                 ///
-           default(1.0) option(max)     
-   
-   
+  GROUPBOX gb1       10     10    430    125,  label("Variables of interest: ")
+  TEXT     tx_l27    20     35    130    .,  label("Welfare variable(s):")
+  VARLIST  vl_var    150    @     280    .,  label("Variables")
+  TEXT     tx_l17    20     +30   130    .,  label("Size variable:")
+  VARNAME  vn_hhs    150    @     280    .,  option(hsize)
+  TEXT     tx_l18    20     +30   130    .,  label("Group variable:")
+  VARNAME  vn_hhg    150    @     280    .,  option(hgroup)
+  CHECKBOX ck_ci     450    10    430    110,  groupbox label("Confidence intervals of the curves: ") default(0) onclickon(script ci_on) onclickoff(script ci_off)
+  TEXT     tx_l28    460    +25   190    .,  label("Confidence level in (%):")
+  SPINNER  sp_level  660    @     210    .,  min(10) default(95) max(99) option(level)
+  TEXT     tx_l29    460    +30   190    .,  label("Type of interval:")
+  COMBOBOX cb_ci     660    @     210    .,  dropdownlist contents(cb_ci) values(cb_ci_val) default(ts) option(conf) 
+  GROUPBOX gb3       450    130   430    180,  label("Parameters: ")
+  TEXT     tx_l30    660    +25   100    .,  label("Minimum:")
+  TEXT     tx_l31    770    @     100    .,  label("Maximum:")
+  TEXT     tx_l32    460    +20   190    .,  label("Range of percentiles (p):")
+  EDIT     ed_min    660    @     100    .,  option(min) default(0)
+  EDIT     ed_max    770    @     100    .,  option(max) default(1)
+  TEXT     tx_l19    460    +30   190    .,  label("Intervals (#, or all):")
+  EDIT     ed_part   660    @     210    .,  option(partition) default(100)
+  TEXT     tx_l33    460    +30   190    .,  label("Type of curve(s):")
+  COMBOBOX cb_type   660    @     210    .,  dropdownlist contents(cb_type) values(cb_type_val) default(not) option(type) 
+  TEXT     tx_l34    460    +30   190    .,  label("Difference:")
+  COMBOBOX cb_dif    660    @     210    .,  dropdownlist contents(cb_dif) values(cb_dif_val) default(no) option(dif) 
 END
 
-
-
-
-
-
-LIST cb_type
+LIST cb_ci
 BEGIN
-  Not normalized
-  Normalized by the mean
+  Two-sided
+  Lower-bounded
+  Upper-bounded
 END
 
-LIST cb_type_val
+LIST cb_ci_val
 BEGIN
-  not
-  nor
+  ts
+  lb
+  ub
+END
+
+SCRIPT ci_on
+BEGIN
+  main.sp_level.enable
+  main.cb_ci.enable
+END
+
+SCRIPT ci_off
+BEGIN
+  main.sp_level.disable
+  main.cb_ci.disable
 END
 
 LIST cb_dif
@@ -111,31 +69,28 @@ END
 
 LIST cb_dif_val
 BEGIN
- no
- c1
+  no
+  c1
 END
 
-SCRIPT ran_inon
+LIST cb_type
 BEGIN
-  main.ed_min.enable 
-  main.ed_max.enable
+  Not normalised
+  Normalised by the mean
+  Minus the mean
 END
 
-SCRIPT ran_inoff
+LIST cb_type_val
 BEGIN
-  main.ed_min.disable 
-  main.ed_max.disable
+  not
+  nor
+  abs
 END
-
 
 INCLUDE dasp_gr_res_opts
-
-
-
-
-
 INCLUDE gr_yaxis
 INCLUDE gr_xaxis
+INCLUDE dasp_xrange
 INCLUDE gr_titles
 INCLUDE gr_legend
 INCLUDE gr_overall
@@ -145,49 +100,50 @@ RESET res1
 
 PROGRAM command
 BEGIN
+	call program dasp_xrange
 	put "c_quantile "
-	require  main.vl_var
-	varlist [main.vl_var]
-	
+	require main.vl_var
+	varlist main.vl_var
 	beginoptions
-		       
-
-			optionarg main.vn_hhs
-			optionarg main.vn_hhg
-
-		  optionarg main.cb_type
-                        optionarg main.cb_dif
-                
-                        optionarg main.ed_min
-                        optionarg main.ed_max
-                        optionarg res.fnamec
-                        
-                        optionarg res.fnamegs
-                        optionarg res.fnamege
-                        if res.chk_op1 {
-                                                
-                                                put "lres("
-                                                put res.chk_op1
-                                                put ")"
-                                       }
-                                       
-                        if !res.chk_op3 {
-                                                
-                                                put "dgra("
-                                                put res.chk_op3
-                                                put ")"
-                                       }               
-							   
-
-            put " " /program gr_yaxis_output
-put " " /program gr_xaxis_output
-put " " /program gr_titles_output
-put " " /program gr_legend_output
-put " " /program gr_overall_output
-		        
-			
+		optionarg main.vn_hhs
+		optionarg main.vn_hhg
+		if main.ck_ci {
+			put "dci(yes) "
+		if !main.sp_level.isdefault() {
+			optionarg main.sp_level
+		}
+		if !main.cb_ci.isdefault() {
+			optionarg main.cb_ci
+		}
+		}
+		if !main.ed_min.isdefault() {
+			optionarg main.ed_min
+		}
+		if !main.ed_max.isdefault() {
+			optionarg main.ed_max
+		}
+		if !main.ed_part.isdefault() {
+			optionarg main.ed_part
+		}
+		if !main.cb_type.isdefault() {
+			optionarg main.cb_type
+		}
+		if !main.cb_dif.isdefault() {
+			optionarg main.cb_dif
+		}
+		optionarg res.fnamec
+		optionarg res.fnamegs
+		optionarg res.fnamege
+		if res.chk_op1 {
+			put "lres(1) "
+		}
+		if !res.chk_op3 {
+			put "dgra(0) "
+		}
+		put " " /program gr_yaxis_output
+		put " " /program gr_xaxis_output
+		put " " /program gr_titles_output
+		put " " /program gr_legend_output
+		put " " /program gr_overall_output
 	endoptions
-	
-	
-	
 END

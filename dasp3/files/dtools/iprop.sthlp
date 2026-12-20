@@ -1,73 +1,48 @@
 {smcl}
-{* August 2021}{...}
+{* December 2026}{...}
 {hline}
 {hi:DASP 3.10 : Distributive Analysis Stata Package}{right:{bf:PEP}}
 help for {hi:iprop }{right:Dialog box:  {bf:{dialog iprop}}}
 {hline}
 
-{title:Proportion} 
+{title:Proportion}
 
-{p 8 10}{cmd:iprop}  {it:varname}  {cmd:,} 
-[   
-{cmd:HSize(}{it:varname}{cmd:)} 
-{cmd:LEVEL(}{it:real}{cmd:)}
-{cmd:CONF(}{it:string}{cmd:)} 
-{cmd:DEC(}{it:int}{cmd:)}
- {cmd:DGRA(}{it:int}{cmd:)} {cmd:SRES(}{it:string}{cmd:)} {cmd:SGRA(}{it:string}{cmd:)} {cmd:EGRA(}{it:string}{cmd:)} {cmd:GCOL(}{it:string}{cmd:)} {cmd:INTErval} {cmd:KEEPorder} {cmd:noVALues}
-]
- 
-
-{p}where {p_end}
-{p 8 8} {cmd:varname} is the group variable. This variable captures a socio-demographic group. For example, this variable could equal 1 for rural households and 2 for urban ones. When this option is used, the associated varlist should contain only one variable. {p_end}
-
-
+{p 8 12}{cmd:iprop}  {it:varlist}{cmd:,} [ {cmd:HSize(}{it:varname}{cmd:)} {cmd:LEVEL(}{it:real}{cmd:)} {cmd:CONF(}{it:string}{cmd:)} {cmd:DEC(}{it:int}{cmd:)} {cmd:DGRA(}{it:int}{cmd:)} {cmd:SGRA(}{it:string}{cmd:)} {cmd:EGRA(}{it:string}{cmd:)} {cmd:SRES(}{it:string}{cmd:)} {cmd:GCOL(}{it:string}{cmd:)} ] {p_end}
 
 {title:Version} 15.0 and higher.
 
-Users should set their surveys' sampling design before using this module 
-(and then save their data files). If the sampling design is not set, simple random sampling (SRS) will be automatically assigned 
-by default. {cmd:iprop} estimates the proportions of the groups and their standard errors. {p_end}
+{title:Description}
 
+{p}{cmd:iprop} estimates the share of the population in each category of a variable, for one to five variables. Each share is a ratio of two totals: the weight of the category over the total weight, where the weight is the sampling weight times the size of the household. The variables must be numeric, with value labels for the names of the categories. {p_end}
 
-{title:Description} 
-{p}{cmd:Distribution:} To estimate the proportion or share of population groups.
+{p}The results are kept in e(est) and e(std), with one row for each category. {p_end}
+
 
 {title:Options}
 
-{p 0 4} {cmdab:hsize}   Household size. For example, to compute the proportions of individuals, one will want to weight household-level observations by household size (in addition to sampling weights, best set in survey design). {p_end}
- 
-{p 0 4} {cmdab:level}   To set the confidence level of the confidence interval to be produced. {p_end}
+{p 0 4} {cmdab:hsize}    The size of the household, to count persons and not households. The sampling weight comes from {help svyset}. {p_end}
 
-{p 0 4} {cmdab:conf}     To set the type of confidence interval desired: "ts" for two-sided, "lb" for lower-bounded and "ub" for upper-bounded.{p_end}
+{p 0 4} {cmdab:level}    The confidence level, in percent: 95 by default. {p_end}
 
-{p 0 4} {cmdab:dec}    To set the number of decimals used in the display of results. {p_end}
+{p 0 4} {cmdab:conf}    The type of the confidence interval: "ts" (two-sided, the default), "lb" (lower bound) or "ub" (upper bound). {p_end}
 
-{title:Options of the graph:}
+{p 0 4} {cmdab:dec}    The number of decimals in the table: by default, 4, or 2 for large numbers. {p_end}
 
-{p 2 8} {cmd:dgra}   The type of the graph of the estimates: 1 for a point and a line, the estimate and its confidence interval; 2 for horizontal bars; 3 for vertical bars. With groups, the population is apart. By default, no graph. {p_end}
+{p 0 4} {cmdab:dgra}    The graph of the estimates: 1, points with their confidence intervals; 2, horizontal bars; 3, vertical bars. By default, no graph. The option {cmd:interval} draws the confidence intervals on the bars; {cmd:keeporder} keeps the order of the groups. {p_end}
 
-{p 2 8} {cmd:interval}   With dgra(2) or dgra(3), the confidence intervals are drawn on the bars too. {p_end}
+{p 0 4} {cmdab:sgra}    To save the graph in the format of Stata (*.gph), give the name of the file. {p_end}
 
-{p 2 8} {cmd:sres}   To keep the estimates in a Stata file, indicate its name. The command {help indgraph} compares several of these files in one graph, for example two years. {p_end}
+{p 0 4} {cmdab:egra}    To export the graph in another format, give the name of the file with its extension, for example fig.png, fig.pdf or fig.emf. {p_end}
 
-{p 2 8} {cmd:sgra}   To save the graph in Stata format (*.gph), indicate the name of the file. {p_end}
+{p 0 4} {cmdab:sres}    To save the estimates in a Stata file, give its name; the command {help indgraph} draws several files in one graph. {p_end}
 
-{p 2 8} {cmd:egra}   To export the graph (*.png, *.pdf, *.eps...), indicate the name of the file. {p_end}
+{p 0 4} {cmdab:gcol}    The colours: soft (the default), vivid or gray, and an intensity from 1 to 100, for example gcol(gray 80). {p_end}
 
-{p 2 8} {cmd:gcol}   The colours: gcol(soft), by default; gcol(vivid); or gcol(gray), for printing. A number from 1 to 100 is their intensity, and 100 the full colour: gcol(soft 60), or gcol(60) for the vivid colours. {p_end}
-
-{p 2 8} {cmd:keeporder}   The groups in the order of their codes. By default, the largest estimate comes first. {p_end}
-
-{p 2 8} {cmd:novalues}   Without the numbers at the right of the intervals. {p_end}
-
-{p 2 4} With a graph, the options of {help twoway} are accepted, for example title() or ytitle(). {p_end}
 
 {title:Examples}
-sysuse bkf98I, replace 
-iprop gse, hsize(size) 
-
 sysuse bkf94I, clear
-iprop gse, hsize(size) dgra(1)
+iprop zone gse, hsize(size)
+iprop gse, hsize(size) dgra(2)
 
 
 {title:Authors}

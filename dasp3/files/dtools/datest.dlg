@@ -1,99 +1,47 @@
-/*************************************************************************/
-/* DASP  : Distributive Analysis Stata Package  (version 2.3)            */
-/*************************************************************************/
-/* Conceived and programmed by Dr. Araar Abdelkrim                       */
-/* Universite Laval, Quebec, Canada                                       */
-/* email : aabd@ecn.ulaval.ca                                            */
-/* Phone : 1 418 656 7507                                                */
-/*************************************************************************/
+/* datest.dlg: the dialog box of datest (DASP 3.10). Conceived and programmed by Dr. Araar Abdelkrim, Universite Laval, Quebec, Canada */
 
 VERSION 15.0
 
 INCLUDE _std_xlarge
-DEFINE  _dlght 380
+DEFINE  _dlght 430
 DEFINE  _dlgwd 890
 INCLUDE header
 
-
-
-DIALOG main, label("DASP 3.10 | Hypothesis testing --> datest command") tabtitle("Main")
-
-
+DIALOG main, label("DASP 3.10 | Test of an estimate --> datest command") tabtitle("Main")
 BEGIN
-
- GROUPBOX intvar       10     10    430  130,                      ///
-		 label(`"Hypothesis test"')               
-				 
-  TEXT     tx_est  20   +25      150     .,			/*
-		*/ label("Estimated value: ")			/*
-		*/
-  EDIT     en_est  +150    @       240   .,			/*
-		*/ label("Test")				/*
-		*/ numonly						/*
-		*/ option("est") default(10)					/*
-		*/ 
-		
-  TEXT     tx_ste  20   +25      150     .,			/*
-		*/ label("Estimated standard error:  ")			/*
-		*/
-  EDIT     en_ste  +150    @       240   .,			/*
-		*/ label("STE")				/*
-		*/ numonly						/*
-		*/ option("ste") default(1)					/*
-		*/ 
-		
-		
-		  TEXT     tx_test  20   +45      150     .,			/*
-		*/ label("Hypothesized value:")			/*
-		*/
-  EDIT     en_test  +150    @       240   .,			/*
-		*/ label("TEST")				/*
-		*/ numonly						/*
-		*/  default(1)					/*
-		*/ 
-		
-GROUPBOX ck_dist  10    +50  430 120,		///
-		 label(`"Distribution of estimate"')               
-				 
-TEXT     dis_txt  20      +25      150	  .,		                /*
-   		*/ label("Distribution: ")	
-   		
-COMBOBOX cb_dis    +150    @   240      .,                 ///
-            contents(cb_dist) values(cb_dist_val)              ///
-            dropdownlist default(norm)   option(dist)	 onselchangelist(cond_change)
-TEXT     tx_df  20   +35      150     .,			/*
-		*/ label("Degree of freedom:")			/*
-		*/
- EDIT     en_df  +150    @       240   .,			/*
-		*/ label("DF")				/*
-		*/ numonly option(df)						/*
-		*/  default(10)					/*
-		*/ 		
-		
-		
-GROUPBOX intvar2       450     10    430  130,                      ///
-           label("Confidence interval ")         
-
-TEXT     sp_txt  460      +25      150	  .,		                /*
-   		*/ label("Level of the test in (%) : ")	
-   		
-EDIT  sp_level    +150       @      240	  .,		        /*
-   		*/ label("Confidence level")				/*
-   		*/  default(5) 			/*
-  		*/ option(slevel)
-
-TEXT     ci_txt  460      +30      150	  .,		                /*
-   		*/ label("Confidence interval      : ")	
-   		
-COMBOBOX cb_ci       +150    @   240      .,                 ///
-            contents(cb_ci) values(cb_ci_val)              ///
-            dropdownlist default(ts)   option(conf)		
-            
-CHECKBOX   ck_gr  460      +130      150	  .,		                /*
-   		*/ label("Display the density curve.")	option(dgr)
-		
+  GROUPBOX gb1       10     10    430    130,  label("Estimate: ")
+  TEXT     tx_l86    20     35    190    .,  label("Estimate:")
+  EDIT     ed_est    240    @     190    .,  option(est)
+  TEXT     tx_l87    20     +30   190    .,  label("Standard error:")
+  EDIT     ed_ste    240    @     190    .,  option(ste)
+  TEXT     tx_l88    20     +30   190    .,  label("Value to test:")
+  EDIT     ed_test   240    @     190    .,  label("Value")
+  GROUPBOX gb2       450    10    430    130,  label("Parameters: ")
+  TEXT     tx_l89    460    35    190    .,  label("Level of significance in (%):")
+  EDIT     ed_sl     660    @     210    .,  numonly option(slevel) default(5)
+  TEXT     tx_l90    460    +30   190    .,  label("Distribution:")
+  COMBOBOX cb_dist   660    @     210    .,  dropdownlist contents(cb_dist) values(cb_dist_val) default(norm) option(dist) onselchange(program main_df)
+  TEXT     tx_l91    460    +30   190    .,  label("Degrees of freedom:")
+  EDIT     ed_df     660    @     210    .,  numonly option(df) default(100)
+  GROUPBOX gb3       10     150   870    100,  label("Confidence interval and graph: ")
+  TEXT     tx_l92    20     175   190    .,  label("Confidence interval:")
+  COMBOBOX cb_ci     240    @     190    .,  dropdownlist contents(cb_ci) values(cb_ci_val) default(ts) option(conf) 
+  CHECKBOX ck_gr     460    @     400    .,  label("Display the graph") default(0)
+  TEXT     tx_l93    20     +30   190    .,  label("Export the graph:")
+  FILE     fnamege   240    @     630    .,  label("Browse...") save option(egra) filter("PNG (*.png)|*.png|PDF (*.pdf)|*.pdf|EPS (*.eps)|*.eps|Enhanced MetaFile (*.emf)|*.emf")
 END
 
+LIST cb_dist
+BEGIN
+  Normal
+  Student
+END
+
+LIST cb_dist_val
+BEGIN
+  norm
+  tstud
+END
 
 LIST cb_ci
 BEGIN
@@ -102,7 +50,6 @@ BEGIN
   Upper-bounded
 END
 
-
 LIST cb_ci_val
 BEGIN
   ts
@@ -110,93 +57,45 @@ BEGIN
   ub
 END
 
-
-LIST cb_dist
+PROGRAM main_df
 BEGIN
-  Normal distribution
-  t-student distribution
+  if main.cb_dist.isdefault() {
+    call main.ed_df.disable
+  }
+  if !main.cb_dist.isdefault() {
+    call main.ed_df.enable
+  }
 END
 
-
-LIST cb_dist_val
+SCRIPT POSTINIT
 BEGIN
-  norm
-  tstud
+  program main_df
 END
-
-SCRIPT PREINIT
-BEGIN
-        create BOOLEAN has_cond1
-        create BOOLEAN has_cond2      
-END
-
-LIST cond_change
-BEGIN
-        script cond1
-        script cond2
-END
-
-
-SCRIPT cond1
-BEGIN
-        has_cond1.settrue
-        has_cond2.setfalse
-        program check_conds
-END
-
-SCRIPT cond2
-BEGIN
-        has_cond1.setfalse
-        has_cond2.settrue
-        program check_conds
-END
-
-
-
-PROGRAM check_conds
-BEGIN
-
-if (has_cond1){
-call main.tx_df.hide
-call main.en_df.hide
-}
-
-if has_cond2{
-call main.tx_df.show
-call main.en_df.show
-}
-
-END
-
-
 
 HELP hlp1,   view("help datest")
 RESET res1
 
-
 PROGRAM command
-
 BEGIN
-	put "datest "  main.en_test
-         
-beginoptions
-		       	
-                          optionarg main.en_est
-						  optionarg main.en_ste
-						  optionarg main.ck_gr
-						   if !main.cb_dis.isdefault() {
-					                 optionarg main.cb_dis
-									 optionarg main.en_df
-							 }
-			
-			              if !main.sp_level.isdefault() {
-					                 optionarg main.sp_level
-							 }
-				                 
-			              if !main.cb_ci.isdefault()    {
-					                 optionarg main.cb_ci
-				                        } 				              
-
-endoptions	
-	
+	put "datest " main.ed_test
+	beginoptions
+		require main.ed_est
+		require main.ed_ste
+		optionarg main.ed_est
+		optionarg main.ed_ste
+		if !main.ed_sl.isdefault() {
+			optionarg main.ed_sl
+		}
+		if !main.cb_dist.isdefault() {
+			optionarg main.cb_dist
+			optionarg main.ed_df
+		}
+		if !main.cb_ci.isdefault() {
+			optionarg main.cb_ci
+		}
+		if main.ck_gr {
+			put "dgra(1) "
+		}
+		optionarg main.fnamege
+	endoptions
 END

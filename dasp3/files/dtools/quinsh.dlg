@@ -1,13 +1,4 @@
-/*************************************************************************/
-/* DASP  : Distributive Analysis Stata Package  (version 2.3)            */
-/*************************************************************************/
-/* Conceived and programmed by Dr. Araar Abdelkrim   (2006-2012)          */
-/* Universite Laval, Quebec, Canada                                       */
-/* email : aabd@ecn.ulaval.ca                                            */
-/* Phone : 1 418 656 7507                                                */
-/*************************************************************************/
-/* quinsh.dlg                                                            */
-/*************************************************************************/
+/* quinsh.dlg: the dialog box of quinsh (DASP 3.10). Conceived and programmed by Dr. Araar Abdelkrim, Universite Laval, Quebec, Canada */
 
 VERSION 15.0
 
@@ -16,107 +7,193 @@ DEFINE  _dlght 430
 DEFINE  _dlgwd 890
 INCLUDE header
 
-
-
-DIALOG main, label("DASP 3.10 | Income shares and cumulative income shares by percentile-based groups --> quinsh command") tabtitle("Main")
-
-
+DIALOG main, label("DASP 3.10 | Shares of the quantile groups --> quinsh command") tabtitle("Main")
 BEGIN
- GROUPBOX intvar       10     10    430  140,                      ///
-           label("Variable of interest: ")
-           
-  
-  TEXT     tx_var111     20    +35    150      .,                 ///
-           label("Welfare variable(s):   ")  
-  
-  VARLIST  vl_var 150     @   280   .,                   ///
-           label("Variables")
-           
-  TEXT     tx_var2      20    +35    150      .,                 ///
-           label("Size  variable:   ")  
-  VARNAME  vn_hhs      150    @     280      .,                 ///
-           option(hsize)      
- 
-
-
-           
-  GROUPBOX chk_per  450    10  430 80,                         ///
-           label("Options ")         ///
-  
-    TEXT txt_npar     +10    +25    150      .,                 ///  
-                  label("Number of partitions:   ")                           
-       
-     EDIT  ed_npar    +150    @     250      .,                 ///
-              option(partition)    default(4)    
-           
-  TEXT       txt_op2     460    +25    150      .,                 ///  
-             label("Type:")                          ///      
-          
-  COMBOBOX  cb_cum      +150    @     250      .,                  ///
-            dropdownlist                                          ///
-            contents(cb_cum)  values(cb_cum_val) option(type)     ///
-            default(sha)
-
-
-     GROUPBOX chk_vname  450    +40  430 50,                         ///
-           label("Generate the group indicator ")         ///
-  
-    TEXT txt_vname     +10    +20    150      .,                 ///  
-                  label("Name of group variable:   ")                           
-       
-     EDIT  ed_vname    +150    @     250      .,                 ///
-              option(vname)     
-
-   GROUPBOX graphs  450    +60  430 50,                         ///
-           label("Plotting the graph")         ///
-
-
-        CHECKBOX    chk_his      460    +20     340      .,/*
- */      label("Plot a histogram of shares /cumulative shares.")                                ///
-                 default(0) option(dgraph) 
+  GROUPBOX gb1       10     10    430    160,  label("Variables of interest: ")
+  TEXT     tx_l10    20     +25   130    .,  label("Variable(s):")
+  VARLIST  vl_var    150    @     280    .,  label("Variables")
+  TEXT     tx_l11    20     +30   130    .,  label("Ranking variable:")
+  VARNAME  vn_rank   150    @     280    .,  option(rank)
+  TEXT     tx_l12    20     +30   130    .,  label("Size variable:")
+  VARNAME  vn_hs     150    @     280    .,  option(hsize)
+  TEXT     tx_l13    20     +30   400    .,  label("No ranking variable: each variable is ranked by itself.")
+  GROUPBOX gb2       450    10    430    160,  label("Parameters: ")
+  TEXT     tx_l14    460    35    190    .,  label("Number of groups:")
+  EDIT     ed_par    660    @     210    .,  option(partition) default(4) numonly
+  TEXT     tx_l15    460    +30   190    .,  label("Type of shares:")
+  COMBOBOX cb_type   660    @     210    .,  dropdownlist contents(cb_type) values(cb_type_val) default(nor) option(type) 
+  TEXT     tx_l16    460    +30   190    .,  label("New variable of the groups:")
+  EDIT     ed_vname  660    @     210    .,  option(vname)
 END
 
-
-LIST cb_cum
+LIST cb_type
 BEGIN
-  Income shares
-  Cumulative income shares
+  Share of each group
+  Cumulative shares
 END
 
-LIST cb_cum_val
+LIST cb_type_val
 BEGIN
-sha
-cum
+  nor
+  cum
 END
 
+DIALOG confop,  tabtitle("Confidence interval")
+BEGIN
+  TEXT     tx_l1     10     25    170    .,  label("Confidence level in (%):")
+  SPINNER  sp_level  190    @     60     .,  min(10) default(95) max(99) option(level)
+  TEXT     tx_l2     10     +30   170    .,  label("Confidence interval:")
+  COMBOBOX cb_ci     190    @     200    .,  dropdownlist contents(cb_ci) values(cb_ci_val) default(ts) option(conf) 
+END
 
+LIST cb_ci
+BEGIN
+  Two-sided
+  Lower-bounded
+  Upper-bounded
+END
 
+LIST cb_ci_val
+BEGIN
+  ts
+  lb
+  ub
+END
 
+DIALOG resop,  tabtitle("Results")
+BEGIN
+  SPINNER  sp_dec    10     25    50     .,  min(0) default(0) max(12) option(dec)
+  TEXT     tx_l3     70     @     260    .,  label("Number of decimals (0: automatic)")
+END
+
+LIST li_gc
+BEGIN
+  Soft
+  Vivid
+  Grey, for printing
+END
+LIST li_gcv
+BEGIN
+  soft
+  vivid
+  gray
+END
+
+LIST li_gt
+BEGIN
+  Points and confidence intervals
+  Horizontal bars
+  Vertical bars
+END
+LIST li_gtv
+BEGIN
+  1
+  2
+  3
+END
+
+SCRIPT gr_on
+BEGIN
+  gra.cb_gc.enable
+  gra.cb_gt.enable
+  gra.ck_ko.enable
+  gra.ck_it.enable
+  gra.sp_gi.enable
+  gra.fnamegs.enable
+  gra.fnamege.enable
+END
+SCRIPT gr_off
+BEGIN
+  gra.cb_gc.disable
+  gra.cb_gt.disable
+  gra.ck_ko.disable
+  gra.ck_it.disable
+  gra.sp_gi.disable
+  gra.fnamegs.disable
+  gra.fnamege.disable
+END
+
+DIALOG gra,  tabtitle("Graph")
+BEGIN
+GROUPBOX gb_gr   10   10   720   215,  label("Graph of the estimates: ")
+CHECKBOX ck_gr   20   +25  150   .,  label("Display the graph") default(0) onclickon(script gr_on) onclickoff(script gr_off)
+TEXT     tx_gt   200  @    50    .,  label("Type:")
+COMBOBOX cb_gt   250  @    230   .,  dropdownlist contents(li_gt) values(li_gtv) default(1)
+CHECKBOX ck_ko   500  @    220   .,  label("Keep the order of the groups") default(0)
+CHECKBOX ck_it   250  +30  230   .,  label("Confidence intervals on the bars") default(0)
+TEXT     tx_gs   20   +35  70    .,  label("Save:")
+FILE     fnamegs 100  @    380   .,  label("Browse...") save option(sgra) filter("Stata Graph (*.gph)|*.gph|All Files (*.*)|*.*")
+TEXT     tx_gc   500  @    55    .,  label("Colours:")
+COMBOBOX cb_gc   555  @    160   .,  dropdownlist contents(li_gc) values(li_gcv) default(soft)
+TEXT     tx_ge   20   +35  70    .,  label("Export:")
+FILE     fnamege 100  @    380   .,  label("Browse...") save option(egra) filter("PNG (*.png)|*.png|PDF (*.pdf)|*.pdf|EPS (*.eps)|*.eps|Enhanced MetaFile (*.emf)|*.emf")
+TEXT     tx_gi   500  @    70    .,  label("Intensity:")
+SPINNER  sp_gi   575  @    60    .,  min(1) max(100) default(100)
+TEXT     tx_gj   640  @    70    .,  label("% (max 100)")
+TEXT     tx_gf   20   +35  70    .,  label("Estimates:")
+FILE     fnamegf 100  @    380   .,  label("Browse...") save option(sres) filter("Stata data (*.dta)|*.dta|All Files (*.*)|*.*")
+TEXT     tx_gh   500  @    210   .,  label("a file for the command indgraph")
+TEXT     tx_gn   10   240  700   .,  label("The next tabs change the axes, the titles and the look of this graph.")
+END
+
+INCLUDE gr_yaxis
+INCLUDE gr_xaxis
+INCLUDE gr_titles
+INCLUDE gr_legend
+INCLUDE gr_overall
 
 HELP hlp1,   view("help quinsh")
 RESET res1
 
-
 PROGRAM command
 BEGIN
 	put "quinsh "
-       	require  main.vl_var
-	varlist  main.vl_var
- 	
-       	beginoptions  
-			optionarg main.vn_hhs
-			optionarg main.ed_vname
-                        if !main.ed_npar.isdefault(){
-			optionarg main.ed_npar
-			}
-                         
-                    	if !main.cb_cum.isdefault(){
-			optionarg main.cb_cum
-			} 
-			if !main.chk_his.isdefault(){
-			optionarg main.chk_his
-			}
-                         
-		
-        endoptions	
+	require main.vl_var
+	varlist main.vl_var
+	beginoptions
+		optionarg main.vn_rank
+		optionarg main.vn_hs
+		if !main.ed_par.isdefault() {
+			optionarg main.ed_par
+		}
+		if !main.cb_type.isdefault() {
+			optionarg main.cb_type
+		}
+		optionarg main.ed_vname
+if gra.ck_gr {
+put " dgra("
+put gra.cb_gt
+put ") "
+if gra.ck_it & !gra.cb_gt.isdefault() {
+put " interval "
+}
+optionarg gra.fnamegs
+optionarg gra.fnamege
+if gra.ck_ko {
+put " keeporder "
+}
+if !gra.cb_gc.isdefault() | !gra.sp_gi.isdefault() {
+put " gcol(" gra.cb_gc
+if !gra.sp_gi.isdefault() {
+put " " gra.sp_gi
+}
+put ") "
+}
+put " " /program gr_yaxis_output
+put " " /program gr_xaxis_output
+put " " /program gr_titles_output
+put " " /program gr_legend_output
+put " " /program gr_overall_output
+}
+optionarg gra.fnamegf
+		if !resop.sp_dec.isdefault() {
+			optionarg resop.sp_dec
+		}
+		if !confop.sp_level.isdefault() {
+			optionarg confop.sp_level
+		}
+		if !confop.cb_ci.isdefault() {
+			optionarg confop.cb_ci
+		}
+	endoptions
 END

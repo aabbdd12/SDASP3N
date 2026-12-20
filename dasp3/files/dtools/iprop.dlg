@@ -1,14 +1,4 @@
-/*************************************************************************/
-/* DASP  : Distributive Analysis Stata Package  (version 3.10)            */
-/*************************************************************************/
-/* Conceived and programmed by Dr. Araar Abdelkrim   (2006-2026)          */
-/* Universite Laval, Quebec, Canada                                      */
-/* email : aabd@ecn.ulaval.ca                                            */
-/* Phone : 1 418 656 7507                                                */
-/*************************************************************************/ 
-
-
-
+/* iprop.dlg: the dialog box of iprop (DASP 3.10). Conceived and programmed by Dr. Araar Abdelkrim, Universite Laval, Quebec, Canada */
 
 VERSION 15.0
 
@@ -17,59 +7,22 @@ DEFINE  _dlght 430
 DEFINE  _dlgwd 890
 INCLUDE header
 
-
-
-
 DIALOG main, label("DASP 3.10 | Proportion --> iprop command") tabtitle("Main")
-
-
 BEGIN
-
- GROUPBOX intvar       10     10    430  120,                      ///
-           label("Variables of interest: ")
-           
-
-
-           
-  TEXT     tx_var2      20    +25    150      .,                 ///
-           label("Size  variable:   ")  
-  VARNAME  vn_hs      150    @     280      .,                 ///
-           option(hsize) 
-  
-
- 
-           
-  TEXT     tx_var3      20    +25    150      .,                 ///
-           label("Group  variable:   ")  
-  VARNAME  vn_gr      150    @     280      .,                 ///
-           option(hgroup) 
+  GROUPBOX gb1       10     10    860    100,  label("Variables of interest: ")
+  TEXT     tx_l8     20     +25   190    .,  label("Variable(s) of categories:")
+  VARLIST  vn_gr     210    @     640    .,  label("Categories")
+  TEXT     tx_l9     20     +30   190    .,  label("Size variable:")
+  VARNAME  vn_hs     210    @     640    .,  option(hsize)
 END
-
 
 DIALOG confop,  tabtitle("Confidence interval")
-
 BEGIN
-
-
-TEXT     sp_txt  10      25      120	  .,		                /*
-   		*/ label("Confidence level in (%) : ")	
-   		
-SPINNER  sp_level    140       25      50	  .,		        /*
-   		*/ label("Confidence level")				/*
-   		*/ min(10) default(95) max(99)				/*
-  		*/ option(level)
-TEXT     ci_txt  10      +25      120	  .,		                /*
-   		*/ label("Confidence interval      : ")	
-   		
-COMBOBOX cb_ci       140    @   200      .,                 ///
-            contents(cb_ci) values(cb_ci_val)              ///
-            dropdownlist default(ts)   option(conf)		
-
-					
-
-
+  TEXT     tx_l1     10     25    170    .,  label("Confidence level in (%):")
+  SPINNER  sp_level  190    @     60     .,  min(10) default(95) max(99) option(level)
+  TEXT     tx_l2     10     +30   170    .,  label("Confidence interval:")
+  COMBOBOX cb_ci     190    @     200    .,  dropdownlist contents(cb_ci) values(cb_ci_val) default(ts) option(conf) 
 END
-
 
 LIST cb_ci
 BEGIN
@@ -78,7 +31,6 @@ BEGIN
   Upper-bounded
 END
 
-
 LIST cb_ci_val
 BEGIN
   ts
@@ -86,22 +38,10 @@ BEGIN
   ub
 END
 
-
-
 DIALOG resop,  tabtitle("Results")
-
 BEGIN
-					
-SPINNER  sp_dec    10       25      50	  .,		        /*
-   		*/ label("Decimals")				/*
-   		*/ min(0) default(6) max(12)				/*
-  		*/ option(dec)
-
-TEXT     sp_txt  70      25      160	  .,		                /*
-   		*/ label("Number of decimals")	
-   		
-
-
+  SPINNER  sp_dec    10     25    50     .,  min(0) default(0) max(12) option(dec)
+  TEXT     tx_l3     70     @     260    .,  label("Number of decimals (0: automatic)")
 END
 
 LIST li_gc
@@ -180,31 +120,17 @@ INCLUDE gr_titles
 INCLUDE gr_legend
 INCLUDE gr_overall
 
-
-
-
-
-
-
 HELP hlp1,   view("help iprop")
 RESET res1
 
 PROGRAM command
 BEGIN
-        put "iprop "
-        require  main.vn_gr
-        varlist [main.vn_gr]
-        
-        
-        beginoptions
-                       
-                        put " "
-			
-			optionarg main.vn_hs
-		
-			
-			
-			if gra.ck_gr {
+	put "iprop "
+	require main.vn_gr
+	varlist main.vn_gr
+	beginoptions
+		optionarg main.vn_hs
+if gra.ck_gr {
 put " dgra("
 put gra.cb_gt
 put ") "
@@ -230,20 +156,14 @@ put " " /program gr_legend_output
 put " " /program gr_overall_output
 }
 optionarg gra.fnamegf
-if !resop.sp_dec.isdefault() {
+		if !resop.sp_dec.isdefault() {
 			optionarg resop.sp_dec
-			}
-			
-			if !confop.sp_level.isdefault() {
-					                 optionarg confop.sp_level
-							 }
-				                 
-			if !confop.cb_ci.isdefault()    {
-					                 optionarg confop.cb_ci
-				                        } 
-					
-			       
+		}
+		if !confop.sp_level.isdefault() {
+			optionarg confop.sp_level
+		}
+		if !confop.cb_ci.isdefault() {
+			optionarg confop.cb_ci
+		}
 	endoptions
-	
-	
 END

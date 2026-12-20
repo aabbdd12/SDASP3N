@@ -113,3 +113,6 @@ f files/auxiliaries/dasp_xrange.idlg
 f files/auxiliaries/_dasp_prog.ado
 f files/auxiliaries/_dasp_dom.ado
 f files/auxiliaries/_dasp_cdom.ado
+f files/auxiliaries/_dasp_dcv.ado
+f files/auxiliaries/_dasp_mean.ado
+f files/auxiliaries/_dasp_joint.ado
