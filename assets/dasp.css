@@ -191,3 +191,31 @@ footer strong{font:600 1.15rem var(--head);color:#fff;letter-spacing:.02em}
 .chapters{columns:2;column-gap:3rem;padding-left:1.6rem;max-width:56rem}
 .chapters li{margin:.2rem 0;break-inside:avoid}
 @media (max-width:640px){.chapters{columns:1}}
+
+/* home, 22/12/2026: less empty space */
+.band.tight{padding-block:clamp(2rem,1.5rem + 2vw,3.25rem)}
+.stats{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:.5rem 2rem;margin-top:1.75rem;padding-top:1.25rem;border-top:1px solid var(--line)}
+.stats dt{font:500 1.8rem/1.1 var(--head);color:var(--ink)}
+.stats dd{margin:0;color:var(--soft);font-size:.92rem;line-height:1.3}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem;margin-top:1.5rem}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:1.25rem 1.4rem}
+.card>*+*,.card>div>*+*{margin-top:.6rem}
+.card h3{font-size:1.2rem}
+.card.pic{display:grid;grid-template-columns:minmax(0,1fr) 12rem;gap:1.25rem;align-items:center}
+.card.pic>*+*{margin-top:0}
+.card.pic img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:6px}
+.card.pic img.cover{width:8.5rem;justify-self:center;margin-inline:auto;box-shadow:0 1px 6px rgba(0,0,0,.18)}
+.card .bars{margin-top:1rem}
+.cmdlist{display:grid;grid-template-columns:auto 1fr;gap:.45rem 1rem;align-items:baseline}
+.cmdlist dd{margin:0}
+.cmdlist code{font-size:1rem;font-weight:500;color:var(--ink)}
+.themes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.9rem;margin-top:1.5rem}
+.themes a{display:block;border:1px solid var(--line);border-radius:8px;padding:.85rem 1rem;text-decoration:none;color:var(--text);background:#fff}
+.themes a:hover{border-color:var(--blue)}
+.themes b{display:block;color:var(--ink);font-weight:600;line-height:1.3}
+.themes small{display:block;color:var(--soft);font-size:.88rem;margin-top:.15rem}
+.themes span{display:block;margin-top:.45rem;font-size:.9rem;line-height:1.5}
+@media (max-width:1000px){.cards{grid-template-columns:minmax(0,1fr)}.themes{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:700px){.themes{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:repeat(2,auto)}.card.pic{grid-template-columns:minmax(0,1fr)}}
+.themes a.more{background:var(--wash)}
+.themes a.more b{color:var(--blue-deep)}

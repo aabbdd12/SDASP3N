@@ -24,6 +24,7 @@
     <p class="lead">DASP is a comprehensive package of Stata modules for analyzing the distribution of living standards.</p>
     <div class="actions"><a class="button" href="install.html">Install DASP 3.10</a><a class="button plain" href="modules.html">See the modules</a></div>
     <p class="facts">Free. For Stata 17 or higher. December 2026.</p>
+    <dl class="stats"><div><dt>71</dt><dd>commands</dd></div><div><dt>14</dt><dd>themes</dd></div><div><dt>374</dt><dd>pages of manual</dd></div><div><dt>8&times;</dt><dd>faster on large surveys</dd></div></dl>
   </div>
   <figure class="plot" id="fgt">
     <figcaption>In Burkina Faso, rural areas were poorer whatever the poverty line</figcaption>
@@ -41,51 +42,46 @@
   </figure>
 </div>
 
-<section class="band wash"><div class="wrap">
+<section class="band wash tight"><div class="wrap">
   <h2>New in DASP 3.10</h2>
-  <div class="news">
-    <div><code>povsp</code><p>Poverty spells, from a panel: the periods in poverty, their durations, entries and exits.</p></div>
-    <div><code>povul</code><p>Vulnerability to poverty, estimated from one survey.</p></div>
-    <div><code>hidja</code><p>Vertical equity, horizontal inequity and reranking in the redistributive effect of taxes and transfers (Duclos, Jalbert and Araar, 2003), with standard errors.</p></div>
-  </div>
-  <p style="margin-top:1.5rem"><a class="button" href="news.html">All that is new in DASP 3.10</a></p>
-  <div class="speed">
-    <div class="flow">
-      <h3>A new user manual</h3>
-      <p>374 pages, one section for each command: the idea, the dialog box, examples on real surveys and how to read their results, the formulas, the options, and exercises with their answers.</p>
-      <p>A button next to each formula gives the meaning of its symbols, and a do-file gives the examples of each section.</p>
-      <p><a class="button" href="manual/DASP_MANUAL_V310.pdf">Open the manual (PDF, 15.6 MB)</a> <a class="button plain" href="manuals.html">The do-files</a></p>
+  <div class="cards">
+    <div class="card">
+      <h3>Five new commands</h3>
+      <dl class="cmdlist"><dt><code>povsp</code></dt><dd>Poverty spells, from a panel</dd><dt><code>povul</code></dt><dd>Vulnerability to poverty, from one survey</dd><dt><code>hidja</code></dt><dd>Vertical equity, horizontal inequity and reranking</dd><dt><code>decgraph</code></dt><dd>The graphs of the decompositions</dd><dt><code>indgraph</code></dt><dd>Estimates and their intervals in a graph</dd></dl>
     </div>
-    <a class="fig" href="manual/DASP_MANUAL_V310.pdf"><img src="assets/manual/cover.png" width="662" height="936" alt="The cover of the user manual of DASP 3.10" loading="lazy" style="max-width:20rem;justify-self:center;box-shadow:0 1px 6px rgba(0,0,0,.18)"></a>
-  </div>
-  <div class="speed">
-    <div class="flow">
-      <h3>3-D figures in the web browser</h3>
-      <p><code>sjdensity</code>, <code>sjdistrub</code> and <code>dombdpov</code> draw their figure in a web page. Turn the surface with the mouse, zoom, read the values, cut the surface at a level, or change to a 2-D map.</p>
-      <p>Save the figure as you turned it: <b>PNG</b>, <b>SVG</b>, <b>PDF</b>, <b>EPS</b> or <b>EMF</b>, for Word, PowerPoint or LaTeX. The page is one <code>.html</code> file that opens without Internet.</p>
-      <p><a class="button" href="assets/examples/joint_density.html">Open this figure (4.9 MB)</a></p>
-    </div>
-    <a class="fig" href="assets/examples/joint_density.html"><img src="assets/examples/joint_density.png" width="1000" height="690" alt="Surface of the joint density of gross and net incomes, drawn by sjdensity" loading="lazy"></a>
-  </div>
-  <div class="speed">
-    <div class="flow">
+    <div class="card">
       <h3>Much faster on large surveys</h3>
-      <p>The heavy calculations are now made in Mata, with the same formulas. The curves with confidence intervals, the Shapley decompositions, the polarization indices, the elasticities and the optimal targeting (<code>ogtpr</code>) gain the most.</p>
-      <p>Since these calculations no longer go through the matrices of Stata, the curves with confidence intervals can have any number of points, also in Stata BE.</p>
-    </div>
-    <div>
+      <p>The heavy calculations are made in Mata, with the same formulas. The curves with confidence intervals can have any number of points, also in Stata BE.</p>
       <dl class="bars"><dt>Before</dt><dd><i style="--w:1"></i>36 minutes</dd><dt>3.10</dt><dd><i style="--w:.119;background:var(--blue)"></i>4 minutes</dd></dl>
-      <p class="facts">Time to run all the examples of the help files, with surveys ten times larger (about 85,000 households).</p>
+      <p class="facts" style="margin-top:.4rem">All the examples of the help files, with surveys of about 85,000 households.</p>
+    </div>
+    <div class="card pic">
+      <div>
+        <h3>3-D figures in the web browser</h3>
+        <p><code>sjdensity</code>, <code>sjdistrub</code> and <code>dombdpov</code> draw their figure in a web page: turn it, zoom, cut it at a level, and save it as PNG, SVG, PDF, EPS or EMF.</p>
+        <p><a href="assets/examples/joint_density.html">Open this figure (4.9 MB)</a></p>
+      </div>
+      <a href="assets/examples/joint_density.html"><img src="assets/examples/joint_density.png" width="1000" height="690" alt="Surface of the joint density of gross and net incomes, drawn by sjdensity" loading="lazy"></a>
+    </div>
+    <div class="card pic">
+      <div>
+        <h3>A new user manual</h3>
+        <p>374 pages: for each command, the idea, the dialog box, examples on real surveys, the formulas, the options, and exercises with their answers.</p>
+        <p><a href="manual/DASP_MANUAL_V310.pdf">Open the manual (PDF, 15.6 MB)</a> &middot; <a href="manuals.html">The do-files</a></p>
+      </div>
+      <a href="manual/DASP_MANUAL_V310.pdf"><img class="cover" src="assets/manual/cover.png" width="662" height="936" alt="The cover of the user manual of DASP 3.10" loading="lazy"></a>
     </div>
   </div>
+  <p style="margin-top:1.75rem"><a class="button" href="news.html">All that is new in DASP 3.10</a></p>
 </div></section>
 
-<section class="band"><div class="wrap">
+<section class="band tight"><div class="wrap">
   <h2>What DASP does</h2>
-  <ul class="ticks"><li>Estimate the most popular statistics (indices, curves) used for the analysis of poverty, inequality, social welfare, and equity.</li><li>Estimate the differences in such statistics.</li><li>Estimate standard errors and confidence intervals by taking full account of survey design.</li><li>Support distributive analysis on more than one database.</li><li>Perform the most popular distributive decomposition procedures.</li><li>Check for the ethical robustness of distributive comparisons.</li><li>Unify syntax and parameter use across various estimation procedures for distributive analysis.</li></ul>
+  <p class="lead" style="margin-top:.75rem;max-width:52rem">Indices, curves and decompositions of poverty, inequality, polarization and equity, for one or two distributions, with standard errors that take full account of the survey design.</p>
+  <div class="themes"><a href="modules.html#poverty-indices"><b>Poverty Indices</b><small>5 commands</small><span><code>ipov</code>, <code>dipov</code>, <code>cfgt</code>, ...</span></a><a href="modules.html#multidimensional-poverty"><b>Multidimensional Poverty Indices</b><small>2 commands</small><span><code>imdpov</code>, <code>imoda</code></span></a><a href="modules.html#poverty-targeting"><b>Poverty &amp; Targeting Policies</b><small>4 commands</small><span><code>itargetg</code>, <code>ogtpr</code>, <code>itargetg2d</code>, ...</span></a><a href="modules.html#poverty-dynamics"><b>Poverty Dynamics</b><small>3 commands</small><span><code>dtcpov</code>, <code>povsp</code>, <code>povul</code></span></a><a href="modules.html#marginal-poverty"><b>Marginal Poverty Impacts &amp; Elasticities</b><small>6 commands</small><span><code>efgtgr</code>, <code>efgtgro</code>, <code>efgtineq</code>, ...</span></a><a href="modules.html#inequality-indices"><b>Inequality Indices</b><small>4 commands</small><span><code>ineq</code>, <code>dineq</code>, <code>clorenz</code>, ...</span></a><a href="modules.html#multidimensional-inequality"><b>Multidimensional Inequality Indices</b><small>1 commands</small><span><code>imdi</code></span></a><a href="modules.html#polarisation-indices"><b>Polarisation Indices</b><small>2 commands</small><span><code>ipola</code>, <code>dipola</code></span></a><a href="modules.html#decompositions"><b>Decompositions of Distributive Indices</b><small>16 commands</small><span><code>dfgtg</code>, <code>dfgts</code>, <code>dmdafg</code>, ...</span></a><a href="modules.html#progressivity"><b>Progressivity of Taxes &amp; Benefits</b><small>4 commands</small><span><code>iprog</code>, <code>cprog</code>, <code>cprogtb</code>, ...</span></a><a href="modules.html#poverty-dominance"><b>Poverty Dominance</b><small>5 commands</small><span><code>dompov</code>, <code>domineq</code>, <code>cdomc</code>, ...</span></a><a href="modules.html#propoor"><b>Propoor Indices &amp; Curves</b><small>4 commands</small><span><code>ipropoor</code>, <code>gicur</code>, <code>cpropoorp</code>, ...</span></a><a href="modules.html#benefit-incidence"><b>Benefit Incidence Analysis</b><small>3 commands</small><span><code>bian</code>, <code>imbi</code>, <code>ungroup</code></span></a><a href="modules.html#distributive-tools"><b>Distributive Tools</b><small>12 commands</small><span><code>c_quantile</code>, <code>quinsh</code>, <code>cdensity</code>, ...</span></a><a class="more" href="modules.html"><b>All the 71 commands</b><small>by theme</small><span>Find a command by its name or its subject.</span></a><a class="more" href="examples.html"><b>Examples</b><small>with their answers</small><span>FGT indices and curves with the 1994 survey of Burkina Faso.</span></a></div>
 </div></section>
 
-<section class="band wash"><div class="wrap two">
+<section class="band wash tight"><div class="wrap two">
   <div class="flow">
     <h2>Main objective of the project</h2>
     <p>The main purpose of this project is to produce a comprehensive package of Stata modules to help analyze the distribution of living standards. It is hoped that this will be useful for measurement as well as for policy purposes.</p>
