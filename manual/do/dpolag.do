@@ -1,4 +1,4 @@
-* DASP 3.10, user manual, section 8.15: dpolag
+* DASP 3.10, user manual, section 9.15: dpolag
 * Polarization by groups
 *
 * Run the lines in their order, one block after the other.

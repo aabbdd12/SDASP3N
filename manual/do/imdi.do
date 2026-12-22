@@ -1,4 +1,4 @@
-* DASP 3.10, user manual, section 6.3: imdi
+* DASP 3.10, user manual, section 7.3: imdi
 * Inequality in several dimensions
 *
 * Run the lines in their order, one block after the other.

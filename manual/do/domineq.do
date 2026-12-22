@@ -1,4 +1,4 @@
-* DASP 3.10, user manual, section 11.2: domineq
+* DASP 3.10, user manual, section 12.2: domineq
 * Inequality dominance
 *
 * Run the lines in their order, one block after the other.

@@ -1,4 +1,4 @@
-* DASP 3.10, user manual, section 12.11: sjdistrub
+* DASP 3.10, user manual, section 13.11: sjdistrub
 * Joint distribution function
 *
 * Run the lines in their order, one block after the other.

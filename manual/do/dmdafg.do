@@ -1,4 +1,4 @@
-* DASP 3.10, user manual, section 8.6: dmdafg
+* DASP 3.10, user manual, section 9.6: dmdafg
 * Several dimensions, by groups
 *
 * Run the lines in their order, one block after the other.

@@ -1,4 +1,4 @@
-* DASP 3.10, user manual, section 11.3: dombdpov
+* DASP 3.10, user manual, section 12.3: dombdpov
 * Poverty dominance with two dimensions
 *
 * Run the lines in their order, one block after the other.

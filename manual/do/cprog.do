@@ -1,4 +1,4 @@
-* DASP 3.10, user manual, section 10.2: cprog
+* DASP 3.10, user manual, section 11.2: cprog
 * Progressivity curves
 *
 * Run the lines in their order, one block after the other.

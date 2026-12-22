@@ -1,4 +1,4 @@
-* DASP 3.10, user manual, section 14.1: bian
+* DASP 3.10, user manual, section 15.1: bian
 * Benefit incidence analysis
 *
 * Run the lines in their order, one block after the other.

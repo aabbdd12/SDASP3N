@@ -1,4 +1,4 @@
-* DASP 3.10, user manual, section 12.8: cdensity
+* DASP 3.10, user manual, section 13.8: cdensity
 * Density curves
 *
 * Run the lines in their order, one block after the other.

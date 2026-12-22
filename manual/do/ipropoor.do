@@ -1,4 +1,4 @@
-* DASP 3.10, user manual, section 13.1: ipropoor
+* DASP 3.10, user manual, section 14.1: ipropoor
 * Pro-poor indices
 *
 * Run the lines in their order, one block after the other.

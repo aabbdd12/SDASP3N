@@ -1,4 +1,4 @@
-* DASP 3.10, user manual, section 8.16: dpolas
+* DASP 3.10, user manual, section 9.16: dpolas
 * Polarization by sources
 *
 * Run the lines in their order, one block after the other.

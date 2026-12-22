@@ -1,4 +1,4 @@
-* DASP 3.10, user manual, section 13.3: cpropoorp
+* DASP 3.10, user manual, section 14.3: cpropoorp
 * Primal pro-poor curves
 *
 * Run the lines in their order, one block after the other.

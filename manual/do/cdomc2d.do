@@ -1,4 +1,4 @@
-* DASP 3.10, user manual, section 11.5: cdomc2d
+* DASP 3.10, user manual, section 12.5: cdomc2d
 * Comparing two goods
 *
 * Run the lines in their order, one block after the other.

@@ -1,4 +1,4 @@
-* DASP 3.10, user manual, section 8.5: dfgtg2d
+* DASP 3.10, user manual, section 9.5: dfgtg2d
 * Change by groups
 *
 * Run the lines in their order, one block after the other.

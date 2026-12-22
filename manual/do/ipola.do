@@ -1,4 +1,4 @@
-* DASP 3.10, user manual, section 7.1: ipola
+* DASP 3.10, user manual, section 8.1: ipola
 * Polarization in one distribution
 *
 * Run the lines in their order, one block after the other.

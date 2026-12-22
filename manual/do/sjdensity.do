@@ -1,4 +1,4 @@
-* DASP 3.10, user manual, section 12.10: sjdensity
+* DASP 3.10, user manual, section 13.10: sjdensity
 * Joint density
 *
 * Run the lines in their order, one block after the other.

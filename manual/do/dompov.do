@@ -1,4 +1,4 @@
-* DASP 3.10, user manual, section 11.1: dompov
+* DASP 3.10, user manual, section 12.1: dompov
 * Poverty dominance
 *
 * Run the lines in their order, one block after the other.

@@ -1,4 +1,4 @@
-* DASP 3.10, user manual, section 8.11: diginis
+* DASP 3.10, user manual, section 9.11: diginis
 * Inequality by sources, Gini
 *
 * Run the lines in their order, one block after the other.

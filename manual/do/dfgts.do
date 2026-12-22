@@ -1,4 +1,4 @@
-* DASP 3.10, user manual, section 8.3: dfgts
+* DASP 3.10, user manual, section 9.3: dfgts
 * Poverty by sources of income
 *
 * Run the lines in their order, one block after the other.

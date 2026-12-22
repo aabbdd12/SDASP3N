@@ -1,4 +1,4 @@
-* DASP 3.10, user manual, section 12.12: datest
+* DASP 3.10, user manual, section 13.12: datest
 * Test of an estimate
 *
 * Run the lines in their order, one block after the other.

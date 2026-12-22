@@ -1,4 +1,4 @@
-* DASP 3.10, user manual, section 12.5: quinsh
+* DASP 3.10, user manual, section 13.5: quinsh
 * Shares of the quantile groups
 *
 * Run the lines in their order, one block after the other.

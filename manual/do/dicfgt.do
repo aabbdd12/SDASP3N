@@ -1,4 +1,4 @@
-* DASP 3.10, user manual, section 9.3: dicfgt
+* DASP 3.10, user manual, section 10.3: dicfgt
 * The difference between two FGT curves
 *
 * Run the lines in their order, one block after the other.

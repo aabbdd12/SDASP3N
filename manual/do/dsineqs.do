@@ -1,4 +1,4 @@
-* DASP 3.10, user manual, section 8.12: dsineqs
+* DASP 3.10, user manual, section 9.12: dsineqs
 * Inequality by sources, four indices
 *
 * Run the lines in their order, one block after the other.

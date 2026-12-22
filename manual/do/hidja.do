@@ -1,4 +1,4 @@
-* DASP 3.10, user manual, section 10.4: hidja
+* DASP 3.10, user manual, section 11.4: hidja
 * Vertical equity, horizontal inequity, reranking
 *
 * Run the lines in their order, one block after the other.

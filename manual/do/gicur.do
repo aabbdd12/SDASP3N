@@ -1,4 +1,4 @@
-* DASP 3.10, user manual, section 13.2: gicur
+* DASP 3.10, user manual, section 14.2: gicur
 * The growth incidence curve
 *
 * Run the lines in their order, one block after the other.

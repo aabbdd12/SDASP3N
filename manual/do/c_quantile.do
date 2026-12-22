@@ -1,4 +1,4 @@
-* DASP 3.10, user manual, section 12.7: c_quantile
+* DASP 3.10, user manual, section 13.7: c_quantile
 * Quantile curves
 *
 * Run the lines in their order, one block after the other.

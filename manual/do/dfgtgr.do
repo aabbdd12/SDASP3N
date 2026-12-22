@@ -1,4 +1,4 @@
-* DASP 3.10, user manual, section 8.4: dfgtgr
+* DASP 3.10, user manual, section 9.4: dfgtgr
 * Growth and redistribution
 *
 * Run the lines in their order, one block after the other.

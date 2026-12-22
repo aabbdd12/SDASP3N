@@ -1,4 +1,4 @@
-* DASP 3.10, user manual, section 14.2: imbi
+* DASP 3.10, user manual, section 15.2: imbi
 * Marginal benefit incidence
 *
 * Run the lines in their order, one block after the other.

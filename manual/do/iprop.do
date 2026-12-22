@@ -1,4 +1,4 @@
-* DASP 3.10, user manual, section 12.3: iprop
+* DASP 3.10, user manual, section 13.3: iprop
 * Shares of the population
 *
 * Run the lines in their order, one block after the other.

@@ -1,4 +1,4 @@
-* DASP 3.10, user manual, section 9.4: clorenz
+* DASP 3.10, user manual, section 10.4: clorenz
 * Lorenz and concentration curves
 *
 * Run the lines in their order, one block after the other.

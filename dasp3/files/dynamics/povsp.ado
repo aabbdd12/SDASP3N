@@ -488,30 +488,35 @@ if "`graph'" != "" {
         qui clear
         if `gr' == 1 {
             qui svmat double `G1', names(c)
-            twoway (bar c2 c1, barwidth(.7) color(navy)) ///
-                (scatter c2 c1, msymbol(none) mlabel(c2) mlabformat(%4.1f) mlabposition(12) mlabcolor(black)) ///
-                , xlabel(0(1)`T') xtitle("Number of periods in poverty") ytitle("Proportion (in %)") ///
+            twoway (bar c2 c1, barwidth(.7) color(navy) lwidth(none)) ///
+                (scatter c2 c1, msymbol(none) mlabel(c2) mlabformat(%4.1f) mlabposition(12) mlabcolor(black) mlabsize(small)) ///
+                , xlabel(0(1)`T', noticks) xtitle("Number of periods in poverty") ytitle("Proportion (in %)", margin(r=2)) ///
+                  ylabel(#5, angle(horizontal)) yscale(range(0)) plotregion(margin(b=0)) graphregion(fcolor(white) margin(medlarge)) ///
                   title("How many times poor") legend(off) name(povsp_1, replace)
         }
         if `gr' == 2 {
             qui svmat double `GL', names(c)
-            twoway (bar c2 c1, barwidth(.7) color(maroon)) ///
-                (scatter c2 c1, msymbol(none) mlabel(c2) mlabformat(%4.1f) mlabposition(12) mlabcolor(black)) ///
-                , xlabel(1(1)`T') xtitle("Maximum number of successive periods in poverty") ytitle("Proportion (in %)") ///
+            twoway (bar c2 c1, barwidth(.7) color(maroon) lwidth(none)) ///
+                (scatter c2 c1, msymbol(none) mlabel(c2) mlabformat(%4.1f) mlabposition(12) mlabcolor(black) mlabsize(small)) ///
+                , xlabel(1(1)`T', noticks) xtitle("Maximum number of successive periods in poverty") ytitle("Proportion (in %)", margin(r=2)) ///
+                  ylabel(#5, angle(horizontal)) yscale(range(0)) plotregion(margin(b=0)) graphregion(fcolor(white) margin(medlarge)) ///
                   title("The longest spell in poverty") legend(off) name(povsp_2, replace)
         }
         if `gr' == 3 {
             qui svmat double `G2', names(c)
             twoway (connected c2 c1, color(maroon)) (connected c3 c1, color(navy) msymbol(square)) ///
-                , xlabel(1(1)`=`T'-1') xtitle("Visits in a row (in poverty, or out of it)") ///
-                  ytitle("Chance at the next visit, in %") title("The chances to leave and to enter poverty") ///
-                  legend(order(1 "Leave poverty" 2 "Enter poverty") rows(1)) name(povsp_3, replace)
+                , xlabel(1(1)`=`T'-1', labsize(small) nogrid) xtitle("Visits in a row (in poverty, or out of it)") ///
+                  ylabel(, labsize(small) angle(horizontal) nogrid) yscale(range(0)) ///
+                  ytitle("Chance at the next visit, in %", margin(r=2)) title("The chances to leave and to enter poverty") ///
+                  graphregion(fcolor(white) margin(medlarge)) ///
+                  legend(order(1 "Leave poverty" 2 "Enter poverty") rows(1) size(small)) name(povsp_3, replace)
         }
         if `gr' == 4 {
             qui svmat double `RT', names(c)
             twoway (rcap c3 c4 c1, color(gs8)) (connected c2 c1, color(navy)) ///
-                , xlabel(`xl', angle(45)) xtitle("") ytitle("Poverty rate, in %") ///
-                  title("The poverty rate at each visit") legend(order(2 "Poverty rate" 1 "95% confidence interval") rows(1)) ///
+                , xlabel(`xl', angle(45) labsize(small) nogrid) xtitle("") ytitle("Poverty rate, in %", margin(r=2)) ///
+                  ylabel(, labsize(small) angle(horizontal) nogrid) yscale(range(0)) graphregion(fcolor(white) margin(medlarge)) ///
+                  title("The poverty rate at each visit") legend(order(2 "Poverty rate" 1 "95% confidence interval") rows(1) size(small)) ///
                   name(povsp_4, replace)
         }
     }

@@ -1,4 +1,4 @@
-* DASP 3.10, user manual, section 7.2: dipola
+* DASP 3.10, user manual, section 8.2: dipola
 * The difference between two distributions
 *
 * Run the lines in their order, one block after the other.

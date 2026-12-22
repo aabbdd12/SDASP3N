@@ -1,4 +1,4 @@
-* DASP 3.10, user manual, section 12.6: cdf
+* DASP 3.10, user manual, section 13.6: cdf
 * Distribution functions
 *
 * Run the lines in their order, one block after the other.

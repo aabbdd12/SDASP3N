@@ -1,4 +1,4 @@
-* DASP 3.10, user manual, section 11.4: cdomc
+* DASP 3.10, user manual, section 12.4: cdomc
 * Consumption dominance curves
 *
 * Run the lines in their order, one block after the other.

@@ -1,4 +1,4 @@
-* DASP 3.10, user manual, section 13.4: cpropoord
+* DASP 3.10, user manual, section 14.4: cpropoord
 * Dual pro-poor curves
 *
 * Run the lines in their order, one block after the other.

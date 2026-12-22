@@ -670,7 +670,7 @@ local sccalpha = (el(cc,1,1))^0.5
 
 #delim ;
       disp in white "     "_col(5)"- Decomposition of total poverty into transient and chronic components.     ";
-      disp in white "     "_col(5)"- Duclos, Araar and Giles (2006) approach.      ";
+      disp in white "     "_col(5)"- Duclos, Araar and Giles (2010) approach.      ";
 if ("`cbias'"=="") {;
  tempname table;
 	_dasp_tab new, col(3) group(`hgroup') level(`level');
@@ -737,7 +737,7 @@ return scalar gaanal = `gaanal'
 return scalar calpha =`calpha'
 return scalar cfgt  = `cfgt'
 return scalar trfgt = `trfgt'
-if ("`cbias'"=="anal") {
+if ("`cbias'"=="anal" | "`cbias'"=="boot") {
 return scalar bias   = `cfgt'-`ccfgt'
 return scalar ctfgt = `ctfgt'
 return scalar ccfgt  = `ccfgt'
@@ -756,6 +756,14 @@ capture program drop dtcpov ;
 program define dtcpov, rclass;
 version 9.2;
 syntax varlist(min=1) [,  HSize(varname) PLine(real -1) ALpha(real -1) APPRoach(string) CBIas(string) NRep (int 100) Cens(string) DEC(int 3)] ;
+if (`pline'==-1) {; di as error "pline() is needed: the poverty line."; exit 198; };
+if (`alpha'==-1) {; di as error "alpha() is needed: the parameter of the FGT index (2, for example)."; exit 198; };
+if (`alpha'<0) {; di as error "alpha() must be 0 or more."; exit 198; };
+if (!inlist("`approach'", "", "jr", "dag")) {; di as error "approach(): jr (Jalan and Ravallion, the default) or dag (Duclos, Araar and Giles)."; exit 198; };
+if (!inlist("`cbias'", "", "anal", "boot")) {; di as error "cbias(): anal (analytic) or boot (bootstrap)."; exit 198; };
+if (!inlist("`cens'", "", "yes", "no")) {; di as error "cens(): yes or no."; exit 198; };
+if (wordcount("`varlist'")<2) {; di as error "At least two periods are needed: one variable of the living standard for each period."; exit 198; };
+if ("`approach'"=="dag" & `alpha'<1) {; di as error "With approach(dag), alpha() must be 1 or more: the transient part is the mean of order alpha of the gaps of a person minus their simple mean."; exit 198; };
 /* the observations with a missing value are left out, with a warning; the command then runs on the others */
 qui _dasp_left `varlist' `hsize', count;
 if (r(N) > 0) {;
@@ -789,7 +797,7 @@ return scalar gaanal = r(gaanal);
 return scalar calpha =r(calpha);
 return scalar cfgt  = r(cfgt);
 return scalar trfgt = r(trfgt);
-if ("`cbias'"=="anal") {;
+if ("`cbias'"!="") {;
 return scalar bias   = r(bias);
 return scalar ctfgt = r(ctfgt);
 return scalar ccfgt  = r(ccfgt);

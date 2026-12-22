@@ -1,4 +1,4 @@
-* DASP 3.10, user manual, section 8.9: diginig
+* DASP 3.10, user manual, section 9.9: diginig
 * Inequality by groups, Gini
 *
 * Run the lines in their order, one block after the other.

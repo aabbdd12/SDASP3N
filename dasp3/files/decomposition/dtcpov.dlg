@@ -27,11 +27,11 @@ DIALOG main, label("DASP 3.10 | Decomposition of total poverty into transient an
 
 BEGIN
   GROUPBOX intvar    10     10    430  150,                       ///
-             label("Variable(s) of interest: ")
+             label("Variables of interest: ")
              
 
     TEXT     tx_var23      20    +40    130      .,                 ///
-           label("Welfare components:   ")  			  
+           label("Welfare, one per period:")  			  
   
   VARLIST  vl_var +130     @   260   .,                   ///
              label("list_var")
@@ -39,7 +39,7 @@ BEGIN
          
            
   TEXT     tx_var2      20    +25    130      .,                 ///
-           label("Size  variable:   ")  
+           label("Size variable:")  
 		   
   VARNAME  vn_hhs      +130    @     260      .,                 ///
            option(hsize)     
@@ -221,8 +221,8 @@ END
 
 LIST cb_app
 BEGIN
-  Jalan and Ravallion     (1998)
-  Duclos, Araar and Giles (2006)
+  Jalan and Ravallion (1998)
+  Duclos, Araar and Giles (2010)
 END
 
 

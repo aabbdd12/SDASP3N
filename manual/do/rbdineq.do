@@ -1,4 +1,4 @@
-* DASP 3.10, user manual, section 8.13: rbdineq
+* DASP 3.10, user manual, section 9.13: rbdineq
 * What explains inequality
 *
 * Run the lines in their order, one block after the other.

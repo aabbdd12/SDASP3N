@@ -1,4 +1,4 @@
-* DASP 3.10, user manual, section 12.2: dimean
+* DASP 3.10, user manual, section 13.2: dimean
 * Differences between two means
 *
 * Run the lines in their order, one block after the other.

@@ -1,4 +1,4 @@
-* DASP 3.10, user manual, section 9.6: cpoverty
+* DASP 3.10, user manual, section 10.6: cpoverty
 * The curves of the poverty gaps
 *
 * Run the lines in their order, one block after the other.

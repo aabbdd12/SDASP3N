@@ -1,4 +1,4 @@
-* DASP 3.10, user manual, section 6.2: dineq
+* DASP 3.10, user manual, section 7.2: dineq
 * The difference between two distributions
 *
 * Run the lines in their order, one block after the other.

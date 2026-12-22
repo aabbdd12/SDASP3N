@@ -1,4 +1,4 @@
-* DASP 3.10, user manual, section 6.1: ineq
+* DASP 3.10, user manual, section 7.1: ineq
 * Inequality in one distribution
 *
 * Run the lines in their order, one block after the other.

@@ -1,4 +1,4 @@
-* DASP 3.10, user manual, section 9.2: cfgt
+* DASP 3.10, user manual, section 10.2: cfgt
 * Poverty at every line
 *
 * Run the lines in their order, one block after the other.

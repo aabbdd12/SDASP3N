@@ -1,4 +1,4 @@
-* DASP 3.10, user manual, section 12.9: cnpe
+* DASP 3.10, user manual, section 13.9: cnpe
 * Nonparametric regression
 *
 * Run the lines in their order, one block after the other.

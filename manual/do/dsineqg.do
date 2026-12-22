@@ -1,4 +1,4 @@
-* DASP 3.10, user manual, section 8.10: dsineqg
+* DASP 3.10, user manual, section 9.10: dsineqg
 * Inequality by groups, four indices
 *
 * Run the lines in their order, one block after the other.

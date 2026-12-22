@@ -1,4 +1,4 @@
-* DASP 3.10, user manual, section 12.13: decgraph
+* DASP 3.10, user manual, section 13.13: decgraph
 * The parts of a total, in a graph
 *
 * Run the lines in their order, one block after the other.

@@ -1,4 +1,4 @@
-* DASP 3.10, user manual, section 8.14: dprogress
+* DASP 3.10, user manual, section 9.14: dprogress
 * Progressivity by taxes
 *
 * Run the lines in their order, one block after the other.

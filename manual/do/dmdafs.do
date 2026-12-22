@@ -1,4 +1,4 @@
-* DASP 3.10, user manual, section 8.7: dmdafs
+* DASP 3.10, user manual, section 9.7: dmdafs
 * Several dimensions, one by one
 *
 * Run the lines in their order, one block after the other.

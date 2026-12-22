@@ -1,4 +1,4 @@
-* DASP 3.10, user manual, section 9.5: diclorenz
+* DASP 3.10, user manual, section 10.5: diclorenz
 * The difference between two Lorenz curves
 *
 * Run the lines in their order, one block after the other.

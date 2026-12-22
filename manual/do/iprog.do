@@ -1,4 +1,4 @@
-* DASP 3.10, user manual, section 10.1: iprog
+* DASP 3.10, user manual, section 11.1: iprog
 * Indices of progressivity
 *
 * Run the lines in their order, one block after the other.

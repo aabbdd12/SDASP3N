@@ -1,4 +1,4 @@
-* DASP 3.10, user manual, section 15.1: ungroup
+* DASP 3.10, user manual, section 16.1: ungroup
 * From a table to a sample
 *
 * Run the lines in their order, one block after the other.

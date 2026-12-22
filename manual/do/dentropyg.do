@@ -1,4 +1,4 @@
-* DASP 3.10, user manual, section 8.8: dentropyg
+* DASP 3.10, user manual, section 9.8: dentropyg
 * Inequality by groups, entropy
 *
 * Run the lines in their order, one block after the other.

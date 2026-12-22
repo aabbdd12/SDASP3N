@@ -1,4 +1,4 @@
-* DASP 3.10, user manual, section 12.1: imean
+* DASP 3.10, user manual, section 13.1: imean
 * Means
 *
 * Run the lines in their order, one block after the other.

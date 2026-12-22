@@ -1,4 +1,4 @@
-* DASP 3.10, user manual, section 12.14: indgraph
+* DASP 3.10, user manual, section 13.14: indgraph
 * An index across groups, in a graph
 *
 * Run the lines in their order, one block after the other.

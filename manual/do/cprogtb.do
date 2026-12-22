@@ -1,4 +1,4 @@
-* DASP 3.10, user manual, section 10.3: cprogtb
+* DASP 3.10, user manual, section 11.3: cprogtb
 * A transfer or a tax? cprogtb
 *
 * Run the lines in their order, one block after the other.
