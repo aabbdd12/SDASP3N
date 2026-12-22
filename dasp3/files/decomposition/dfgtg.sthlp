@@ -135,12 +135,12 @@ way, see {help decgraph}.{p_end}
 {title:How it is calculated}
 
 {pstd}
-An FGT index is a mean. The mean of a population is the mean of its groups, each one with its share φ_g of the population:{p_end}
+An FGT index is a mean. The mean of a population is the mean of its groups, each one, k, with its share φₖ of the population:{p_end}
 
-      P(z; α) = Σ_g φ_g P_g(z; α)
+      P(z; α) = Σₖ φₖ Pₖ(z; α)
 
 {pstd}
-The absolute contribution of the group g is φ_g P_g(z; α). Its relative contribution is this number divided by P(z; α): the
+The absolute contribution of the group k is φₖ Pₖ(z; α). Its relative contribution is this number divided by P(z; α): the
 relative contributions add up to 1. Only a mean can be divided in this way: the EDE gap and the index of Sen, Shorrocks and Thon
 are not means over the persons, and {cmd:dfgtg} uses the FGT index only. For the other indices, {help ipov} with {cmd:hgroup()}
 gives the index of each group, without the contributions.{p_end}

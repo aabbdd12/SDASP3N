@@ -110,14 +110,16 @@ way, see {help decgraph}.{p_end}
 {title:How it is calculated}
 
 {pstd}
-Let a_i be the mean gap between the income of the person i and the others, and a_ij the part of the source j in this gap:
-a_i = Σ_j a_ij. Let μ be the mean income and s_j the share of the source j. The contribution of the source j is{p_end}
+Let aᵢ be the mean gap between the income of the person i and the others, and aᵢⱼ the part of the source j in this gap:
+aᵢ = Σⱼ aᵢⱼ. Let μ be the mean income and sⱼ the share of the source j. The contribution of the source j is{p_end}
 
-      s_j C_j(α)  =  E[ f(y_i)^α a_ij ] / μ^(1−α)
+                 E[ f(yᵢ)ᵅ aᵢⱼ ]
+      sⱼ Cⱼ(α) = ───────────────
+                      μ¹⁻ᵅ
 
 {pstd}
-The density f(y_i) is the one of the total income: persons identify with those who have the same total income. The number C_j(α)
-is the contribution divided by the share s_j; the table calls it a concentration index. With α = 0, it is the concentration index
+The density f(yᵢ) is the one of the total income: persons identify with those who have the same total income. The number Cⱼ(α)
+is the contribution divided by the share sⱼ; the table calls it a concentration index. With α = 0, it is the concentration index
 of {help diginis}.{p_end}
 
 {pstd}

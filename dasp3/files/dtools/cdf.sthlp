@@ -162,7 +162,9 @@ one by one, in the order of the legend: {cmd:lcolor(gs9 navy red)}.{p_end}
 {pstd}
 The function is a share of the population, a ratio of two totals of weights:{p_end}
 
-{p 8 8 2}F(y) = Σᵢ wᵢ I(yᵢ ≤ y) / Σᵢ wᵢ{p_end}
+             Σᵢ wᵢ I(yᵢ ≤ y)
+      F(y) = ───────────────
+                 Σᵢ wᵢ
 
 {pstd}
 where wᵢ is the sampling weight, times the size of the household with {cmd:hsize()}. At each value of the data, the curve

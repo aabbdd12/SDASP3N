@@ -135,8 +135,8 @@ tempname _ue;
 _estimates hold `_ue', restore nullok;
 global dasp_hold "`_ue'";
 _dasp_tab keep;
-syntax varlist(min=1)[, ETHIC(string) HSize(varname)  HGroup(varname)    DEC(int 6)  ALpha(real 0.5) OPtion(int 1) DGRA(int 0) SGRA(string) EGRA(string) GVAL(string) * ];/* options of earlier versions that did nothing: refused */
-foreach _o in appr dste fast {;
+syntax varlist(min=1)[, ETHIC(string) HSize(varname)    DEC(int 6)  ALpha(real 0.5) OPtion(int 1) DGRA(int 0) SGRA(string) EGRA(string) GVAL(string) * ];/* options of earlier versions that did nothing: refused */
+foreach _o in appr dste fast hgroup {;
 	if regexm(lower(`" `options' "'), "[ ]`_o'([(]|[ ])") {;
 		di as error "option `_o'() not allowed";
 		exit 198;

@@ -114,11 +114,13 @@ way, see {help decgraph}.{p_end}
 {title:How it is calculated}
 
 {pstd}
-Let I(y) be the index of the incomes as they are. When each person has the mean of her group, the index is I(μ_g). When the
-incomes of each group are multiplied by μ/μ_g, all the groups have the same mean, and the index is I(y μ/μ_g). The part between
+Let I(y) be the index of the incomes as they are. When each person has the mean of her group, the index is I(μₖ). When the
+incomes of each group k are multiplied by μ/μₖ, all the groups have the same mean, and the index is I(y μ/μₖ). The part between
 the groups is:{p_end}
 
-      Between  =  ( I(y) − I(y μ/μ_g) + I(μ_g) ) / 2
+                 I(y) − I(y μ/μₖ) + I(μₖ)
+      Between = ──────────────────────────
+                            2
 
 {pstd}
 and the part within them is the rest, I(y) minus this number. To divide the part within the groups, the groups lose their gaps

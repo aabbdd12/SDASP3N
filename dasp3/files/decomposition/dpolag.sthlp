@@ -87,7 +87,7 @@ Gini index.{p_end}
 
 {phang}
 {opt option(1|2)} is the rule of the bandwidth of the density of each group, from Duclos, Esteban and Ray (2004):
-{cmd:1}, 4.7 N^(−1/2) σ α^0.1, for a distribution close to the normal one; {cmd:2}, their rule for a skewed distribution, with the
+{cmd:1}, 4.7 σ α^0.1/√N, for a distribution close to the normal one; {cmd:2}, their rule for a skewed distribution, with the
 interquartile range and the standard deviation of the logarithms. When the skewness of the incomes passes 6, rule 2 is
 used.{p_end}
 
@@ -122,13 +122,13 @@ way, see {help decgraph}.{p_end}
 {title:How it is calculated}
 
 {pstd}
-Let D(α) be the index of the population, and D_g(α) the one of the group g alone. Let φ_g be its share of the population and s_g
+Let D(α) be the index of the population, and Dₖ(α) the one of the group k alone. Let φₖ be its share of the population and sₖ
 its share of the incomes. Then (Araar 2008):{p_end}
 
-      D(α)  =  Σ_g φ_g^(1+α) s_g^(1−α) R_g D_g(α)   +   D̃(α)
+      D(α) = Σₖ φₖ¹⁺ᵅ sₖ¹⁻ᵅ Rₖ Dₖ(α) + D̃(α)
 
 {pstd}
-The first part is inside the groups; the second one, D̃(α), is between them. The number R_g corrects the index of the group for
+The first part is inside the groups; the second one, D̃(α), is between them. The number Rₖ corrects the index of the group for
 the other groups: in the population, a person also meets persons of other groups who have her income, so her identification is
 not the one she has inside her group.{p_end}
 

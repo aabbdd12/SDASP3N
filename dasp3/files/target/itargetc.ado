@@ -318,10 +318,6 @@ dis as error "cnor(`cnor'): yes or no";
 exit 198;
 };
 local _opt = lower(`"`0'"');
-if ("`max'"=="" & !regexm(`"`_opt'"', "[ ,)]pline *[(]")) {;
-dis as error "give the poverty line: pline(...), or a range of lines: min(...) max(...)";
-exit 198;
-};
 if ("`clist'"=="") {;
 dis as error "give the components of the welfare variable: clist(varlist)";
 exit 198;
@@ -350,6 +346,19 @@ _dasp_wvar;
 
 local hweight=`"`e(wvar)'"';
 if ("`e(wvar)'"~="`hweight'") dis as txt in blue " Warning: sampling weight is initialized but not found.";
+
+/* without pline() and max(): the curves, from 0 (or min()) to the 95th percentile of the welfare of the persons, a round number */
+if ("`max'"=="" & !regexm(`"`_opt'"', "[ ,)]pline *[(]")) {;
+tempvar _fq;
+qui gen double `_fq' = 1;
+if ("`hweight'"!="") qui replace `_fq' = `_fq'*`hweight';
+if ("`hsize'"!="")   qui replace `_fq' = `_fq'*`hsize';
+qui _pctile `: word 1 of `varlist'' [aw=`_fq'] if `_fq'>0 & `_fq'<., percentiles(95);
+local max = r(r1);
+if (`max' > 0 & `max' < .) local max = round(`max', 10^floor(log10(`max')));
+if ("`min'"=="") local min = 0;
+qui drop `_fq';
+};
 
 
 local dgr = "no";
@@ -525,7 +534,7 @@ if ("`hweight'"~="")      replace `fw'=`fw'*`hweight';
 };
 
 qui count;
-qui sum `1';
+qui sum `inc';
 if ("`min'"  =="")      local min =`r(min)';
 if ("`max'"  =="")      local max =`r(max)';
 if ("`type'"  =="")     local type ="yes";

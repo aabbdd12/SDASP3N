@@ -110,7 +110,7 @@ group in the population times the estimate. This is the row of a group of {help 
 
 {pstd}
 Let f(z) be the density of the incomes at the line z, F(z) the headcount, P(z; α) the FGT index, μ the average income and I
-the Gini index. For a group g, P_g, f_g and μ_g are those of the group, and φ_g is its share in the population. The elasticity
+the Gini index. For a group k, Pₖ, fₖ and μₖ are those of the group, and φₖ is its share in the population. The elasticity
 of the population is:{p_end}
 
                   f(z) (μ − z)
@@ -122,10 +122,10 @@ of the population is:{p_end}
                                P(z; α)
 
 {pstd}
-The effect of a spread of 1% in the group g, in %, is the same formula with P_g, f_g and μ_g in the numerator, multiplied by
-φ_g; the denominator stays the one of the population. When the spread is in the group g only, I increases by μ_g C_g / (μ I)
-percent, where C_g is the concentration coefficient of the incomes when every person of the other groups receives the average
-income μ_g. With {cmd:ineq(pop)}, the row of a group is the effect of the spread divided by μ_g C_g / (μ I).{p_end}
+The effect of a spread of 1% in the group k, in %, is the same formula with Pₖ, fₖ and μₖ in the numerator, multiplied by
+φₖ; the denominator stays the one of the population. When the spread is in the group k only, I increases by μₖ Cₖ / (μ I)
+percent, where Cₖ is the concentration coefficient of the incomes when every person of the other groups receives the average
+income μₖ. With {cmd:ineq(pop)}, the row of a group is the effect of the spread divided by μₖ Cₖ / (μ I).{p_end}
 
 {pstd}
 For example, for the poverty gap of Nigeria, with (μ − z)/z = 0.5, a poverty gap of 0.3742 and a headcount of 0.5847, the

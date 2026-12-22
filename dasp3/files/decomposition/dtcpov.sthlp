@@ -85,7 +85,7 @@ difference.{p_end}
 {phang2}{cmd:dag}, the approach of Duclos, Araar and Giles (2010), with alpha of 1 or more. The total is the equally distributed
 equivalent gap, the FGT index to the power 1/alpha; the transient part is the mean, over the persons, of the gap between the
 mean of order alpha of their relative gaps over the periods and their simple mean; the chronic part is the difference. The
-results also give Gamma_1, the mean relative gap, and C_alpha, the chronic part minus Gamma_1: what the inequality of the gaps
+results also give Γ₁, the mean relative gap, and C(α), the chronic part minus Γ₁: what the inequality of the gaps
 between the persons adds.{p_end}
 
 {phang}
@@ -165,8 +165,8 @@ dtcpov pccon87 pccon89 pccon91 pccon93, pline(1.0) alpha(2.0) hsize(hs) dec(6) c
 {synopt:{cmd:r(bias)}}with {cmd:cbias()}, the bias{p_end}
 {synopt:{cmd:r(bcfgt)}}with {cmd:cbias()}, the corrected chronic part{p_end}
 {synopt:{cmd:r(btrfgt)}}with {cmd:cbias()}, the corrected transient part{p_end}
-{synopt:{cmd:r(gaanal)}}with {cmd:approach(dag)}, Gamma_1{p_end}
-{synopt:{cmd:r(calpha)}}with {cmd:approach(dag)}, C_alpha{p_end}
+{synopt:{cmd:r(gaanal)}}with {cmd:approach(dag)}, Γ₁, the mean relative gap{p_end}
+{synopt:{cmd:r(calpha)}}with {cmd:approach(dag)}, C(α){p_end}
 {synopt:{cmd:r(ccfgt)}}with {cmd:approach(dag)} and {cmd:cbias()}, the corrected chronic part{p_end}
 {synopt:{cmd:r(ctrfgt)}}with {cmd:approach(dag)} and {cmd:cbias()}, the corrected transient part{p_end}
 

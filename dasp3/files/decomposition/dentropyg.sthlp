@@ -130,15 +130,15 @@ way, see {help decgraph}.{p_end}
 {title:How it is calculated}
 
 {pstd}
-Let φ_g be the share of the group g in the population, μ_g its mean income, and I_g(θ) its entropy index. Shorrocks (1980) shows
+Let φₖ be the share of the group k in the population, μₖ its mean income, and Eₖ(θ) its entropy index. Shorrocks (1980) shows
 that:{p_end}
 
-      I_E(θ)  =  Σ_g φ_g (μ_g/μ)^θ I_g(θ)   +   Ī(θ)
-                 within the groups              between the groups
+      E(θ) = Σₖ φₖ (μₖ/μ)^θ Eₖ(θ)  +  Ē(θ)
+             within the groups      between the groups
 
 {pstd}
-Here Ī(θ) is the index when each person has the mean income of her group. The columns of the table follow the formula: the index
-of the group, its share, the factor (μ_g/μ)^θ, and the product of the three.{p_end}
+Here Ē(θ) is the index when each person has the mean income of her group. The columns of the table follow the formula: the index
+of the group, its share, the factor (μₖ/μ)^θ, and the product of the three.{p_end}
 
 {marker remarks}{...}
 {title:Remarks}

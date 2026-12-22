@@ -1,92 +1,126 @@
 {smcl}
-{* December 2026}{...}
+{* 22dec2026}{...}
 {hline}
-{hi:DASP 3.10 : Distributive Analysis Stata Package}{right:{bf:PEP}}
-help for {hi:imbi }{right:Dialog box:  {bf:{dialog imbi}}}
+{hi:DASP 3.10: Distributive Analysis Stata Package}{right:{bf:PEP}}
+help for {hi:imbi}{right:Dialog box: {bf:{dialog imbi}}}
 {hline}
 
-{title:Marginal Benefit Incidence Analysis:} 
+{title:Title}
 
-{p 8 10}{cmd:imbi}  {it:varlist=2}  {cmd:,} 
-[   
-{cmd:WELfare(}{it:varname}{cmd:)} 
-{cmd:HRegion(}{it:string}{cmd:)}
-{cmd:APPR(}{it:string}{cmd:)}
-{cmd:MIN(}{it:real}{cmd:)}
-{cmd:MAX(}{it:real}{cmd:)}
-{cmd:BAND(}{it:real}{cmd:)}
-{cmd:DEC(}{it:int}{cmd:)}
-{cmd:DRR(}{it:int}{cmd:)}
-{cmd:DSTE(}{it:int}{cmd:)}
-{cmd:LEVEL(}{it:real}{cmd:)}
-{cmd:DGRA(}{it:numlist}{cmd:)}
-{cmd:DCI(}{it:string}{cmd:)}
-{cmd:SGRA(}{it:string}{cmd:)}
-{cmd:EGRA(}{it:string}{cmd:)}
-]
- 
-
-{p}where {p_end}
-{p 8 8} {cmd:varlist} is a list of variables where the first is used to indicate the household benefit or frequency of use of a given public service and the second to indicate the number of eligible household members. {p_end}
+{p2colset 5 10 12 2}{...}
+{p2col:{bf:imbi} {hline 2}}Marginal benefit incidence{p_end}
+{p2colreset}{...}
 
 
-{title:Version} 15.0 and higher.
+{marker syntax}{...}
+{title:Syntax}
 
+{p 8 10 2}
+{cmd:imbi} {it:users} {it:eligible}{cmd:,} {opth wel:fare(varname)} {opth hr:egion(varname)} [{it:options}]
+
+{p 4 4 2}
+{it:users} is the number of users of the public service in the household (or its benefit), {it:eligible} the number of members
+of the household who are eligible to use it.{p_end}
+
+{synoptset 26 tabbed}{...}
+{synopthdr}
+{synoptline}
+{syntab:The data}
+{p2coldent:* {opth wel:fare(varname)}}the variable of welfare, which makes the quintiles{p_end}
+{p2coldent:* {opth hr:egion(varname)}}the region{p_end}
+{synopt:{opt appr(aq|dlle)}}the model of Ajwad and Wodon, or the derivative of a local regression; default {cmd:aq}{p_end}
+
+{syntab:The results}
+{synopt:{opt dste(0|1)}}the standard errors; default 0{p_end}
+{synopt:{opt level(#)}}the level of confidence of the figure 1; default 95{p_end}
+{synopt:{opt drr(0|1)}}the results of {cmd:regress} and {cmd:nl}; default 0{p_end}
+{synopt:{opt dec(#)}}the number of decimals; default 6{p_end}
+
+{syntab:The graph}
+{synopt:{opt dgra(numlist)}}the figures 1 and 2{p_end}
+{synopt:{opt dci(yes)}}the interval of the marginal benefit{p_end}
+{synopt:{opt sgra(filename)}}save the graph{p_end}
+{synopt:{opt egra(filename)}}export the graph as an image{p_end}
+
+{syntab:The local regression, appr(dlle)}
+{synopt:{opt band(#)}}the bandwidth; default 0.1{p_end}
+{synopt:{opt min(#)} {opt max(#)}}the range of the rates of the regions; default 0 and 1{p_end}
+{synoptline}
+{p 4 6 2}* These options are required.{p_end}
+{p 4 6 2}The sampling weight comes from {help svyset}.{p_end}
+
+
+{marker description}{...}
 {title:Description}
 
-{p}{cmd:imbi} is designed to estimate the marginal benefit incidence for the five quintiles of the population: how an extension of the
-service would be shared between the quintiles. The quintiles are made in each region. In the region r, P_qr is the rate of participation
-(users over eligible members) of the quintile q and L_qr the one of the other quintiles of the region. The model of Ajwad and Wodon (2002)
-is P_qr = a_q + b_q L_qr; when the rate of the region rises, the one of the quintile rises by 5 b_q/(4 + b_q) times as much: this is the
-marginal benefit of the quintile, 1 for an extension shared as the population. The five marginal benefits add up to 5: the model is
-estimated by nonlinear least squares with this constraint. {p_end}
+{pstd}
+The average incidence of {help bian} describes the service as it is. It does not say who would gain if the service extends. A
+survey observes only one year, but it observes many regions: some have many schools, others few. {cmd:imbi} compares the regions.
+When the rate of participation of a region is higher, is the rate of the poor higher too, and by how much? This is the marginal
+benefit of each quintile.{p_end}
 
-{p}The table gives a, b, the marginal benefit and the average benefit of each quintile (its rate of participation over the one of the
-population). With dste(1), the standard errors of a, b and of the marginal benefit (delta method) are shown under them; they are those of the
-regression of the rates of the regions, and do not include the sampling error of these rates. {p_end}
+{pstd}
+Section 15.2 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=355":DASP 3.10 manual} gives the method and the examples.{p_end}
 
-
-{title:Note}
-
-{p 0 4} Users should set their surveys' sampling design before using this module  (and then save their data files). If the sampling design is not set, simple random sampling (SRS) will be automatically assigned 
-by default. {p_end} 
-
-
+{marker options}{...}
 {title:Options}
 
-{p 0 4} {cmdab:welfare}   Indicator of individual well-being, such as per capita income. {p_end}
+{dlgtab:The data}
 
-{p 0 4} {cmdab:hregion}   The spatial unit of analysis. With cross-section data, we estimate the marginal impact based on observed variability of average benefits across the spatial units (Provinces or States).   {p_end}
+{phang}
+{opth welfare(varname)} is the variable of welfare, which makes the quintiles, and {opth hregion(varname)} the region. They are
+required.{p_end}
 
-{p 0 4} {cmdab:appr}   By default, the nonlinear econometric model of Ajwad and Wodon (2002) is used to estimate the marginal benefit for each of the five quintiles. The other proposed approach
-(appr(dlle)) is the derivative of the locally linear estimator.   {p_end}
+{phang}
+{opt appr(aq|dlle)}: {cmd:aq}, the default, the model of Ajwad and Wodon (2002): the rate of each quintile is regressed on the
+rate of its region; {cmd:dlle}, the marginal benefit is the derivative of a local regression (see {help cnpe}), drawn for each
+quintile. With only one rate for each region, this curve needs many regions, and a large bandwidth.{p_end}
 
-{p 0 4} {cmdab:band}     To indicate the bandwidth of the kernel of appr(dlle) (by default, 0.1). {p_end}
+{dlgtab:The results}
 
-{p 0 4} {cmdab:min}    To indicate the minimum range of the X-axis. {p_end}
- 
-{p 0 4} {cmdab:max}    To indicate the maximum range of the X-axis. {p_end}
+{phang}
+{opt dste(1)} shows the standard errors of the coefficients and of the marginal benefits. {opt level(#)} is the level of
+confidence of the figure 1: 95 by default.{p_end}
 
-{p 0 4} {cmdab:drr}    With option drr(1), the results of the regressions (regress, then nl) are displayed. {p_end}
+{phang}
+{opt drr(1)} shows the results of {cmd:regress} and {cmd:nl}.{p_end}
 
-{p 0 4} {cmdab:dste}     With dste(1), the standard errors are displayed under the estimates. {p_end}
+{phang}
+{opt dec(#)} is the number of decimals: 6 by default.{p_end}
 
-{p 0 4} {cmdab:level}    The confidence level of the intervals of the figure 1 (by default, 95). {p_end}
+{dlgtab:The graph}
 
-{p 0 4} {cmdab:dgra}     With appr(aq), the figures to draw: 1, the average and the marginal benefit of the quintiles; 2, the rate of participation of the quintiles 1 and 5 against the one of the
-other quintiles of their region (a dot by region), with the lines of the model. {p_end}
+{phang}
+{opt dgra(numlist)} draws the figures 1 and 2 of the model, and {opt dci(yes)} the interval of the marginal benefit.{p_end}
 
-{p 0 4} {cmdab:dci}      With dci(yes), the figure 1 shows the confidence interval of the marginal benefit. {p_end}
+{phang}
+{opt sgra(filename)} saves the graph in the Stata format (*.gph); {opt egra(filename)} exports it (*.png, *.pdf...).{p_end}
 
-{p 0 4} {cmdab:sgra}     To save the graph in Stata format (*.gph). With several figures, the number of the figure is added to the name. {p_end}
+{dlgtab:The local regression, appr(dlle)}
 
-{p 0 4} {cmdab:egra}     To export the graph (*.png, *.pdf, ...). With several figures, the number of the figure is added to the name. {p_end}
+{phang}
+{opt band(#)} is the bandwidth of the local regression: 0.1 by default. {opt min(#)} and {opt max(#)} give the range of the
+rates of the regions: 0 and 1 by default.{p_end}
 
+
+{marker remarks}{...}
+{title:Remarks}
+
+{pstd}
+The sampling design comes from {help svyset}: the weight, the strata and the primary sampling units. Without {cmd:svyset},
+each observation has the same weight and the sample is a simple random sample.{p_end}
+
+{pstd}
+An observation with a missing value in a variable, in {cmd:welfare()} or in {cmd:hregion()} is left out, with a message that gives the number of observations
+left out.{p_end}
+
+
+{marker results}{...}
 {title:Stored results}
 
 {p 0 4} e(mbi): the marginal benefits of the quintiles; e(se_mbi): their standard errors; e(abi): the average benefits. {p_end}
 
-
+{marker examples}{...}
 {title:Examples}
 
 {p 4 4 2}Each example runs by a click on the blue links under it: in the Command window, or in the dialog box filled with the same options.{p_end}
@@ -114,18 +148,22 @@ imbi u_pri e_pri, welfare(pcexpdr) hregion(state) min(0.7) max(0.9) band(0.1) ap
 
 {txt}      (Example 3: {stata "dasp_examples ex_imbi_03":Run in Command Window} || {stata "dasp_examples ex_imbi_db_03":Run in Dialog Box})
 
-{title:Reference(s)}
 
-{p 4 4 2} Ajwad, Mohamed Ishan & Wodon, Quentin (2002),
-{browse "http://ideas.repec.org/p/pra/mprapa/12309.html":Who Benefits from Increased Access to Public Services at the Local Level? A MBI Analysis for Education and Basic Infrastructure}, MPRA Paper
-12309, University Library of Munich, Germany. {p_end} 
+{marker references}{...}
+{title:References}
+
+{phang}
+Ajwad, M. I. and Q. Wodon (2002). "Who Benefits from Increased Access to Public Services at the Local Level? A Marginal Benefit Incidence Analysis for Education and Basic Infrastructure". MPRA Paper 12309.{p_end}
+
+{phang}
+Lanjouw, P. and M. Ravallion (1999). "Benefit Incidence, Public Spending Reforms, and the Timing of Program Capture". {it:World Bank Economic Review}, 13(2), 257-273.{p_end}
 
 
-
+{marker authors}{...}
 {title:Authors}
-Abdelkrim Araar
-Jean-Yves Duclos
 
+{pstd}
+Abdelkrim Araar and Jean-Yves Duclos{p_end}
 
-{title:Contact}
-If you note any problems, please contact {bf:Abdelkrim Araar:} {browse "mailto:aabd@ecn.ulaval.ca"}
+{pstd}
+For a problem or a question, write to {browse "mailto:aabd@ecn.ulaval.ca":Abdelkrim Araar}.{p_end}

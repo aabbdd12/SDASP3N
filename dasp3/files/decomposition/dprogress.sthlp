@@ -106,14 +106,14 @@ With a graph, the options of {help twoway_options} are accepted, for example {cm
 {title:How it is calculated}
 
 {pstd}
-Let I_X be the Gini index of the gross income. Let C_j be the concentration index of the tax j, when the persons are ranked by
-their gross income, and s_j its share in the sum of the taxes. The concentration index of the sum is C_T = Σ_j s_j C_j. So the
-index of Kakwani is{p_end}
+Let I(X) be the Gini index of the gross income X. Let Cⱼ be the concentration index of the tax j, when the persons are ranked
+by their gross income, and sⱼ its share in the sum of the taxes T. The concentration index of the sum is C(T) = Σⱼ sⱼ Cⱼ. So
+the index of Kakwani is{p_end}
 
-      C_T − I_X  =  Σ_j s_j (C_j − I_X)
+      C(T) − I(X) = Σⱼ sⱼ [ Cⱼ − I(X) ]
 
 {pstd}
-The contribution of the tax j is s_j (C_j − I_X): its size times its own index of Kakwani.{p_end}
+The contribution of the tax j is sⱼ [ Cⱼ − I(X) ]: its size times its own index of Kakwani.{p_end}
 
 {marker remarks}{...}
 {title:Remarks}

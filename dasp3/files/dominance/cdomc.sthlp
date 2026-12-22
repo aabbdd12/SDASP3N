@@ -1,97 +1,191 @@
 {smcl}
-{* December 2026}{...}
+{* 22dec2026}{...}
 {hline}
-{hi:DASP 3.10 : Distributive Analysis Stata Package}{right:{bf:PEP}}
-help for {hi:cdomc }{right:Dialog box:  {bf:{dialog cdomc}}}
+{hi:DASP 3.10: Distributive Analysis Stata Package}{right:{bf:PEP}}
+help for {hi:cdomc}{right:Dialog box: {bf:{dialog cdomc}}}
 {hline}
 
-{title:Consumption dominance curves}
+{title:Title}
 
-{p 8 12}{cmd:cdomc}  {it:varlist}{cmd:,} {cmd:INC(}{it:varname}{cmd:)} [ {cmd:HSize(}{it:varname}{cmd:)} {cmd:HGroup(}{it:varname}{cmd:)} {cmd:ORDER(}{it:real}{cmd:)} {cmd:PLINE(}{it:real}{cmd:)}
-{cmd:PRC(}{it:real}{cmd:)} {cmd:CNOR(}{it:string}{cmd:)} {cmd:FNOR(}{it:string}{cmd:)} {cmd:DIF(}{it:string}{cmd:)} {cmd:DSTE(}{it:int}{cmd:)} {cmd:PARTition(}{it:string}{cmd:)}
-{cmd:DCI(}{it:string}{cmd:)} {cmd:LEVEL(}{it:real}{cmd:)} {cmd:CONF(}{it:string}{cmd:)} {cmd:POP(}{it:string}{cmd:)} {cmd:MIN(}{it:real}{cmd:)} {cmd:MAX(}{it:real}{cmd:)} {cmd:GCOL(}{it:string}{cmd:)}
-{cmd:LRES(}{it:int}{cmd:)} {cmd:DEC(}{it:int}{cmd:)} {cmd:SRES(}{it:string}{cmd:)} {cmd:DGRA(}{it:int}{cmd:)} {cmd:SGRA(}{it:string}{cmd:)} {cmd:EGRA(}{it:string}{cmd:)} ] {p_end}
+{p2colset 5 11 13 2}{...}
+{p2col:{bf:cdomc} {hline 2}}Consumption dominance curves: the impact on poverty of a higher price{p_end}
+{p2colreset}{...}
 
-{syntab :Y-Axis, X-Axis, Title, Caption, Legend, Overall}
-{synopt :{it:{help twoway_options}}}any of the options documented in 
-{bind:{bf:[G]} {it:twoway_options}}{p_end}
+
+{marker syntax}{...}
+{title:Syntax}
+
+{p 8 11 2}
+{cmd:cdomc} {varlist}{cmd:,} {opth inc(varname)} [{it:options}]
+
+{p 4 4 2}
+{it:varlist} is the list of the goods: the expenditures on each good, per person or per household, in the same unit as the
+variable of welfare.{p_end}
+
+{synoptset 26 tabbed}{...}
+{synopthdr}
 {synoptline}
+{syntab:The households}
+{p2coldent:* {opth inc(varname)}}the living standard, compared with the poverty line{p_end}
+{synopt:{opth hs:ize(varname)}}size of the household; the results then count persons{p_end}
+{synopt:{opth hg:roup(varname)}}one row or one curve for each group, with the first good{p_end}
+{synopt:{opt pop(yes)}}with {cmd:hgroup()}: the curve of the population too{p_end}
 
-{title:Version} 15.0 and higher.
+{syntab:The poverty line}
+{synopt:{opt pline(#)}}one poverty line: the results are in a table{p_end}
+{synopt:{opt min(#)} {opt max(#)}}a range of lines: the results are curves; default 0 to the 95th percentile{p_end}
 
+{syntab:The curve}
+{synopt:{opt order(#)}}1: the headcount; 2: the poverty gap; 3: the squared gap; default 1{p_end}
+{synopt:{opt prc(#)}}the change of the price, in percent; default 1{p_end}
+{synopt:{opt cnor(yes)}}divide by the mean of the good{p_end}
+{synopt:{opt fnor(no)}}the poverty index not divided by the line{p_end}
+{synopt:{opt dif(c1)}}draw each curve minus the first one{p_end}
+
+{syntab:The results}
+{synopt:{opt dste(0)}}with {cmd:hgroup()}: without the standard errors{p_end}
+{synopt:{opt dec(#)}}the number of decimals; default: automatic{p_end}
+
+{syntab:The curves}
+{synopt:{opt dci(yes)}}the curves with their confidence intervals{p_end}
+{synopt:{opt level(#)}}the level of confidence; default 95{p_end}
+{synopt:{opt conf(ts|lb|ub)}}a two-sided interval, or one bound; default {cmd:ts}{p_end}
+{synopt:{opt partition(#)}}the number of intervals of the curves; default 100{p_end}
+{synopt:{opt lres(1)}}list the points of the curves{p_end}
+{synopt:{opt sres(filename)}}save the points in a file{p_end}
+{synopt:{opt dgra(0)}}without the graph{p_end}
+{synopt:{opt sgra(filename)}}save the graph{p_end}
+{synopt:{opt egra(filename)}}export the graph as an image{p_end}
+{synoptline}
+{p 4 6 2}* This option is required.{p_end}
+{p 4 6 2}The sampling weight comes from {help svyset}.{p_end}
+
+
+{marker description}{...}
 {title:Description}
 
-{p}{cmd:cdomc} estimates the impact on poverty of a higher price of a good: the consumption dominance curve CD(z). {it:varlist} is the list of the components of consumption, by person or by household,
-in the same unit as the variable of welfare. {p_end}
+{pstd}
+The price of food rises by 1%. By how much does poverty rise? The answer depends on the food that the poor consume. The
+{it:consumption dominance curve}, or CD curve, of {cmd:cdomc} gives it for all the poverty lines.{p_end}
 
-{p}x is the component, y the variable of welfare, z the poverty line, w the weight (the sampling weight times the size): {p_end}
+{pstd}
+One percent of the food is a lot of money; one percent of the health is very little. To compare the goods, {cmd:cnor(yes)} divides
+each curve by the mean of the good: the {it:normalised} curve. The goods are then compared for the same amount paid by the
+consumers.{p_end}
 
-{p 4 8}{inp:order 1:          CD(z) = E[x | y = z] f(z)        the consumption of the persons at the line, times the density of y at z}{p_end}
-{p 4 8}{inp:order s >= 2:     CD(z) = (alpha/z) sum w ((z-y)/z)^(alpha-1) I(y<z) x / sum w        alpha = s - 1}{p_end}
+{pstd}
+Section 12.4 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=275":DASP 3.10 manual} gives the method and the examples.{p_end}
 
-{p}The estimate is multiplied by prc()/100: it is the change of the index of poverty FGT (alpha = s - 1) when the price rises by prc() percent. With cnor(yes), it is divided by the mean of the
-component: the goods are then compared for the same total amount paid by the consumers. {p_end}
-
-{p}With pline(), a table for this line; with min() and max(), the curves over this range of lines. {p_end}
-
-
+{marker options}{...}
 {title:Options}
 
-{p 0 4} {cmdab:inc}    The variable of welfare, compared with the poverty line. This option is required. {p_end}
+{dlgtab:The households}
 
-{p 0 4} {cmdab:order}    The order of dominance s: 1 (the default), 2 or more. {p_end}
+{phang}
+{opth inc(varname)} is the living standard, compared with the poverty line. It is required.{p_end}
 
-{p 0 4} {cmdab:pline}    The poverty line of the table. {p_end}
+{phang}
+{opth hsize(varname)} is the size of the household. The results then count persons, not households.{p_end}
 
-{p 0 4} {cmdab:prc}    The change of the price, in percent: 1 by default. {p_end}
+{phang}
+{opth hgroup(varname)} gives one row, or one curve, for each group, with the first good of the list. The table always has
+the row of the population; {opt pop(yes)} adds its curve.{p_end}
 
-{p 0 4} {cmdab:cnor}    Select "yes" to divide the curve by the mean of the component. {p_end}
+{dlgtab:The poverty line}
 
-{p 0 4} {cmdab:fnor}    Select "no" for an index of poverty that is not normalised by the line. {p_end}
+{phang}
+{opt pline(#)} is one poverty line: the results are then in a table, with their standard errors.{p_end}
 
-{p 0 4} {cmdab:dif}    Select "c1" to draw each curve minus the first one. {p_end}
+{phang}
+{opt min(#)} and {opt max(#)} give a range of poverty lines: the results are then curves. Without {cmd:pline()} and
+{cmd:max()}, the range goes from 0 to the 95th percentile of the welfare of the persons, a round number (271,290 gives
+300,000).{p_end}
 
-{p 0 4} {cmdab:dste}    Select "0" to leave out the standard errors of the table of the groups. {p_end}
+{dlgtab:The curve}
 
-{p 0 4} {cmdab:hsize}    Household size. For example, to compute inequality at the individual level, one will want to weight household-level observations by household size (in addition to sampling
-weights, best set in survey design). {p_end}
+{phang}
+{opt order(#)} is the order: {cmd:1}, the headcount, the default; {cmd:2}, the poverty gap; {cmd:3}, the squared gap.{p_end}
 
-{p 0 4} {cmdab:hgroup}    A variable of groups: one row or one curve for each group, with the first component only. Without cnor(yes), the values of the groups add up to that of the population. {p_end}
+{phang}
+{opt prc(#)} is the change of the price, in percent: 1 by default. The curve is multiplied by it.{p_end}
 
-{p 0 4} {cmdab:pop}    With hgroup(), select "no" to leave out the curve of the population. {p_end}
+{phang}
+{opt cnor(yes)} divides each curve by the mean of the good. {opt fnor(no)}: the poverty index is not divided by the line.{p_end}
 
-{p 0 4} {cmdab:ethic}    The households with the same value of the ranking variable. By default, they keep the order of the data. With ethic(balanced), they receive the same rank: the share of the
-population with a lower value, plus half of the share of the population with this value. They share their ethical weights: the result does not depend on the order of the data. {p_end}
+{phang}
+{opt dif(c1)} draws each curve minus the first one.{p_end}
 
-{p 0 4} {cmdab:dci}    Select "yes" to draw the curves with their confidence intervals. {p_end}
+{dlgtab:The results}
 
-{p 0 4} {cmdab:level}    The confidence level, in percent: 95 by default. {p_end}
+{phang}
+{opt dste(0)}: with {cmd:hgroup()}, the table without the standard errors. {opt dec(#)} is the number of decimals: by
+default, four digits for the smallest estimate.{p_end}
 
-{p 0 4} {cmdab:conf}    The type of the confidence interval: "ts" (two-sided, the default), "lb" (lower bound) or "ub" (upper bound). {p_end}
+{dlgtab:The curves}
 
-{p 0 4} {cmdab:min}    The lowest poverty line of the curves: 0 by default. {p_end}
+{phang}
+{opt dci(yes)} draws the curves with their confidence intervals, at the level {opt level(#)} (95 by default);
+{opt conf(ts|lb|ub)} gives a two-sided interval, the default, or one bound. A table always has its standard errors.{p_end}
 
-{p 0 4} {cmdab:max}    The highest poverty line of the curves. With this option, the curves are drawn. {p_end}
+{phang}
+{opt partition(#)} is the number of intervals of the curves: 100 by default, so 101 points from {cmd:min()} to
+{cmd:max()}.{p_end}
 
-{p 0 4} {cmdab:partition}    The points where the curves are computed. By default, partition(100): 100 intervals of the same width, so 101 points between min() and max(). In the dialog box, a range
-given in the tab X axis goes to the minimum and the maximum of the tab Main. Another number gives another precision. {p_end}
+{phang}
+{opt lres(1)} lists the points of the curves, and {opt sres(filename)} saves them in a Stata file. {opt dgra(0)} gives the
+points without the graph.{p_end}
 
-{p 0 4} {cmdab:gcol}    The colours of the curves: vivid (the default), soft or gray, and an intensity from 1 to 100, for example gcol(gray). The options of Stata lcolor(), lpattern() and lwidth()
-change the lines one by one, in the order of the legend. {p_end}
-
-{p 0 4} {cmdab:lres}    If option "1" is selected, the points of the curves are shown in a table. Use partition() for a short table, for example partition(10). {p_end}
-
-{p 0 4} {cmdab:dec}    The number of decimals in the table of lres(1): 4 by default. {p_end}
-
-{p 0 4} {cmdab:sres}    To save the points of the curves in a Stata file, give the name of this file. The variables have labels: the percentiles, then one variable for each curve. {p_end}
-
-{p 0 4} {cmdab:dgra}    If option "0" is selected, the graph is not displayed. {p_end}
-
-{p 0 4} {cmdab:sgra}    To save the graph in the format of Stata (*.gph), give the name of the file. {p_end}
-
-{p 0 4} {cmdab:egra}    To export the graph in another format, give the name of the file with its extension, for example fig.png, fig.pdf or fig.emf. {p_end}
+{phang}
+{opt sgra(filename)} saves the graph in the Stata format (*.gph); {opt egra(filename)} exports it (*.png, *.pdf, *.emf...).
+The options of {help twoway_options} are accepted, for example {cmd:title()}, and the colours of the lines in the order of the
+legend, {cmd:lcolor()}, {cmd:lpattern()} and {cmd:lwidth()}.{p_end}
 
 
+{marker formula}{...}
+{title:How it is calculated}
+
+{pstd}
+Let qᵢⱼ be the expenditure of the household i on the good j, in the same unit as its welfare yᵢ, and rᵢ = (z − yᵢ)/z its gap.
+For the headcount, the CD curve counts the persons who are at the line, and what they spend on the good:{p_end}
+
+      CDⱼ(z; 0) = E[ qᵢⱼ | yᵢ = z ] f(z)
+
+{pstd}
+For α ≥ 1, it adds up the expenditure of the poor:{p_end}
+
+                   α   Σᵢ wᵢ rᵢᵅ⁻¹ qᵢⱼ I(yᵢ < z)
+      CDⱼ(z; α) = ─── × ─────────────────────────
+                   z            Σᵢ wᵢ
+
+{pstd}
+With α = 1, all the poor count in the same way; with α = 2, those who are far from the line count more. The command multiplies
+the result by the change of the price, {cmd:prc()}/100. The normalised curve is CDⱼ(z; α)/μⱼ (Makdissi and Wodon 2002).{p_end}
+
+{pstd}
+The quantities are the ones that the households buy before the change of the price. After it, they can buy less of the good, and
+more of another one: the true loss is a little smaller. For a small change, the difference does not matter.{p_end}
+
+{marker remarks}{...}
+{title:Remarks}
+
+{pstd}
+The sampling design comes from {help svyset}: the weight, the strata and the primary sampling units. Without {cmd:svyset},
+each observation has the same weight and the sample is a simple random sample.{p_end}
+
+{pstd}
+An observation with a missing value in a good, in {cmd:inc()}, in {cmd:hsize()} or in {cmd:hgroup()} is left out, with a message that gives the number of observations
+left out.{p_end}
+
+
+{marker results}{...}
+{title:Stored results}
+
+{pstd}
+With {cmd:pline()}, {cmd:cdomc} stores in {cmd:r()}: {cmd:r(cd)}, the matrix of the table (the estimate, the standard error, the lower and
+the upper bound, one row for each good or group); {cmd:r(cdomc)} and {cmd:r(scdomc)}, the estimate of the last row and its standard
+error; {cmd:r(pline)}. With the curves: {cmd:r(points)}, {cmd:r(min)} and {cmd:r(max)}.{p_end}
+
+{marker examples}{...}
 {title:Examples}
 
 {p 4 4 2}Each example runs by a click on the blue links under it: in the Command window, or in the dialog box filled with the same options.{p_end}
@@ -119,10 +213,19 @@ cdomc hcons1 hcons3, inc(apci) hsize(hsize) order(2) min(0) max(1000) cnor(yes) 
 
 {txt}      (Example 3: {stata "dasp_examples ex_cdomc_03":Run in Command Window} || {stata "dasp_examples ex_cdomc_db_03":Run in Dialog Box})
 
+
+{marker references}{...}
+{title:References}
+
+{phang}
+Makdissi, P. and Q. Wodon (2002). "Consumption Dominance Curves: Testing for the Impact of Indirect Tax Reforms on Poverty". {it:Economics Letters}, 75(2), 227-235.{p_end}
+
+
+{marker authors}{...}
 {title:Authors}
-Abdelkrim Araar
-Jean-Yves Duclos
 
+{pstd}
+Abdelkrim Araar and Jean-Yves Duclos{p_end}
 
-{title:Contact}
-If you note any problems, please contact {bf:Abdelkrim Araar:} {browse "mailto:aabd@ecn.ulaval.ca"}
+{pstd}
+For a problem or a question, write to {browse "mailto:aabd@ecn.ulaval.ca":Abdelkrim Araar}.{p_end}

@@ -4,8 +4,14 @@ capture program drop _dasp_prog
 program define _dasp_prog, rclass
 version 15
 gettoken cmd 0 : 0
-syntax varlist(min=1 numeric) [, ETHIC(string) HWeight(varname) HSize(varname) HGroup(varname) RANK(varname numeric) MIN(real 0) MAX(real 1) TYPE(string) ///
+syntax varlist(min=1 numeric) [, ETHIC(string) HWeight(string) HSize(varname) HGroup(varname) RANK(varname numeric) MIN(real 0) MAX(real 1) TYPE(string) ///
 	APPR(string) PARTition(string) POP(string) DCI(string) CONF(string) LEVEL(real 95) LRES(int 0) DEC(string) SRES(string) DGRA(int 1) SGRA(string) EGRA(string) XVAL(string) *]
+* hweight() of earlier versions: the weight comes from svyset
+if ("`hweight'" != "") {
+	di as error "hweight() is not an option of DASP 3.10: the sampling weight comes from the survey design, "
+	di as error "for example: svyset psu [pweight=weight], strata(strata)"
+	exit 198
+}
 if ("`rank'" == "") {
 	di as err "rank() is required: the gross income, which ranks the households"
 	exit 198

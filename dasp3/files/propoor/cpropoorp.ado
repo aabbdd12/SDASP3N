@@ -9,8 +9,15 @@ tempname _ue
 _estimates hold `_ue', restore nullok
 global dasp_hold "`_ue'"
 syntax namelist(min=2 max=2) [, FILE1(string) FILE2(string) HSize1(string) HSize2(string) COND1(string) COND2(string) ///
-	ORDER(real 1) APP(string) CONS(real 0) TYPE(string) MIN(string) MAX(string) PARTition(string) LEVEL(real 95) CONF(string) ///
+	ORDER(real 1) APP(string) CONS(real 0) MIN(string) MAX(string) PARTition(string) LEVEL(real 95) CONF(string) ///
 	LRES(int 0) DEC(string) SRES(string) DGRA(int 1) DHOL(int 1) SGRA(string) EGRA(string) XVAL(string) *]
+* options of earlier versions that did nothing: refused
+foreach _o in type {
+	if regexm(lower(`" `options' "'), "[ ]`_o'([(]|[ ])") {
+		di as error "option `_o'() not allowed"
+		exit 198
+	}
+}
 if ("`app'" == "") local app abs
 if (!inlist("`app'", "abs", "rel")) {
 	di as err "app(`app') is not possible: write abs (absolute) or rel (relative)"

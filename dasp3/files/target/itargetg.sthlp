@@ -16,7 +16,7 @@ help for {hi:itargetg}{right:Dialog box: {bf:{dialog itargetg}}}
 {title:Syntax}
 
 {p 8 17 2}
-{cmd:itargetg} {varlist}{cmd:,} {c -(}{opt pline(#)} | {opt min(#)} {opt max(#)}{c )-} [{it:options}]
+{cmd:itargetg} {varlist}{cmd:,} [{it:options}]
 
 {p 4 4 2}
 {it:varlist} is the variable of welfare, for example the expenditure per person.{p_end}
@@ -31,7 +31,7 @@ help for {hi:itargetg}{right:Dialog box: {bf:{dialog itargetg}}}
 {syntab:The index}
 {synopt:{opt al:pha(#)}}the parameter of the FGT index; default 0{p_end}
 {synopt:{opt pline(#)}}one poverty line: the results are in a table{p_end}
-{synopt:{opt min(#)} {opt max(#)}}a range of poverty lines: the results are curves{p_end}
+{synopt:{opt min(#)} {opt max(#)}}a range of poverty lines: the results are curves; default 0 to the 95th percentile{p_end}
 
 {syntab:The transfer}
 {synopt:{opt type(lump|prop)}}the same amount for each person, the default, or a percentage of the income{p_end}
@@ -110,7 +110,8 @@ population.{p_end}
 
 {phang}
 {opt min(#)} and {opt max(#)} give a range of poverty lines: the results are then curves, drawn at 101 lines from {cmd:min()} to
-{cmd:max()}. Without {cmd:min()}, the range starts at the lowest welfare. The command needs {cmd:pline()} or {cmd:max()}.{p_end}
+{cmd:max()}. Without {cmd:pline()} and {cmd:max()}, the range goes from 0 to the 95th percentile of the welfare of the persons, a
+round number (271,290 gives 300,000). With {cmd:max()} and without {cmd:min()}, it starts at the lowest welfare.{p_end}
 
 {dlgtab:The transfer}
 

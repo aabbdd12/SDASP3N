@@ -123,7 +123,7 @@ BEGIN
            default(0) option(min)	  	             ///
        		
    EDIT    ed_max   760    @      100      .,                 ///
-           default(10000) option(max) 	
+           option(max) 	
    
 END
 

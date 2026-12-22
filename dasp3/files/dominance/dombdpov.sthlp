@@ -1,157 +1,181 @@
 {smcl}
-{* August 2021}{...}
+{* 22dec2026}{...}
 {hline}
-{hi:DASP 3.10 : Distributive Analysis Stata Package}{right:{bf:PEP}}
-help for {hi:dombdpov }{right:Dialog box:  {bf:{dialog dombdpov}}}
+{hi:DASP 3.10: Distributive Analysis Stata Package}{right:{bf:PEP}}
+help for {hi:dombdpov}{right:Dialog box: {bf:{dialog dombdpov}}}
 {hline}
 
-{title: Differences between bi-dimensional multiplicative FGT poverty indices (BD-FGT) with confidence intervals} 
+{title:Title}
 
-{p 8 10}{cmd:dombdpov}  {it:varlist}  {cmd:,} [ 
-{cmd:FILE1(}{it:string}{cmd:)}  
-{cmd:FILE2(}{it:string}{cmd:)} 
-{cmd:HSIZE1(}{it:string}{cmd:)}  
-{cmd:HSIZE2(}{it:string}{cmd:)} 
-{cmd:COND1(}{it:string}{cmd:)}  
-{cmd:COND2(}{it:string}{cmd:)}  
-{cmd:ALPHA1(}{it:real}{cmd:)}
-{cmd:ALPHA2(}{it:real}{cmd:)}
-{cmd:LEVEL(}{it:real}{cmd:)}
-{cmd:CONF(}{it:string}{cmd:)}
-{cmd:DIF(}{it:int}{cmd:)}
-{cmd:LB(}{it:int}{cmd:)}
-{cmd:UB(}{it:int}{cmd:)}
-{cmd:MIN1(}{it:real}{cmd:)} 
-{cmd:MAX1(}{it:real}{cmd:)} 
-{cmd:PAR1(}{it:real}{cmd:)} 
-{cmd:MIN2(}{it:real}{cmd:)} 
-{cmd:MAX2(}{it:real}{cmd:)} 
-{cmd:PAR2(}{it:real}{cmd:)} 
-{cmd:LRES(}{it:int}{cmd:)} 
-{cmd:SRES(}{it:string}{cmd:)} 
-{cmd:SRESG(}{it:string}{cmd:)} 
-{cmd:LAB1(}{it:string}{cmd:)}
-{cmd:LAB2(}{it:string}{cmd:)}
-{cmd:TITLE(}{it:string}{cmd:)}
-{cmd:TGR(}{it:int}{cmd:)}
-{cmd:WIRE}
-{cmd:MESH}
-{cmd:CUT(}{it:real}{cmd:)}
-{cmd:DGRA(}{it:int}{cmd:)}
-{cmd:SGRA(}{it:string}{cmd:)}
-{cmd:DEC(}{it:int}{cmd:)}
-
-]
+{p2colset 5 14 16 2}{...}
+{p2col:{bf:dombdpov} {hline 2}}Poverty dominance with two dimensions{p_end}
+{p2colreset}{...}
 
 
+{marker syntax}{...}
+{title:Syntax}
 
-{p}where {p_end}
+{p 8 14 2}
+{cmd:dombdpov} {it:var1_1} {it:var1_2} {it:var2_1} {it:var2_2} [{cmd:,} {it:options}]
 
-{p 8 8} {cmd:varlist} is a list of four variables of interest (the first two are the variables of interest for the first distribution 
-followed by the two variables of interest for the second distribution).  {p_end}
+{p 4 4 2}
+{it:var1_1} and {it:var1_2} are the two dimensions of the first distribution, {it:var2_1} and {it:var2_2} the same two
+dimensions of the second distribution.{p_end}
 
-{title:Version} 15.0 and higher.
+{synoptset 26 tabbed}{...}
+{synopthdr}
+{synoptline}
+{syntab:The two distributions}
+{synopt:{opt file1(name)} {opt file2(name)}}the data of each distribution: a file, or an open frame; default: the data in memory{p_end}
+{synopt:{opt hsize1(varname)} {opt hsize2(varname)}}size of the household; the results then count persons{p_end}
+{synopt:{opt cond1(condition)} {opt cond2(condition)}}keep a part of the population, for example {cmd:cond1(zone==2)}{p_end}
 
+{syntab:The two dimensions}
+{synopt:{opt min1(#)} {opt max1(#)}}the lowest and the highest line of dimension 1; default 0 and 10000{p_end}
+{synopt:{opt min2(#)} {opt max2(#)}}the same for dimension 2{p_end}
+{synopt:{opt par1(#)} {opt par2(#)}}the number of intervals between them; default 20{p_end}
+{synopt:{opt alpha1(#)} {opt alpha2(#)}}the parameter of each dimension: 0 for the headcount; default 0{p_end}
+{synopt:{opt lab1(text)} {opt lab2(text)}}the names of the dimensions on the graph{p_end}
+
+{syntab:The confidence interval}
+{synopt:{opt level(#)}}the level of confidence; default 95{p_end}
+{synopt:{opt conf(ts|lb|ub)}}a two-sided interval, or one bound; default {cmd:ts}{p_end}
+
+{syntab:The graph}
+{synopt:{opt dif(0|1)} {opt lb(0|1)} {opt ub(0|1)}}the surfaces shown first: the difference, the lower and the upper bound; default 1, 0, 0{p_end}
+{synopt:{opt tgr(1|2)}}a surface, or a map; default 1{p_end}
+{synopt:{opt cut(#)}}cut the surface at a level, for example {cmd:cut(0)}{p_end}
+{synopt:{opt wire} {opt mesh}}the surface drawn with lines{p_end}
+{synopt:{opt title(text)}}the title{p_end}
+{synopt:{opt dgra(0)}}without the graph{p_end}
+{synopt:{opt sgra(filename)}}save the page of the graph{p_end}
+
+{syntab:The points}
+{synopt:{opt lres(1)}}list the points{p_end}
+{synopt:{opt sres(filename)}}save the points in a Stata file{p_end}
+{synopt:{opt sresg(filename)}}save the points in a text file{p_end}
+{synoptline}
+{p 4 6 2}The sampling weight comes from {help svyset}.{p_end}
+
+
+{marker description}{...}
 {title:Description}
- {p}{cmd:dombdpov}: To estimate the differences between bi-dimensional multiplicative FGT poverty (BD-FGT) surfaces with confidence interval.{p_end}
 
- 
-{title:Remarks:}
-{p 4 7} 1- Users should set their surveys' sampling design before using this module  (and save their data files). If the sampling design is not set, simple random sampling (SRS) will be automatically assigned 
-by default. {p_end}
-{p 4 7} 2- For each of the two distributions, users can use the data file currently in memory or a stored data file. {p_end}
+{pstd}
+Is the life of the children better in one country or in another one? {cmd:dombdpov} looks at two dimensions at the same time, for
+example the height and the probability to survive. Each dimension has its own poverty line. The command compares the two
+distributions for {it:all the pairs of lines} of a grid: the difference of their bi-dimensional poverty index, with its
+confidence interval.{p_end}
 
-{p 4 7} 3- The command shows how many points of the grid have less poverty in the first distribution, and in the second one, with the number of points where the difference is significant. Distribution
-1 dominates when the difference P2 - P1 is never negative. These numbers are kept in r(): n_pos, n_lb, n_neg, n_ub, n_nil and n_grid. {p_end}
+{pstd}
+Distribution 1 dominates when the difference P₂ − P₁ is positive for all the pairs of lines. The command counts the pairs where
+each distribution has less poverty, and the pairs where the difference is significant.{p_end}
 
-{p 4 7} 4- When the lowest poverty line of a dimension is negative (for example, a height measured in standard deviations), the poverty gap of this dimension is not divided by the line. {p_end}
+{pstd}
+Section 12.3 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=270":DASP 3.10 manual} gives the method and the examples.{p_end}
 
+{marker options}{...}
 {title:Options}
 
+{dlgtab:The two distributions}
 
-{p 0 4} {cmdab:file1}    The data of the first distribution: a stored file, or the name of an open frame (Stata 16 or higher). By default, the data in memory are used as they are, with the changes that are not saved. {p_end}
+{phang}
+{opt file1(name)} and {opt file2(name)} give the data of each distribution: a stored file, or the name of an open frame (Stata 16
+or higher). By default, the data in memory, with the changes that are not saved.{p_end}
 
-{p 0 4} {cmdab:file2}    The data of the second distribution: a stored file, or the name of an open frame (Stata 16 or higher). By default, the data in memory are used as they are, with the changes that are not saved. {p_end}
+{phang}
+{opt hsize1(varname)} and {opt hsize2(varname)} are the sizes of the households. The results then count persons, not
+households.{p_end}
 
-{p 0 4} {cmdab:hsize1}    Household size for the first distribution. For example, to compute poverty at the individual level, one will want to weight household-level observations by household size (in
-addition to sampling weights, best set in survey design).{p_end}
+{phang}
+{opt cond1(condition)} and {opt cond2(condition)} keep a part of the population of each distribution, for example
+{cmd:cond1(zone==2)}.{p_end}
 
-{p 0 4} {cmdab:hsize2}    Household size for the second distribution. For example, to compute poverty at the individual level, one will want to weight household-level observations by household size
-(in addition to sampling weights, best set in survey design). {p_end}
+{dlgtab:The two dimensions}
 
-{p 0 4} {cmdab:cond1}    To set a logical expression that will capture a socio-demographic group for the first distribution (for example, zone==3). See the help for {help operator}. {p_end}
+{phang}
+{opt min1(#)} and {opt max1(#)} give the lowest and the highest poverty line of dimension 1, and {opt min2(#)} and
+{opt max2(#)} those of dimension 2: 0 and 10000 by default. {opt par1(#)} and {opt par2(#)} give the number of intervals between
+them: 20 by default, so 21 × 21 pairs of lines.{p_end}
 
-{p 0 4} {cmdab:cond2}    To set a logical expression that will capture a socio-demographic group for the second distribution (for example, zone==2 & education==5). See the help for {help operator}.{p_end}
+{phang}
+{opt alpha1(#)} and {opt alpha2(#)} are the parameters of the gaps of each dimension: 0 by default. With 0 and 0, the index is
+the share of the persons who are poor in the two dimensions.{p_end}
 
-{p 0 4} {cmdab:alpha1}    To set the BD-FGT parameter (alpha) for the first dimension. By default, alpha1=0.   {p_end}
+{phang}
+{opt lab1(text)} and {opt lab2(text)} name the dimensions on the graph: {it:Dimension 1} and {it:Dimension 2} by default.{p_end}
 
-{p 0 4} {cmdab:alpha2}    To set the BD-FGT parameter (alpha) for the second dimension. By default, alpha2=0.   {p_end}
+{dlgtab:The confidence interval}
 
-{p 0 4} {cmdab:min1}      The minimum value of the range of the X-axis. {p_end}
- 
-{p 0 4} {cmdab:max1}      The maximum value of the range of the X-axis. {p_end}
+{phang}
+{opt level(#)} is the level of confidence, 95 by default, and {opt conf(ts|lb|ub)} the interval: two-sided, the default, or
+one bound only.{p_end}
 
-{p 0 4} {cmdab:par1}      The number of partitions of the range of the X-axis (an integer). {p_end}
+{dlgtab:The graph}
 
-{p 0 4} {cmdab:min2}      The minimum value of the range of the Y-axis. {p_end}
- 
-{p 0 4} {cmdab:max2}      The maximum value of the range of the Y-axis. {p_end}
+{phang}
+{opt dif(0|1)}, {opt lb(0|1)} and {opt ub(0|1)} say which surfaces are shown first: the difference, the default, the lower
+bound and the upper bound of the interval. The page of the graph has the three; the others are in its legend.{p_end}
 
-{p 0 4} {cmdab:par2}      The number of partitions of the range of the Y-axis (an integer). {p_end}
- 
-{p 0 4} {cmdab:lres}      If option "1" is selected, the coordinates of the surfaces are listed. {p_end}
+{phang}
+{opt tgr(1|2)}: {cmd:1}, a surface in three dimensions, the default; {cmd:2}, a map seen from above. {opt cut(#)} cuts the
+surface at a level, for example {cmd:cut(0)}: the colours then show where each distribution has less poverty.{p_end}
 
-{p 0 4} {cmdab:sres}    To save the coordinates of the curves in a Stata file, indicate the name of that file using this option. {p_end}
+{phang}
+{opt wire} or {opt mesh} draws the surface with lines, in the place of a solid surface. {opt title(text)} is the title of the graph.{p_end}
 
-{p 0 4} {cmdab:sresg}    To save the coordinates of the curves in a Gnuplot-ASCII file, indicate the name of that file using this option. {p_end}
+{phang}
+{opt dgra(0)} gives the table without the graph. {opt sgra(filename)} saves the page of the graph (*.html).
+The former option {opt sgemf()} still works.{p_end}
 
-{p 0 4} {cmdab:level}   To set the confidence level of the confidence interval to be produced. {p_end}
+{dlgtab:The points}
 
-{p 0 4} {cmdab:conf}     To set the type of confidence interval desired: "ts" for two-sided, "lb" for lower-bounded and "ub" for upper-bounded.{p_end}
-
-{p 0 4} {cmdab:dif}     By default, its value is 1. Select 0 if you do not want to plot the surface of the difference.{p_end}
-
-{p 0 4} {cmdab:lb}    Select 1 to plot the surface of the lower bound of the confidence interval.{p_end}
-
-{p 0 4} {cmdab:ub}    Select 1 to plot the surface of the upper bound of the confidence interval.{p_end}
-
-{p 0 4} {cmdab:tgr}      The type of graph: 1 for the surfaces in 3-D (the default), 2 for the maps seen from above, in 2-D: the difference, the lower bound and the upper bound, one after the other,
-each with its own scale of colours, from red (negative) to blue (positive), grey around zero. {p_end}
-
-{p 0 4} {cmdab:wire}     To draw the surface as a wire-frame grid instead of a solid surface. {p_end}
-
-{p 0 4} {cmdab:mesh}     To draw the solid surface with the lines of its mesh. {p_end}
-
-{p 0 4} {cmdab:cut}      To cut the surfaces at a level: a plane at that level and the line where each surface crosses it (in 2-D, that line on each map; where a surface stays exactly at the level
-over an area, as the difference does where no one is poor in either distribution, the map draws both edges of that area). With the cut, the colours of each surface follow the level: red below it,
-light grey at it, blue above it. The field of the page is filled with 0, where the difference changes sign; cut(0) shows the cut at once. {p_end}
-
-{p 0 4} {cmdab:dgra}     Set dgra(0) to not display the graph; with sgra(), its page is still saved. {p_end}
-
-{p 0 4} {cmdab:sgra}     To save the page of the graph (a *.html file), indicate the name of that file using this option. {p_end}
-
-{p 0 4} {cmdab:dec}      The number of decimals of the coordinates listed with lres(1) (default: 6). {p_end}
-
-{p 0 4} {cmdab:sgemf}    The option of the earlier versions, kept for their do-files: it now saves the page of the graph, as sgra() does. {p_end}
-
-{p 0 4} The page holds the three surfaces: the 3-D views show first those chosen with dif(), lb() and ub(); the others are in the legend, a click shows them. {p_end}
-
-{title:The graph}
-
-{p}The graph is drawn by the web browser: Stata writes a page with the surfaces (a *.html file that holds the
-library plotly.js) and opens it. Turn the surfaces with the mouse, zoom with the wheel, and read the values under the
-pointer. The bar at the top of the page changes the view
-(Surface, Surface + mesh, Wire-frame, 2-D map of the levels by colours) and cuts the surface at the level typed in
-its field; the options wire, mesh, tgr(2) and cut() only choose what the page shows first. The page needs no internet connection and can be sent to someone
-else. Without sgra(), the page is written in the temporary folder of Stata. Before version 3.10, the graph was drawn
-by the program gnuplot.{p_end}
-
-{p}The buttons {cmd:Save as}, at the top of the page, write the figure as it is on the screen: {cmd:PNG} (a picture),
-{cmd:SVG}, {cmd:PDF}, {cmd:EPS} and {cmd:EMF} (drawings that stay sharp at any size: EMF for Word and PowerPoint, PDF or EPS
-for LaTeX, SVG for the web and Inkscape). The file goes to the download folder of the browser.{p_end}
+{phang}
+{opt lres(1)} lists the points: the two lines, the difference and its bounds. {opt sres(filename)} saves them in a Stata
+file, and {opt sresg(filename)} in a text file.{p_end}
 
 
+{marker formula}{...}
+{title:How it is calculated}
 
+{pstd}
+With two dimensions, the index is the mean of a product (see {help imdpov}, index 3):{p_end}
+
+                   Σᵢ wᵢ rᵢ₁^α₁ rᵢ₂^α₂
+      P(z₁, z₂) = ────────────────────
+                        Σᵢ wᵢ
+
+{pstd}
+The gap rᵢₖ is 0 when the person i is not poor in the dimension k. With α₁ = α₂ = 0, the product is 1 for a person who is poor
+in the two dimensions, and 0 for the others: the index is a headcount. The command calculates P₂ − P₁ for each pair of lines,
+with its standard error. The condition of dominance is that this difference is positive for all the pairs (Duclos, Sahn and
+Younger 2006).{p_end}
+
+{pstd}
+When a line is negative, as a height measured in standard deviations, the gap of this dimension is not divided by the line. This
+does not change the ranking of the two distributions.{p_end}
+
+{marker remarks}{...}
+{title:Remarks}
+
+{pstd}
+Each distribution takes its sampling design from {help svyset}, in its own file: the weight, the strata and the primary
+sampling units. Without {cmd:svyset}, each observation has the same weight.{p_end}
+
+{pstd}
+An observation with a missing value in a dimension or a size is left out, with a message that gives the number of observations
+left out.{p_end}
+
+
+{marker results}{...}
+{title:Stored results}
+
+{pstd}
+{cmd:dombdpov} stores in {cmd:r()} the numbers of pairs of lines: {cmd:r(n_grid)}, all the pairs; {cmd:r(n_pos)} and {cmd:r(n_neg)}, the
+pairs where the difference P₂ − P₁ is positive and negative; {cmd:r(n_lb)} and {cmd:r(n_ub)}, the pairs where it is significantly
+positive and negative; {cmd:r(n_nil)}, the pairs where it is 0.{p_end}
+
+{marker examples}{...}
 {title:Examples}
 
 {p 4 4 2}Each example runs by a click on the blue links under it: in the Command window, or in the dialog box filled with the same options.{p_end}
@@ -166,11 +190,19 @@ dombdpov exppc gse exppcz gse, alpha1(0) alpha2(0) max1(100000) max2(4) file1(fi
 
 {txt}      (Example 1: {stata "dasp_examples ex_dombdpov_01":Run in Command Window} || {stata "dasp_examples ex_dombdpov_db_01":Run in Dialog Box})
 
+
+{marker references}{...}
+{title:References}
+
+{phang}
+Duclos, J.-Y., D. Sahn and S. Younger (2006). "Robust Multidimensional Poverty Comparisons". {it:Economic Journal}, 116(514), 943-968.{p_end}
+
+
+{marker authors}{...}
 {title:Authors}
-Abdelkrim Araar
-Jean-Yves Duclos
 
+{pstd}
+Abdelkrim Araar and Jean-Yves Duclos{p_end}
 
-{title:Contact}
-If you note any problems, please contact {bf:Abdelkrim Araar:} {browse "mailto:aabd@ecn.ulaval.ca"}
-
+{pstd}
+For a problem or a question, write to {browse "mailto:aabd@ecn.ulaval.ca":Abdelkrim Araar}.{p_end}

@@ -124,15 +124,15 @@ way, see {help decgraph}.{p_end}
 {title:How it is calculated}
 
 {pstd}
-Let φ_g be the share of the group g in the population, s_g its share of the total income, and I_g its Gini index. Then (Araar
+Let φₖ be the share of the group k in the population, sₖ its share of the total income, and Iₖ its Gini index. Then (Araar
 2006):{p_end}
 
-      I  =  Σ_g φ_g s_g I_g   +   Ī        +   O
-            within                between      overlap
+      I = Σₖ φₖ sₖ Iₖ  +  Ī        +  O
+          within        between     overlap
 
 {pstd}
 Here Ī is the Gini index when each person has the mean income of her group. The overlap O is what remains: it is zero when the
-incomes of the groups do not mix. The weights φ_g s_g do not add up to 1.{p_end}
+incomes of the groups do not mix. The weights φₖ sₖ do not add up to 1.{p_end}
 
 {marker remarks}{...}
 {title:Remarks}

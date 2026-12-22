@@ -106,14 +106,18 @@ result does not depend on the order of the data. By default, they keep the order
 {title:How it is calculated}
 
 {pstd}
-The row of a group g is the one of {help efgtineq}. The row {it:Within} is the spread in all the groups at the same time. For
-{it:Between}, the income of a member of the group g becomes yᵢ (1 + 0.01 (1 − μ/μ_g)), where μ is the average income of the
-country and μ_g the one of the group: it falls if the average of the group is below the one of the country. With φ_g the share
-of the group, f_g(z) its density at the line z and P_g its FGT index, the effect on poverty is 0.01 multiplied by:{p_end}
+The row of a group k is the one of {help efgtineq}. The row {it:Within} is the spread in all the groups at the same time. For
+{it:Between}, the income of a member of the group k becomes yᵢ (1 + 0.01 (1 − μ/μₖ)), where μ is the average income of the
+country and μₖ the one of the group: it falls if the average of the group is below the one of the country. With φₖ the share
+of the group, fₖ(z) its density at the line z and Pₖ its FGT index, the effect on poverty is 0.01 multiplied by:{p_end}
 
-      α = 0     Σ_g φ_g f_g(z) z (μ − μ_g) / μ_g
+                      μ − μₖ
+      α = 0     Σₖ φₖ ────── z fₖ(z)
+                        μₖ
 
-      α ≥ 1     α Σ_g φ_g ((μ − μ_g) / μ_g) [ P_g(z; α−1) − P_g(z; α) ]
+                        μ − μₖ
+      α ≥ 1     α Σₖ φₖ ────── [ Pₖ(z; α−1) − Pₖ(z; α) ]
+                          μₖ
 
 {pstd}
 For the headcount, the elasticity of a group can differ a little from the one of {help efgtineq}: the two commands do not use

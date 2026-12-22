@@ -202,12 +202,14 @@ one by one, in the order of the legend: {cmd:lcolor(gs9 navy red)}.{p_end}
 {pstd}
 Each household i has a local weight at the point y, the height of a normal curve with its centre at y:{p_end}
 
-{p 8 8 2}Kᵢ(y) = exp(−(y − yᵢ)²/(2h²)) / (h √(2π)),    f(y) = Σᵢ wᵢ Kᵢ(y) / Σᵢ wᵢ{p_end}
+              exp(−(y − yᵢ)²/(2h²))              Σᵢ wᵢ Kᵢ(y)
+      Kᵢ(y) = ─────────────────────      f(y) = ───────────
+                     h √(2π)                       Σᵢ wᵢ
 
 {pstd}
 The bandwidth h says what is close. By default, the rule of Silverman (1986):{p_end}
 
-{p 8 8 2}h = 0.9 min(standard deviation, (Q(0.75) − Q(0.25))/1.34) n^(−1/5){p_end}
+{p 8 8 2}h = 0.9 min(standard deviation, (Q(0.75) − Q(0.25))/1.34) n⁻¹ᐟ⁵{p_end}
 
 {pstd}
 With {cmd:adapt()}, the bandwidth of household i is hᵢ = h (m/f₁(yᵢ))^0.5, where f₁ is a first density, with the bandwidth

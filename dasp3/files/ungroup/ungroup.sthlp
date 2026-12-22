@@ -1,71 +1,121 @@
 {smcl}
-{* August 2021}{...}
+{* 22dec2026}{...}
 {hline}
-{hi:DASP 3.10 : Distributive Analysis Stata Package}{right:{bf:PEP & WIDER}}
-help for {hi:ungroup }{right:Dialog box:  {bf:{dialog ungroup}}}
+{hi:DASP 3.10: Distributive Analysis Stata Package}{right:{bf:PEP}}
+help for {hi:ungroup}{right:Dialog box: {bf:{dialog ungroup}}}
 {hline}
 
-{title: Disaggregation of aggregated data} 
+{title:Title}
 
-{p 8 10}{cmd:ungroup}  {it:varlist}  {cmd:,} [ 
-{cmd:NOBS(}{it:int}{cmd:)} 
-{cmd:PBOT(}{it:real}{cmd:)}  
-{cmd:BNOBS(}{it:int}{cmd:)}
-{cmd:PTOP(}{it:real}{cmd:)}
-{cmd:TNOBS(}{it:int}{cmd:)} 
-{cmd:DIST(}{it:string}{cmd:)} 
-{cmd:ADJUST(}{it:int}{cmd:)}
-{cmd:LORENZ(}{it:int}{cmd:)}
-{cmd:FNAME(}{it:string}{cmd:)}
-{cmd:SHARE}
-{cmd:MEAN(}{it:real}{cmd:)}
-{cmd:DTAB(}{it:int}{cmd:)}
- ]
- 
+{p2colset 5 13 15 2}{...}
+{p2col:{bf:ungroup} {hline 2}}From a table of shares to a sample of incomes{p_end}
+{p2colreset}{...}
 
-{p}where {p_end}
-{p 8 8} {cmd:varlist} is a list of two variables. The first is the vector of percentiles and the second is that of the corresponding income shares. {p_end}
 
-{title:Version} 15.0 and higher.
+{marker syntax}{...}
+{title:Syntax}
 
+{p 8 13 2}
+{cmd:ungroup} {it:p} {it:L} [{cmd:,} {it:options}]
+
+{p 4 4 2}
+{it:p} is the cumulative share of the population, and {it:L} the point of the Lorenz curve L(p) (or the share of each class, with
+{cmd:share}). One observation is one point of the table.{p_end}
+
+{synoptset 26 tabbed}{...}
+{synopthdr}
+{synoptline}
+{syntab:The table}
+{synopt:{opt share}}the second variable gives the share of each class, not the cumulative shares{p_end}
+{synopt:{opt mean(#)}}the mean of the generated incomes; default 1{p_end}
+
+{syntab:The sample}
+{synopt:{opt nobs(#)}}the number of observations; default 1000{p_end}
+{synopt:{opt pbot(#)} {opt bnobs(#)}}the bottom group, in % of the population, and its observations{p_end}
+{synopt:{opt ptop(#)} {opt tnobs(#)}}the top group, in % of the population, and its observations{p_end}
+{synopt:{opt dist(name)}}the form: {cmd:lnorm}, {cmd:norm}, {cmd:unif}, {cmd:belc}, {cmd:gqlc}, {cmd:sima}; default {cmd:lnorm}{p_end}
+{synopt:{opt adj:ust(0|1)}}the adjustment of Shorrocks and Wan; default 1{p_end}
+
+{syntab:The results}
+{synopt:{opt fname(filename)}}the file of the generated sample; default {it:ungroup_data}{p_end}
+{synopt:{opt dtab(0|1)}}the table of the Lorenz curve, given and generated; default 1{p_end}
+{synopt:{opt lor:enz(0|1)}}the graph of the two Lorenz curves; default 0{p_end}
+{synoptline}
+
+
+{marker description}{...}
 {title:Description}
-{p} The command {cmd:ungroup} generates disaggregated data using information on the aggregated data and on the form of the distribution to be assumed. {p_end}
 
+{pstd}
+A table often gives the shares of the income of the deciles, and not the incomes of the households. {cmd:ungroup} reads the
+cumulative shares of the population p and the points of the Lorenz curve L(p), and writes a new file with a sample of incomes, in
+the variable {cmd:_y}, whose Lorenz curve passes by these points. The indices of poverty and of inequality can then be
+estimated on this sample.{p_end}
 
+{pstd}
+The method of Shorrocks and Wan (2008) has two steps. A first distribution of a chosen form ({cmd:dist()}) gives the incomes; then,
+with {cmd:adjust(1)}, the incomes of each class are adjusted, so that the Lorenz curve of the sample passes exactly by the points of
+the table.{p_end}
+
+{pstd}
+Section 16.1 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=361":DASP 3.10 manual} gives the method and the examples.{p_end}
+
+{marker options}{...}
 {title:Options}
 
-{p 0 4} {cmdab:nobs}        The total number of observations of the data to be generated. By default, this number is set to 1000. {p_end}
+{dlgtab:The table}
 
-{p 0 4} {cmdab:share}       The second variable gives the share of each class in the total income (2.4, 3.6, ... or 0.024, 0.036, ...), not the cumulated shares: the command adds them up. {p_end}
+{phang}
+{opt share}: the second variable gives the share of each class, not the cumulative shares; the command adds them up. They
+can be in percent.{p_end}
 
-{p 0 4} {cmdab:mean}        The mean of the generated incomes. By default, it is 1: a Lorenz curve does not give the level of the incomes. With the mean income of another source, the generated incomes
-are in money, and a poverty line can be used. {p_end}
+{phang}
+{opt mean(#)} is the mean of the generated incomes, taken from another source: 1 by default. With it, the incomes are in
+money, and a poverty line can be used.{p_end}
 
-{p 0 4} {cmdab:dtab}        The table of the Lorenz curve, given and generated, at the percentiles of the classes, is shown by default; dtab(0) hides it. {p_end}
+{dlgtab:The sample}
 
-{p 0 4} {cmdab:pbot}          The percentage of the population that composes the bottom group. pbot() and bnobs() go together, and so do ptop() and tnobs(); the two groups together have less than 100% of the population.   {p_end}
+{phang}
+{opt nobs(#)} is the number of observations: 1000 by default.{p_end}
 
-{p 0 4} {cmdab:bnobs}        The number of observations of the bottom group. {p_end}
+{phang}
+{opt pbot(#)} and {opt bnobs(#)} give more observations to the bottom of the distribution: {cmd:bnobs()} observations for
+the poorest {cmd:pbot()} percent. {opt ptop(#)} and {opt tnobs(#)} do the same for the top. The sample is then not self-weighted: the
+variable {cmd:_w} gives the weight of each observation.{p_end}
 
-{p 0 4} {cmdab:ptop}          The percentage of the population that composes the top group.   {p_end}
+{phang}
+{opt dist(name)} is the form of the first distribution: {cmd:lnorm}, the default, the logarithm of the income is normal;
+{cmd:norm}, the income is normal; {cmd:unif}, it is uniform; {cmd:gqlc}, the generalised quadratic Lorenz curve of Villaseñor and
+Arnold (1989); {cmd:belc}, the Beta Lorenz curve of Kakwani (1980); {cmd:sima}, the distribution of Singh and Maddala (1976).{p_end}
 
-{p 0 4} {cmdab:tnobs}        The number of observations of the top group. {p_end}
+{phang}
+{opt adjust(0|1)}: with {cmd:adjust(1)}, the default, the adjustment of Shorrocks and Wan; with {cmd:adjust(0)}, the sample
+keeps the first distribution, and its Lorenz curve passes only near the points of the table.{p_end}
 
-{p 0 4} {cmdab:dist}          The form of the distribution. The user can select among the following six forms: {p_end}
-{p 4 6}{inp:1- Log normal (lnorm);} {p_end}
-{p 4 6}{inp:2- Normal (norm);} {p_end}
-{p 4 6}{inp:3- Uniform (unif);} {p_end}
-{p 4 6}{inp:4- Beta Lorenz Curve (belc);} {p_end}
-{p 4 6}{inp:5- Generalized Quadratic Lorenz Curve (gqlc);} {p_end}
-{p 4 6}{inp:6- Singh-Maddala Distribution (sima).} {p_end}
+{dlgtab:The results}
 
-{p 0 4} {cmdab:adjust}   By default, the generated distribution is adjusted using the Shorrocks and Wan (2008) procedure. To generate the data without such an adjustment, select 0 (adjust(0)). {p_end}
+{phang}
+{opt fname(filename)} is the file of the generated sample: {it:ungroup_data} by default.{p_end}
 
-{p 0 4} {cmdab:lorenz}   To plot the Lorenz curves of the aggregated and generated data, use the option: lorenz(1). {p_end}
-
-{p 0 4} {cmdab:fname}   By default, the generated data is saved in the local directory within a datafile named ungroup_data.dta. The user can choose another directory and/or another name. {p_end}
+{phang}
+{opt dtab(0)} hides the table of the Lorenz curve, given and generated. {opt lorenz(1)} draws the two Lorenz curves.{p_end}
 
 
+{marker remarks}{...}
+{title:Remarks}
+
+{pstd}
+The poverty and the inequality depend much on the two ends of the distribution, where a table of deciles says little: the options
+{cmd:pbot()} and {cmd:ptop()} give them more observations.{p_end}
+
+
+{marker results}{...}
+{title:Stored results}
+
+{pstd}
+{cmd:ungroup} writes the generated sample in the file of {cmd:fname()}: the incomes in {cmd:_y}, and their weights in {cmd:_w}.{p_end}
+
+{marker examples}{...}
 {title:Examples}
 
 {p 4 4 2}Each example runs by a click on the blue links under it: in the Command window, or in the dialog box filled with the same options.{p_end}
@@ -94,14 +144,37 @@ ungroup p share, share mean(41000) dist(gqlc) fname(mydata2.dta)
 
 {txt}      (Example 2: {stata "dasp_examples ex_ungroup_02":Run in Command Window} || {stata "dasp_examples ex_ungroup_db_02":Run in Dialog Box})
 
-{title:Authors}
-Abdelkrim Araar
-Jean-Yves Duclos
 
-{title:Reference(s)}
-{p 4 4 2} Shorrocks, Anthony & Wan, Guanghua (2008),
-{browse "http://ideas.repec.org/p/unu/wpaper/rp2008-16.html":Ungrouping Income Distributions: Synthesising Samples for Inequality and Poverty Analysis}, Working Papers UNU-WIDER Research Paper, World
-Institute for Development Economic Research (UNU-WIDER). {p_end} 
-{p 4 4 2} Datt, Gaurav, (1998) {browse "http://ideas.repec.org/p/fpr/fcnddp/50.html":Computational tools for poverty measurement and analysis}, FCND discussion paper 50, International Food Policy Research Institute (IFPRI). {p_end} 
-{title:Contact}
-If you note any problems, please contact {bf:Abdelkrim Araar:} {browse "mailto:aabd@ecn.ulaval.ca"}
+{marker references}{...}
+{title:References}
+
+{phang}
+Shorrocks, A. and G. Wan (2008). "Ungrouping Income Distributions: Synthesising Samples for Inequality and Poverty Analysis". Research Paper 2008/16, UNU-WIDER.{p_end}
+
+{phang}
+Aitchison, J. and J. A. C. Brown (1957). {it:The Lognormal Distribution}. Cambridge University Press.{p_end}
+
+{phang}
+Datt, G. (1998). "Computational Tools for Poverty Measurement and Analysis". FCND Discussion Paper 50, International Food Policy Research Institute.{p_end}
+
+{phang}
+Jenkins, S. P. (1999). "Analysis of Income Distributions". {it:Stata Technical Bulletin}, 48.{p_end}
+
+{phang}
+Kakwani, N. (1980). "On a Class of Poverty Measures". {it:Econometrica}, 48(2), 437-446.{p_end}
+
+{phang}
+Singh, S. K. and G. S. Maddala (1976). "A Function for Size Distribution of Incomes". {it:Econometrica}, 44(5), 963-970.{p_end}
+
+{phang}
+Villaseñor, J. A. and B. C. Arnold (1989). "Elliptical Lorenz Curves". {it:Journal of Econometrics}, 40(2), 327-338.{p_end}
+
+
+{marker authors}{...}
+{title:Authors}
+
+{pstd}
+Abdelkrim Araar and Jean-Yves Duclos{p_end}
+
+{pstd}
+For a problem or a question, write to {browse "mailto:aabd@ecn.ulaval.ca":Abdelkrim Araar}.{p_end}

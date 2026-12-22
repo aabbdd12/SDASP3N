@@ -148,31 +148,31 @@ way, see {help decgraph}.{p_end}
 {title:How it is calculated}
 
 {pstd}
-Let x_ij be the variable j of the household i. The regression gives a constant b_0, the coefficients b_j, and the residuals e_i:{p_end}
+Let xᵢⱼ be the variable j of the household i. The regression gives a constant b₀, the coefficients bⱼ, and the residuals eᵢ:{p_end}
 
-      y_i  =  b_0 + Σ_j b_j x_ij + e_i
+      yᵢ = b₀ + Σⱼ bⱼ xᵢⱼ + eᵢ
 
 {pstd}
-The source of the variable j is y_ij = b_j x_ij. The explained income ŷ_i is y_i without the residual.{p_end}
+The source of the variable j is yᵢⱼ = bⱼ xᵢⱼ. The explained income ŷᵢ is yᵢ without the residual.{p_end}
 
 {phang2}
 {bf:The linear model.} The part of the residual is I(y) − I(ŷ). The command then divides I(ŷ) between the variables, with the
 Shapley approach.{p_end}
 
 {phang2}
-{bf:The categories.} Let b_g be the coefficient of the category g, with 0 for the reference, φ_g its share of the population, and
-b̄ = Σ_g φ_g b_g. With {cmd:refcat(mean)}, a person of the category g has a source of b_g − b̄. Another reference adds the same
-number to all the b_g and to b̄: the source does not change. The Shapley approach then works at two levels (Owen 1977): the
+{bf:The categories.} Let bₖ be the coefficient of the category k, with 0 for the reference, φₖ its share of the population, and
+b̄ = Σₖ φₖ bₖ. With {cmd:refcat(mean)}, a person of the category k has a source of bₖ − b̄. Another reference adds the same
+number to all the bₖ and to b̄: the source does not change. The Shapley approach then works at two levels (Owen 1977): the
 variables, then the categories of each one.{p_end}
 
 {phang2}
-{bf:The model in logarithms.} The income is a product: y_i = exp(b_0) × exp(b_1 x_i1) × ... × exp(e_i). The Shapley approach takes
+{bf:The model in logarithms.} The income is a product: yᵢ = exp(b₀) × exp(b₁ xᵢ₁) × ... × exp(eᵢ). The Shapley approach takes
 all the factors, with the residual. The factor of the constant is the same for all, so its part is 0.{p_end}
 
 {phang2}
 {bf:The formulas.} For the Gini index, let ỹ be the explained income without the constant. Wan (2004) gives to the constant
 I(ŷ) − I(ỹ), and to the residual I(y) − I(ŷ); the formula of Rao divides I(ỹ) between the variables. For the square of the
-coefficient of variation, the part of the variable j is cov(y, y_j)/μ² (Shorrocks 1982).{p_end}
+coefficient of variation, the part of the variable j is cov(y, yⱼ)/μ² (Shorrocks 1982).{p_end}
 
 {marker remarks}{...}
 {title:Remarks}

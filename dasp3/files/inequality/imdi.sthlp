@@ -124,7 +124,7 @@ weights, and the result does not depend on the order of the data. By default, th
 There are K dimensions. For the dimension j, let Iⱼ be its Gini index, Cⱼ its concentration index, with the persons ranked by
 the total of the dimensions, aⱼ its weight and λⱼ its parameter. The index is:{p_end}
 
-      I_M = Σⱼ aⱼ [ λⱼ Iⱼ + (1 − λⱼ) Cⱼ ]
+      I = Σⱼ aⱼ [ λⱼ Iⱼ + (1 − λⱼ) Cⱼ ]
 
 {pstd}
 With λⱼ = 1, only the inequality of each dimension counts. With λⱼ = 0, a low level in one dimension can be compensated by a high

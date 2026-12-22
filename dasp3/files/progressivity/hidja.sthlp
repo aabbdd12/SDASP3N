@@ -1,113 +1,172 @@
 {smcl}
-{* December 2026}{...}
+{* 22dec2026}{...}
 {hline}
-{hi:DASP 3.10 : Distributive Analysis Stata Package}{right:{bf:PEP}}
-help for {hi:hidja }{right:Dialog box:  {bf:{dialog hidja}}}
+{hi:DASP 3.10: Distributive Analysis Stata Package}{right:{bf:PEP}}
+help for {hi:hidja}{right:Dialog box: {bf:{dialog hidja}}}
 {hline}
 
-{title:Horizontal inequity and reranking (Duclos, Jalbert and Araar 2003)}
+{title:Title}
 
-{title:Description}
-{p 4 4}
-Taxes and transfers change gross incomes X into net incomes N. Their redistributive effect is the
-inequality that they remove, dI = I(X) - I(N). The module {cmd:hidja} splits it into three parts: {p_end}
-{p 8 12}V, {it:vertical equity}: the inequality removed if all those with the same gross income received the same net income; {p_end}
-{p 8 12}H, {it:horizontal inequity}: what is lost because equals are treated unequally; {p_end}
-{p 8 12}R, {it:reranking}: what is lost because the order of the persons changes between X and N. {p_end}
-{p 4 4}
-Thus dI = V - H - R. The same effect is also given in income units: dC = V* - H* - R*. {p_end}
+{p2colset 5 11 13 2}{...}
+{p2col:{bf:hidja} {hline 2}}Vertical equity, horizontal inequity and reranking (Duclos, Jalbert and Araar 2003){p_end}
+{p2colreset}{...}
 
+
+{marker syntax}{...}
 {title:Syntax}
 
-{p 8 10}{cmd:hidja}  {it:X} {it:N} [{cmd:if}] [{cmd:in}] [{cmd:,}
-{cmd:HSize(}{it:varname}{cmd:)}
-{cmd:HGroup(}{it:varname}{cmd:)}
-{cmd:RHO(}{it:real}{cmd:)}
-{cmd:EPSilon(}{it:real}{cmd:)}
-{cmd:BANDwidth(}{it:real}{cmd:)}
-{cmd:DEGree(}{it:0|1|2|3}{cmd:)}
-{cmd:RELAX(}{it:real}{cmd:)}
-{cmd:SE(}{it:boot|none}{cmd:)}
-{cmd:NREP(}{it:int}{cmd:)}
-{cmd:SEED(}{it:int}{cmd:)}
-{cmd:LEVEL(}{it:real}{cmd:)}
-{cmd:CONF(}{it:ts|lb|ub}{cmd:)}
-{cmd:DEC(}{it:int}{cmd:)}
-{cmd:NODOTS}
-]
+{p 8 11 2}
+{cmd:hidja} {it:gross} {it:net} {ifin} [{cmd:,} {it:options}]
 
-{p}where {it:X} is the gross income and {it:N} the net income. {p_end}
+{p 4 4 2}
+{it:gross} is the income before the taxes and the transfers, {it:net} the income after them, per person.{p_end}
 
-{title:Version} 15.0 and higher.
+{synoptset 26 tabbed}{...}
+{synopthdr}
+{synoptline}
+{syntab:The households}
+{synopt:{opth hs:ize(varname)}}size of the household; the results then count persons{p_end}
+{synopt:{opth hg:roup(varname)}}the decomposition inside each group, in a second table{p_end}
 
-{title:Remark(s)}
-{p 4 4}Set the sampling design of the survey before using this module (see {help svyset}). Without a design, simple random sampling is assumed. {p_end}
+{syntab:The index}
+{synopt:{opt rho(#)}}the aversion to the inequality of the ranks, 1 or more; default 2{p_end}
+{synopt:{opt eps:ilon(#)}}the aversion to the inequality of the incomes, 0 or more; default 0.5{p_end}
+{synopt:{opt relax(#)}}the share of the differences between equals that is accepted; default 0{p_end}
 
-{title:The method}
-{p 4 4}{ul:The index.} Inequality is measured by the Gini-Atkinson index of Araar and Duclos (2003): I = 1 - EDE/mean, where EDE is the
-equally-distributed-equivalent income. It has two parameters: {cmd:rho()}, the aversion to inequality of the ranks, and {cmd:epsilon()}, the
-aversion to inequality of the incomes. With rho = 2 and epsilon = 0, it is the Gini index; with rho = 1, the Atkinson index. {p_end}
-{p 4 4}{ul:The four indices.} I(X) and I(N) are the inequality of the gross and of the net incomes. I(N|rank of X) uses the net incomes with the
-ranks of the gross incomes; persons with the same gross income share the same rank (Urban 2013). I(E[N|X]) uses the expected net incomes:
-the net income that a person would receive, on average, given the gross income. Then V = I(X) - I(E[N|X]), H = I(N|rank of X) - I(E[N|X]), and
-R = I(N) - I(N|rank of X). {p_end}
-{p 4 4}{ul:The expected net income} is estimated by a local polynomial regression of N on X, of degree 3 (as in Urban 2013), with a Gaussian
-kernel and the bandwidth of Silverman's rule. With {cmd:degree(1)}, it is the local linear regression, as in DAD. The local mean, {cmd:degree(0)},
-flattens the relation between N and X: V and H are then too large, and they increase with the bandwidth. {p_end}
-{p 4 4}{ul:The check.} With epsilon = 0, H is 0 when the expected net incomes are right (Urban 2013). The module computes H with
-epsilon = 0 and shows it under the table. If it is not small compared to H, try another bandwidth or degree. {p_end}
-{p 4 4}{ul:The income units.} The mean of N is set to 1. mu_F is the mean income that would give the welfare of N with the inequality of X:
-mu_F = (1 - I(N))/(1 - I(X)). mu_NR is the same for the net incomes with the ranks of the gross incomes: mu_NR = (1 - I(N))/(1 - I(N|rank of X)). To find
-mu_NH, the net incomes of those who have the same gross income are also replaced by one income, their equally-distributed-equivalent income
-xi: mu_NH = mu_NR times the mean, over the 100 percentiles of X, of xi divided by the local mean of the net incomes. One minus this mean is the average
-percentage of income that horizontal inequity costs. Then dC = mu_F - 1, V* = mu_F - mu_NH, H* = mu_NR - mu_NH and R* = 1 - mu_NR. {p_end}
-{p 4 4}{ul:H* and the software DAD.} H* follows the program of DAD 4.6: the distribution of the net incomes at each percentile of X is given by the kernel, and it is
-lightly smoothed. DAD draws 200 incomes at random in each of these distributions, so that its H* changes a little from one run to the next. Here the mean over all
-the possible draws is computed: the result is the same at each run. With epsilon = 0, H* = 0. {p_end}
-{p 4 4}{ul:The standard errors} come from a bootstrap of the sampling design (Rao and Wu): in each stratum, n - 1 of the n primary sampling units
-are drawn with replacement, and the weights are multiplied by n/(n - 1). The whole calculation, bandwidth included, is made again for
-each replication. Use {cmd:seed()} to find the same results again. {p_end}
+{syntab:The expected net income}
+{synopt:{opt deg:ree(0|1|2|3)}}the degree of the local polynomial; default 3{p_end}
+{synopt:{opt band:width(#)}}the bandwidth, as a share of the mean of the gross income{p_end}
 
+{syntab:The results}
+{synopt:{opt se(boot|none)}}the standard errors by the bootstrap, or the estimates only; default {cmd:boot}{p_end}
+{synopt:{opt nrep(#)}}the number of replications; default 200{p_end}
+{synopt:{opt seed(#)}}the seed of the random numbers{p_end}
+{synopt:{opt level(#)}}the level of confidence; default 95{p_end}
+{synopt:{opt conf(ts|lb|ub)}}a two-sided interval, or one bound; default {cmd:ts}{p_end}
+{synopt:{opt dec(#)}}the number of decimals; default 6{p_end}
+{synopt:{opt nodots}}without the dots that show the progress{p_end}
+{synoptline}
+{p 4 6 2}The sampling weight comes from {help svyset}.{p_end}
+
+
+{marker description}{...}
+{title:Description}
+
+{pstd}
+Two households have the same gross income. One pays 2,000 dollars of tax, the other 5,000. The system can be progressive on average,
+and still treat equals differently. {cmd:hidja} separates three effects of the taxes and transfers on inequality:{p_end}
+
+{phang2}
+{bf:Vertical equity}: the gaps between rich and poor become smaller.{p_end}
+
+{phang2}
+{bf:Horizontal inequity}: households with the same gross income receive different net incomes.{p_end}
+
+{phang2}
+{bf:Reranking}: a household passes before another one that was richer.{p_end}
+
+{pstd}
+The first effect reduces inequality; the two others take back a part of it.{p_end}
+
+{pstd}
+Section 11.4 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=254":DASP 3.10 manual} gives the method and the examples.{p_end}
+
+{marker options}{...}
 {title:Options}
 
-{p 0 4} {cmdab:hsize}    Household size. For example, to compute inequality at the level of individuals, households are weighted by their size (in addition to the sampling weight, set with {help svyset}).{p_end}
+{dlgtab:The households}
 
-{p 0 4} {cmdab:hgroup}    Variable that captures a group. The decomposition is then also made within each group. {p_end}
+{phang}
+{opth hsize(varname)} is the size of the household. The results then count persons, not households.{p_end}
 
-{p 0 4} {cmdab:rho}    Parameter of aversion to the inequality of ranks, 1 or more. By default, rho = 2. {p_end}
+{phang}
+{opth hgroup(varname)} gives the decomposition inside each group, in a second table.{p_end}
 
-{p 0 4} {cmdab:epsilon}    Parameter of aversion to the inequality of incomes, 0 or more. By default, epsilon = 0.5. With epsilon = 0, horizontal inequity has no cost: H = 0. With epsilon of 1 or
-more, all the incomes must be positive. {p_end}
+{dlgtab:The index}
 
-{p 0 4} {cmdab:bandwidth}    Bandwidth of the regression, as a share of the mean of X. By default, Silverman's rule: 0.9 min(sd, interquartile range/1.34) n^(-1/5). {p_end}
+{phang}
+{opt rho(#)} is the aversion to the inequality of the ranks, 1 or more: 2 by default. {opt epsilon(#)} is the aversion to
+the inequality of the incomes, 0 or more: 0.5 by default. With {cmd:rho(2)} and {cmd:epsilon(0)}, the index is the Gini index; with
+{cmd:rho(1)}, it is the index of Atkinson.{p_end}
 
-{p 0 4} {cmdab:degree}    Degree of the local polynomial of the expected net income: 0 (local mean), 1, 2 or 3 (the default). {p_end}
+{phang}
+{opt relax(#)} is the share of the differences between equals that is accepted, from 0 to less than 1: some differences can be
+fair, a large family or a disabled person. 0 by default.{p_end}
 
-{p 0 4} {cmdab:relax}    A share between 0 and 1 (1 not included). With {cmd:relax(}{it:s}{cmd:)}, the share {it:s} of the difference between the net income and the expected net income is seen as
-legitimate: it is not counted as horizontal inequity. By default, relax = 0: every difference between equals counts. Only V and H change, by the same amount (and V* and H*). {p_end}
+{dlgtab:The expected net income}
 
-{p 0 4} {cmdab:se}    {cmd:boot} (the default) or {cmd:none}, for the estimates only. {p_end}
+{phang}
+{opt degree(0|1|2|3)} is the degree of the local polynomial that estimates the expected net income of the households with
+the same gross income: 3 by default. {opt bandwidth(#)} is its bandwidth, as a share of the mean of the gross income; by default,
+the rule of Silverman.{p_end}
 
-{p 0 4} {cmdab:nrep}    Number of replications of the bootstrap (200 by default). {p_end}
+{dlgtab:The results}
 
-{p 0 4} {cmdab:seed}    Seed of the random numbers. {p_end}
+{phang}
+{opt se(boot|none)}: the standard errors come from a bootstrap of the sampling design, the default; each replication starts
+the whole calculation again. With {cmd:se(none)}, the estimates only, much faster. {opt nrep(#)} is the number of replications, 200
+by default, and {opt seed(#)} the seed of the random numbers: with it, the same standard errors come again.{p_end}
 
-{p 0 4} {cmdab:level}    Confidence level, in percent (95 by default). {p_end}
+{phang}
+{opt level(#)} is the level of confidence, 95 by default, and {opt conf(ts|lb|ub)} the interval: two-sided, the default,
+or one bound only.{p_end}
 
-{p 0 4} {cmdab:conf}    Type of confidence interval: {cmd:ts} (two-sided, the default), {cmd:lb} (lower-bounded) or {cmd:ub} (upper-bounded). {p_end}
+{phang}
+{opt dec(#)} is the number of decimals: 6 by default.{p_end}
 
-{p 0 4} {cmdab:dec}    Number of decimals used in the display of results (6 by default). {p_end}
+{phang}
+{opt nodots}: without the dots that show the progress of the bootstrap.{p_end}
 
-{p 0 4} {cmdab:nodots}    Does not show the progress of the bootstrap. {p_end}
 
+{marker formula}{...}
+{title:How it is calculated}
+
+{pstd}
+The index of Araar and Duclos (2003) puts together the index of Gini and the index of Atkinson. Let Vᵢ be the weight of the
+household i and of all the richer ones. The equally distributed equivalent income is{p_end}
+
+                   Vᵢ^ρ − Vᵢ₊₁^ρ                 1/(1−ε)                       ξ(X)
+      ξ(X) = [ Σᵢ ─────────────── Xᵢ^(1−ε) ]              I(X) = 1 − ──────
+                       V₁^ρ                                           μ(X)
+
+{pstd}
+The fall of inequality has three parts:{p_end}
+
+      I(X) − I(N) = [ I(X) − I(N̄) ] − [ C(N) − I(N̄) ] − [ I(N) − C(N) ]
+
+{pstd}
+They are vertical equity, horizontal inequity and reranking. N̄ is the expected net income of the households with the same gross
+income, estimated with the neighbours by a local polynomial of degree 3, as in Urban (2013). The line under the table is the test
+of Urban: with {cmd:epsilon(0)}, horizontal inequity must be 0. If this number is not small, change {cmd:bandwidth()} or
+{cmd:degree()}.{p_end}
+
+{marker remarks}{...}
+{title:Remarks}
+
+{pstd}
+The sampling design comes from {help svyset}: the weight, the strata and the primary sampling units. Without {cmd:svyset},
+each observation has the same weight and the sample is a simple random sample.{p_end}
+
+{pstd}
+An observation with a missing value in the gross or the net income, in {cmd:hsize()} or in {cmd:hgroup()} is left out, with a message that gives the number of observations
+left out.{p_end}
+
+
+{marker results}{...}
 {title:Stored results}
+
 {p 4 8}Scalars: {cmd:r(dI)}, {cmd:r(V)}, {cmd:r(H)}, {cmd:r(R)}; {cmd:r(I_X)}, {cmd:r(I_N)}, {cmd:r(I_NP)}, {cmd:r(I_NE)}; {cmd:r(muF)}, {cmd:r(muNR)}, {cmd:r(muNH)}; {cmd:r(dC)}, {cmd:r(Vs)}, {cmd:r(Hs)}, {cmd:r(Rs)};
 the standard errors with the prefix se_, for example {cmd:r(se_H)}; {cmd:r(band)}, {cmd:r(check)}, {cmd:r(N)}. {p_end}
 {p 4 8}Matrices: {cmd:r(est)} and {cmd:r(ste)}, one row per group and the population in the last row. {p_end}
 
 {pstd}
-{cmd:hidja} stores in {cmd:e()} the estimates of its tables, in their order: {cmd:e(b)} and {cmd:e(se)}, the estimates and their standard errors, and {cmd:e(table)}, with the rows b, se, t, pvalue, ll, ul, df and crit, as the {cmd:r(table)} of Stata. The names come from the tables: the row, after the column as an equation when a table has several columns of estimates. After Example 1, the first one is {cmd:Inequality_Gini_Atkinson_index:I_X}: {cmd:display _b[Inequality_Gini_Atkinson_index:I_X]} gives the estimate, {cmd:display _se[Inequality_Gini_Atkinson_index:I_X]} its standard error. Also {cmd:e(df_r)}, {cmd:e(level)}, {cmd:e(conf)}, {cmd:e(cmd)}, {cmd:e(cmdline)} and {cmd:e(title)}. The estimates of the user (a regression, for example) are put aside while {cmd:hidja} runs: they come back when it leaves no table of estimates.{p_end}
+{cmd:hidja} stores in {cmd:e()} the estimates of its tables, in their order: {cmd:e(b)} and {cmd:e(se)}, the estimates and their standard errors, and {cmd:e(table)}, with the rows b, se, t, pvalue,
+ll, ul, df and crit, as the {cmd:r(table)} of Stata. The names come from the tables: the row, after the column as an equation when a table has several columns of estimates. After Example 1, the first
+one is {cmd:Inequality_Gini_Atkinson_index:I_X}: {cmd:display _b[Inequality_Gini_Atkinson_index:I_X]} gives the estimate, {cmd:display _se[Inequality_Gini_Atkinson_index:I_X]} its standard error. Also
+{cmd:e(df_r)}, {cmd:e(level)}, {cmd:e(conf)}, {cmd:e(cmd)}, {cmd:e(cmdline)} and {cmd:e(title)}. The estimates of the user (a regression, for example) are put aside while {cmd:hidja} runs: they come
+back when it leaves no table of estimates.{p_end}
 
+{marker examples}{...}
 {title:Examples}
 
 {p 4 4 2}Each example runs by a click on the blue links under it: in the Command window, or in the dialog box filled with the same options.{p_end}
@@ -135,15 +194,28 @@ hidja X N, bandwidth(0.1) se(none)
 
 {txt}      (Example 3: {stata "dasp_examples ex_hidja_03":Run in Command Window} || {stata "dasp_examples ex_hidja_db_03":Run in Dialog Box})
 
+
+{marker references}{...}
 {title:References}
 
-{p 4 8}Araar, A. and Duclos, J.-Y. (2003), An Atkinson-Gini family of social evaluation functions, {it:Economics Bulletin}, 3(19), 1-16. {p_end}
-{p 4 8}Duclos, J.-Y., Jalbert, V. and Araar, A. (2003), Classical horizontal inequity and reranking: an integrating approach, in Y. Amiel and J. A. Bishop (eds.), {it:Research on Economic Inequality}, 10, 65-100. {p_end}
-{p 4 8}Urban, I. (2013), Implementation issues in the Duclos-Jalbert-Araar decomposition of redistributive effect, {it:Public Finance Review}, 41(1), 121-143. {p_end}
+{phang}
+Araar, A. and J.-Y. Duclos (2003). "An Atkinson-Gini Family of Social Evaluation Functions". {it:Economics Bulletin}, 3(19), 1-16.{p_end}
 
+{phang}
+Duclos, J.-Y. and P. J. Lambert (2000). "A Normative and Statistical Approach to Measuring Classical Horizontal Inequity". {it:Canadian Journal of Economics}, 33(1), 87-113.{p_end}
+
+{phang}
+Duclos, J.-Y., V. Jalbert and A. Araar (2003). "Classical Horizontal Inequity and Reranking: an Integrating Approach". {it:Research on Economic Inequality}, 10, 65-100.{p_end}
+
+{phang}
+Urban, I. (2013). "Implementation Issues in the Duclos-Jalbert-Araar Decomposition of Redistributive Effect". {it:Public Finance Review}, 41(1), 121-143.{p_end}
+
+
+{marker authors}{...}
 {title:Authors}
-Abdelkrim Araar
-Jean-Yves Duclos
 
-{title:Contact}
-If you note any problems, please contact {bf:Abdelkrim Araar:} {browse "mailto:aabd@ecn.ulaval.ca"}
+{pstd}
+Abdelkrim Araar and Jean-Yves Duclos{p_end}
+
+{pstd}
+For a problem or a question, write to {browse "mailto:aabd@ecn.ulaval.ca":Abdelkrim Araar}.{p_end}

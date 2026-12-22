@@ -105,15 +105,17 @@ average income of the group. Use it to compare the groups: 1% of growth is more 
 {title:How it is calculated}
 
 {pstd}
-Let f(z) be the density of the incomes at the line z, F(z) the headcount, and P(z; α) the FGT index. With {cmd:hgroup()}, P_g
-and f_g are those of the group g. The elasticity is:{p_end}
+Let f(z) be the density of the incomes at the line z, F(z) the headcount, and P(z; α) the FGT index. With {cmd:hgroup()}, Pₖ
+and fₖ are those of the group k. The elasticity is:{p_end}
 
                     The population                   The row of a group
 
-      α = 0         − z f(z) / F(z)                  − z f_g(z) / F(z)
+                       z f(z)                           z fₖ(z)
+      α = 0         − ────────                       − ─────────
+                        F(z)                             F(z)
 
-                      P(z; α−1) − P(z; α)              P_g(z; α−1) − P_g(z; α)
-      α ≥ 1       − α ───────────────────          − α ───────────────────────
+                      P(z; α−1) − P(z; α)              Pₖ(z; α−1) − Pₖ(z; α)
+      α ≥ 1       − α ───────────────────          − α ─────────────────────
                            P(z; α)                          P(z; α)
 
 {pstd}

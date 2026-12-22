@@ -196,21 +196,27 @@ the incomes, I the Gini index, Q(p) the income at rank p and GL(p) the generalis
 
 {pstd}
 {bf:Duclos, Esteban and Ray.} Let aᵢ be the mean gap between the income of the household i and all the incomes of the population:
-its alienation. Its identification is f(yᵢ)^α. The index is the mean of their product:{p_end}
+its alienation. Its identification is f(yᵢ)ᵅ. The index is the mean of their product:{p_end}
 
-      D(α) = Σᵢ wᵢ f(yᵢ)^α aᵢ / ( 2 μ^(1−α) Σᵢ wᵢ )
+              Σᵢ wᵢ f(yᵢ)ᵅ aᵢ
+      D(α) = ─────────────────
+               2 μ¹⁻ᵅ Σᵢ wᵢ
 
 {pstd}
 {bf:Foster and Wolfson.} Start from the mean, take away two times the incomes of the poorest half, then the absolute Gini index.
 The gaps inside a half make it less united, so the Gini index comes with a minus sign:{p_end}
 
-      B = (2 / Q(0.5)) × [ μ − 2 GL(0.5) − μ I ]
+             2
+      B = ──────── × [ μ − 2 GL(0.5) − μ I ]
+           Q(0.5)
 
 {pstd}
-{bf:Esteban, Gradín and Ray.} The persons are put in {cmd:ng()} groups, the best ones for the index. With φ_g the share of the
-group g in the population, μ_g its mean and I_G the Gini index between the groups:{p_end}
+{bf:Esteban, Gradín and Ray.} The persons are put in {cmd:ng()} groups, the best ones for the index. With φₖ the share of the
+group k in the population, μₖ its mean and Ī the Gini index between the groups:{p_end}
 
-      D_G(α, β) = Σ_g Σ_h φ_g^(1+α) φ_h |μ_g − μ_h| / μ  −  β (I − I_G)
+                  Σₖ Σₕ φₖ¹⁺ᵅ φₕ |μₖ − μₕ|
+      EGR(α, β) = ─────────────────────────  −  β (I − Ī)
+                             μ
 
 {pstd}
 {bf:Permanyer.} Each group of {cmd:hgroup()} adds a part inside the group and a part between the groups. Inside a group, the

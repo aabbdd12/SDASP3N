@@ -125,11 +125,11 @@ of the group indicator: the first change divided by the second, in %.{p_end}
 {title:How it is calculated}
 
 {pstd}
-Let φ_g be the share of the group g in the population, τ_g the amount that each member of the group receives, P_g the FGT index
-of the group, and τ the budget per head. The command looks for the amounts τ_g, all positive or zero, that make the FGT index of
+Let φₖ be the share of the group k in the population, τₖ the amount that each member of the group receives, Pₖ the FGT index
+of the group, and τ the budget per head. The command looks for the amounts τₖ, all positive or zero, that make the FGT index of
 the population as low as possible, with the budget as a constraint:{p_end}
 
-      minimize   Σ_g φ_g P_g(z; α | τ_g)     with   Σ_g φ_g τ_g = τ
+      minimize   Σₖ φₖ Pₖ(z; α | τₖ)     with   Σₖ φₖ τₖ = τ
 
 {pstd}
 {bf:For the headcount}, the search goes step by step. At each step, the command compares all the groups and all the amounts

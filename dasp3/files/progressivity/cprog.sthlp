@@ -1,95 +1,151 @@
 {smcl}
-{* December 2026}{...}
+{* 22dec2026}{...}
 {hline}
-{hi:DASP 3.10 : Distributive Analysis Stata Package}{right:{bf:PEP}}
-help for {hi:cprog }{right:Dialog box:  {bf:{dialog cprog}}}
+{hi:DASP 3.10: Distributive Analysis Stata Package}{right:{bf:PEP}}
+help for {hi:cprog}{right:Dialog box: {bf:{dialog cprog}}}
 {hline}
 
-{title:Progressivity curves of taxes or of transfers}
+{title:Title}
 
-{p 8 12}{cmd:cprog}  {it:varlist}{cmd:,} {cmd:RANK(}{it:varname}{cmd:)} [ {cmd:TYPE(}{it:string}{cmd:)} {cmd:APPR(}{it:string}{cmd:)} {cmd:HSize(}{it:varname}{cmd:)} {cmd:HGroup(}{it:varname}{cmd:)}
-{cmd:PARTition(}{it:string}{cmd:)} {cmd:DCI(}{it:string}{cmd:)} {cmd:LEVEL(}{it:real}{cmd:)} {cmd:CONF(}{it:string}{cmd:)} {cmd:POP(}{it:string}{cmd:)} {cmd:XVAL(}{it:numlist}{cmd:)} {cmd:ETHIC(}{it:string}{cmd:)}
-{cmd:MIN(}{it:real}{cmd:)} {cmd:MAX(}{it:real}{cmd:)} {cmd:GCOL(}{it:string}{cmd:)} {cmd:LRES(}{it:int}{cmd:)} {cmd:DEC(}{it:int}{cmd:)} {cmd:SRES(}{it:string}{cmd:)} {cmd:DGRA(}{it:int}{cmd:)}
-{cmd:SGRA(}{it:string}{cmd:)} {cmd:EGRA(}{it:string}{cmd:)} ] {p_end}
+{p2colset 5 11 13 2}{...}
+{p2col:{bf:cprog} {hline 2}}Progressivity curves of taxes or transfers{p_end}
+{p2colreset}{...}
 
-{syntab :Y-Axis, X-Axis, Title, Caption, Legend, Overall}
-{synopt :{it:{help twoway_options}}}any of the options documented in 
-{bind:{bf:[G]} {it:twoway_options}}{p_end}
+
+{marker syntax}{...}
+{title:Syntax}
+
+{p 8 11 2}
+{cmd:cprog} {varlist}{cmd:,} {opth rank(varname)} [{it:options}]
+
+{p 4 4 2}
+{it:varlist} is the list of the components: taxes or transfers, per person, in the same unit as the gross income.{p_end}
+
+{synoptset 26 tabbed}{...}
+{synopthdr}
 {synoptline}
+{syntab:The households}
+{p2coldent:* {opth rank(varname)}}the gross income, which ranks the households{p_end}
+{synopt:{opth hs:ize(varname)}}size of the household; the results then count persons{p_end}
+{synopt:{opth hg:roup(varname)}}one curve for each group, with one component{p_end}
+{synopt:{opt pop(yes)}}with {cmd:hgroup()}: the curve of the population too{p_end}
+{synopt:{opt ethic(balanced)}}the same rank for equal values of the gross income{p_end}
 
-{title:Version} 15.0 and higher.
+{syntab:The curves}
+{synopt:{opt type(t|b)}}taxes, or transfers; default {cmd:t}{p_end}
+{synopt:{opt appr(tr|ir)}}tax redistribution, or income redistribution; default {cmd:tr}{p_end}
+{synopt:{opt min(#)} {opt max(#)}}the percentiles, between 0 and 1; default 0 and 1{p_end}
+{synopt:{opt partition(#|all)}}the number of intervals, or every point of the data; default 100{p_end}
+{synopt:{opt dci(yes)}}the curves with their confidence intervals{p_end}
+{synopt:{opt level(#)}}the level of confidence; default 95{p_end}
+{synopt:{opt conf(ts|lb|ub)}}a two-sided interval, or one bound; default {cmd:ts}{p_end}
+{synopt:{opt xval(numlist)}}the curves at these values of p, in a table; no graph{p_end}
+{synopt:{opt lres(1)}}list the points of the curves{p_end}
+{synopt:{opt dec(#)}}the decimals of this list{p_end}
+{synopt:{opt sres(filename)}}save the points in a file{p_end}
+{synopt:{opt dgra(0)}}without the graph{p_end}
+{synopt:{opt sgra(filename)}}save the graph{p_end}
+{synopt:{opt egra(filename)}}export the graph as an image{p_end}
+{synoptline}
+{p 4 6 2}* This option is required.{p_end}
+{p 4 6 2}The sampling weight comes from {help svyset}.{p_end}
 
+
+{marker description}{...}
 {title:Description}
 
-{p}{cmd:cprog} draws the progressivity curves of taxes or of transfers. {it:varlist} is the list of the taxes, or of the transfers. Where the curve is above 0, the component is progressive at this
-percentile; above 0 for all the percentiles, it is progressive whatever the weights given to the households. {p_end}
+{pstd}
+An index is a mean over the whole population. A tax can be progressive on average, and still take too much from the poorest. The
+progressivity curve of {cmd:cprog} shows the result at each rank p of the population: the distance between the Lorenz curve of
+the gross income and the concentration curve of the tax, or of the transfer. Above 0, the component is progressive up to this
+rank.{p_end}
 
-{p}X is the gross income, L(p) its Lorenz curve and C(p) the concentration curves, with the ranks of X. {p_end}
+{pstd}
+Section 11.2 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=247":DASP 3.10 manual} gives the method and the examples.{p_end}
 
-{p}Approach tr, tax redistribution: {p_end}
-
-{p 4 8}{inp:tax T:        L_X(p) - C_T(p)}{p_end}
-{p 4 8}{inp:transfer B:   C_B(p) - L_X(p)}{p_end}
-
-{p}Approach ir, income redistribution: {p_end}
-
-{p 4 8}{inp:tax T:        C_X-T(p) - L_X(p)}{p_end}
-{p 4 8}{inp:transfer B:   C_X+B(p) - L_X(p)}{p_end}
-
-{p}Twice the area under a curve is the index of {help iprog}: Kakwani with tr, Reynolds-Smolensky with ir. {p_end}
-
-
+{marker options}{...}
 {title:Options}
 
-{p 0 4} {cmdab:rank}    The gross income (X), which ranks the households. This option is required. {p_end}
+{dlgtab:The households}
 
-{p 0 4} {cmdab:type}    By default, "t": the components are taxes. Select "b" for transfers (benefits). {p_end}
+{phang}
+{opth rank(varname)} is the gross income, which ranks the households. It is required.{p_end}
 
-{p 0 4} {cmdab:appr}    By default, "tr": tax redistribution, the shares of the component are compared with the shares of the gross income. Select "ir" for income redistribution: the shares of the
-income after the tax or the transfer are compared with the shares of the gross income, so that the size of the component counts too. {p_end}
+{phang}
+{opth hsize(varname)} is the size of the household. The results then count persons, not households.{p_end}
 
-{p 0 4} {cmdab:hsize}    Household size. For example, to compute inequality at the individual level, one will want to weight household-level observations by household size (in addition to sampling
-weights, best set in survey design). {p_end}
+{phang}
+{opth hgroup(varname)} gives one curve for each group, with one component only; {opt pop(yes)} adds the curve of the
+population.{p_end}
 
-{p 0 4} {cmdab:hgroup}    A variable of groups: one curve for each group. {p_end}
+{phang}
+{opt ethic(balanced)}: the households with the same gross income receive the same rank. By default, they keep the
+order of the data.{p_end}
 
-{p 0 4} {cmdab:pop}    With hgroup(), select "yes" to add the curve of the population, in black, with or without the confidence intervals. {p_end}
+{dlgtab:The curves}
 
-{p 0 4} {cmdab:ethic}    The households with the same value of the ranking variable. By default, they keep the order of the data. With ethic(balanced), they receive the same rank: the share of the
-population with a lower value, plus half of the share of the population with this value. They share their ethical weights: the result does not depend on the order of the data. {p_end}
+{phang}
+{opt type(t|b)}: the components are taxes, {cmd:t}, the default, or transfers, {cmd:b}.{p_end}
 
-{p 0 4} {cmdab:dci}    Select "yes" to draw the curves with their confidence intervals. {p_end}
+{phang}
+{opt appr(tr|ir)}: {cmd:tr}, the default, compares the shares (tax redistribution); {cmd:ir} compares the incomes
+after the component (income redistribution), so that a larger component has a higher curve.{p_end}
 
-{p 0 4} {cmdab:level}    The confidence level, in percent: 95 by default. {p_end}
+{phang}
+{opt min(#)} and {opt max(#)} give the range of the percentiles p: 0 and 1 by default. {opt partition(#)} is the number of
+intervals, 100 by default, so 101 points; {cmd:partition(all)} goes through every observation (with confidence intervals, a
+number).{p_end}
 
-{p 0 4} {cmdab:conf}    The type of the confidence interval: "ts" (two-sided, the default), "lb" (lower bound) or "ub" (upper bound). {p_end}
+{phang}
+{opt dci(yes)} draws the curves with their confidence intervals.{p_end}
 
-{p 0 4} {cmdab:xval}    The curves at given values of p, between 0 and 1, for example xval(0.3 0.5): one table for each value, with the estimate, its standard error, t, P>|t| and the confidence interval of level() and conf(). No graph is drawn. With hgroup() and pop(yes), the last row of each table is the population. lres(), sres(), sgra() and egra() are for the curves: not with xval(). In the dialog box: Estimates, Values at given points (a table). {p_end}
+{phang}
+{opt level(#)} is the level of confidence, 95 by default, and {opt conf(ts|lb|ub)} the interval: two-sided, the default,
+or one bound only.{p_end}
 
-{p 0 4} {cmdab:min}    The lowest percentile of the curve, between 0 and 1. By default, 0. {p_end}
+{phang}
+{opt xval(numlist)} gives the curves at these values of p, for example {cmd:xval(0.3 0.5)}, in a table with their standard
+errors, t, P>|t| and the confidence interval, and no graph: one table for each value.{p_end}
 
-{p 0 4} {cmdab:max}    The highest percentile of the curve, between 0 and 1. By default, 1. {p_end}
+{phang}
+{opt lres(1)} lists the points of the curves, with {opt dec(#)} decimals; {opt sres(filename)} saves them in a Stata file.
+{opt dgra(0)} gives the points without the graph.{p_end}
 
-{p 0 4} {cmdab:partition}    The points where the curves are computed. By default, partition(100): 100 intervals of the same width, so 101 points between min() and max(). In the dialog box, a range
-given in the tab X axis goes to the minimum and the maximum of the tab Main. Another number gives another precision. partition(all): every point of the data, so the exact curve; it is for the curves
-without confidence intervals. {p_end}
-
-{p 0 4} {cmdab:gcol}    The colours of the curves: vivid (the default), soft or gray, and an intensity from 1 to 100, for example gcol(gray). The options of Stata lcolor(), lpattern() and lwidth()
-change the lines one by one, in the order of the legend. {p_end}
-
-{p 0 4} {cmdab:lres}    If option "1" is selected, the points of the curves are shown in a table. Use partition() for a short table, for example partition(10). {p_end}
-
-{p 0 4} {cmdab:dec}    The number of decimals in the table of lres(1): 4 by default. {p_end}
-
-{p 0 4} {cmdab:sres}    To save the points of the curves in a Stata file, give the name of this file. The variables have labels: the percentiles, then one variable for each curve. {p_end}
-
-{p 0 4} {cmdab:dgra}    If option "0" is selected, the graph is not displayed. {p_end}
-
-{p 0 4} {cmdab:sgra}    To save the graph in the format of Stata (*.gph), give the name of the file. {p_end}
-
-{p 0 4} {cmdab:egra}    To export the graph in another format, give the name of the file with its extension, for example fig.png, fig.pdf or fig.emf. {p_end}
+{phang}
+{opt sgra(filename)} saves the graph in the Stata format (*.gph); {opt egra(filename)} exports it (*.png, *.pdf, *.emf...).
+The options of {help twoway_options} are accepted, for example {cmd:title()}, and the colours of the lines in the order of the
+legend, {cmd:lcolor()}, {cmd:lpattern()} and {cmd:lwidth()}.{p_end}
 
 
+{marker formula}{...}
+{title:How it is calculated}
+
+{pstd}
+Let L(p) be the Lorenz curve of the gross income X. The other curves are concentration curves C(p; ·), with the ranks of X. For
+a tax T and a transfer B, the curves are:{p_end}
+
+      appr(tr):   L(p) − C(p; T)          C(p; B) − L(p)
+      appr(ir):   C(p; X−T) − L(p)        C(p; X+B) − L(p)
+
+{pstd}
+The area between the curve and 0 is half of the index of {help iprog}: the index of Kakwani with {cmd:tr}, the index of Reynolds and
+Smolensky with {cmd:ir}. For one tax, the curve {cmd:ir} is the curve {cmd:tr} multiplied by a constant, μ(T)/[μ(X) − μ(T)]: the two
+agree on the sign. The standard error at each point comes from the difference itself: the two curves use the same
+households.{p_end}
+
+{marker remarks}{...}
+{title:Remarks}
+
+{pstd}
+The sampling design comes from {help svyset}: the weight, the strata and the primary sampling units. Without {cmd:svyset},
+each observation has the same weight and the sample is a simple random sample.{p_end}
+
+{pstd}
+An observation with a missing value in a component, in {cmd:rank()}, in {cmd:hsize()} or in {cmd:hgroup()} is left out, with a message that gives the number of observations
+left out.{p_end}
+
+
+{marker results}{...}
 {title:Stored results}
 
 {p 0 4} r(points), r(min), r(max): the number of points of the curves, the lowest and the highest percentile. {p_end}
@@ -97,9 +153,11 @@ change the lines one by one, in the order of the legend. {p_end}
 {p 0 4} With xval(): r(est), r(se), r(lb), r(ub), matrices with one row for each curve and one column for each value: the estimates, their standard errors and the bounds of their confidence intervals; r(xval), the values. {p_end}
 
 {pstd}
-With {cmd:xval()} and the standard errors, {cmd:cprog} also stores the estimates of its table in {cmd:e()}, as the indices do: {cmd:e(b)}, {cmd:e(se)} and {cmd:e(table)} (the rows b, se, t, pvalue, ll, ul, df and crit), one column for each curve and each value; with several values, each value is an equation, named by the value (p = 0.5 gives p_0_5:). Also {cmd:e(xval)}, the values, and {cmd:e(df_r)}, {cmd:e(level)}, {cmd:e(conf)}, {cmd:e(cmd)}, {cmd:e(title)}. Without {cmd:xval()}, {cmd:cprog} leaves {cmd:e()} as it was: the estimates of a regression, for example, stay.{p_end}
+With {cmd:xval()} and the standard errors, {cmd:cprog} also stores the estimates of its table in {cmd:e()}, as the indices do: {cmd:e(b)}, {cmd:e(se)} and {cmd:e(table)} (the rows b, se, t, pvalue,
+ll, ul, df and crit), one column for each curve and each value; with several values, each value is an equation, named by the value (p = 0.5 gives p_0_5:). Also {cmd:e(xval)}, the values, and
+{cmd:e(df_r)}, {cmd:e(level)}, {cmd:e(conf)}, {cmd:e(cmd)}, {cmd:e(title)}. Without {cmd:xval()}, {cmd:cprog} leaves {cmd:e()} as it was: the estimates of a regression, for example, stay.{p_end}
 
-
+{marker examples}{...}
 {title:Examples}
 
 {p 4 4 2}Each example runs by a click on the blue links under it: in the Command window, or in the dialog box filled with the same options.{p_end}
@@ -143,10 +201,22 @@ cprog T, rank(X) dgra(0) lres(1) partition(10)
 
 {txt}      (Example 5: {stata "dasp_examples ex_cprog_05":Run in Command Window} || {stata "dasp_examples ex_cprog_db_05":Run in Dialog Box})
 
+
+{marker references}{...}
+{title:References}
+
+{phang}
+Kakwani, N. C. (1977). "Measurement of Tax Progressivity: An International Comparison". {it:Economic Journal}, 87, 71-80.{p_end}
+
+{phang}
+Reynolds, M. and E. Smolensky (1977). {it:Public Expenditures, Taxes, and the Distribution of Income: The United States, 1950, 1961, 1970}. New York: Academic Press.{p_end}
+
+
+{marker authors}{...}
 {title:Authors}
-Abdelkrim Araar
-Jean-Yves Duclos
 
+{pstd}
+Abdelkrim Araar and Jean-Yves Duclos{p_end}
 
-{title:Contact}
-If you note any problems, please contact {bf:Abdelkrim Araar:} {browse "mailto:aabd@ecn.ulaval.ca"}
+{pstd}
+For a problem or a question, write to {browse "mailto:aabd@ecn.ulaval.ca":Abdelkrim Araar}.{p_end}

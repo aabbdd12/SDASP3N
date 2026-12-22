@@ -121,12 +121,12 @@ it: 0.5 by default. Write the cut-off, and try another one.{p_end}
 
 {pstd}
 Each index is a mean over the persons. The index of the population is then the mean of the indices of the groups, with the
-share φ_g of each group:{p_end}
+share φₖ of each group k:{p_end}
 
-      P = Σ_g φ_g P_g
+      P = Σₖ φₖ Pₖ
 
 {pstd}
-The absolute contribution of the group g is φ_g P_g. This is the same calculation as for an FGT index: see {help dfgtg}.{p_end}
+The absolute contribution of the group k is φₖ Pₖ. This is the same calculation as for an FGT index: see {help dfgtg}.{p_end}
 
 
 {marker remarks}{...}

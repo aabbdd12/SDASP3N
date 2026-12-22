@@ -28,8 +28,21 @@ if (`order' != 1 & (`order' < 2 | `order' >= .)) {
 	exit 198
 }
 if ("`dif'" == "no" | `two') local dif ""
-local curve = ("`max'" != "")
+local curve = ("`max'" != "" | "`pline'" == "")
 if (`curve' & "`min'" == "") local min 0
+* without max(): the 95th percentile of the welfare of the persons, a round number (as the other curves)
+if (`curve' & "`max'" == "") {
+	quietly svyset
+	local _w "`r(wvar)'"
+	tempvar _fq
+	quietly gen double `_fq' = 1
+	if ("`_w'" != "") quietly replace `_fq' = `_fq'*`_w'
+	if ("`hsize'" != "") quietly replace `_fq' = `_fq'*`hsize'
+	quietly _pctile `inc' [aw = `_fq'] if `_fq' > 0 & `_fq' < ., percentiles(95)
+	local max = r(r1)
+	if (`max' > 0 & `max' < .) local max = round(`max', 10^floor(log10(`max')))     // a round number: 271,290 gives 300,000
+	drop `_fq'
+}
 _dasp_cvchk, dif(`dif') difs(c1) conf(`conf') dci(`dci') level(`level') partition(`partition') min(`min') max(`max')
 local part = r(part)
 if (`part' == 0) {

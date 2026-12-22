@@ -217,7 +217,9 @@ one by one, in the order of the legend: {cmd:lcolor(gs9 navy red)}.{p_end}
 At the point x, a household with Xᵢ has the local weight Kᵢ(x) of {help cdensity}. The approach of Nadaraya and Watson is a
 weighted mean (Härdle, 1990):{p_end}
 
-{p 8 8 2}E[Y|X = x] = Σᵢ wᵢ Kᵢ(x) Yᵢ / Σᵢ wᵢ Kᵢ(x){p_end}
+                   Σᵢ wᵢ Kᵢ(x) Yᵢ
+      E[Y|X = x] = ──────────────
+                    Σᵢ wᵢ Kᵢ(x)
 
 {pstd}
 Its derivative is the derivative of this ratio in x. The standard errors of the two are those of a ratio of totals, with the

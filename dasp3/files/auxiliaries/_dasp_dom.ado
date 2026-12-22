@@ -5,7 +5,7 @@ program define _dasp_dom, rclass
 version 15
 gettoken cmd 0 : 0
 local pov = ("`cmd'" == "dompov")
-if (`pov') local more ORDER(string) ZMIN(string) ZMAX(string) STEP(string)
+if (`pov') local more ORDER(string) ZMIN(string) ZMAX(string)
 else local more RANK1(string) RANK2(string) TYPE(string) ETHIC(string)
 syntax namelist(min=2 max=2) [, FILE1(string) FILE2(string) HSize1(string) HSize2(string) COND1(string) COND2(string) DEC(int 3) `more']
 * the options

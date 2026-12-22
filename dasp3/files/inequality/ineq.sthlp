@@ -216,7 +216,9 @@ weight multiplied by the size of the household, and μ is the mean income. Each 
 {pstd}
 {bf:Gini.} Let Vᵢ be the weight of the household i and of all the richer ones. Then:{p_end}
 
-      I = 1 − ξ / μ,      ξ = Σᵢ ((Vᵢ² − Vᵢ₊₁²) / V₁²) yᵢ
+               ξ                  Vᵢ² − Vᵢ₊₁²
+      I = 1 − ───,       ξ = Σᵢ ───────────── yᵢ
+               μ                      V₁²
 
 {pstd}
 The number ξ is a mean that gives more weight to the poorest. It is smaller than μ when the incomes are unequal. The absolute
@@ -227,24 +229,32 @@ index is the gap itself, μ − ξ = μ I. The concentration index is the same f
 {bf:Atkinson.} The index uses the equally distributed equivalent income ξ(ε): if everyone had it, the well-being of the
 society would be the same as now.{p_end}
 
-      I_A(ε) = 1 − ξ(ε) / μ,     ξ(ε) = [ Σᵢ wᵢ yᵢ^(1−ε) / Σᵢ wᵢ ]^(1/(1−ε)),     ξ(1) = exp( Σᵢ wᵢ ln yᵢ / Σᵢ wᵢ )
+                   ξ(ε)                  Σᵢ wᵢ yᵢ^(1−ε)   1/(1−ε)                  Σᵢ wᵢ ln yᵢ
+      A(ε) = 1 − ──────,       ξ(ε) = [ ────────────── ]             ξ(1) = exp( ─────────── )
+                    μ                       Σᵢ wᵢ                                     Σᵢ wᵢ
 
 {pstd}
 {bf:Generalised entropy.} This family can be divided exactly between the groups of the population:{p_end}
 
-      I_E(θ) = [ Σᵢ wᵢ (yᵢ/μ)^θ / Σᵢ wᵢ − 1 ] / (θ (θ − 1))
+                  1        Σᵢ wᵢ (yᵢ/μ)^θ
+      E(θ) = ────────── [ ────────────── − 1 ]
+             θ (θ − 1)        Σᵢ wᵢ
 
-      I_E(0) = Σᵢ wᵢ ln(μ/yᵢ) / Σᵢ wᵢ          I_E(1) = Σᵢ wᵢ (yᵢ/μ) ln(yᵢ/μ) / Σᵢ wᵢ
+             Σᵢ wᵢ ln(μ/yᵢ)                  Σᵢ wᵢ (yᵢ/μ) ln(yᵢ/μ)
+      E(0) = ──────────────          E(1) = ─────────────────────
+                 Σᵢ wᵢ                              Σᵢ wᵢ
 
 {pstd}
-I_E(1) is the index of Theil, I_E(0) the mean logarithmic deviation. The coefficient of variation is the standard deviation
-divided by the mean, and I_E(2) is half of its square.{p_end}
+E(1) is the index of Theil, E(0) the mean logarithmic deviation. The coefficient of variation is the standard deviation
+divided by the mean, and E(2) is half of its square.{p_end}
 
 {pstd}
 {bf:Ratios.} Let Q(p) be the income at rank p, and GL(p) the incomes of the persons below this rank, added up and divided by the
 whole population:{p_end}
 
-      QR = Q(p₁) / Q(p₂)          SR = [GL(p₂) − GL(p₁)] / [GL(p₄) − GL(p₃)]
+           Q(p₁)               GL(p₂) − GL(p₁)
+      QR = ─────          SR = ───────────────
+           Q(p₂)               GL(p₄) − GL(p₃)
 
 
 {marker remarks}{...}

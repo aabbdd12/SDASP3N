@@ -217,11 +217,11 @@ tempname _ue;
 _estimates hold `_ue', restore nullok;
 global dasp_hold "`_ue'";
 _dasp_tab keep;
-syntax varlist(min=1)[, HSize(varname)    GROSSINC(varname) TYPE(string) CONF(string)
+syntax varlist(min=1)[, HSize(varname)    GROSSINC(varname)
 LEVEL(real 95) DEC(int 4) DSTE(int 1) 
 XFIL(string) XSHE(string) XLAN(string) XTIT(string) MODREP(string) DGRA(int 0) SGRA(string) EGRA(string) *
 ];/* options of earlier versions that did nothing: refused */
-foreach _o in hgroup {;
+foreach _o in hgroup type conf {;
 	if regexm(lower(`" `options' "'), "[ ]`_o'([(]|[ ])") {;
 		di as error "option `_o'() not allowed";
 		exit 198;

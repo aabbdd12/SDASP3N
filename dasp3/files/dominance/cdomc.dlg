@@ -72,7 +72,7 @@ BEGIN
   EDIT     ed_min     630    @     110      .,                 ///
            default(0) option(min)
   EDIT     ed_max     760    @     110      .,                 ///
-           default(10000) option(max)
+           option(max)
   TEXT     tx_l10    460    +30    160      .,                 ///
            label("Number of intervals:")
   EDIT     ed_part    630    @     110      .,                 ///
