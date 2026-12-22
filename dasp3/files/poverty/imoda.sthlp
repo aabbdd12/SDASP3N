@@ -121,6 +121,13 @@ An observation with a missing value in one of the three dimensions, or in {cmd:h
 message that gives the number of observations left out.{p_end}
 
 
+{marker results}{...}
+{title:Stored results}
+
+{pstd}
+{cmd:imoda} stores in {cmd:e()} the estimates of its tables, in their order: {cmd:e(b)} and {cmd:e(se)}, the estimates and their standard errors, and {cmd:e(table)}, with the rows b, se, t, pvalue, ll, ul, df and crit, as the {cmd:r(table)} of Stata. The names come from the tables: the row, after the column as an equation when a table has several columns of estimates. After Example 1, the first one is {cmd:Headcount_H_Union:Dim1}: {cmd:display _b[Headcount_H_Union:Dim1]} gives the estimate, {cmd:display _se[Headcount_H_Union:Dim1]} its standard error. Also {cmd:e(df_r)}, {cmd:e(level)}, {cmd:e(conf)}, {cmd:e(cmd)}, {cmd:e(cmdline)} and {cmd:e(title)}. The estimates of the user (a regression, for example) are put aside while {cmd:imoda} runs: they come back when it leaves no table of estimates.{p_end}
+
+
 {marker examples}{...}
 {title:Examples}
 

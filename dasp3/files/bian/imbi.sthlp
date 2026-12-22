@@ -82,7 +82,7 @@ other quintiles of their region (a dot by region), with the lines of the model. 
 
 {p 0 4} {cmdab:egra}     To export the graph (*.png, *.pdf, ...). With several figures, the number of the figure is added to the name. {p_end}
 
-{title:Saved results}
+{title:Stored results}
 
 {p 0 4} e(mbi): the marginal benefits of the quintiles; e(se_mbi): their standard errors; e(abi): the average benefits. {p_end}
 

@@ -242,6 +242,33 @@ dipov exppc exppc, file1(https://aabbdd12.github.io/SDASP3N/dasp3/examples/data/
 dipov exppc exppcz, file1(data94) file2(data98) hsize1(size) hsize2(size) pline1(41099) pline2(41099) hgroup(gse) dgra(2)
 
 
+{marker results}{...}
+{title:Stored results}
+
+{pstd}
+{cmd:dipov} stores in {cmd:e()} the estimates of its table: the groups of each variable of groups, then the population, or the population only. Each one is three times in {cmd:e(b)}: the estimate of the first distribution in the equation {cmd:d1}, that of the second one in {cmd:d2}, and the difference in {cmd:diff}, as in {cmd:d1:Rural}, {cmd:d2:Rural} and {cmd:diff:Rural}.{p_end}
+
+{synoptset 20 tabbed}{...}
+{p2col 5 20 24 2: Scalars}{p_end}
+{synopt:{cmd:e(df_r)}}the degrees of freedom of the difference{p_end}
+{synopt:{cmd:e(level)}}the confidence level{p_end}
+{synopt:{cmd:e(alpha)}}the parameter alpha, with {cmd:index(fgt)} or {cmd:index(ede)}{p_end}
+
+{p2col 5 20 24 2: Macros}{p_end}
+{synopt:{cmd:e(cmd)}}{cmd:dipov}{p_end}
+{synopt:{cmd:e(cmdline)}}the command as typed{p_end}
+{synopt:{cmd:e(title)}}the estimate{p_end}
+{synopt:{cmd:e(index)}}the option {cmd:index()}{p_end}
+{synopt:{cmd:e(conf)}}the type of interval: {cmd:ts}, {cmd:lb} or {cmd:ub}{p_end}
+
+{p2col 5 20 24 2: Matrices}{p_end}
+{synopt:{cmd:e(b)}}the estimates, one column for each{p_end}
+{synopt:{cmd:e(se)}}their standard errors{p_end}
+{synopt:{cmd:e(table)}}one column for each estimate; the rows {cmd:b}, {cmd:se}, {cmd:t}, {cmd:pvalue}, {cmd:ll}, {cmd:ul}, {cmd:df} and {cmd:crit}, as {cmd:r(table)} after an estimation command of Stata; each distribution with its degrees of freedom{p_end}
+
+{pstd}
+After the first example, {cmd:display _b[diff:Population]} gives the change of the poverty headcount, and {cmd:matrix list e(table)} the table with its bounds.{p_end}
+
 {marker references}{...}
 {title:References}
 

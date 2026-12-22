@@ -135,9 +135,12 @@ total expenditure is available only at the national level. {p_end}
 {p 0 4} The options of {help twoway} can be added, for example title(), ytitle() or scheme(). {p_end}
 
 
-{title:Saved results}
+{title:Stored results}
 
 {p 0 4} r(share), r(rate), r(abe), r(abu), r(pb), r(bexp): the matrices of the statistics (rows: the groups, then the whole population; columns: the sectors), and r(se_share) ... r(se_bexp) their standard errors. {p_end}
+
+{pstd}
+{cmd:bian} stores in {cmd:e()} the estimates of its tables, in their order: {cmd:e(b)} and {cmd:e(se)}, the estimates and their standard errors, and {cmd:e(table)}, with the rows b, se, t, pvalue, ll, ul, df and crit, as the {cmd:r(table)} of Stata. The names come from the tables: the row, after the column as an equation when a table has several columns of estimates. After Example 1, the first one is {cmd:Primary:Quintile_1}: {cmd:display _b[Primary:Quintile_1]} gives the estimate, {cmd:display _se[Primary:Quintile_1]} its standard error. Also {cmd:e(df_r)}, {cmd:e(level)}, {cmd:e(conf)}, {cmd:e(cmd)}, {cmd:e(cmdline)} and {cmd:e(title)}. The estimates of the user (a regression, for example) are put aside while {cmd:bian} runs: they come back when it leaves no table of estimates.{p_end}
 
 
 {title:Examples}

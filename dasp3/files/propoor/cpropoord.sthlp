@@ -109,6 +109,9 @@ added, and the intervals use the normal law. {p_end}
 
 {p 0 4} With xval(): r(est), r(se), r(lb), r(ub), matrices with one column for each value: the estimate, its standard error and the bounds of its confidence interval; r(xval), the values. r(gr): the growth of the mean. {p_end}
 
+{pstd}
+With {cmd:xval()} and the standard errors, {cmd:cpropoord} also stores the estimates of its table in {cmd:e()}, as the indices do: {cmd:e(b)}, {cmd:e(se)} and {cmd:e(table)} (the rows b, se, t, pvalue, ll, ul, df and crit), the difference, one column for each value; with several values, each value is an equation, named by the value (p = 0.5 gives p_0_5:). Also {cmd:e(xval)}, the values, and {cmd:e(df_r)}, {cmd:e(level)}, {cmd:e(conf)}, {cmd:e(cmd)}, {cmd:e(title)}. Without {cmd:xval()}, {cmd:cpropoord} leaves {cmd:e()} as it was: the estimates of a regression, for example, stay.{p_end}
+
 
 {title:Examples}
 

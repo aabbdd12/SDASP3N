@@ -129,6 +129,12 @@ end;
 capture program drop dpolas;
 program define dpolas, eclass;
 version 9.2;
+/* the estimates of the user (e()) are put aside: given back at the end, unless the command leaves its own; the tables drawn are kept for e() */
+local _full0 `"`0'"';
+tempname _ue;
+_estimates hold `_ue', restore nullok;
+global dasp_hold "`_ue'";
+_dasp_tab keep;
 syntax varlist(min=1)[, ETHIC(string) HSize(varname)  HGroup(varname)  APPR(string)  DEC(int 6) DSTE(int 1) ALpha(real 0.5) OPtion(int 1) FAst(int 0) DGRA(int 0) SGRA(string) EGRA(string) GVAL(string) * ];
 _dasp_gask, dgra(`dgra') sgra(`sgra') egra(`egra') types(1 2 3 4) `options';
 local _gask = r(ask); local _gtype = r(type);
@@ -142,6 +148,7 @@ if (r(N) > 0) {;
 preserve;
 _dasp_left `varlist' `hsize' `hgroup';
 dpolas `0';
+capture _estimates drop `_ue';
 exit;
 };
 _dasp_ethic "`ethic'" `0';
@@ -271,6 +278,8 @@ _dasp_tab row  "Total " 1.0   "---" $der   1.0;
 if (`_gask') _dasp_gpart, type(`_gtype') gval(`gval') n($indica) rel(`RELC') names(`Variable') share(`INCS') sname("Share of the income") iname("DER index") value("`=strtrim(string($der, "%6.3f"))'") sgra(`sgra') egra(`egra') gopts(`options');
 cap ereturn clear;
 restore;
+/* the estimates of the tables, in e() */
+_dasp_epost dpolas, tables title(`"dpolas"') cmdline(`"dpolas `_full0'"');
 end;
 
 

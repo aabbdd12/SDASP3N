@@ -141,7 +141,7 @@ local wh = cond(`cn', "normalised by the mean of the component", "not normalised
 if (!`curve') {
 	local c1 "{col 5}"
 	local c2 "{col 28}:  "
-	di _n as text in white "`c1'Estimate`c2'" cond(`two', cond(`rat', "ratio CD2(z)/CD1(z)", "difference CD2(z) - CD1(z)"), "impact on poverty, CD(z)") ", `wh'"
+	di _n as result "`c1'Estimate`c2'" cond(`two', cond(`rat', "ratio CD2(z)/CD1(z)", "difference CD2(z) - CD1(z)"), "impact on poverty, CD(z)") ", `wh'"
 	if (`two') di as text "`c1'Components`c2'1: `1'   2: `2'"
 	else if (`grp') di as text "`c1'Component`c2'`1'"
 	di as text "`c1'Variable of welfare`c2'`inc'"

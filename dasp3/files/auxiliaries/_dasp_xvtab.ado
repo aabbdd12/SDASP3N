@@ -6,7 +6,7 @@ capture program drop _dasp_xvtab
 program define _dasp_xvtab, rclass
 version 15
 syntax namelist, NAMes(string asis) VALues(numlist) XName(string) WHAT(string) [TITle(string) GRoup(string) POP BAND(string) NOSE ///
-	HSize(string) RANK(string) LEVel(real 95) CONF(string) DEC(string) NOTEL(string) NOTEV(string) SHARE]
+	HSize(string) RANK(string) LEVel(real 95) CONF(string) DEC(string) NOTEL(string) NOTEV(string) SHARE CMD(string)]
 if ("`conf'" == "") local conf ts
 local K : word count `namelist'
 local nv : word count `values'
@@ -33,7 +33,7 @@ foreach v of local values {
 local values `vs'
 qui svyset
 local w "`r(wvar)'"
-di _n as text in white "{col 5}Estimate         :  `what'`=cond("`title'" != "", ", `title'", "")'"
+di _n as result "{col 5}Estimate         :  `what'`=cond("`title'" != "", ", `title'", "")'"
 di as text "{col 5}Values of `=substr("`xname'" + 7*" ", 1, 7)':  `values'"
 if ("`hsize'" != "") di as text "{col 5}Household size   :  `hsize'"
 if ("`w'" != "") di as text "{col 5}Sampling weight  :  `w'"
@@ -86,6 +86,57 @@ forvalues j = 1/`nv' {
 		else _dasp_tab row `"`n`k''"' `E'[`i',`j'] `b'
 	}
 	_dasp_tab sep, bot
+}
+* the results in e() (_dasp_epost), with the standard errors: one estimate for each value and each curve, in the order of the tables;
+* with several values, each value is an equation (p_0_3:Rural). The degrees of freedom: those whose critical value gives the bounds.
+if (`se' & "`cmd'" != "") {
+	capture matrix drop _dasp_tb
+	local tbn ""
+	local crit .
+	forvalues j = 1/`nv' {
+		local v : word `j' of `values'
+		local eq = cond(`nv' > 1, strtoname("`xname'_`v'"), "")
+		forvalues i = 1/`K' {
+			local k = cond("`pop'" != "", cond(`i' == `K', 1, `i' + 1), `i')
+			matrix _dasp_tb = nullmat(_dasp_tb) \ (`E'[`i', `j'], `S'[`i', `j'], `L'[`i', `j'], `U'[`i', `j'], ., ., ., ., .)
+			local s = `S'[`i', `j']
+			if (`crit' >= . & `s' > 0 & `s' < .) {
+				local u = `U'[`i', `j']
+				local l = `L'[`i', `j']
+				if (`u' < . & ("`share'" == "" | `u' < 1)) local crit = (`u' - `E'[`i', `j'])/`s'
+				else if (`l' < . & ("`share'" == "" | `l' > 0)) local crit = (`E'[`i', `j'] - `l')/`s'
+			}
+			local nm = strtoname(`"`n`k''"')
+			if ("`eq'" != "") local nm `eq':`nm'
+			local nb `nm'
+			local q 1
+			while `: list nm in tbn' {
+				local ++q
+				local nm `nb'_`q'
+			}
+			local tbn `tbn' `nm'
+		}
+	}
+	local df .
+	if (`crit' < .) {
+		local a = cond("`conf'" == "ts", (100 - `level')/200, (100 - `level')/100)
+		local lo 1
+		local hi 100000000
+		while (`hi' - `lo' > 1) {
+			local mid = floor((`lo' + `hi')/2)
+			if (invttail(`mid', `a') > `crit') local lo = `mid'
+			else local hi = `mid'
+		}
+		local df = cond(abs(invttail(`lo', `a') - `crit') <= abs(invttail(`hi', `a') - `crit'), `lo', `hi')
+	}
+	global dasp_tb_names "`tbn'"
+	global dasp_tb_kind "one"
+	global dasp_tb_df "`df'"
+	global dasp_tb_level "`level'"
+	global dasp_tb_conf "`conf'"
+	_dasp_epost `cmd', title(`"`what'"') xval(`values')
+	* the e() of the user, put aside by the curve, is not given back: the curve has written its own
+	if ("$dasp_hold" != "") capture _estimates drop $dasp_hold
 }
 local rn ""
 forvalues i = 1/`K' {

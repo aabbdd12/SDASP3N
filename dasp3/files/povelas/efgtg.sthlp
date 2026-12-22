@@ -160,6 +160,9 @@ efgtg income, pline(10000) alpha(1) hgroup(education)
 {synopt:{cmd:r(est)}}one row for each group, then Within, Between and Population; the columns are the population share, the
 impact on inequality, the impact on poverty and the elasticity{p_end}
 
+{pstd}
+{cmd:efgtg} stores in {cmd:e()} the estimates of its tables, in their order: {cmd:e(b)} and {cmd:e(se)}, the estimates and their standard errors, and {cmd:e(table)}, with the rows b, se, t, pvalue, ll, ul, df and crit, as the {cmd:r(table)} of Stata. The names come from the tables: the row, after the column as an equation when a table has several columns of estimates. After Example 1, the first one is {cmd:FGT}: {cmd:display _b[FGT]} gives the estimate, {cmd:display _se[FGT]} its standard error. Also {cmd:e(df_r)}, {cmd:e(level)}, {cmd:e(conf)}, {cmd:e(cmd)}, {cmd:e(cmdline)} and {cmd:e(title)}. The estimates of the user (a regression, for example) are put aside while {cmd:efgtg} runs: they come back when it leaves no table of estimates.{p_end}
+
 
 {marker references}{...}
 {title:References}

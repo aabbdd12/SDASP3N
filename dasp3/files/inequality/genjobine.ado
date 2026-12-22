@@ -115,7 +115,7 @@ local tmatna `tmatna' _ms_pop
 if ("`index'"=="qr")  local ind = "Quantile ratio"
 if ("`index'"=="sr")  local ind = "Share ratio"
 
-   	  di _n as text in white "{col 5}Index            :  `ind' index"
+   	  di _n as result "{col 5}Index            :  `ind' index"
 	  if "`index'" == "qr"  di as text     "{col 5}Quantile ratio   :  Q(p1=`p1')/Q(p2=`p2') "
       if "`index'" == "sr"  di as text     "{col 5}Share ratio      :  (GL(p2=`p2') - GL(p1=`p1'))/(GL(p4=`p4') - GL(p3=`p3')) "
        if ("`hsize'"!="")   di as text     "{col 5}Household size   :  `hsize'"

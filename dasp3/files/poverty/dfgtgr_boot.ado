@@ -945,7 +945,7 @@ local lb_redsh  = ".";
 	_dasp_tab strcolor . . yellow . .  ;
 	_dasp_tab numcolor yellow yellow . yellow yellow ;
 	_dasp_tab numfmt %16.0g  %16.`dec'f  %16.`dec'f %16.`dec'f %16.`dec'f ;
-	 di _n as text in white "{col 4}Decomposition of the variation in the FGT index into growth and redistribution.";
+	 di _n as result "{col 4}Decomposition of the variation in the FGT index into growth and redistribution.";
         di  as text "{col 4}Parameter alpha : "  %12.2f `alpha'       ;
        di  as text "{col 4}Poverty line    : "  %12.2f `pline'       ;
       _dasp_tab sep, top;

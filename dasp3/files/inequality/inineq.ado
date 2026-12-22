@@ -314,7 +314,7 @@ tempname table;
 	_dasp_tab strcolor . . yellow . . ;
 	_dasp_tab numcolor yellow yellow . yellow yellow ;
 	_dasp_tab numfmt %16.0g  %16.`dec'f  %16.`dec'f %16.`dec'f %16.`dec'f ;
-	                      di _n as text in white "{col 5}Index            :  `ind' index of inequality";
+	                      di _n as result "{col 5}Index            :  `ind' index of inequality";
                             di as text     "{col 5}Lower  rank      :  `lr'";
                             di as text     "{col 5}Higher rank      :  `hr'";
        if ("`hsize'"!="")   di as text     "{col 5}Household size   :  `hsize'";

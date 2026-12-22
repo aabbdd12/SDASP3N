@@ -4,6 +4,12 @@
 capture program drop iprog
 program define iprog, eclass
 version 15
+* the estimates of the user (e()) are put aside: given back at the end, unless the command leaves its own; the tables drawn are kept for e()
+local _full0 `"`0'"'
+tempname _ue
+_estimates hold `_ue', restore nullok
+global dasp_hold "`_ue'"
+_dasp_tab keep
 syntax varlist(min=1 numeric) [, GINC(varname numeric) ETHIC(string) HSize(varname) HGroup(varname) GOBS(varname) TYPE(string) INDEX(string) ///
 	LEVEL(real 95) CONF(string) DEC(int 6)]
 * gobs() is the former name of hgroup()
@@ -30,6 +36,7 @@ if (r(N) > 0) {
 	preserve
 	_dasp_left `varlist' `hsize' `ginc' `hgroup'
 	iprog `0'
+	capture _estimates drop `_ue'
 	exit
 }
 _dasp_ethic "`ethic'" `0'
@@ -73,7 +80,7 @@ quietly {
 local tt = invttail(`df', (100 - `level')/100/cond("`conf'" == "ts", 2, 1))
 local c1 "{col 5}"
 local c2 "{col 30}:  "
-di _n as text in white "`c1'Index`c2'" cond("`index'" == "ka", "Kakwani", "Reynolds-Smolensky") " progressivity index"
+di _n as result "`c1'Index`c2'" cond("`index'" == "ka", "Kakwani", "Reynolds-Smolensky") " progressivity index"
 di as text "`c1'`=cond("`hgroup'" != "", "Component", "Components")'`c2'" cond("`hgroup'" != "", "`varlist' (a ", "") cond(`tax', "tax", "transfer") cond("`hgroup'" != "", ")", cond(`tax', "es", "s"))
 di as text "`c1'Gross income`c2'`ginc'"
 if ("`hsize'" != "") di as text "`c1'Household size`c2'`hsize'"
@@ -117,4 +124,6 @@ ereturn matrix est = `E'
 ereturn matrix std = `S'
 ereturn scalar df = `df'
 ereturn scalar N = _N
+* the estimates of the tables, in e()
+_dasp_epost iprog, tables title(`"iprog"') cmdline(`"iprog `_full0'"')
 end

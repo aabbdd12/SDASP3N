@@ -194,6 +194,12 @@ end;
 capture program drop efgtg;
 program define efgtg, rclass;
 version 9.0;
+/* the estimates of the user (e()) are put aside: given back at the end, unless the command leaves its own; the tables drawn are kept for e() */
+local _full0 `"`0'"';
+tempname _ue;
+_estimates hold `_ue', restore nullok;
+global dasp_hold "`_ue'";
+_dasp_tab keep;
 syntax varlist(min=1 max=1)[, ETHIC(string) HSize(varname)  HGroup(varname) RHO(real 2) ALpha(real 0) PLine(real 0) prc(real 1) type(string) dist(string) INDex(string) STE(string) dec(int 6) CI(real 5)];
 if ("`hgroup'"=="") {;
 di as err "option hgroup() is required: the variable of the groups";
@@ -206,6 +212,7 @@ if (r(N) > 0) {;
 preserve;
 _dasp_left `varlist' `hsize' `hgroup';
 efgtg `0';
+capture _estimates drop `_ue';
 return add;
 exit;
 };
@@ -575,6 +582,8 @@ return scalar bet3 = _dg_IMPC[5];
 
 
 restore;
+/* the estimates of the tables, in e() */
+_dasp_epost efgtg, tables title(`"The elasticity of poverty with respect to the inequality within and between groups"') cmdline(`"efgtg `_full0'"');
 end;
 
 

@@ -201,6 +201,12 @@ end;
 
 cap program drop dpolag;
 program define dpolag, rclass sortpreserve;
+/* the estimates of the user (e()) are put aside: given back at the end, unless the command leaves its own; the tables drawn are kept for e() */
+local _full0 `"`0'"';
+tempname _ue;
+_estimates hold `_ue', restore nullok;
+global dasp_hold "`_ue'";
+_dasp_tab keep;
 
 syntax varlist (min=1 max=1) [, HGroup(varname) HSize(varname) ALpha(real 0.5) FAst(int 0) DEC(int 3) OPtion(int 1) DGRA(int 0) SGRA(string) EGRA(string) GVAL(string) *];
 _dasp_gask, dgra(`dgra') sgra(`sgra') egra(`egra') types(1 2 3 4) `options';
@@ -215,6 +221,7 @@ if (r(N) > 0) {;
 preserve;
 _dasp_left `varlist' `hsize' `hgroup';
 dpolag `0';
+capture _estimates drop `_ue';
 return add;
 exit;
 };
@@ -506,5 +513,7 @@ drop _fker;
 restore;
 
 
+/* the estimates of the tables, in e() */
+_dasp_epost dpolag, tables title(`"dpolag"') cmdline(`"dpolag `_full0'"');
 end;
 

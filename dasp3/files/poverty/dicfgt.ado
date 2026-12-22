@@ -51,6 +51,10 @@ end;
 capture program drop dicfgt;
 program define dicfgt, rclass;
 version 9.2;
+/* the estimates of the user (e()) are put aside, and given back at the end: a curve does not clear them; with xval(), the curve writes its own */
+tempname _ue;
+_estimates hold `_ue', restore nullok;
+global dasp_hold "`_ue'";
 syntax  namelist(min=2 max=2) [, 
 FILE1(string) FILE2(string) 
 HSize1(string) HSize2(string) ALpha(real 0) 
@@ -240,7 +244,7 @@ if (`xv') {;
 local what "`=cond("`type'" == "nor" | `alpha' == 0, "FGT", "Not normalised FGT")'_2(z) - FGT_1(z), `=uchar(945)' = `alpha'";
 local ttl "Difference between FGT curves";
 mata: _dk_keep("_xvd", st_data((1, `np'), ("_pline", "_dif", "_std", "_lb", "_ub")));
-_dasp_xvtab _xvd, names(`"Difference"') values(`xval') xname(z) what(`what') title(`ttl') level(`level') conf(`conf') dec(`dec');
+_dasp_xvtab _xvd, cmd(dicfgt) names(`"Difference"') values(`xval') xname(z) what(`what') title(`ttl') level(`level') conf(`conf') dec(`dec');
 return add;
 exit;
 };

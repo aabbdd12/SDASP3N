@@ -211,6 +211,12 @@ end ;
 capture program drop dprogress;
 program define dprogress, eclass;
 version 9.2;
+/* the estimates of the user (e()) are put aside: given back at the end, unless the command leaves its own; the tables drawn are kept for e() */
+local _full0 `"`0'"';
+tempname _ue;
+_estimates hold `_ue', restore nullok;
+global dasp_hold "`_ue'";
+_dasp_tab keep;
 syntax varlist(min=1)[, HSize(varname)  HGroup(varname)  GROSSINC(varname) TYPE(string) CONF(string)
 LEVEL(real 95) DEC(int 4) DSTE(int 1) 
 XFIL(string) XSHE(string) XLAN(string) XTIT(string) DGRA(int 0) SGRA(string) EGRA(string) *
@@ -227,6 +233,7 @@ if (r(N) > 0) {;
 preserve;
 _dasp_left `varlist' `hsize' `grossinc' `hgroup';
 dprogress `0';
+capture _estimates drop `_ue';
 exit;
 };
 if ("`hgroup'"!="") _dasp_hgnum `hgroup';
@@ -532,4 +539,6 @@ local xfil = "`1'";
 
 cap ereturn clear;
 restore;
+/* the estimates of the tables, in e() */
+_dasp_epost dprogress, tables title(`"dprogress"') cmdline(`"dprogress `_full0'"');
 end;

@@ -20,7 +20,7 @@ variable must have the same name and the same codes in the two distributions. A 
 
 {p}With two files, the two samples are independent. With one file, or with the data in memory, the standard error takes into account the covariance of the two shares. {p_end}
 
-{p}The results are kept in e(d1), e(d2) and e(di), with one row for each category. {p_end}
+{p}The results are kept in e(): see the stored results below. {p_end}
 
 
 {title:Options}
@@ -90,6 +90,32 @@ save data94, replace
 diprop gse, hsize1(size) cond1(zone==1) hsize2(size) cond2(zone==2)
 
 {txt}      (Example 3: {stata "dasp_examples ex_diprop_03":Run in Command Window} || {stata "dasp_examples ex_diprop_db_03":Run in Dialog Box})
+
+{title:Stored results}
+
+{pstd}
+{cmd:diprop} stores in {cmd:e()} the estimates of its table: the categories of each variable. Each one is three times in {cmd:e(b)}: the estimate of the first distribution in the equation {cmd:d1}, that of the second one in {cmd:d2}, and the difference in {cmd:diff}, as in {cmd:d1:Rural}, {cmd:d2:Rural} and {cmd:diff:Rural}.{p_end}
+
+{synoptset 20 tabbed}{...}
+{p2col 5 20 24 2: Scalars}{p_end}
+{synopt:{cmd:e(df_r)}}the degrees of freedom of the difference{p_end}
+{synopt:{cmd:e(level)}}the confidence level{p_end}
+{synopt:{cmd:e(df)}}the degrees of freedom of the difference{p_end}
+
+{p2col 5 20 24 2: Macros}{p_end}
+{synopt:{cmd:e(cmd)}}{cmd:diprop}{p_end}
+{synopt:{cmd:e(cmdline)}}the command as typed{p_end}
+{synopt:{cmd:e(title)}}the estimate{p_end}
+{synopt:{cmd:e(conf)}}the type of interval: {cmd:ts}, {cmd:lb} or {cmd:ub}{p_end}
+
+{p2col 5 20 24 2: Matrices}{p_end}
+{synopt:{cmd:e(b)}}the estimates, one column for each{p_end}
+{synopt:{cmd:e(se)}}their standard errors{p_end}
+{synopt:{cmd:e(table)}}one column for each estimate; the rows {cmd:b}, {cmd:se}, {cmd:t}, {cmd:pvalue}, {cmd:ll}, {cmd:ul}, {cmd:df} and {cmd:crit}, as {cmd:r(table)} after an estimation command of Stata; each distribution with its degrees of freedom{p_end}
+{synopt:{cmd:e(d1)}, {cmd:e(d2)}, {cmd:e(di)}}the first distribution, the second one and the difference: one row for each estimate; the columns est, std, lb and ub{p_end}
+
+{pstd}
+After the first example, {cmd:matrix list e(table)} gives the two proportions of each category and their difference, with the bounds.{p_end}
 
 {title:Authors}
 Abdelkrim Araar

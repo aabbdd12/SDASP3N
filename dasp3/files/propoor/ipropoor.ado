@@ -500,6 +500,12 @@ end;
 capture program drop ipropoor;
 program define ipropoor, rclass;
 version 9.2;
+/* the estimates of the user (e()) are put aside: given back at the end, unless the command leaves its own; the tables drawn are kept for e() */
+local _full0 `"`0'"';
+tempname _ue;
+_estimates hold `_ue', restore nullok;
+global dasp_hold "`_ue'";
+_dasp_tab keep;
 syntax  namelist(min=2 max=2) [, FILE1(string) FILE2(string) HSize1(string) 
 HSize2(string) ALpha(real 0) PLINE(real 0)  COND1(string) COND2(string) 
  type(string) CONF(string) LEVEL(real 95) DEC(int 6) boot(string)];
@@ -935,6 +941,8 @@ local lb_eg  = ".";
  cap matrix drop _res3;
 ;
 restore;
+/* the estimates of the tables, in e() */
+_dasp_epost ipropoor, tables title(`"ipropoor"') cmdline(`"ipropoor `_full0'"');
 end;
 
 

@@ -73,5 +73,10 @@ if (`"`_gind'"' != "") {;
  global dasp_gind `"iname(`"`_gn'"') fac(`_gf') `_gind'"';
 };
 gen_pov_2d `0';
+/* the results in e(): the estimates of the table */
+local _ti = cond("`index'"=="ede", "EDE-FGT index", cond("`index'"=="watts", "Watts index", cond("`index'"=="sst", "Sen-Shorrocks-Thon index", "FGT index")));
+_dasp_epost dipov, title(`"Difference between two distributions: `_ti'"') index(`=cond("`index'"=="", "fgt", "`index'")');
+if inlist("`index'", "", "fgt", "ede") ereturn scalar alpha = `alpha';
+ereturn local cmdline `"dipov `_full0'"';
 
 end;

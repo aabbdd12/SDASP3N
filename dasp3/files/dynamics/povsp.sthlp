@@ -180,6 +180,9 @@ errors{p_end}
 {synopt:{cmd:r(hazard)}, {cmd:r(pairs)}, {cmd:r(back)}}Tables 4 and 5, with {cmd:hazard}{p_end}
 {synopt:{cmd:r(moves)}, {cmd:r(quantiles)}}Tables 6 and 7, with {cmd:trans()}{p_end}
 
+{pstd}
+{cmd:povsp} stores in {cmd:e()} the estimates of its tables, in their order: {cmd:e(b)} and {cmd:e(se)}, the estimates and their standard errors, and {cmd:e(table)}, with the rows b, se, t, pvalue, ll, ul, df and crit, as the {cmd:r(table)} of Stata. The names come from the tables: the row, after the column as an equation when a table has several columns of estimates. After Example 1, the first one is {cmd:times:k0}: {cmd:display _b[times:k0]} gives the estimate, {cmd:display _se[times:k0]} its standard error. Also {cmd:e(df_r)}, {cmd:e(level)}, {cmd:e(conf)}, {cmd:e(cmd)}, {cmd:e(cmdline)} and {cmd:e(title)}. The estimates of the user (a regression, for example) are put aside while {cmd:povsp} runs: they come back when it leaves no table of estimates.{p_end}
+
 
 {marker references}{...}
 {title:References}

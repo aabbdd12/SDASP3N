@@ -4,6 +4,10 @@
 capture program drop cnpe
 program define cnpe, rclass
 version 15
+* the estimates of the user (e()) are put aside, and given back at the end: a curve does not clear them; with xval(), the curve writes its own
+tempname _ue
+_estimates hold `_ue', restore nullok
+global dasp_hold "`_ue'"
 syntax varlist(min=1 numeric) [, XVAR(varname numeric) HWeight(varname) HSize(varname numeric) HGroup(varname) BAND(string) ADAPT(string) FAST(string) SCATter(string) DOTSize(string) TYPE(string) APProach(string) ///
 	MIN(string) MAX(string) RTYPE(string) XVAL(string) CONF(string) LEVEL(real 95) DCI(string) PARTition(string) POP(string) DIF(string) ///
 	LRES(int 0) DEC(string) SRES(string) VGEN(string) DGRA(int 1) SGRA(string) EGRA(string) *]
@@ -249,7 +253,7 @@ if (`point') {
 	if ("`dec'" == "" & "`type'" == "dnp") local dec 6
 	local note "`ap'"
 	if (`adapt' > 0) local note "`note'; adaptive bandwidth, sensitivity `=string(`adapt')'"
-	_dasp_xvtab `ms', names(`nms') values(`xval') xname(`=cond("`rtype'" == "prc", "p", "`xvar'")') what(`en') group(`hgroup') `=cond(`withp', "pop", "")' ///
+	_dasp_xvtab `ms', cmd(cnpe) names(`nms') values(`xval') xname(`=cond("`rtype'" == "prc", "p", "`xvar'")') what(`en') group(`hgroup') `=cond(`withp', "pop", "")' ///
 		hsize(`hsize') level(`level') conf(`conf') dec(`dec') band(`H') `=cond(`ci', "", "nose")' notel(Approach) notev(`note')
 	return add
 	return matrix band = `H'

@@ -42,6 +42,17 @@ if (`i'==3) _dasp_tab sep, mid;
 _dasp_tab row `"`nm'"' `m' `s' `lb' `ub' `z';
 };
 _dasp_tab sep, bot;
+/* the row of the table, kept for the results in e() (_dasp_epost): the difference, its bounds, then the two estimates */
+local _lb = cond("`conf'"=="ub", ., `dif' - invttail(`df', `a')*`sdif');
+local _ub = cond("`conf'"=="lb", ., `dif' + invttail(`df', `a')*`sdif');
+matrix _dasp_tb = (`dif', `sdif', `_lb', `_ub', ., `m1', `s1', `m2', `s2');
+global dasp_tb_names "Population";
+global dasp_tb_kind "two";
+global dasp_tb_df "`df'";
+global dasp_tb_df1 "`df1'";
+global dasp_tb_df2 "`df2'";
+global dasp_tb_level "`level'";
+global dasp_tb_conf "`conf'";
 return scalar pv = tprob(`df', `dif'/`sdif');
 
 if ("`test'" ~= "") {;

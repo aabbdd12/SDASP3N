@@ -75,6 +75,13 @@ independent and the intervals use the normal law. {p_end}
 {p 0 4} {cmdab:dec}    The number of decimals in the table: 6 by default. {p_end}
 
 
+{marker results}{...}
+{title:Stored results}
+
+{pstd}
+{cmd:ipropoor} stores in {cmd:e()} the estimates of its tables, in their order: {cmd:e(b)} and {cmd:e(se)}, the estimates and their standard errors, and {cmd:e(table)}, with the rows b, se, t, pvalue, ll, ul, df and crit, as the {cmd:r(table)} of Stata. The names come from the tables: the row, after the column as an equation when a table has several columns of estimates. After Example 1, the first one is {cmd:Growth_rate_G}: {cmd:display _b[Growth_rate_G]} gives the estimate, {cmd:display _se[Growth_rate_G]} its standard error. Also {cmd:e(df_r)}, {cmd:e(level)}, {cmd:e(conf)}, {cmd:e(cmd)}, {cmd:e(cmdline)} and {cmd:e(title)}. The estimates of the user (a regression, for example) are put aside while {cmd:ipropoor} runs: they come back when it leaves no table of estimates.{p_end}
+
+
 {title:Examples}
 
 {p 4 4 2}Each example runs by a click on the blue links under it: in the Command window, or in the dialog box filled with the same options.{p_end}

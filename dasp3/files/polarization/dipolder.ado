@@ -308,7 +308,7 @@ local tyind2="DER_Dis2";
 	_dasp_tab strcolor . . yellow . . ;
 	_dasp_tab numcolor yellow yellow . yellow yellow;
 	_dasp_tab numfmt %16.0g  %16.`dec'f  %16.`dec'f %16.`dec'f %16.`dec'f ;
-      di _n as text in white "{col 5}Index            :  `index'";
+      di _n as result "{col 5}Index            :  `index'";
       di as text     "{col 5}Parameter alpha  :  `alpha'";
        
 local est1=el(_res_d1,1,1);
@@ -334,7 +334,7 @@ level(`level') conf(`conf') indep(`indep') test(`test') dec(`dec');
 
 
 restore;
-ereturn clear;
+_dasp_epost dipola, title("Difference between two distributions: Duclos, Esteban and Ray index") index(der);
 ereturn matrix d1 = _res_d1;
 ereturn matrix d2 = _res_d2;
 

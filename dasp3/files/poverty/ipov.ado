@@ -30,5 +30,11 @@ if (`"`_gind'"' != "") {;
  global dasp_gind `"iname(`"`_gn'"') fac(`_gf') positive `_gind'"';
 };
 genjobpova   `0';
+/* the results in e(): the estimates of the table, with their poverty lines */
+local _ti = cond("`index'"=="ede", "EDE-FGT index", cond("`index'"=="watts", "Watts index", cond("`index'"=="sst", "Sen-Shorrocks-Thon index", "FGT index")));
+qui count;
+_dasp_epost ipov, n(`r(N)') title(`"`_ti'"') index(`index');
+if inlist("`index'", "fgt", "ede") ereturn scalar alpha = `alpha';
+ereturn local cmdline `"ipov `_full0'"';
 
 end;

@@ -4,6 +4,10 @@
 capture program drop cdf
 program define cdf, rclass
 version 15
+* the estimates of the user (e()) are put aside, and given back at the end: a curve does not clear them; with xval(), the curve writes its own
+tempname _ue
+_estimates hold `_ue', restore nullok
+global dasp_hold "`_ue'"
 * alpha() and type() of the former versions: the curves of the FGT indices are drawn by cfgt
 syntax [anything] [, ALpha(real 0) TYPE(string) *]
 if (`alpha' != 0) {

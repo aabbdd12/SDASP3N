@@ -156,6 +156,13 @@ An observation with a missing value in a source or in {cmd:hsize()} is left out,
 left out.{p_end}
 
 
+{marker results}{...}
+{title:Stored results}
+
+{pstd}
+{cmd:diginis} stores in {cmd:e()} the estimates of its tables, in their order: {cmd:e(b)} and {cmd:e(se)}, the estimates and their standard errors, and {cmd:e(table)}, with the rows b, se, t, pvalue, ll, ul, df and crit, as the {cmd:r(table)} of Stata. The names come from the tables: the row, after the column as an equation when a table has several columns of estimates. After Example 1, the first one is {cmd:Income_Share:source1}: {cmd:display _b[Income_Share:source1]} gives the estimate, {cmd:display _se[Income_Share:source1]} its standard error. Also {cmd:e(df_r)}, {cmd:e(level)}, {cmd:e(conf)}, {cmd:e(cmd)}, {cmd:e(cmdline)} and {cmd:e(title)}. The estimates of the user (a regression, for example) are put aside while {cmd:diginis} runs: they come back when it leaves no table of estimates.{p_end}
+
+
 {marker examples}{...}
 {title:Examples}
 

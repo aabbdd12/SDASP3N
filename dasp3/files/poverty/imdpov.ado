@@ -410,6 +410,12 @@ end;
 capture program drop imdpov;
 program define imdpov, rclass;
 version 9.2;
+/* the estimates of the user (e()) are put aside: given back at the end, unless the command leaves its own; the tables drawn are kept for e() */
+local _full0 `"`0'"';
+tempname _ue;
+_estimates hold `_ue', restore nullok;
+global dasp_hold "`_ue'";
+_dasp_tab keep;
 syntax varlist(min=1)[,  
 HSize(varname)
 HGroup(varname)
@@ -810,7 +816,7 @@ if `index'!=8 {;
 
 	_dasp_tab numcolor yellow yellow . yellow yellow  ;
 	_dasp_tab numfmt %16.0g  %16.`dec'f  %16.`dec'f %16.`dec'f %16.`dec'f ;
-	                      di _n as text in white "{col 5}M.D. Poverty index :  `sindex'";
+	                      di _n as result "{col 5}M.D. Poverty index :  `sindex'";
 	   if (`index'==8)    di as text     "{col 5}Dimensional cutoff :  `dcut'";
        if ("`hsize'"!="")   di as text     "{col 5}Household size     :  `hsize'";
        if ("`hweight'"!="") di as text     "{col 5}Sampling weight    :  `hweight'";
@@ -935,6 +941,8 @@ _dasp_tab sep,bot;
 };
 
 
+/* the estimates of the tables, in e() */
+_dasp_epost imdpov, tables title(`"Multidimensional poverty indices"') cmdline(`"imdpov `_full0'"');
 end;
 
 

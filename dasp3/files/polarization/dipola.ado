@@ -41,6 +41,8 @@ dipolder   `0' ;
 if "`index'" == "fw" {;
 dipolfw   `0';
 };
+if ("`index'" == "der") ereturn scalar alpha = `alpha';
+ereturn local cmdline `"dipola `0'"';
 
 
 

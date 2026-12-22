@@ -57,5 +57,12 @@ if (`"`_gind'"' != "") {;
  global dasp_gind `"iname(`"`_gn'"') `_gind'"';
 };
 gen_ineq_2d  `0' ;
+/* the results in e(): the estimates of the table */
+local _ix = cond("`index'"=="", "gini", "`index'");
+local _ti = cond("`_ix'"=="agini", "Absolute Gini index", cond("`_ix'"=="conc", "Concentration index", cond("`_ix'"=="aconc", "Absolute concentration index",
+ cond("`_ix'"=="atk", "Atkinson index", cond("`_ix'"=="entropy", "Generalised entropy index", cond("`_ix'"=="covar", "Coefficient of variation",
+ cond("`_ix'"=="qr", "Quantile ratio", cond("`_ix'"=="sr", "Share ratio", "Gini index"))))))));
+_dasp_epost dineq, title(`"Difference between two distributions: `_ti'"') index(`_ix');
+ereturn local cmdline `"dineq `_full0'"';
 
 end;

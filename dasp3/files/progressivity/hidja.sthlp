@@ -100,10 +100,13 @@ legitimate: it is not counted as horizontal inequity. By default, relax = 0: eve
 
 {p 0 4} {cmdab:nodots}    Does not show the progress of the bootstrap. {p_end}
 
-{title:Saved results}
+{title:Stored results}
 {p 4 8}Scalars: {cmd:r(dI)}, {cmd:r(V)}, {cmd:r(H)}, {cmd:r(R)}; {cmd:r(I_X)}, {cmd:r(I_N)}, {cmd:r(I_NP)}, {cmd:r(I_NE)}; {cmd:r(muF)}, {cmd:r(muNR)}, {cmd:r(muNH)}; {cmd:r(dC)}, {cmd:r(Vs)}, {cmd:r(Hs)}, {cmd:r(Rs)};
 the standard errors with the prefix se_, for example {cmd:r(se_H)}; {cmd:r(band)}, {cmd:r(check)}, {cmd:r(N)}. {p_end}
 {p 4 8}Matrices: {cmd:r(est)} and {cmd:r(ste)}, one row per group and the population in the last row. {p_end}
+
+{pstd}
+{cmd:hidja} stores in {cmd:e()} the estimates of its tables, in their order: {cmd:e(b)} and {cmd:e(se)}, the estimates and their standard errors, and {cmd:e(table)}, with the rows b, se, t, pvalue, ll, ul, df and crit, as the {cmd:r(table)} of Stata. The names come from the tables: the row, after the column as an equation when a table has several columns of estimates. After Example 1, the first one is {cmd:Inequality_Gini_Atkinson_index:I_X}: {cmd:display _b[Inequality_Gini_Atkinson_index:I_X]} gives the estimate, {cmd:display _se[Inequality_Gini_Atkinson_index:I_X]} its standard error. Also {cmd:e(df_r)}, {cmd:e(level)}, {cmd:e(conf)}, {cmd:e(cmd)}, {cmd:e(cmdline)} and {cmd:e(title)}. The estimates of the user (a regression, for example) are put aside while {cmd:hidja} runs: they come back when it leaves no table of estimates.{p_end}
 
 {title:Examples}
 

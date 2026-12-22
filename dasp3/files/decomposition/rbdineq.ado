@@ -168,6 +168,12 @@ end;
 capture program drop rbdineq;
 program define rbdineq, eclass;
 version 15;
+/* the estimates of the user (e()) are put aside: given back at the end, unless the command leaves its own; the tables drawn are kept for e() */
+local _full0 `"`0'"';
+tempname _ue;
+_estimates hold `_ue', restore nullok;
+global dasp_hold "`_ue'";
+_dasp_tab keep;
 syntax varlist(min=1 numeric fv)[, ETHIC(string) HSize(varname)  HGroup(varname) 
 indcon(string) 
 indcat(string)
@@ -204,6 +210,7 @@ if (r(N) > 0) {;
 preserve;
 _dasp_left `_dep' `hsize' `_xl' `hgroup';
 rbdineq `0';
+capture _estimates drop `_ue';
 exit;
 };
 _dasp_ethic "`ethic'" `0';
@@ -698,5 +705,7 @@ matrix colnames `_Q' = Absolute Relative; matrix rownames `_Q' = `_rn';
 ereturn matrix categories = `_Q';
 };
 
+/* the estimates of the tables, in e() */
+_dasp_epost rbdineq, tables title(`"rbdineq"') cmdline(`"rbdineq `_full0'"');
 end;  
 

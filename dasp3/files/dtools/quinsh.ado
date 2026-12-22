@@ -3,6 +3,12 @@
 capture program drop quinsh
 program define quinsh, rclass
 version 15
+* the estimates of the user (e()) are put aside: given back at the end, unless the command leaves its own; the tables drawn are kept for e()
+local _full0 `"`0'"'
+tempname _ue
+_estimates hold `_ue', restore nullok
+global dasp_hold "`_ue'"
+_dasp_tab keep
 * dgraph(1) of the former versions: horizontal bars
 local 0 : subinstr local 0 "dgraph(1)" "dgra(2)"
 local 0 : subinstr local 0 "dgraph(0)" ""
@@ -63,7 +69,7 @@ foreach v of local varlist {
 	capture assert `v' >= 0 if `hs' < .
 	if (_rc) di as text "Note: `v' has negative values: a share can be negative, or greater than 1."
 }
-di _n as text in white "{col 5}Estimate          :  " cond(`cum', "cumulative shares", "shares") " of the `=lower("`s'")'s`=cond("`s'" == "Group", " (`partition' groups of the same population)", "")'"
+di _n as result "{col 5}Estimate          :  " cond(`cum', "cumulative shares", "shares") " of the `=lower("`s'")'s`=cond("`s'" == "Group", " (`partition' groups of the same population)", "")'"
 if ("`rank'" != "") di as text "{col 5}Ranking variable  :  `rank'"
 if ("`hsize'" != "") di as text "{col 5}Household size    :  `hsize'"
 if ("`w'" != "") di as text "{col 5}Sampling weight   :  `w'"
@@ -111,4 +117,6 @@ if (`"`req'"' != "") {
 }
 return matrix shares = `M'
 return scalar partition = `partition'
+* the estimates of the tables, in e()
+_dasp_epost quinsh, tables title(`"quinsh"') cmdline(`"quinsh `_full0'"')
 end

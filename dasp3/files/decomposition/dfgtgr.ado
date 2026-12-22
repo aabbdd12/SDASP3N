@@ -581,6 +581,12 @@ end;
 
 capture program drop dfgtgr;
 program define dfgtgr, eclass;
+/* the estimates of the user (e()) are put aside: given back at the end, unless the command leaves its own; the tables drawn are kept for e() */
+local _full0 `"`0'"';
+tempname _ue;
+_estimates hold `_ue', restore nullok;
+global dasp_hold "`_ue'";
+_dasp_tab keep;
 syntax  namelist(min=2 max=2) [, FILE1(string) FILE2(string) HSize1(string) 
 HSize2(string) ALpha(real 0) PLINE(real 0)  COND1(string) COND2(string) 
  type(string) CONF(string) LEVEL(real 95) DEC(int 6) boot(string) DGRA(int 0) SGRA(string) EGRA(string) *];
@@ -961,7 +967,7 @@ local lb_redsh  = ".";
 	_dasp_tab strcolor . . yellow . .  ;
 	_dasp_tab numcolor yellow yellow . yellow yellow ;
 	_dasp_tab numfmt %16.0g  %16.`dec'f  %16.`dec'f %16.`dec'f %16.`dec'f ;
-	 di _n as text in white "{col 4}Decomposition of the variation in the FGT index into growth and redistribution.";
+	 di _n as result "{col 4}Decomposition of the variation in the FGT index into growth and redistribution.";
         di  as text "{col 4}Parameter alpha : "  %12.2f `alpha'       ;
        di  as text "{col 4}Poverty line    : "  %12.2f `pline'       ;
       _dasp_tab sep, top;
@@ -1021,6 +1027,8 @@ ereturn scalar c5=el(_res_grsh,1,1);
 ereturn scalar c6=el(_res_redsh,1,1);
 
 matrix drop _all;
+/* the estimates of the tables, in e() */
+_dasp_epost dfgtgr, tables title(`"The change of the FGT index: growth and redistribution"') cmdline(`"dfgtgr `_full0'"');
 end;
 
 

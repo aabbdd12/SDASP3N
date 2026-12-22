@@ -250,6 +250,36 @@ sysuse bkf94I, clear
 ipov exppc, hsize(size) hgroup(gse) alpha(0) pline(41099) dgra(1)
 
 
+{marker results}{...}
+{title:Stored results}
+
+{pstd}
+{cmd:ipov} stores in {cmd:e()} the estimates of its table, in the same order: the groups of each variable of groups, then the population, or the variables. Their names are the labels of the groups made names ({cmd:Rural}, {cmd:Urban}...), {cmd:Population} and the names of the variables; with several variables of groups, each one is an equation, as in {cmd:zone:Rural}.{p_end}
+
+{synoptset 20 tabbed}{...}
+{p2col 5 20 24 2: Scalars}{p_end}
+{synopt:{cmd:e(N)}}the number of observations{p_end}
+{synopt:{cmd:e(df_r)}}the degrees of freedom: the primary sampling units minus the strata{p_end}
+{synopt:{cmd:e(level)}}the confidence level{p_end}
+{synopt:{cmd:e(alpha)}}the parameter alpha, with {cmd:index(fgt)} or {cmd:index(ede)}{p_end}
+
+{p2col 5 20 24 2: Macros}{p_end}
+{synopt:{cmd:e(cmd)}}{cmd:ipov}{p_end}
+{synopt:{cmd:e(cmdline)}}the command as typed{p_end}
+{synopt:{cmd:e(title)}}the estimate, for example {cmd:FGT index}{p_end}
+{synopt:{cmd:e(index)}}the option {cmd:index()}{p_end}
+{synopt:{cmd:e(conf)}}the type of interval: {cmd:ts}, {cmd:lb} or {cmd:ub}{p_end}
+
+{p2col 5 20 24 2: Matrices}{p_end}
+{synopt:{cmd:e(b)}}the estimates, one column for each{p_end}
+{synopt:{cmd:e(se)}}their standard errors{p_end}
+{synopt:{cmd:e(table)}}one column for each estimate; the rows {cmd:b}, {cmd:se}, {cmd:t}, {cmd:pvalue}, {cmd:ll}, {cmd:ul}, {cmd:df} and {cmd:crit}, as {cmd:r(table)} after an estimation command of Stata; {cmd:ll} and {cmd:ul} are the bounds of the table{p_end}
+{synopt:{cmd:e(pline)}}the poverty line of each estimate{p_end}
+{synopt:{cmd:e(est)}, {cmd:e(std)}}the estimates and their standard errors in one column{p_end}
+
+{pstd}
+After {cmd:ipov exppc, pline(41099) hsize(size) hgroup(zone)}, {cmd:display _b[Rural]} gives the headcount of the rural area, and {cmd:matrix list e(table)} the table with its bounds. The standard error of a difference between two groups needs their covariance: {help dipov} gives it.{p_end}
+
 {marker references}{...}
 {title:References}
 

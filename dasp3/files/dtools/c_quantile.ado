@@ -4,6 +4,10 @@
 capture program drop c_quantile
 program define c_quantile, rclass
 version 15
+* the estimates of the user (e()) are put aside, and given back at the end: a curve does not clear them; with xval(), the curve writes its own
+tempname _ue
+_estimates hold `_ue', restore nullok
+global dasp_hold "`_ue'"
 _dasp_dcv c_quantile `0'
 return add
 end

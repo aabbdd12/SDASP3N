@@ -616,7 +616,7 @@ local fr = `fr_1'+`fr_2'
 	
 
 
-	  di _n as text in white "{col 5}Index            :  `index' indices"
+	  di _n as result "{col 5}Index            :  `index' indices"
        if ("`rank1'"!="")    di as text     "{col 5}Ranking variable :  `rank1'"
        if ("`hsize'"!="")   di as text     "{col 5}Household size   :  `hsize'"
        if ("`hweight'"!="") di as text     "{col 5}Sampling weight  :  `hweight'"

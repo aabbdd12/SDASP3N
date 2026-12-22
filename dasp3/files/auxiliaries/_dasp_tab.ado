@@ -31,6 +31,16 @@ program define _dasp_tab
 		mata: _dt_new(`columns', st_local("glab"), strtoreal("`level'"))
 		exit
 	}
+	* keep: the tables drawn from now on are kept, for _dasp_epost (the results in e())
+	if "`what'" == "keep" {
+		mata: _dt_keepon()
+		exit
+	}
+	* collect: the estimates of the tables kept, in _dasp_tb (the Mata functions of an ado-file are private to it: _dasp_epost calls this)
+	if "`what'" == "collect" {
+		mata: _dt_collect()
+		exit
+	}
 	if "`what'" == "numfmt" {
 		local c 0
 		foreach f of local 0 {
@@ -213,6 +223,7 @@ void _dt_draw()
 	}
 	if (!first) { _dt_new(_dt_T.nc, _dt_T.group, _dt_T.level); return; }
 
+	_dt_store()
 	// Estimate, STE, LB, UB: the same columns as ipov and ineq
 	e = 0
 	for (i=1; i<=n; i++) if (K[i] == "T") for (j=2; j<=nc-3; j++)
@@ -339,5 +350,124 @@ void _dt_draw()
 	printf("{txt}{hline %f}{c BT}{hline %f}\n", w1+2, tw)
 	if (nse) printf("{txt}Standard errors in parentheses.\n")
 	_dt_new(_dt_T.nc, _dt_T.group, _dt_T.level)
+}
+// the tables kept for e(): _dasp_tab keep starts the list, each table drawn is added to it, _dasp_epost (_dt_collect) reads it
+void _dt_keepon()
+{
+	pointer() scalar p
+	if ((p = findexternal("_dt_kept")) == NULL) p = crexternal("_dt_kept")
+	*p = J(1, 0, NULL)
+}
+pointer(struct _dt_tab scalar) scalar _dt_copy(struct _dt_tab scalar T)
+{
+	struct _dt_tab scalar C
+	C = T
+	return(&C)
+}
+void _dt_store()
+{
+	external struct _dt_tab scalar _dt_T
+	pointer() scalar p
+	if ((p = findexternal("_dt_kept")) == NULL) return
+	*p = (*p, _dt_copy(_dt_T))
+}
+// a name of Stata from a title: one _ between the words, none at the ends (I_X, dI_V_H_R)
+string scalar _dt_name(string scalar s)
+{
+	string scalar x
+	x = ustrregexra(ustrregexra(strtoname(s), "_+", "_"), "^_|_$", "")
+	return(x == "" ? "_" : strtoname(x))
+}
+// the estimates of the tables kept, in the matrix _dasp_tb (est se lb ub . . . . .), their names in the global dasp_tb_names; the degrees
+// of freedom from the bounds of the table (dasp_tb_df), the level and the side of the interval
+void _dt_collect()
+{
+	pointer() scalar p
+	pointer(struct _dt_tab scalar) scalar q
+	struct _dt_tab scalar T
+	string matrix S
+	real matrix N, R
+	string colvector K
+	string rowvector tit, used
+	string scalar nm, eq, eqs, full, base, names, lab, conf, ste
+	real scalar t, i, j, k, n, nc, first, e, ncol, b, se, lb, ub, df, lvl, a, crit, u, hasnum
+	real rowvector isest, sec
+	if ((p = findexternal("_dt_kept")) == NULL) return
+	R = J(0, 9, .); names = ""; used = J(1, 0, ""); df = .; lvl = .; conf = ""
+	ste = "^(STE|Std\. ?Err\.?)$"
+	for (t=1; t<=cols(*p); t++) {
+		q = (*p)[t]; T = *q
+		S = T.S; N = T.N; K = T.K; nc = T.nc; n = rows(K)
+		for (i=1; i<=n; i++) for (j=1; j<=nc; j++) S[i,j] = strtrim(S[i,j])
+		first = 0
+		for (i=1; i<=n; i++) if (!first & anyof(("D", "S", "G"), K[i])) first = i
+		if (!first) continue
+		if (lvl >= .) lvl = T.level
+		// the titles of the columns: the titles above the titles, then the lines of titles
+		tit = J(1, nc, "")
+		for (i=1; i<first; i++) {
+			if (K[i] == "O") for (j=2; j<=nc; j++) if (N[i,j] < . & S[i,j] != "") for (k=j; k<=min((nc, j+N[i,j]-1)); k++) tit[k] = strtrim(tit[k] + " " + S[i,j])
+			if (K[i] == "T") for (j=2; j<=nc; j++) if (S[i,j] != "") tit[j] = strtrim(tit[j] + " " + S[i,j])
+		}
+		// Estimate, STE, LB, UB; or every column of numbers that is not a standard error
+		e = 0
+		for (i=1; i<first; i++) if (K[i] == "T") for (j=2; j<=nc-3; j++) if (S[i,j+1] == "STE" & S[i,j+2] == "LB" & S[i,j+3] == "UB") e = j
+		isest = J(1, nc, 0); sec = J(1, nc, 0)
+		if (e) { isest[e] = 1; sec[e] = e + 1; }
+		else for (j=2; j<=nc; j++) {
+			if (ustrregexm(tit[j], ste)) continue
+			hasnum = 0
+			for (i=first; i<=n; i++) if (K[i] == "D" & S[i,1] != "" & N[i,j] < .) hasnum = 1
+			if (!hasnum) continue
+			isest[j] = 1
+			if (j < nc) if (ustrregexm(tit[j+1], ste)) sec[j] = j + 1
+		}
+		ncol = sum(isest)
+		eqs = ""
+		for (i=first; i<=n; i++) {
+			if (K[i] == "-") { eqs = ""; continue; }
+			if (K[i] == "G" | K[i] == "S") {
+				lab = ""
+				for (j=1; j<=nc; j++) if (S[i,j] != "") lab = lab + (lab == "" ? "" : " ") + S[i,j]
+				eqs = lab
+				continue
+			}
+			if (K[i] != "D") continue
+			nm = ustrregexra(S[i,1], "^[0-9]+ *: *", "")
+			if (nm == "") continue
+			for (j=2; j<=nc; j++) {
+				if (!isest[j] | N[i,j] >= .) continue
+				b = N[i,j]
+				if (sec[j]) se = N[i,sec[j]]
+				else se = (i < n ? (K[i+1] == "D" & S[i+1,1] == "" ? N[i+1,j] : .) : .)
+				lb = (e ? N[i,e+2] : .); ub = (e ? N[i,e+3] : .)
+				// the side of the interval and the degrees of freedom, from the first bounds
+				if (e & se > 0 & se < . & conf == "") {
+					conf = (lb < . & ub < . ? "ts" : (lb < . ? "lb" : (ub < . ? "ub" : "")))
+					if (conf != "") {
+						a = (conf == "ts" ? (100-T.level)/200 : (100-T.level)/100)
+						crit = (ub < . ? (ub - b)/se : (b - lb)/se)
+						df = round(_dt_df(crit, a))
+					}
+				}
+				// the equation: the column, when the table has several estimates; else the group of the rows or the section
+				eq = (ncol > 1 ? tit[j] : eqs)
+				base = (eq != "" ? _dt_name(eq) + ":" : "") + _dt_name(nm)
+				full = base; u = 1
+				while (anyof(used, full)) { u++; full = base + "_" + strofreal(u); }
+				used = used, full
+				names = names + " " + full
+				R = R \ (b, se, lb, ub, ., ., ., ., .)
+			}
+		}
+	}
+	rmexternal("_dt_kept")
+	if (rows(R) == 0) return
+	st_matrix("_dasp_tb", R)
+	st_global("dasp_tb_names", strtrim(names))
+	st_global("dasp_tb_kind", "one")
+	st_global("dasp_tb_df", (df < . ? strofreal(df) : ""))
+	st_global("dasp_tb_level", strofreal(lvl < . ? lvl : 95))
+	st_global("dasp_tb_conf", (conf == "" ? "ts" : conf))
 }
 end

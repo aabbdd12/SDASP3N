@@ -507,6 +507,12 @@ end;
 capture program drop dentropyg;
 program define dentropyg, eclass;
 version 9.2;
+/* the estimates of the user (e()) are put aside: given back at the end, unless the command leaves its own; the tables drawn are kept for e() */
+local _full0 `"`0'"';
+tempname _ue;
+_estimates hold `_ue', restore nullok;
+global dasp_hold "`_ue'";
+_dasp_tab keep;
 syntax varlist(min=1 max=1)[, HSize(varname) HGroup(varname) THETA(real 0) 
  STE(string) dec(int 6) LEVEL(real 95) DSTE(int 1)
 XFIL(string) XSHE(string) XLAN(string) XTIT(string) MODREP(string) DGRA(int 0) SGRA(string) EGRA(string) GVAL(string) *
@@ -527,6 +533,7 @@ if (r(N) > 0) {;
 preserve;
 _dasp_left `varlist' `hsize' `hgroup';
 dentropyg `0';
+capture _estimates drop `_ue';
 exit;
 };
 if ("`hgroup'"!="") _dasp_hgnum `hgroup';
@@ -924,5 +931,7 @@ matrix colnames `zz' = "Entropy	index"	"Population share"	"(mu_k/mu)^theta"	"Abs
 ereturn matrix totres = `zz' ;
 
 restore;
+/* the estimates of the tables, in e() */
+_dasp_epost dentropyg, tables title(`"The decomposition of the generalised entropy index by groups"') cmdline(`"dentropyg `_full0'"');
 end;
 

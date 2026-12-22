@@ -4,6 +4,10 @@
 capture program drop gicur
 program define gicur, rclass
 version 15
+* the estimates of the user (e()) are put aside, and given back at the end: a curve does not clear them; with xval(), the curve writes its own
+tempname _ue
+_estimates hold `_ue', restore nullok
+global dasp_hold "`_ue'"
 syntax namelist(min=2 max=2) [, CRV(int 1) *]
 * crv(4), crv(5) or crv(6): the growth of the generalised Lorenz curve, GL2(p)/GL1(p) - 1
 cpropoord `namelist', crv(`=cond(`crv' > 3, 5, 2)') gic `options'

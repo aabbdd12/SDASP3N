@@ -381,7 +381,7 @@ tempname table;
 	_dasp_tab strcolor . . yellow . . ;
 	_dasp_tab numcolor yellow yellow . yellow yellow ;
 	_dasp_tab numfmt %16.0g  %16.`dec'f  %16.`dec'f %16.`dec'f %16.`dec'f ;
-	                      di _n as text in white "{col 5}Index            :  `index'";
+	                      di _n as result "{col 5}Index            :  `index'";
                             di as text     "{col 5}Parameter alpha  :  `alpha'";
        if ("`hsize'"!="")   di as text     "{col 5}Household size   :  `hsize'";
        if ("`hweight'"!="") di as text     "{col 5}Sampling weight  :  `hweight'";
@@ -412,7 +412,7 @@ tempname table;
 	_dasp_tab strcolor . . yellow .  ;
 	_dasp_tab numcolor yellow yellow . yellow  ;
 	_dasp_tab numfmt %16.0g  %16.`dec'f  %16.`dec'f %16.`dec'f ;
-	                      di _n as text in white "{col 5}Main polarization components";  
+	                      di _n as result "{col 5}Main polarization components";  
       _dasp_tab sep, top;
 	_dasp_tab titles "`component'  " "Alienation   " "    Identification "	   "Correlation ";
 	

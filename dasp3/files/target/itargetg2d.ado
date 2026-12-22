@@ -505,6 +505,12 @@ end;
 capture program drop itargetg2d;
 program define itargetg2d, rclass sortpreserve;
 version 9.2;
+/* the estimates of the user (e()) are put aside: given back at the end, unless the command leaves its own; the tables drawn are kept for e() */
+local _full0 `"`0'"';
+tempname _ue;
+_estimates hold `_ue', restore nullok;
+global dasp_hold "`_ue'";
+_dasp_tab keep;
 syntax varlist(min=2)[,  
 HSize(varname)  hgroup(varname)  ALpha(real 0) PLINE1(real 10000) PLINE2(real 10000)
 IMPON(string)
@@ -1235,6 +1241,8 @@ replace `ste' =`STE`coda''[`k'] in `tt';
 matrix drop _A _B _C _D;
 	  
 
+/* the estimates of the tables, in e() */
+_dasp_epost itargetg2d, tables title(`"Poverty in two dimensions and the targeting of population groups"') cmdline(`"itargetg2d `_full0'"');
 end;
 
 

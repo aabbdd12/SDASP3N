@@ -358,8 +358,16 @@ end;
 capture program drop dfgtg2d;
 program define dfgtg2d, eclass;
 version 9.2;
+/* the estimates of the user (e()) are put aside: given back at the end, unless the command leaves its own; the tables drawn are kept for e() */
+local _full0 `"`0'"';
+tempname _ue;
+_estimates hold `_ue', restore nullok;
+global dasp_hold "`_ue'";
+_dasp_tab keep;
 preserve;
 _dfgtg2d_run `0';
+/* the estimates of the tables, in e() */
+_dasp_epost dfgtg2d, tables title(`"The change of the FGT index by groups: the sectoral decomposition"') cmdline(`"dfgtg2d `_full0'"');
 end;
 
 capture program drop _dfgtg2d_run;

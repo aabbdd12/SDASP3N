@@ -6,4 +6,5 @@ version 15
 _dasp_gpick `0'
 if (strpos(`"`0'"', ",") == 0) local 0 `"`0',"'
 _dasp_mean dimean `0' ginds(`_gind')
+ereturn local cmdline `"dimean `_full0'"'
 end

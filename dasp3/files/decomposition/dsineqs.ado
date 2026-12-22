@@ -142,6 +142,12 @@ end;
 capture program drop dsineqs;
 program define dsineqs, eclass;
 version 9.2;
+/* the estimates of the user (e()) are put aside: given back at the end, unless the command leaves its own; the tables drawn are kept for e() */
+local _full0 `"`0'"';
+tempname _ue;
+_estimates hold `_ue', restore nullok;
+global dasp_hold "`_ue'";
+_dasp_tab keep;
 syntax varlist(min=1)[, HSize(varname)  HGroup(varname) 
 INDEX(string)
 EPSilon(real 0.5)
@@ -162,6 +168,7 @@ if (r(N) > 0) {;
 preserve;
 _dasp_left `varlist' `hsize' `hgroup';
 dsineqs `0';
+capture _estimates drop `_ue';
 exit;
 };
 if ("`hgroup'"!="") _dasp_hgnum `hgroup';
@@ -371,5 +378,7 @@ forvalues k=1/$indica {;
 matrix colnames `_R' = Share Absolute Relative; cap matrix rownames `_R' = `varlist';
 ereturn clear; ereturn scalar total = `tineq'; ereturn matrix sources = `_R';
 
+/* the estimates of the tables, in e() */
+_dasp_epost dsineqs, tables title(`"The decomposition of inequality indices by sources of income, with the Shapley approach"') cmdline(`"dsineqs `_full0'"');
 end;  
 

@@ -214,6 +214,12 @@ end;
 capture program drop imoda;
 program define imoda, rclass;
 version 9.2;
+/* the estimates of the user (e()) are put aside: given back at the end, unless the command leaves its own; the tables drawn are kept for e() */
+local _full0 `"`0'"';
+tempname _ue;
+_estimates hold `_ue', restore nullok;
+global dasp_hold "`_ue'";
+_dasp_tab keep;
 syntax varlist(min=3 max=3 numeric)[,  
 HSize(varname)
 HGroup(varname)
@@ -784,6 +790,8 @@ if (`detail'==1) {;
 
 
 
+/* the estimates of the tables, in e() */
+_dasp_epost imoda, tables title(`"Multiple Overlapping Deprivation Analysis (MODA), with three dimensions"') cmdline(`"imoda `_full0'"');
 end;
 
 

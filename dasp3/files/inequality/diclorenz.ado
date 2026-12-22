@@ -70,6 +70,10 @@ end;
 capture program drop diclorenz;
 program define diclorenz, rclass;
 version 9.2;
+/* the estimates of the user (e()) are put aside, and given back at the end: a curve does not clear them; with xval(), the curve writes its own */
+tempname _ue;
+_estimates hold `_ue', restore nullok;
+global dasp_hold "`_ue'";
 syntax  namelist(min=2 max=2) [, ETHIC(string) 
 FILE1(string) FILE2(string)
 RANK1(string) RANK2(string) 
@@ -255,7 +259,7 @@ local w2 = cond("`type'"=="gen", "G", cond("`type'"=="abs", "A", "")) + cond("`r
 local what "`w2'_2(p) - `w1'_1(p)";
 local ttl "Difference between `=cond("`type'"=="gen", "generalised ", cond("`type'"=="abs", "absolute ", ""))'`tit' curves";
 mata: _dk_keep("_xvd", st_data((1, `np'), ("_corx", "_dif", "_std", "_lb", "_ub")));
-_dasp_xvtab _xvd, names(`"Difference"') values(`xval') xname(p) what(`what') title(`ttl') level(`level') conf(`conf') dec(`dec');
+_dasp_xvtab _xvd, cmd(diclorenz) names(`"Difference"') values(`xval') xname(p) what(`what') title(`ttl') level(`level') conf(`conf') dec(`dec');
 return add;
 exit;
 };

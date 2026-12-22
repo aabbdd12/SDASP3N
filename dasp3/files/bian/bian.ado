@@ -28,6 +28,12 @@ end;
 capture program drop bian
 program define bian, rclass
 version 15
+* the estimates of the user (e()) are put aside: given back at the end, unless the command leaves its own; the tables drawn are kept for e()
+local _full0 `"`0'"'
+tempname _ue
+_estimates hold `_ue', restore nullok
+global dasp_hold "`_ue'"
+_dasp_tab keep
 syntax varlist(min=1) [, HGroup(varname) HSize(varname) SGroup(string) DEC(int 3) DTAB1(int 1) DTAB2(int 1) DTAB3(int -1) ///
 	MAINLAB(string) APProach(int 1) BGEN(int 0) ///
 	FRQ1(varname) SZ1(varname) IN1(varname) DIN1(varname) LBS1(string) ///
@@ -257,6 +263,8 @@ foreach m in sh cr abe abu pb be {
 		return matrix se_`n' = _bi_s`m'
 	}
 }
+* the estimates of the tables, in e()
+_dasp_epost bian, tables title(`"bian"') cmdline(`"bian `_full0'"')
 end
 
 * one table of bian: the matrix of the estimates (rows: the groups, then all; columns: the sectors) and the one of their standard errors
@@ -285,7 +293,7 @@ if (`all') {
 _dasp_tab new, col(`=`nc' + 1') group(`hgroup') level(`level')
 _dasp_tab width `w'
 _dasp_tab numfmt `f'
-di _n as text in white "{col `=`nc' + 1'}`title'"
+di _n as result "{col `=`nc' + 1'}`title'"
 _dasp_tab sep, top
 _dasp_tab titles `t'
 _dasp_tab sep, mid

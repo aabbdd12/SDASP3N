@@ -13,6 +13,12 @@
 cap program drop hidja
 program define hidja, rclass
 version 15
+* the estimates of the user (e()) are put aside: given back at the end, unless the command leaves its own; the tables drawn are kept for e()
+local _full0 `"`0'"'
+tempname _ue
+_estimates hold `_ue', restore nullok
+global dasp_hold "`_ue'"
+_dasp_tab keep
 syntax varlist(min=2 max=2 numeric) [if] [in] [, HSize(varname numeric) HGroup(varname numeric) RHO(real 2) ///
        EPSilon(real 0.5) BANDwidth(real -1) RELAX(real 0) DEGree(int 3) SE(string) NREP(int 200) SEED(string) ///
        LEVEL(real 95) CONF(string) DEC(int 6) NODOTS]
@@ -210,5 +216,7 @@ matrix rownames `ste' = `rn' Population
 return matrix est = `est'
 if `nrep' > 0 return matrix ste = `ste'
 restore
+* the estimates of the tables, in e()
+_dasp_epost hidja, tables title(`"hidja"') cmdline(`"hidja `_full0'"')
 end
 

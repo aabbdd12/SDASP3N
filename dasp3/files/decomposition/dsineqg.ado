@@ -161,6 +161,12 @@ end;
 
 capture program drop dsineqg;
 program define dsineqg, eclass;
+/* the estimates of the user (e()) are put aside: given back at the end, unless the command leaves its own; the tables drawn are kept for e() */
+local _full0 `"`0'"';
+tempname _ue;
+_estimates hold `_ue', restore nullok;
+global dasp_hold "`_ue'";
+_dasp_tab keep;
 syntax varlist (min=1 max=1) [, HGroup(varname) HSize(varname) 
 INDEX(string) EPSilon(real 0.5) THETA(real 0.5)  DEC(int 6) DGRA(int 0) SGRA(string) EGRA(string) GVAL(string) *] ;
 local _full0 `"`0'"';
@@ -525,6 +531,8 @@ ereturn matrix groups = `_R';
 
 
 
+/* the estimates of the tables, in e() */
+_dasp_epost dsineqg, tables title(`"The decomposition of inequality indices by groups, with the Shapley approach"') cmdline(`"dsineqg `_full0'"');
 end;
     
 

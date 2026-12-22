@@ -168,6 +168,13 @@ groups. It can be used with the other commands of DASP. With {cmd:ered(1)}, the 
 person would receive with the perfect targeting.{p_end}
 
 
+{marker results}{...}
+{title:Stored results}
+
+{pstd}
+{cmd:ogtpr} stores in {cmd:e()} the estimates of its tables, in their order: {cmd:e(b)} and {cmd:e(se)}, the estimates and their standard errors, and {cmd:e(table)}, with the rows b, se, t, pvalue, ll, ul, df and crit, as the {cmd:r(table)} of Stata. The names come from the tables: the row, after the column as an equation when a table has several columns of estimates. After Example 1, the first one is {cmd:FGT_index:Wage_earner_public_sector}: {cmd:display _b[FGT_index:Wage_earner_public_sector]} gives the estimate, {cmd:display _se[FGT_index:Wage_earner_public_sector]} its standard error. Also {cmd:e(df_r)}, {cmd:e(level)}, {cmd:e(conf)}, {cmd:e(cmd)}, {cmd:e(cmdline)} and {cmd:e(title)}. The estimates of the user (a regression, for example) are put aside while {cmd:ogtpr} runs: they come back when it leaves no table of estimates.{p_end}
+
+
 {marker examples}{...}
 {title:Examples}
 

@@ -75,6 +75,12 @@ end;
 capture program drop dfgtg;
 program define dfgtg, rclass;
 version 9.2;
+/* the estimates of the user (e()) are put aside: given back at the end, unless the command leaves its own; the tables drawn are kept for e() */
+local _full0 `"`0'"';
+tempname _ue;
+_estimates hold `_ue', restore nullok;
+global dasp_hold "`_ue'";
+_dasp_tab keep;
 syntax varlist(min=1 max=1)[, HSize(varname) HGroup(varname) ALpha(real 0) 
 PLine(string) type(string) INDex(string)
 XFIL(string) XSHE(string)  XLAN(string) XTIT(string) MODREP(string)
@@ -108,6 +114,7 @@ if (r(N) > 0) {;
 preserve;
 _dasp_left `varlist' `hsize' `hgroup' `pline';
 dfgtg `0';
+capture _estimates drop `_ue';
 return add;
 exit;
 };
@@ -226,7 +233,7 @@ cap ereturn clear;
 	_dasp_tab numcolor yellow yellow . yellow yellow ;
 	_dasp_tab numfmt %16.0g  %16.`dec'f  %16.`dec'f %16.`dec'f %16.`dec'f;
 	di _n as text "{col 4} Decomposition of the FGT index by groups";
-                            di as text in white "{col 5}Poverty index   :  `norm'`ind'FGT index";
+                            di as result "{col 5}Poverty index   :  `norm'`ind'FGT index";
        if ("`hsize'"!="")   di as text     "{col 5}Household size  :  `hsize'";
        if ("`hweight'"!="") di as text     "{col 5}Sampling weight :  `hweight'";
        if ("`hgroup'"!="")  di as text     "{col 5}Group variable  :  `hgroup'";
@@ -378,6 +385,8 @@ local xfil = "`1'";
 cap matrix drop _vv _aa gn;
 
 restore;
+/* the estimates of the tables, in e() */
+_dasp_epost dfgtg, tables title(`"The decomposition of the FGT index by groups"') cmdline(`"dfgtg `_full0'"');
 end;
 
 

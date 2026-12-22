@@ -4,6 +4,10 @@
 capture program drop cdensity
 program define cdensity, rclass
 version 15
+* the estimates of the user (e()) are put aside, and given back at the end: a curve does not clear them; with xval(), the curve writes its own
+tempname _ue
+_estimates hold `_ue', restore nullok
+global dasp_hold "`_ue'"
 _dasp_dcv cdensity `0'
 return add
 end

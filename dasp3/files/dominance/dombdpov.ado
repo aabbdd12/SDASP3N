@@ -387,6 +387,11 @@ end;
 capture program drop dombdpov;
 program define dombdpov, rclass;
 version 9.2;
+/* the estimates of the user (e()) are put aside: given back at the end, unless the command leaves its own; the tables drawn are kept for e() */
+local _full0 `"`0'"';
+tempname _ue;
+_estimates hold `_ue', restore nullok;
+global dasp_hold "`_ue'";
 
 syntax  namelist(min=4 max=4) [, 
 FILE1(string) FILE2(string) 

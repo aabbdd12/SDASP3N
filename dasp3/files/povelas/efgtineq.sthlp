@@ -168,6 +168,9 @@ efgtineq income, hgroup(sector) hsize(hhsize) alpha(1) pline(10000)
 {synopt:{cmd:e(est)}}the estimates, one row for each variable or group{p_end}
 {synopt:{cmd:e(std)}}their standard errors{p_end}
 
+{pstd}
+{cmd:efgtineq} stores in {cmd:e()} the estimates of its tables, in their order: {cmd:e(b)} and {cmd:e(se)}, the estimates and their standard errors, and {cmd:e(table)}, with the rows b, se, t, pvalue, ll, ul, df and crit, as the {cmd:r(table)} of Stata. The names come from the tables: the row, after the column as an equation when a table has several columns of estimates. After Example 1, the first one is {cmd:Sector_1}: {cmd:display _b[Sector_1]} gives the estimate, {cmd:display _se[Sector_1]} its standard error. Also {cmd:e(df_r)}, {cmd:e(level)}, {cmd:e(conf)}, {cmd:e(cmd)}, {cmd:e(cmdline)} and {cmd:e(title)}. The estimates of the user (a regression, for example) are put aside while {cmd:efgtineq} runs: they come back when it leaves no table of estimates.{p_end}
+
 
 {marker references}{...}
 {title:References}

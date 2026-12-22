@@ -206,7 +206,7 @@ local tmatna `tmatna' _ms_pop
 	   if "`index'" == "ede"    local indexa = "EDE-FGT";
 	   if "`index'" == "watts"  local indexa = "Watts";
 	   if "`index'" == "sst"    local indexa = "SST";
-   	  di _n as text in white "{col 5}Index            :  `indexa' index"
+   	  di _n as result "{col 5}Index            :  `indexa' index"
        if ("`hsize'"!="")   di as text     "{col 5}Household size   :  `hsize'"
        if ("`hweight'"!="") di as text     "{col 5}Sampling weight  :  `hweight'"
        if ("`hgroup'"!="")  di as text     "{col 5}Group variable(s):  `hgroup'"

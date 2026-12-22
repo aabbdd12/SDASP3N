@@ -164,7 +164,7 @@ if (`dec' < 0) {
 local c1t "{col 5}"
 local c2t "{col 26}:  "
 local what = cond(`prop', "proportion (share of the population)", "mean" + cond("`hgroup'" != "" & !`two', " of `names'", ""))
-di _n as text in white "`c1t'Estimate`c2t'`what'"
+di _n as result "`c1t'Estimate`c2t'`what'"
 if (!`two') {
 	if ("`hsize'" != "") di as text "`c1t'Household size`c2t'`hsize'"
 	if ("`W1'" != "") di as text "`c1t'Sampling weight`c2t'`W1'"
@@ -223,7 +223,16 @@ forvalues g = 1/`G' {
 }
 if (!`prop') local rn `rn' `=cond(`two' | `G', "population", "`names'")'
 matrix rownames _dasp_M1 = `rn'
-ereturn clear
+* imean and iprop: the estimates of the table in e() (_dasp_epost); dimean and diprop, the matrices of before
+if (!`two') {
+	quietly count
+	_dasp_epost `cmd', n(`r(N)') title(`=cond(`prop', "Proportion", "Mean")')
+}
+else {
+	global dasp_tb_df1 "`df1'"
+	global dasp_tb_df2 "`df`dists''"
+	_dasp_epost `cmd', title(`=cond(`prop', "Difference between two distributions: proportion", "Difference between two distributions: mean")')
+}
 tempname A B C T
 local tt = invttail(`df', (100 - `level')/100/cond("`conf'" == "ts", 2, 1))
 if (!`two') {

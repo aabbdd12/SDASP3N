@@ -9,6 +9,11 @@
 capture program drop povsp
 program define povsp, rclass
 version 15
+* the estimates of the user (e()) are put aside: given back at the end, unless the command leaves its own; the tables drawn are kept for e()
+local _full0 `"`0'"'
+tempname _ue
+_estimates hold `_ue', restore nullok
+global dasp_hold "`_ue'"
 syntax varlist(min=2 numeric), PLine(real) [HSize(varname numeric) HGroup(varname numeric) ///
        RULE(string) HAZard TRans(numlist min=2 max=2 integer >=1) NQ(integer 4) DEC(integer 4) ///
        GRaph(numlist integer >=1 <=4)]
@@ -524,6 +529,22 @@ if "`graph'" != "" {
     }
 }
 
+* the estimates in e() (_dasp_epost): the tables 1 (times:) and 2 (chronic:)
+capture matrix drop _dasp_tb
+local tbn ""
+foreach M in `T1' `T2' {
+    local eq = cond("`M'" == "`T1'", "times", "chronic")
+    local rn : rownames `M'
+    forvalues i = 1/`=rowsof(`M')' {
+        matrix _dasp_tb = nullmat(_dasp_tb) \ (`M'[`i', 1], `M'[`i', 2], ., ., ., ., ., ., .)
+        local tbn `tbn' `eq':`: word `i' of `rn''
+    }
+}
+global dasp_tb_names "`tbn'"
+global dasp_tb_kind "one"
+global dasp_tb_df "`df'"
+global dasp_tb_level "95"
+global dasp_tb_conf "ts"
 return scalar N = `nobs'
 return scalar T = `T'
 return scalar pline = `pline'
@@ -531,6 +552,8 @@ return scalar df_r = `df'
 return matrix times = `T1'
 return matrix chronic = `T2'
 restore
+* the estimates of the tables, in e()
+_dasp_epost povsp, n(`nobs') title(`"Poverty over time, counted by periods: the spells approach"') cmdline(`"povsp `_full0'"')
 end
 
 capture program drop _povsp_head

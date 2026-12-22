@@ -223,7 +223,7 @@ if (`point') {
 	local ew = cond("`cmd'" == "cdf", "F(y)", cond("`cmd'" == "c_quantile", "Q(p)`=cond("`type'" == "nor", " / mean", cond("`type'" == "abs", " - mean", ""))'", cond("`type'" == "dde", "df(y)/dy", "f(y)")))
 	local et = cond("`cmd'" == "cdf", "cumulative distribution function", cond("`cmd'" == "c_quantile", "quantile curve", cond("`type'" == "dde", "derivative of the density", "density")))
 	if ("`hgroup'" == "" & `K' == 1) local nms `"`"`1'"'"'
-	_dasp_xvtab `ms', names(`nms') values(`xval') xname(`xn') what(`ew') title(`et') group(`hgroup') `=cond(`withp', "pop", "")' hsize(`hsize') ///
+	_dasp_xvtab `ms', cmd(`cmd') names(`nms') values(`xval') xname(`xn') what(`ew') title(`et') group(`hgroup') `=cond(`withp', "pop", "")' hsize(`hsize') ///
 		level(`level') conf(`conf') dec(`dec') `=cond("`cmd'" == "cdensity", "band(`H')", "")' `=cond("`cmd'" == "cdf", "share", "")' ///
 		`=cond(`adapt' > 0, "notel(Bandwidth) notev(adaptive, sensitivity `=string(`adapt')')", "")'
 	return add

@@ -64,6 +64,12 @@ end;
 capture program drop ogtpr;
 program define ogtpr, rclass;
 version 9.2;
+/* the estimates of the user (e()) are put aside: given back at the end, unless the command leaves its own; the tables drawn are kept for e() */
+local _full0 `"`0'"';
+tempname _ue;
+_estimates hold `_ue', restore nullok;
+global dasp_hold "`_ue'";
+_dasp_tab keep;
 syntax varlist(min=1)[,  HSize(varname) HGroup(varname) ALpha(real 0)  PLine(real 100000)  TRANS(real 100000)  PART(int 0) PARTItion(string) DEC(int 3) ered(real 0)];
 /* without partition(): adaptive, as in DAAP; a part() given asks for the grid */
 if ("`partition'"=="" & `part'==0) local partition "adaptive";
@@ -324,6 +330,8 @@ di _n as text "{col 1} Targeting by transfers and poverty status";
 tab `poor' `rtran' [aw=`fw'], cell nofreq ;
 
 
+/* the estimates of the tables, in e() */
+_dasp_epost ogtpr, tables title(`"The optimal targeting of population groups for poverty reduction"') cmdline(`"ogtpr `_full0'"');
 end;
 
 

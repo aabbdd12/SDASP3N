@@ -89,6 +89,12 @@ end;
 capture program drop dmdafs;
 program define dmdafs, eclass;
 version 9.2;
+/* the estimates of the user (e()) are put aside: given back at the end, unless the command leaves its own; the tables drawn are kept for e() */
+local _full0 `"`0'"';
+tempname _ue;
+_estimates hold `_ue', restore nullok;
+global dasp_hold "`_ue'";
+_dasp_tab keep;
 syntax varlist(min=1)[,  
 HSize(varname)
 dec(int 3)
@@ -117,6 +123,7 @@ if (r(N) > 0) {;
 preserve;
 _dasp_left `varlist' `hsize';
 dmdafs `0';
+capture _estimates drop `_ue';
 exit;
 };
 
@@ -446,4 +453,6 @@ local xfil = "`1'";
 };
 
 
+/* the estimates of the tables, in e() */
+_dasp_epost dmdafs, tables title(`"The decomposition of the index of Alkire and Foster by dimensions"') cmdline(`"dmdafs `_full0'"');
 end; 

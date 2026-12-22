@@ -235,6 +235,13 @@ observations left out. The indices 2 and 4 divide the line by the value: an obse
 out, and counted.{p_end}
 
 
+{marker results}{...}
+{title:Stored results}
+
+{pstd}
+{cmd:imdpov} stores in {cmd:e()} the estimates of its tables, in their order: {cmd:e(b)} and {cmd:e(se)}, the estimates and their standard errors, and {cmd:e(table)}, with the rows b, se, t, pvalue, ll, ul, df and crit, as the {cmd:r(table)} of Stata. The names come from the tables: the row, after the column as an equation when a table has several columns of estimates. After Example 1, the first one is {cmd:Pop_share:Population}: {cmd:display _b[Pop_share:Population]} gives the estimate, {cmd:display _se[Pop_share:Population]} its standard error. Also {cmd:e(df_r)}, {cmd:e(level)}, {cmd:e(conf)}, {cmd:e(cmd)}, {cmd:e(cmdline)} and {cmd:e(title)}. The estimates of the user (a regression, for example) are put aside while {cmd:imdpov} runs: they come back when it leaves no table of estimates.{p_end}
+
+
 {marker examples}{...}
 {title:Examples}
 

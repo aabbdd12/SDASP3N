@@ -94,6 +94,12 @@ end;
 capture program drop efgtine;
 program define efgtine, rclass;
 version 9.2;
+/* the estimates of the user (e()) are put aside: given back at the end, unless the command leaves its own; the tables drawn are kept for e() */
+local _full0 `"`0'"';
+tempname _ue;
+_estimates hold `_ue', restore nullok;
+global dasp_hold "`_ue'";
+_dasp_tab keep;
 syntax varlist [,   
 HSize(string) 
 HGroup(varname)
@@ -118,6 +124,7 @@ if (r(N) > 0) {;
 preserve;
 _dasp_left `varlist' `hsize' `hgroup';
 efgtine `0';
+capture _estimates drop `_ue';
 return add;
 exit;
 };
@@ -294,8 +301,8 @@ tempname table;
         _dasp_tab strcolor . . ;
         _dasp_tab numcolor yellow yellow  ;
         _dasp_tab numfmt %16.0g  %16.`dec'f  ;
-                              if ("`est'"=="elas") di _n as text in white "{col 5}Elasticity of total poverty with respect to inequality.";
-if ("`est'"=="smelas") di _n as text in white "{col 5}Semi-elasticity: the change of the poverty index when the Gini index increases by `perc'%.";
+                              if ("`est'"=="elas") di _n as result "{col 5}Elasticity of total poverty with respect to inequality.";
+if ("`est'"=="smelas") di _n as result "{col 5}Semi-elasticity: the change of the poverty index when the Gini index increases by `perc'%.";
        if ("`hsize'"!="")   di as text     "{col 5}Household size  :  `hsize'";
        if ("`hweight'"!="") di as text     "{col 5}Sampling weight :  `hweight'";
        if ("`hgroup'"!="")  di as text     "{col 5}Group variable  :  `hgroup'";
@@ -328,8 +335,8 @@ tempname table;
         _dasp_tab strcolor . . . . ;
         _dasp_tab numcolor yellow yellow yellow yellow   ;
         _dasp_tab numfmt %16.0g  %16.`dec'f %16.`dec'f  %16.`dec'f    ;
-                            if ("`est'"=="elas") di _n as text in white "{col 5}Elasticity of total poverty with respect to inequality.";
-if ("`est'"=="smelas") di _n as text in white "{col 5}Semi-elasticity: the change of the poverty index when the Gini index increases by `perc'%.";
+                            if ("`est'"=="elas") di _n as result "{col 5}Elasticity of total poverty with respect to inequality.";
+if ("`est'"=="smelas") di _n as result "{col 5}Semi-elasticity: the change of the poverty index when the Gini index increases by `perc'%.";
        if ("`hsize'"!="")   di as text     "{col 5}Household size  :  `hsize'";
        if ("`hweight'"!="") di as text     "{col 5}Sampling weight :  `hweight'";
        if ("`hgroup'"!="")  di as text     "{col 5}Group variable  :  `hgroup'";
@@ -526,4 +533,6 @@ graph export `"`egra'"', replace;
 
 };// end
 
+/* the estimates of the tables, in e() */
+_dasp_epost efgtine, tables title(`"The effect of inequality on poverty: three approaches"') cmdline(`"efgtine `_full0'"');
 end;

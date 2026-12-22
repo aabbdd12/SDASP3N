@@ -278,6 +278,12 @@ end;
 capture program drop itargetc;
 program define itargetc, rclass;
 version 9.2;
+/* the estimates of the user (e()) are put aside: given back at the end, unless the command leaves its own; the tables drawn are kept for e() */
+local _full0 `"`0'"';
+tempname _ue;
+_estimates hold `_ue', restore nullok;
+global dasp_hold "`_ue'";
+_dasp_tab keep;
 syntax varlist(min=1)[,  
 HSize(varname)  clist(varlist)  ALpha(real 0) PLINE(real 10000)
 IMPON(string)
@@ -775,6 +781,8 @@ graph export `"`egra'"', replace;
 
 
 
+/* the estimates of the tables, in e() */
+_dasp_epost itargetc, tables title(`"Poverty and the targeting of the components of income"') cmdline(`"itargetc `_full0'"');
 end;
 
 

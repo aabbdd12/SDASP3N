@@ -99,7 +99,7 @@ capture scalar drop _dk_dmn _dk_dmx _dk_dy1
 local c1 "{col 5}"
 local c2 "{col 28}:  "
 if (`pov') {
-	di _n as text in white "`c1'Poverty dominance`c2'order `order': " cond(`order' == 1, "the poverty headcount", cond(`order' == 2, "the poverty gap", "the squared poverty gap")) " (alpha = `=`order' - 1')"
+	di _n as result "`c1'Poverty dominance`c2'order `order': " cond(`order' == 1, "the poverty headcount", cond(`order' == 2, "the poverty gap", "the squared poverty gap")) " (alpha = `=`order' - 1')"
 	local t1 "From the line"
 	local t2 "To the line"
 	local t3 "Less poverty in"
@@ -109,7 +109,7 @@ if (`pov') {
 }
 else {
 	local lo = ("`rank1'`rank2'" == "")
-	di _n as text in white "`c1'Inequality dominance`c2'" cond("`type'" == "gen", "generalised ", cond("`type'" == "abs", "absolute ", "")) cond(`lo', "Lorenz curves", "Lorenz and concentration curves")
+	di _n as result "`c1'Inequality dominance`c2'" cond("`type'" == "gen", "generalised ", cond("`type'" == "abs", "absolute ", "")) cond(`lo', "Lorenz curves", "Lorenz and concentration curves")
 	local t1 "From the percentile"
 	local t2 "To the percentile"
 	local t3 "Lower curve"

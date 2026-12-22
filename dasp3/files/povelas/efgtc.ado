@@ -183,6 +183,12 @@ end;
 capture program drop efgtc;
 program define efgtc, rclass;
 version 9.0;
+/* the estimates of the user (e()) are put aside: given back at the end, unless the command leaves its own; the tables drawn are kept for e() */
+local _full0 `"`0'"';
+tempname _ue;
+_estimates hold `_ue', restore nullok;
+global dasp_hold "`_ue'";
+_dasp_tab keep;
 syntax varlist(min=1)[, ETHIC(string) TOT(varname) HSize(varname)  HGroup(varname) ALpha(real 0) PLine(real 0) prc(real 1) type(string) dist(string) INDex(string) STE(string) dec(int 6) CI(real 5)  APPR(string)];
 if ("`tot'"=="") {;
 di as err "option tot() is required: the variable of the total income";
@@ -199,6 +205,7 @@ if (r(N) > 0) {;
 preserve;
 _dasp_left `varlist' `hsize' `tot' `hgroup';
 efgtc `0';
+capture _estimates drop `_ue';
 return add;
 exit;
 };
@@ -638,6 +645,8 @@ return matrix est = `RS';
 
 
 restore;
+/* the estimates of the tables, in e() */
+_dasp_epost efgtc, tables title(`"The elasticity of poverty with respect to the inequality of the sources of income"') cmdline(`"efgtc `_full0'"');
 end;
 
 

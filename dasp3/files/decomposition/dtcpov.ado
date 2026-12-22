@@ -322,8 +322,8 @@ local sbcfgt = (el(cc,1,1))^0.5
 
 
 #delim ;
-      disp in white "     "_col(5)"- Decomposition of total poverty into transient and chronic components.     ";
-      disp in white "     "_col(5)"- Jalan and Ravallion approach (1998).      ";
+      disp as result "     "_col(5)"- Decomposition of total poverty into transient and chronic components.     ";
+      disp as result "     "_col(5)"- Jalan and Ravallion approach (1998).      ";
 if ("`cbias'"=="") {;
  tempname table;
 	_dasp_tab new, col(3) group(`hgroup') level(`level');
@@ -331,10 +331,10 @@ if ("`cbias'"=="") {;
 	_dasp_tab strcolor . . yellow  ;
 	_dasp_tab numcolor yellow yellow . ;
 	_dasp_tab numfmt %16.0g  %16.`dec'f  %16.`dec'f ;
-      disp in white " Poverty line      :" _col(25) in yellow %8.2f `pline';       				 
-      disp in white " alpha             :" _col(25) in yellow %8.2f `alpha' ;
-      disp in white " # of observations :" _col(25) in yellow %8.0f $obsa;
-      disp in white " # of periods      :" _col(25) in yellow %8.0f `np';
+      disp as result " Poverty line      :" _col(25) in yellow %8.2f `pline';       				 
+      disp as result " alpha             :" _col(25) in yellow %8.2f `alpha' ;
+      disp as result " # of observations :" _col(25) in yellow %8.0f $obsa;
+      disp as result " # of periods      :" _col(25) in yellow %8.0f `np';
       _dasp_tab sep, top;
 	_dasp_tab titles "Components  " "Estimate"  "STE "  ;
       _dasp_tab sep, mid;
@@ -354,10 +354,10 @@ if ("`cbias'"=="anal" | "`cbias'"=="boot") {;
 	_dasp_tab strcolor . . yellow yellow yellow  ;
 	_dasp_tab numcolor yellow yellow . . . ;
 	_dasp_tab numfmt %16.0g  %16.`dec'f  %16.`dec'f %16.`dec'f  %16.`dec'f ;
-      disp in white " Poverty line      :" _col(25) in yellow %8.2f `pline';       				 
-      disp in white " alpha             :" _col(25) in yellow %8.2f `alpha' ;
-      disp in white " # of observations :" _col(25) in yellow %8.0f $obsa;
-      disp in white " # of periods      :" _col(25) in yellow %8.0f `np';
+      disp as result " Poverty line      :" _col(25) in yellow %8.2f `pline';       				 
+      disp as result " alpha             :" _col(25) in yellow %8.2f `alpha' ;
+      disp as result " # of observations :" _col(25) in yellow %8.0f $obsa;
+      disp as result " # of periods      :" _col(25) in yellow %8.0f `np';
       _dasp_tab sep, top;
       _dasp_tab over "" "With bias correction" 2 "Without bias correction" 2; 
       _dasp_tab width  16|16 16|16 16 ;
@@ -669,8 +669,8 @@ local sccalpha = (el(cc,1,1))^0.5
 
 
 #delim ;
-      disp in white "     "_col(5)"- Decomposition of total poverty into transient and chronic components.     ";
-      disp in white "     "_col(5)"- Duclos, Araar and Giles (2010) approach.      ";
+      disp as result "     "_col(5)"- Decomposition of total poverty into transient and chronic components.     ";
+      disp as result "     "_col(5)"- Duclos, Araar and Giles (2010) approach.      ";
 if ("`cbias'"=="") {;
  tempname table;
 	_dasp_tab new, col(3) group(`hgroup') level(`level');
@@ -678,10 +678,10 @@ if ("`cbias'"=="") {;
 	_dasp_tab strcolor . . yellow  ;
 	_dasp_tab numcolor yellow yellow . ;
 	_dasp_tab numfmt %16.0g  %16.`dec'f  %16.`dec'f ;
-      disp in white " Poverty line      :" _col(25) in yellow %8.2f `pline';       				 
-      disp in white " alpha             :" _col(25) in yellow %8.2f `alpha' ;
-      disp in white " # of observations :" _col(25) in yellow %8.0f $obsa;
-      disp in white " # of periods      :" _col(25) in yellow %8.0f `np';
+      disp as result " Poverty line      :" _col(25) in yellow %8.2f `pline';       				 
+      disp as result " alpha             :" _col(25) in yellow %8.2f `alpha' ;
+      disp as result " # of observations :" _col(25) in yellow %8.0f $obsa;
+      disp as result " # of periods      :" _col(25) in yellow %8.0f `np';
       _dasp_tab sep, top;
 	_dasp_tab titles "Components  " "Estimate"  "STE "  ;
       _dasp_tab sep, mid;
@@ -704,10 +704,10 @@ if ("`cbias'"=="anal" | "`cbias'"=="boot") {;
 	_dasp_tab strcolor . . yellow yellow yellow  ;
 	_dasp_tab numcolor yellow yellow . . . ;
 	_dasp_tab numfmt %16.0g  %16.`dec'f  %16.`dec'f %16.`dec'f  %16.`dec'f ;
-      disp in white " Poverty line      :" _col(25) in yellow %8.2f `pline';       				 
-      disp in white " alpha             :" _col(25) in yellow %8.2f `alpha' ;
-      disp in white " # of observations :" _col(25) in yellow %8.0f $obsa;
-      disp in white " # of periods      :" _col(25) in yellow %8.0f `np';
+      disp as result " Poverty line      :" _col(25) in yellow %8.2f `pline';       				 
+      disp as result " alpha             :" _col(25) in yellow %8.2f `alpha' ;
+      disp as result " # of observations :" _col(25) in yellow %8.0f $obsa;
+      disp as result " # of periods      :" _col(25) in yellow %8.0f `np';
       _dasp_tab sep, top;
       _dasp_tab over "" "With bias correction" 2 "Without bias correction" 2; 
       _dasp_tab width  16|16 16|16 16 ;
@@ -755,6 +755,12 @@ set more off;
 capture program drop dtcpov ;
 program define dtcpov, rclass;
 version 9.2;
+/* the estimates of the user (e()) are put aside: given back at the end, unless the command leaves its own; the tables drawn are kept for e() */
+local _full0 `"`0'"';
+tempname _ue;
+_estimates hold `_ue', restore nullok;
+global dasp_hold "`_ue'";
+_dasp_tab keep;
 syntax varlist(min=1) [,  HSize(varname) PLine(real -1) ALpha(real -1) APPRoach(string) CBIas(string) NRep (int 100) Cens(string) DEC(int 3)] ;
 if (`pline'==-1) {; di as error "pline() is needed: the poverty line."; exit 198; };
 if (`alpha'==-1) {; di as error "alpha() is needed: the parameter of the FGT index (2, for example)."; exit 198; };
@@ -770,6 +776,7 @@ if (r(N) > 0) {;
 preserve;
 _dasp_left `varlist' `hsize';
 dtcpov `0';
+capture _estimates drop `_ue';
 return add;
 exit;
 };
@@ -806,6 +813,8 @@ return scalar ccalpha =r(ccalpha);
 };
 };
 
+/* the estimates of the tables, in e() */
+_dasp_epost dtcpov, tables title(`"Chronic and transient poverty"') cmdline(`"dtcpov `_full0'"');
 end;
 
 

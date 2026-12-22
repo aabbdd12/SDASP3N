@@ -13,4 +13,5 @@ if (r(N) > 0) {
 	_dasp_left `varlist' `hsize'
 }
 _dasp_mean iprop `varlist', hsize(`hsize') `options' ginds(`_gind')
+ereturn local cmdline `"iprop `_full0'"'
 end

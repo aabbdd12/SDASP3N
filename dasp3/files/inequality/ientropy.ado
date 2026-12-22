@@ -281,7 +281,7 @@ tempname table;
 	_dasp_tab strcolor . . yellow . . ;
 	_dasp_tab numcolor yellow yellow . yellow yellow ;
 	_dasp_tab numfmt %16.0g  %16.`dec'f  %16.`dec'f %16.`dec'f %16.`dec'f ;
-	                      di _n as text in white "{col 5}Index            :  `index' index";
+	                      di _n as result "{col 5}Index            :  `index' index";
                             di as text     "{col 5}Parameter theta  :  `theta'";
        if ("`hsize'"!="")   di as text     "{col 5}Household size   :  `hsize'";
        if ("`hweight'"!="") di as text     "{col 5}Sampling weight  :  `hweight'";

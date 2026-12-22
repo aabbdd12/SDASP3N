@@ -458,7 +458,7 @@ matrix _ms_pop = _ms_1_pop, _ms_2_pop,difp
 
 
 	  
-	  di _n as text in white "{col 5}Index           {col 25}: `indexa' indices"
+	  di _n as result "{col 5}Index           {col 25}: `indexa' indices"
        if ("`hsize1'"!="" &)   di as text     "{col 5}Household size 1 {col 25}: `hsize1'"  
        if ("`hsize2'"!="")   di as text       "{col 5}Household size 2 {col 25}: `hsize2'"
        if ("`hweight1'"!="") di as text       "{col 5}Sampling weight 1 {col 25}: `hweight1'"
@@ -477,6 +477,9 @@ if ("`hgroup'" ~= "" ) {
                                local pop = 1
 
 
+* the degrees of freedom of each distribution, for e(table) (_dasp_epost); one sample: those of the difference
+global dasp_tb_df1 "`fr_1'"
+global dasp_tb_df2 "`fr_2'"
 _dis_dasp_table_2d  `tmatna' ,  df(`fr')   level(`level') conf(`conf') hgroup(`hgroup') dec1(`dec1') dec2(`dec2')  gro(`gro') pop(`pop') file1(`file1') file2(`file2') test(`test') index(`index')
 
 

@@ -110,7 +110,7 @@ matrix rownames _ms_pop = `varlist'
 	if "`type'" == "abs" local index = cond(`isconc', "Absolute concentration", "Absolute Gini")
 	else                 local index = cond(`isconc', "Concentration", "Gini")
 
-	  di _n as text in white "{col 5}Index            :  `index' index"
+	  di _n as result "{col 5}Index            :  `index' index"
        if ("`rank'"!="")    di as text     "{col 5}Ranking variable :  `rank'"
        if ("`hsize'"!="")   di as text     "{col 5}Household size   :  `hsize'"
        if ("`hweight'"!="") di as text     "{col 5}Sampling weight  :  `hweight'"

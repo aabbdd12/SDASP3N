@@ -4,6 +4,12 @@
 capture program drop imdi
 program define imdi, eclass
 	version 15
+* the estimates of the user (e()) are put aside: given back at the end, unless the command leaves its own; the tables drawn are kept for e()
+local _full0 `"`0'"'
+tempname _ue
+_estimates hold `_ue', restore nullok
+global dasp_hold "`_ue'"
+_dasp_tab keep
 	syntax varlist(min=1 max=12 numeric) [, ETHIC(string) HSize(varname) HGroup(varname) LAMBDA(string) ///
 		lam1(string) lam2(string) lam3(string) lam4(string) lam5(string) lam6(string) ///
 		lam7(string) lam8(string) lam9(string) lam10(string) lam11(string) lam12(string) ///
@@ -14,6 +20,7 @@ program define imdi, eclass
 		preserve
 		_dasp_left `varlist' `hsize' `hgroup'
 		imdi `0'
+		capture _estimates drop `_ue'
 		exit
 	}
 _dasp_ethic "`ethic'" `0'
@@ -139,6 +146,8 @@ _dasp_ethic "`ethic'" `0'
 	ereturn matrix contrib = `C'
 	ereturn matrix std = `std'
 	ereturn matrix est = `est'
+* the estimates of the tables, in e()
+_dasp_epost imdi, tables title(`"The hybrid index of multidimensional inequality"') cmdline(`"imdi `_full0'"')
 end
 
 version 15

@@ -311,6 +311,9 @@ cnpe size, xvar(exppc) xval(41099)
 {p2col 5 14 18 2: Macros}{p_end}
 {synopt:{cmd:r(xval)}}with {cmd:xval()}: the values{p_end}
 
+{pstd}
+With {cmd:xval()} and the standard errors, {cmd:cnpe} also stores the estimates of its table in {cmd:e()}, as the indices do: {cmd:e(b)}, {cmd:e(se)} and {cmd:e(table)} (the rows b, se, t, pvalue, ll, ul, df and crit), one column for each curve and each value; with several values, each value is an equation, named by the value (p = 0.5 gives p_0_5:). Also {cmd:e(xval)}, the values, and {cmd:e(df_r)}, {cmd:e(level)}, {cmd:e(conf)}, {cmd:e(cmd)}, {cmd:e(title)}. Without {cmd:xval()}, {cmd:cnpe} leaves {cmd:e()} as it was: the estimates of a regression, for example, stay.{p_end}
+
 
 {marker references}{...}
 {title:References}

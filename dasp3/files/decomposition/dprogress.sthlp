@@ -45,6 +45,8 @@ weights, best set in survey design). {p_end}
 
 {p 2 8} {cmd:xtit}   To indicate the name of the table of the Excel file. {p_end}
 
+{p 2 8} {cmd:xlan}   Select "fr" for the titles of the Excel file in French. {p_end}
+
 
 {p 2 8} {cmd:dgra}   Select "1" to display the graph of the decomposition: one bar for each tax, its contribution to the Kakwani index. By default, no graph. {p_end}
 
@@ -55,6 +57,13 @@ weights, best set in survey design). {p_end}
 {p 2 8} {cmd:gcol}   The colours: gcol(soft), by default; gcol(vivid); or gcol(gray), for printing. A number from 1 to 100 is their intensity, and 100 the full colour: gcol(soft 60), or gcol(60) for the vivid colours. {p_end}
 
 {p 2 4} With a graph, the options of {help twoway} are accepted, for example title() or ytitle(). {p_end}
+
+{marker results}{...}
+{title:Stored results}
+
+{pstd}
+{cmd:dprogress} stores in {cmd:e()} the estimates of its tables, in their order: {cmd:e(b)} and {cmd:e(se)}, the estimates and their standard errors, and {cmd:e(table)}, with the rows b, se, t, pvalue, ll, ul, df and crit, as the {cmd:r(table)} of Stata. The names come from the tables: the row, after the column as an equation when a table has several columns of estimates. After Example 1, the first one is {cmd:Tax_Share:IVA_en_Comida_y_Bebidas_con_equi}: {cmd:display _b[Tax_Share:IVA_en_Comida_y_Bebidas_con_equi]} gives the estimate, {cmd:display _se[Tax_Share:IVA_en_Comida_y_Bebidas_con_equi]} its standard error. Also {cmd:e(df_r)}, {cmd:e(level)}, {cmd:e(conf)}, {cmd:e(cmd)}, {cmd:e(cmdline)} and {cmd:e(title)}. The estimates of the user (a regression, for example) are put aside while {cmd:dprogress} runs: they come back when it leaves no table of estimates.{p_end}
+
 
 {title:Examples}
 

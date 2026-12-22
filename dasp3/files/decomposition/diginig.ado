@@ -356,6 +356,12 @@ end;
 
 cap program drop diginig;
 program define diginig, rclass;
+/* the estimates of the user (e()) are put aside: given back at the end, unless the command leaves its own; the tables drawn are kept for e() */
+local _full0 `"`0'"';
+tempname _ue;
+_estimates hold `_ue', restore nullok;
+global dasp_hold "`_ue'";
+_dasp_tab keep;
 syntax varlist (min=1 max=1) [, 
 HGroup(varname) HSize(varname)  STE(string) dec(int 4)
 LEVEL(real 95) DSTE(int 1) TYPE(string)
@@ -752,5 +758,7 @@ return scalar between = `betw';
 return scalar overlap = `residue';
 //===============
 
+/* the estimates of the tables, in e() */
+_dasp_epost diginig, tables title(`"The decomposition of the Gini index by groups"') cmdline(`"diginig `_full0'"');
 end;
 

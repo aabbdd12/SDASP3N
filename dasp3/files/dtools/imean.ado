@@ -12,4 +12,5 @@ if (r(N) > 0) {
 	_dasp_left `varlist' `hsize' `hgroup'
 }
 _dasp_mean imean `varlist', hsize(`hsize') hgroup(`hgroup') `options' ginds(`_gind')
+ereturn local cmdline `"imean `_full0'"'
 end

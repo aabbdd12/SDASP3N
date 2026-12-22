@@ -13,6 +13,11 @@
 capture program drop povul
 program define povul, rclass
 version 15
+* the estimates of the user (e()) are put aside: given back at the end, unless the command leaves its own; the tables drawn are kept for e()
+local _full0 `"`0'"'
+tempname _ue
+_estimates hold `_ue', restore nullok
+global dasp_hold "`_ue'"
 syntax varlist(min=2 numeric fv), PLine(real) [HSize(varname numeric) HGroup(varname numeric) ///
        TWOstage VLine(real -1) TEST(varname numeric) VGEN(name) DREGres DEC(integer 4) ///
        VModel(string) BWidth(real -1) COMpare FGT]
@@ -530,7 +535,20 @@ if "`compare'" != "" {
 }
 return scalar df_r = `df'
 return scalar fgls = `fgls'
+* the estimates in e() (_dasp_epost): the results of the table, est and ste
+capture matrix drop _dasp_tb
+forvalues i = 1/`=colsof(`RR')' {
+    matrix _dasp_tb = nullmat(_dasp_tb) \ (`RR'[1, `i'], `RR'[2, `i'], ., ., ., ., ., ., .)
+}
+global dasp_tb_names : colnames `RR'
+global dasp_tb_kind "one"
+global dasp_tb_df "`df'"
+global dasp_tb_level "95"
+global dasp_tb_conf "ts"
+local _N = `nobs'
 return matrix results = `RR'
+* the estimates of the tables, in e()
+_dasp_epost povul, n(`_N') title(`"Vulnerability to poverty, from one survey"') cmdline(`"povul `_full0'"')
 end
 
 capture program drop _povul_head

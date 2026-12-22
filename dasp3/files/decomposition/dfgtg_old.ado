@@ -193,7 +193,7 @@ cap ereturn clear;
 	_dasp_tab numcolor yellow yellow . yellow yellow ;
 	_dasp_tab numfmt %16.0g  %16.`dec'f  %16.`dec'f %16.`dec'f %16.`dec'f;
 	di _n as text "{col 4} Decomposition of the FGT index by groups";
-                            di as text in white "{col 5}Poverty index   :  `norm'`ind'FGT index";
+                            di as result "{col 5}Poverty index   :  `norm'`ind'FGT index";
        if ("`hsize'"!="")   di as text     "{col 5}Household size  :  `hsize'";
        if ("`hweight'"!="") di as text     "{col 5}Sampling weight :  `hweight'";
        if ("`hgroup'"!="")  di as text     "{col 5}Group variable  :  `hgroup'";

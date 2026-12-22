@@ -154,7 +154,7 @@ dipola exppc exppc, file1(file_1994) hsize1(size) file2(file_1998) hsize2(size) 
 
 
 
-{p 0 4}  {cmd:Example 2:}  Estimating the difference between the Foster and Wolfson indices of male- and female-headed households (1998), and testing whether the difference is significant. {p_end}. {p_end}
+{p 0 4}  {cmd:Example 2:}  Estimating the difference between the Foster and Wolfson indices of male- and female-headed households (1998), and testing whether the difference is significant. {p_end}
 
 sysuse bkf98I, clear
 dipola exppc exppc, hsize1(size) cond1(sex==1) hsize2(size) cond2(sex==2)  test(0) inisave(myexample) index(fw)
@@ -179,6 +179,33 @@ Foster, J. and Wolfson, M. (2010). "Polarization and the Decline of the Middle C
 
 
 {marker authors}{...}
+{title:Stored results}
+
+{pstd}
+{cmd:dipola} stores in {cmd:e()} the estimates of its table: the index of the population. Each one is three times in {cmd:e(b)}: the estimate of the first distribution in the equation {cmd:d1}, that of the second one in {cmd:d2}, and the difference in {cmd:diff}, as in {cmd:d1:Rural}, {cmd:d2:Rural} and {cmd:diff:Rural}.{p_end}
+
+{synoptset 20 tabbed}{...}
+{p2col 5 20 24 2: Scalars}{p_end}
+{synopt:{cmd:e(df_r)}}the degrees of freedom of the difference{p_end}
+{synopt:{cmd:e(level)}}the confidence level{p_end}
+{synopt:{cmd:e(alpha)}}the parameter alpha, with {cmd:index(der)}{p_end}
+
+{p2col 5 20 24 2: Macros}{p_end}
+{synopt:{cmd:e(cmd)}}{cmd:dipola}{p_end}
+{synopt:{cmd:e(cmdline)}}the command as typed{p_end}
+{synopt:{cmd:e(title)}}the estimate{p_end}
+{synopt:{cmd:e(index)}}the option {cmd:index()}{p_end}
+{synopt:{cmd:e(conf)}}the type of interval: {cmd:ts}, {cmd:lb} or {cmd:ub}{p_end}
+
+{p2col 5 20 24 2: Matrices}{p_end}
+{synopt:{cmd:e(b)}}the estimates, one column for each{p_end}
+{synopt:{cmd:e(se)}}their standard errors{p_end}
+{synopt:{cmd:e(table)}}one column for each estimate; the rows {cmd:b}, {cmd:se}, {cmd:t}, {cmd:pvalue}, {cmd:ll}, {cmd:ul}, {cmd:df} and {cmd:crit}, as {cmd:r(table)} after an estimation command of Stata; each distribution with its degrees of freedom{p_end}
+{synopt:{cmd:e(d1)}, {cmd:e(d2)}}the first distribution and the second one: estimate, standard error, bounds and degrees of freedom{p_end}
+
+{pstd}
+After the first example, {cmd:display _b[diff:Population]} gives the change of the polarization index.{p_end}
+
 {title:Authors}
 
 {pstd}

@@ -4,6 +4,10 @@
 capture program drop cpropoorp
 program define cpropoorp, rclass
 version 15
+* the estimates of the user (e()) are put aside, and given back at the end: a curve does not clear them; with xval(), the curve writes its own
+tempname _ue
+_estimates hold `_ue', restore nullok
+global dasp_hold "`_ue'"
 syntax namelist(min=2 max=2) [, FILE1(string) FILE2(string) HSize1(string) HSize2(string) COND1(string) COND2(string) ///
 	ORDER(real 1) APP(string) CONS(real 0) TYPE(string) MIN(string) MAX(string) PARTition(string) LEVEL(real 95) CONF(string) ///
 	LRES(int 0) DEC(string) SRES(string) DGRA(int 1) DHOL(int 1) SGRA(string) EGRA(string) XVAL(string) *]
@@ -80,7 +84,7 @@ local al = `order' - 1
 local p2 = cond("`app'" == "abs", cond(`cons' == 0, "z", "z + `cons'"), "z μ{subscript:2}/μ{subscript:1}")
 if (`xv') {
 	mata: _dk_keep("_xvd", st_data(., ("_pline", "_dif", "_std", "_lb", "_ub")))
-	_dasp_xvtab _xvd, names(`"Difference"') values(`xval') xname(z) what(`=cond("`app'" == "abs", cond(`cons' == 0, "P_2(z)", "P_2(z + `cons')"), "P_2(z m2/m1)")' - P_1(z), `=uchar(945)' = `al') title(`=cond("`app'" == "abs", "Absolute", "Relative")' pro-poor curve) level(`level') conf(`conf') dec(`dec')
+	_dasp_xvtab _xvd, cmd(cpropoorp) names(`"Difference"') values(`xval') xname(z) what(`=cond("`app'" == "abs", cond(`cons' == 0, "P_2(z)", "P_2(z + `cons')"), "P_2(z m2/m1)")' - P_1(z), `=uchar(945)' = `al') title(`=cond("`app'" == "abs", "Absolute", "Relative")' pro-poor curve) level(`level') conf(`conf') dec(`dec')
 	return add
 	exit
 }

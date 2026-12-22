@@ -121,7 +121,7 @@ if ("`hgroup'"  != "") {
  local _glab : label (`hgroup') `gnumber'
  local _glab "`hgroup' = `_glab'"
  qui keep if `hgroup' == `gnumber'
- disp _newline in white " `_glab'"
+ disp _newline as result " `_glab'"
 }
 
 qui gen `fw'=`hw'*`hs'
@@ -315,25 +315,25 @@ local  ERI =  (`ERI'   - `beta'*`corr')
 
       set more off
       disp in green _newline "{hline 70}"
-      disp in white "     "_col(5)" Esteban, Gradin and Ray (1999) polarization index"  
+      disp as result "     "_col(5)" Esteban, Gradin and Ray (1999) polarization index"  
       disp in green "{hline 70}" 
-      disp in white " Variable          :" _col(25) in yellow "`1'"
-      if ("`hsize'"   != "") disp in white " Household size    :" _col(25) in yellow "`hsize'"
-      if ("`hweight'" != "") disp in white " Sampling weight   :" _col(25) in yellow "`hweight'"
-      if ("`hgroup'"  != "") disp in white " Population group  :" _col(25) in yellow "`_glab'"
-      disp in white " Alpha             :" _col(25) in yellow %8.2f `alpha'
-      disp in white " Beta              :" _col(25) in yellow %8.2f `beta'				 
-      disp in white " Number of groups  :" _col(25) in yellow %8.0f `ng'  
+      disp as result " Variable          :" _col(25) in yellow "`1'"
+      if ("`hsize'"   != "") disp as result " Household size    :" _col(25) in yellow "`hsize'"
+      if ("`hweight'" != "") disp as result " Sampling weight   :" _col(25) in yellow "`hweight'"
+      if ("`hgroup'"  != "") disp as result " Population group  :" _col(25) in yellow "`_glab'"
+      disp as result " Alpha             :" _col(25) in yellow %8.2f `alpha'
+      disp as result " Beta              :" _col(25) in yellow %8.2f `beta'				 
+      disp as result " Number of groups  :" _col(25) in yellow %8.0f `ng'  
       disp in green "{hline 70}"
       dis "Optimal partition of groups:" _continue
       tabdis Group, cellvar(L_Bound U_Bound Average Prop) concise format(%24.3f) cellwidth(14)
 
       disp in green "{hline 50}" 
-      disp in white " Gini(f)             :" _col(25) in yellow %8.6f `est1'
-      disp in white " Gini(rho*)          :" _col(25) in yellow %8.6f `est2'				 
-      disp in white " Error               :" _col(25) in yellow %8.2f `error' "%" 
+      disp as result " Gini(f)             :" _col(25) in yellow %8.6f `est1'
+      disp as result " Gini(rho*)          :" _col(25) in yellow %8.6f `est2'				 
+      disp as result " Error               :" _col(25) in yellow %8.2f `error' "%" 
       disp in green "{hline 50}" 
-      disp in white " EGR Index           :" _col(25) in yellow %8.6f `ERI'  
+      disp as result " EGR Index           :" _col(25) in yellow %8.6f `ERI'  
       disp in green "{hline 50}" 
 
 

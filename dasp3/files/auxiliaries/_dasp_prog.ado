@@ -169,7 +169,7 @@ quietly {
 				local ms `Mpop' `ms'
 				local nms `"`"Population"' `nms'"'
 			}
-			noi _dasp_xvtab `ms', names(`nms') values(`xval') xname(p) what(`=subinstr(subinstr("`ytitle'", "{sub:", "_", .), "}", "", .)') title(`title') group(`hgroup') ///
+			noi _dasp_xvtab `ms', cmd(`cmd') names(`nms') values(`xval') xname(p) what(`=subinstr(subinstr("`ytitle'", "{sub:", "_", .), "}", "", .)') title(`title') group(`hgroup') ///
 				`=cond(`withp', "pop", "")' hsize(`hsize') level(`level') conf(`conf') dec(`dec') rank(`rank')
 			return add
 			exit

@@ -116,7 +116,7 @@ local tmatna `tmatna' _ms_pop
 
 	  
 	   local index = "Atkinson";
-   	  di _n as text in white "{col 5}Index            :  `index' index"
+   	  di _n as result "{col 5}Index            :  `index' index"
                             di as text     "{col 5}Epsilon          :  `epsilon'"
        if ("`hsize'"!="")   di as text     "{col 5}Household size   :  `hsize'"
        if ("`hweight'"!="") di as text     "{col 5}Sampling weight  :  `hweight'"

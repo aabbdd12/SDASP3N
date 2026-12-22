@@ -282,6 +282,12 @@ end;
 capture program drop efgtineq;
 program define efgtineq, eclass;
 version 9.2;
+/* the estimates of the user (e()) are put aside: given back at the end, unless the command leaves its own; the tables drawn are kept for e() */
+local _full0 `"`0'"';
+tempname _ue;
+_estimates hold `_ue', restore nullok;
+global dasp_hold "`_ue'";
+_dasp_tab keep;
 syntax varlist(min=1)[, HSize(varname) HGroup(varname) 
 ALpha(real 0) PLine(real 0) 
 CONF(string)
@@ -298,6 +304,7 @@ if (r(N) > 0) {;
 preserve;
 _dasp_left `varlist' `hsize' `hgroup';
 efgtineq `0';
+capture _estimates drop `_ue';
 exit;
 };
 if ("`hgroup'"!="") _dasp_hgnum `hgroup';
@@ -436,7 +443,7 @@ tempname table;
 	_dasp_tab strcolor . . yellow . .  ;
 	_dasp_tab numcolor yellow yellow . yellow yellow  ;
 	_dasp_tab numfmt %16.0g  %16.`dec'f  %16.`dec'f %16.`dec'f %16.`dec'f;
-	                      di _n as text in white "{col 5}Elasticity of total poverty with respect to inequality.";
+	                      di _n as result "{col 5}Elasticity of total poverty with respect to inequality.";
        if ("`hsize'"!="")   di as text     "{col 5}Household size  :  `hsize'";
        if ("`hweight'"!="") di as text     "{col 5}Sampling weight :  `hweight'";
        if ("`hgroup'"!="")  di as text     "{col 5}Group variable  :  `hgroup'";
@@ -486,6 +493,8 @@ ereturn matrix est = `ES';
 ereturn matrix std = `ST';
 
 restore;
+/* the estimates of the tables, in e() */
+_dasp_epost efgtineq, tables title(`"The elasticity of poverty with respect to inequality"') cmdline(`"efgtineq `_full0'"');
 end;
 
 

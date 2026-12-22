@@ -4,6 +4,10 @@
 capture program drop cpoverty
 program define cpoverty, rclass
 version 15
+* the estimates of the user (e()) are put aside, and given back at the end: a curve does not clear them; with xval(), the curve writes its own
+tempname _ue
+_estimates hold `_ue', restore nullok
+global dasp_hold "`_ue'"
 syntax varlist(min=1) [, HSize(varname) PLine(string) HGroup(varname) MIN(real 0) MAX(real 1) CURVE(string) TYPE(string) DIF(string) POP(string) ///
 	PARTition(string) LRES(int 0) DEC(string) SRES(string) DGRA(int 1) SGRA(string) EGRA(string) CONF(string) LEVEL(real 95) DCI(string) XVAL(string) *]
 /* the observations with a missing value are left out, with a warning; the command then runs on the others */
@@ -12,6 +16,7 @@ if (r(N) > 0) {
 	preserve
 	_dasp_left `varlist' `hsize' `hgroup'
 	cpoverty `0'
+	capture _estimates drop `_ue'
 	return add
 	exit
 }
@@ -151,7 +156,7 @@ quietly {
 				local ms `Mpop' `ms'
 				local nms `"`"Population"' `nms'"'
 			}
-			noi _dasp_xvtab `ms', names(`nms') values(`xval') xname(p) what(`ytitle') title(`title' (z = `pline')) group(`hgroup') ///
+			noi _dasp_xvtab `ms', cmd(cpoverty) names(`nms') values(`xval') xname(p) what(`ytitle') title(`title' (z = `pline')) group(`hgroup') ///
 				`=cond(`withp', "pop", "")' hsize(`hsize') level(`level') conf(`conf') dec(`dec')
 			return add
 			return scalar pline = `pline'

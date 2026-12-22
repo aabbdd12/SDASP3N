@@ -66,6 +66,20 @@ genjobcvar   `0';
 if "`index'" == "qr" | "`index'" == "sr" {;
 genjobine  `0';
 };
+/* the results in e(): the estimates of the table */
+local _isc = ("`rank'"!="" & !("`rank'"=="`: word 1 of `varlist''" & `: word count `varlist''==1));
+local _ti = cond(`_isc', "Concentration index", "Gini index");
+if ("`index'"=="agini") local _ti = cond(`_isc', "Absolute concentration index", "Absolute Gini index");
+if ("`index'"=="conc") local _ti "Concentration index";
+if ("`index'"=="aconc") local _ti "Absolute concentration index";
+if ("`index'"=="atk") local _ti "Atkinson index";
+if ("`index'"=="entropy") local _ti "Generalised entropy index";
+if ("`index'"=="covar") local _ti "Coefficient of variation";
+if ("`index'"=="qr") local _ti "Quantile ratio";
+if ("`index'"=="sr") local _ti "Share ratio";
+qui count;
+_dasp_epost ineq, n(`r(N)') title(`"`_ti'"') index(`index');
+ereturn local cmdline `"ineq `_full0'"';
   
 
 end;
