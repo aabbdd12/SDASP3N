@@ -407,7 +407,7 @@ MIN2(real 0) MAX2(real 10000) PAR2(int 20)
 TITLE(string)
 SGEMF(string)
 TGR(int 1)
-GIFTIT(int 1)
+
 WIRE WIREframe MESH DGRA(int 1) DEC(int 6) SGRA(string) CUT(string)
 ];
 /* The two distributions are copied in two frames, dropped at the end of the command (an error too). */

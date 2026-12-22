@@ -285,16 +285,23 @@ syntax varlist(min=1)[,
 HSize(varname)
 HGroup(varname)
 dec(int 3)
-alpha(real 1)  beta(real 1) gamma(real 1) DCUT(real 0.5)
+    DCUT(real 0.5)
 PL1(real 0)  PL2(real 0) PL3(real 0) PL4(real 0) PL5(real 0) PL6(real 0) PL7(real 0)  PL8(real 0) PL9(real 0) PL10(real 0) 
-AL1(real 0)  AL2(real 0) AL3(real 0) AL4(real 0) AL5(real 0) AL6(real 0) AL7(real 0)  AL8(real 0) AL9(real 0) AL10(real 0)
-A1(real 1)   A2(real 1)  A3(real 1)  A4(real 1)  A5(real 1)  A6(real 1) A7(real 1)   A8(real 1)  A9(real 1)  A10(real 1) 
-B1(real 0)   B2(real 0)  B3(real 0)  B4(real 0)  B5(real 0)  B6(real 0) B7(real 0)   B8(real 0)  B9(real 0)  B10(real 0)  
+           
+                    
+                     
 W1(real 1)   W2(real 1)  W3(real 1)  W4(real 1)  W5(real 1)  W6(real 1) W7(real 1)   W8(real 1)  W9(real 1)  W10(real 1) 
-XFIL(string) XSHE(string) XLAN(string) XTIT1(string) XTIT2(string) XTIT3(string) XTIT4(string) MODREP(string)
+XFIL(string)  XLAN(string) XTIT1(string) XTIT2(string) XTIT3(string) XTIT4(string) MODREP(string)
 CONF(string)
 LEVEL(real 95) DSTE(int 1) DGRA(int 0) SGRA(string) EGRA(string) *
-];
+];/* options of earlier versions that did nothing: refused */
+foreach _o in alpha beta gamma xshe al1 al2 al3 al4 al5 al6 al7 al8 al9 al10 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 b1 b2 b3 b4 b5 b6 b7 b8 b9 b10 {;
+	if regexm(lower(`" `options' "'), "[ ]`_o'([(]|[ ])") {;
+		di as error "option `_o'() not allowed";
+		exit 198;
+	};
+};
+
 if ("`hgroup'"=="") {;
 di as err "option hgroup() is required: the variable of the groups";
 exit 198;
@@ -393,8 +400,7 @@ if ( "`hsize'"!="") qui replace `_ths'=`hsize';
 
 dmdafg_af `varlist', hsize(`_ths') nembarg($indica) dec(`dec') 
 pl1(`pl1')  pl2(`pl2') pl3(`pl3') pl4(`pl4') pl5(`pl5') pl6(`pl6') pl7(`pl7') pl8(`pl8') pl9(`pl9') pl10(`pl10')
-w1(`w1')  w2(`w2') w3(`w3') w4(`w4') w5(`w5') w6(`w6') w7(`w7') w8(`w8') w9(`w9') w10(`w10')
-alpha(`alpha')  dcut(`dcut')
+w1(`w1')  w2(`w2') w3(`w3') w4(`w4') w5(`w5') w6(`w6') w7(`w7') w8(`w8') w9(`w9') w10(`w10')  dcut(`dcut')
 conf(`conf') level(`level');
 
 
@@ -508,8 +514,7 @@ qui replace `Variable' = "`kk': `grlab`kk''" in `k1';
 dmdafg_af `varlist', hsize(`_ths') hgroup(`hgroup') gnumber(`kk') 
 nembarg($indica) dec(`dec') 
 pl1(`pl1')  pl2(`pl2') pl3(`pl3') pl4(`pl4') pl5(`pl5') pl6(`pl6') pl7(`pl7') pl8(`pl8') pl9(`pl9') pl10(`pl10')
-w1(`w1')  w2(`w2') w3(`w3') w4(`w4') w5(`w5') w6(`w6') w7(`w7') w8(`w8') w9(`w9') w10(`w10')
-alpha(`alpha')   dcut(`dcut')
+w1(`w1')  w2(`w2') w3(`w3') w4(`w4') w5(`w5') w6(`w6') w7(`w7') w8(`w8') w9(`w9') w10(`w10')   dcut(`dcut')
 conf(`conf') level(`level');
 qui replace `EST1'      = `r(est_PS)' in `k1';
 qui replace `EST1'      = `r(std_PS)' in `k2';

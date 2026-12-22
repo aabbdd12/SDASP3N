@@ -422,7 +422,7 @@ HGroup(varname)
 dec(int 3)
 INDex(int 1)
 NDIMS(int 1)
-alpha(real 1)  beta(real 1) gamma(real 1) DCUT(real 0.5)
+alpha(real 1)   gamma(real 1) DCUT(real 0.5)
 pinfo(string)
 PLV(varname) ALV(varname) AV(varname) WV(varname) BV(varname)
 PL1(real 0)  PL2(real 0) PL3(real 0) PL4(real 0) PL5(real 0) PL6(real 0) PL7(real 0)  PL8(real 0) PL9(real 0) PL10(real 0) 
@@ -607,7 +607,7 @@ al1(`al1')  al2(`al2') al3(`al3') al4(`al4') al5(`al5') al6(`al6')
 al7(`al7')  al8(`al8') al9(`al9') al10(`al10') 
 pinfo(`pinfo')
 pllist(`pllist') allist(`allist') alist(`alist') blist(`blist')
-alpha(`alpha') gamma(`gamma') beta(`beta') 
+alpha(`alpha') gamma(`gamma') 
 conf(`conf') level(`level');
 
 
@@ -730,7 +730,7 @@ al1(`al1')  al2(`al2') al3(`al3') al4(`al4') al5(`al5') al6(`al6')
 al7(`al7')  al8(`al8') al9(`al9') al10(`al10') 
 pinfo(`pinfo')
 pllist(`pllist') allist(`allist') alist(`alist') blist(`blist')
-alpha(`alpha')  gamma(`gamma') beta(`beta') conf(`conf') level(`level');
+alpha(`alpha')  gamma(`gamma') conf(`conf') level(`level');
 
 qui replace `Estimate' = `r(est)' in `k';
 qui replace `STE'      = `r(std)' in `k';

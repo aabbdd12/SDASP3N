@@ -224,7 +224,7 @@ syntax varlist(min=3 max=3 numeric)[,
 HSize(varname)
 HGroup(varname)
 dec(int 2)
-alpha(real 1)  
+  
 
 SN1(string)  SN2(string) SN3(string)
 PL1(real 0)  PL2(real 0) PL3(real 0)  

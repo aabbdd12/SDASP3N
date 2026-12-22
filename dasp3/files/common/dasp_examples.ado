@@ -386,7 +386,7 @@ end
 cap program drop ex_ipola_01
 program ex_ipola_01
 sysuse bkf98I, replace
-ipola exppc, hsize(size) hgroup(zone) index(der) inisave(myexample) fast(1) alpha(0.5) 
+ipola exppc, hsize(size) hgroup(zone) index(der) inisave(myexample) alpha(0.5) 
 end
 
 sysuse bkf98I
@@ -439,7 +439,7 @@ sysuse bkf94I,  replace
 save file_1994, replace
 sysuse bkf98I,  replace
 save file_1998, replace
-dipola exppc exppc, file1(file_1994) hsize1(size) file2(file_1998) hsize2(size) test(0) inisave(myexample) index(der) fast(1)
+dipola exppc exppc, file1(file_1994) hsize1(size) file2(file_1998) hsize2(size) test(0) inisave(myexample) index(der)
 end
 
 

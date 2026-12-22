@@ -5,8 +5,8 @@ version 9.2;
 _dasp_gpick `0';
 syntax varlist (min=1) [, ETHIC(string) HSize(varname) HWeight(varname) RANK(varname) 
 EPSIlon(real 0.5) THETA(real 1)  p1(real 0.1) p2(real -1) p3(real 0.8) p4(real 0.9) index(string) 
-HGroup(varlist)  GNumber(int -1) CI(real 5)  CONF(string) LEVEL(real 95)  DEC(int -1) dec1(int 4)  dec2(int 4)  TYPE(string) INISAVE(string)
-XFIL(string) XSHE(string)  XLAN(string) XTIT(string) MODREP(string)
+HGroup(varlist)   CI(real 5)  CONF(string) LEVEL(real 95)  DEC(int -1) dec1(int 4)  dec2(int 4)  TYPE(string) INISAVE(string)
+XFIL(string) XSHE(string)   XTIT(string) MODREP(string)
 ];
 /* the observations with a missing value are left out, with a warning; the command then runs on the others */
 qui _dasp_left `varlist' `hsize' `hweight' `rank' `hgroup', count;

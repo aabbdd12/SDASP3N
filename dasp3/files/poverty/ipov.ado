@@ -5,7 +5,7 @@ version 9.2;
 _dasp_gpick `0';
 syntax varlist(min=1)[, HSize(varname) HGroup(varlist) ALpha(real 0) PLine(string) 
 OPL(string) PROP(real 50) PERC(real 0.4) REL(string) type(string) INDex(string) CONF(string) LEVEL(real 95)  INISAVE(string)
- DEC(int -1) dec1(int 4)  dec2(int 4)  XFIL(string) XSHE(string)  XLAN(string) XTIT(string) MODREP(string)
+ DEC(int -1) dec1(int 4)  dec2(int 4)  XFIL(string) XSHE(string)   XTIT(string) MODREP(string)
 ];
 /* the observations with a missing value are left out, with a warning; the command then runs on the others */
 qui _dasp_left `varlist' `hsize' `pline' `hgroup', count;

@@ -14,7 +14,7 @@ HSize(varname)  HGroup(varname)
 CONF(string) LEVEL(real 95) DEC(int 6)
 INDEX(string)
 BAND(string) INISAVE(string) *
-ALpha(string) FAST(int 0) /* der, ip */
+ALpha(string)  /* der, ip */
 NG(int 4) Beta(real 1) NITR(int 16) PRCS(real 0.000001)  GNumber(string) /* egr */
 ];
 /* the observations with a missing value are left out, with a warning; the command then runs on the others */

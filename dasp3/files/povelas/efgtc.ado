@@ -189,7 +189,7 @@ tempname _ue;
 _estimates hold `_ue', restore nullok;
 global dasp_hold "`_ue'";
 _dasp_tab keep;
-syntax varlist(min=1)[, ETHIC(string) TOT(varname) HSize(varname)  HGroup(varname) ALpha(real 0) PLine(real 0) prc(real 1) type(string) dist(string) INDex(string) STE(string) dec(int 6) CI(real 5)  APPR(string)];
+syntax varlist(min=1)[, ETHIC(string) TOT(varname) HSize(varname)   ALpha(real 0) PLine(real 0) prc(real 1)  dist(string) INDex(string)  dec(int 6)   APPR(string)];
 if ("`tot'"=="") {;
 di as err "option tot() is required: the variable of the total income";
 exit 198;

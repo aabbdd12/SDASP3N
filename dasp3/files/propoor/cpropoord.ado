@@ -9,8 +9,15 @@ tempname _ue
 _estimates hold `_ue', restore nullok
 global dasp_hold "`_ue'"
 syntax namelist(min=2 max=2) [, FILE1(string) FILE2(string) HSize1(string) HSize2(string) COND1(string) COND2(string) ///
-	CRV(int 1) APP(string) TYPE(string) NONA(string) SMOOTH(string) BAND(real -1) MIN(string) MAX(string) PARTition(string) ///
+	CRV(int 1)  TYPE(string) NONA(string) SMOOTH(string) BAND(real -1) MIN(string) MAX(string) PARTition(string) ///
 	LEVEL(real 95) CONF(string) LRES(int 0) DEC(string) SRES(string) DGRA(int 1) DHOL(int 1) SGRA(string) EGRA(string) GIC XVAL(string) *]
+* options of earlier versions that did nothing: refused
+foreach _o in app {
+	if regexm(lower(`" `options' "'), "[ ]`_o'([(]|[ ])") {
+		di as error "option `_o'() not allowed"
+		exit 198
+	}
+}
 if (!inrange(`crv', 1, 6)) {
 	di as err "crv() must be 1, 2, 3 (with the quantiles) or 4, 5, 6 (with the generalised Lorenz curves)"
 	exit 198

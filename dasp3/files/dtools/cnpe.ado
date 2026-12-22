@@ -8,9 +8,15 @@ version 15
 tempname _ue
 _estimates hold `_ue', restore nullok
 global dasp_hold "`_ue'"
-syntax varlist(min=1 numeric) [, XVAR(varname numeric) HWeight(varname) HSize(varname numeric) HGroup(varname) BAND(string) ADAPT(string) FAST(string) SCATter(string) DOTSize(string) TYPE(string) APProach(string) ///
+syntax varlist(min=1 numeric) [, XVAR(varname numeric) HWeight(string) HSize(varname numeric) HGroup(varname) BAND(string) ADAPT(string) FAST(string) SCATter(string) DOTSize(string) TYPE(string) APProach(string) ///
 	MIN(string) MAX(string) RTYPE(string) XVAL(string) CONF(string) LEVEL(real 95) DCI(string) PARTition(string) POP(string) DIF(string) ///
 	LRES(int 0) DEC(string) SRES(string) VGEN(string) DGRA(int 1) SGRA(string) EGRA(string) *]
+* hweight() of earlier versions: the weight comes from svyset
+if ("`hweight'" != "") {
+	di as error "hweight() is not an option of DASP 3.10: the sampling weight comes from the survey design, "
+	di as error "for example: svyset psu [pweight=weight], strata(strata)"
+	exit 198
+}
 if ("`xvar'" == "") {
 	di as err "xvar() is required: the variable X of the regression E[Y|X]"
 	exit 198

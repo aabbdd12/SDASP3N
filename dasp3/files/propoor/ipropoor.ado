@@ -508,7 +508,7 @@ global dasp_hold "`_ue'";
 _dasp_tab keep;
 syntax  namelist(min=2 max=2) [, FILE1(string) FILE2(string) HSize1(string) 
 HSize2(string) ALpha(real 0) PLINE(real 0)  COND1(string) COND2(string) 
- type(string) CONF(string) LEVEL(real 95) DEC(int 6) boot(string)];
+ type(string) CONF(string) LEVEL(real 95) DEC(int 6) ];
 if (`pline' <= 0) {;
 di as err "pline() is required: the poverty line, above 0";
 exit 198;

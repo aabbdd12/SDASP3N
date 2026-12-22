@@ -101,8 +101,15 @@ dec(int 3)
 PL1(real 0)  PL2(real 0) PL3(real 0) PL4(real 0) PL5(real 0) PL6(real 0) PL7(real 0)  PL8(real 0) PL9(real 0) PL10(real 0) 
 W1(real 1)   W2(real 1)  W3(real 1)  W4(real 1)  W5(real 1)  W6(real 1) W7(real 1)   W8(real 1)  W9(real 1)  W10(real 1) 
 DCUT(real 0.5) 
-XFIL(string) XSHE(string) XLAN(string) XTIT1(string) XTIT2(string) XTIT3(string) XTIT4(string) MODREP(string)
-DGRA(int 0) SGRA(string) EGRA(string) *];
+XFIL(string)  XLAN(string) XTIT1(string) XTIT2(string) XTIT3(string) XTIT4(string) MODREP(string)
+DGRA(int 0) SGRA(string) EGRA(string) *];/* options of earlier versions that did nothing: refused */
+foreach _o in xshe {;
+	if regexm(lower(`" `options' "'), "[ ]`_o'([(]|[ ])") {;
+		di as error "option `_o'() not allowed";
+		exit 198;
+	};
+};
+
 _dasp_gask, dgra(`dgra') sgra(`sgra') egra(`egra') types(1 4) `options';
 local _gask = r(ask); local _gtype = r(type);
 local _nd : word count `varlist';

@@ -8,8 +8,14 @@ version 15
 tempname _ue
 _estimates hold `_ue', restore nullok
 global dasp_hold "`_ue'"
-syntax varlist(min=1) [, ETHIC(string) HWeight(varname) HSize(varname) HGroup(varname) RANK(varname) MIN(real 0) MAX(real 1) TYPE(string) ///
+syntax varlist(min=1) [, ETHIC(string) HWeight(string) HSize(varname) HGroup(varname) RANK(varname) MIN(real 0) MAX(real 1) TYPE(string) ///
 	DIF(string) PARTition(string) LRES(int 0) DEC(string) SRES(string) DGRA(int 1) SGRA(string) EGRA(string) POP(string) CONF(string) LEVEL(real 95) DCI(string) XVAL(string) *]
+* hweight() of earlier versions: the weight comes from svyset
+if ("`hweight'" != "") {
+	di as error "hweight() is not an option of DASP 3.10: the sampling weight comes from the survey design, "
+	di as error "for example: svyset psu [pweight=weight], strata(strata)"
+	exit 198
+}
 /* the observations with a missing value are left out, with a warning; the command then runs on the others */
 qui _dasp_left `varlist' `hsize' `hweight' `rank' `hgroup', count
 if (r(N) > 0) {

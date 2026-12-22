@@ -514,9 +514,16 @@ _estimates hold `_ue', restore nullok;
 global dasp_hold "`_ue'";
 _dasp_tab keep;
 syntax varlist(min=1 max=1)[, HSize(varname) HGroup(varname) THETA(real 0) 
- STE(string) dec(int 6) LEVEL(real 95) DSTE(int 1)
+  dec(int 6) LEVEL(real 95) DSTE(int 1)
 XFIL(string) XSHE(string) XLAN(string) XTIT(string) MODREP(string) DGRA(int 0) SGRA(string) EGRA(string) GVAL(string) *
-];
+];/* options of earlier versions that did nothing: refused */
+foreach _o in ste {;
+	if regexm(lower(`" `options' "'), "[ ]`_o'([(]|[ ])") {;
+		di as error "option `_o'() not allowed";
+		exit 198;
+	};
+};
+
 if ("`hgroup'"=="") {;
 di as err "option hgroup() is required: the variable of the groups";
 exit 198;

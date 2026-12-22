@@ -286,12 +286,19 @@ global dasp_hold "`_ue'";
 _dasp_tab keep;
 syntax varlist(min=1)[,  
 HSize(varname)  clist(varlist)  ALpha(real 0) PLINE(real 10000)
-IMPON(string)
+
 cnor(string)
 DEC(int 9)
 DSTE(int 1)
 type(string)  CONSTAM(real 1) PROP(real 100) LRES(int 0) SRES(string) DCI(string) LEVEL(real 95)
-CONF(string) DIF(string) MIN(string) MAX(string) DGRA(int 1) SGRA(string) EGRA(string) *];
+CONF(string) DIF(string) MIN(string) MAX(string) DGRA(int 1) SGRA(string) EGRA(string) *];/* options of earlier versions that did nothing: refused */
+foreach _o in impon {;
+	if regexm(lower(`" `options' "'), "[ ]`_o'([(]|[ ])") {;
+		di as error "option `_o'() not allowed";
+		exit 198;
+	};
+};
+
 
 _get_gropts , graphopts(`options') ;
 	local options `"`s(graphopts)'"';
@@ -381,7 +388,7 @@ if ("`clist'"!="") {;
 local label`f'   = "`k': ``k''";
 itargetc2 `inc', hweight(`hweight') 
 hsize(`hsize') component(``k'')   alpha(`alpha') pline(`pline')
-type(`type') impon(`impon') cnor(`cnor');
+type(`type') cnor(`cnor');
 
 
 local k1= (`k'-1)*2+1;

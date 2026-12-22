@@ -10,7 +10,7 @@ COND1(string)  COND2(string)
 CONF(string) LEVEL(real 95) DEC(int 6)
 INDEX(string)  TEST(string)
  INISAVE(string) *
-ALpha(real 0.5) FAST(int 0) BAND(string)
+ALpha(real 0.5)  BAND(string)
 
 ];
 

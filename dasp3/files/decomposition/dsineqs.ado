@@ -148,14 +148,21 @@ tempname _ue;
 _estimates hold `_ue', restore nullok;
 global dasp_hold "`_ue'";
 _dasp_tab keep;
-syntax varlist(min=1)[, HSize(varname)  HGroup(varname) 
+syntax varlist(min=1)[, HSize(varname)   
 INDEX(string)
 EPSilon(real 0.5)
 THETA(real 0.5)
 scale(string)
 DEC(int 6) 
 METHOD(string) DGRA(int 0) SGRA(string) EGRA(string) GVAL(string) *
-];
+];/* options of earlier versions that did nothing: refused */
+foreach _o in hgroup {;
+	if regexm(lower(`" `options' "'), "[ ]`_o'([(]|[ ])") {;
+		di as error "option `_o'() not allowed";
+		exit 198;
+	};
+};
+
 _dasp_gask, dgra(`dgra') sgra(`sgra') egra(`egra') types(1 2 3 4) `options';
 local _gask = r(ask); local _gtype = r(type);
 if (!inlist("`gval'", "", "legend", "graph")) {;

@@ -68,7 +68,14 @@ _inidis `1' `2' _F _w, nclass(`nclass') dist(`dist');
 if (`adjust'==1)  qui _expadj _y, group(`group') tmuk(`tmuk') weight(_w);
 
 /* Plotting the Lorenz graph (DASP must be installed)  */
-if (`lorenz'==1) clorenz `tmuk' _y , hweight(_w) legend(label(1 "line_45°"       ) label(2 "Aggregated data") label(3 "Ungrouped data"  ) ); 
+if (`lorenz'==1) {;
+/* the weights _w of the generated observations, through svyset (the weight of all the commands of DASP); the design of the user after */
+qui svyset;
+local _svs `"`r(settings)'"';
+qui svyset _n [pweight=_w];
+clorenz `tmuk' _y , legend(label(1 "line_45°"       ) label(2 "Aggregated data") label(3 "Ungrouped data"  ) );
+qui svyset `_svs';
+};
 
 /* The Lorenz curve of the generated data at the given percentiles */
 if (`dtab'==1) {;

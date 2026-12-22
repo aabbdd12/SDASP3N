@@ -513,11 +513,11 @@ global dasp_hold "`_ue'";
 _dasp_tab keep;
 syntax varlist(min=2)[,  
 HSize(varname)  hgroup(varname)  ALpha(real 0) PLINE1(real 10000) PLINE2(real 10000)
-IMPON(string)
+
 cnor(string)
 DEC(int 9)
 DSTE(int 1)
-type(string)  CONSTAM(real 1) PROP(real 1) LRES(int 0) SRES(string) DCI(string) SLEVEL(int 5) SO(real 0)];
+type(string)  CONSTAM(real 1) PROP(real 1)    SLEVEL(int 5) SO(real 0)];
 
 _get_gropts , graphopts(`options') ;
 	local options `"`s(graphopts)'"';
@@ -643,7 +643,7 @@ if ( "`label`f''" == "") local label`f'   = "Group: `kk'";
 
  qui itargetg2d2 `1' `2', hweight(`hweight') 
 hsize(`hsize') hgroup(`hgroup')  ngroup(`kk') alpha(`alpha') pline1(`pline1') pline2(`pline2')
-type(`type') ampl(`ampl') impon(`impon') cnor(`cnor') so(`so') pos(`k');
+type(`type') ampl(`ampl') cnor(`cnor') so(`so') pos(`k');
 
 
 
@@ -994,7 +994,7 @@ local kk1 = $indica+1;
 
 qui itargetg2d2 `1' `2', hweight(`hweight') 
 hsize(`hsize')  alpha(`alpha') pline1(`pline1') pline2(`pline2')
-type(`type') ampl(`ampl') impon(`impon') cnor(`cnor') so(`so') pos(-1);
+type(`type') ampl(`ampl') cnor(`cnor') so(`so') pos(-1);
 
 qui replace `Variable' = "Population" in `kk1';
 qui replace `EST1'      = `r(pop)' in `kk1';

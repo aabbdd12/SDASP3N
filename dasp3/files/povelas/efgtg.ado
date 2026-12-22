@@ -200,7 +200,7 @@ tempname _ue;
 _estimates hold `_ue', restore nullok;
 global dasp_hold "`_ue'";
 _dasp_tab keep;
-syntax varlist(min=1 max=1)[, ETHIC(string) HSize(varname)  HGroup(varname) RHO(real 2) ALpha(real 0) PLine(real 0) prc(real 1) type(string) dist(string) INDex(string) STE(string) dec(int 6) CI(real 5)];
+syntax varlist(min=1 max=1)[, ETHIC(string) HSize(varname)  HGroup(varname) RHO(real 2) ALpha(real 0) PLine(real 0) prc(real 1)  dist(string) INDex(string)  dec(int 6) ];
 if ("`hgroup'"=="") {;
 di as err "option hgroup() is required: the variable of the groups";
 exit 198;

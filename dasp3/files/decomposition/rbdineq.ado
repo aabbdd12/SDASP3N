@@ -174,7 +174,7 @@ tempname _ue;
 _estimates hold `_ue', restore nullok;
 global dasp_hold "`_ue'";
 _dasp_tab keep;
-syntax varlist(min=1 numeric fv)[, ETHIC(string) HSize(varname)  HGroup(varname) 
+syntax varlist(min=1 numeric fv)[, ETHIC(string) HSize(varname)   
 indcon(string) 
 indcat(string)
 INDEX(string)
@@ -186,7 +186,14 @@ METHOD(string)
 MODEL(string)
 NOCONSTANT REFCAT(string)
 DREGRES(int 0) DGRA(int 0) SGRA(string) EGRA(string) GVAL(string) *
-];
+];/* options of earlier versions that did nothing: refused */
+foreach _o in hgroup {;
+	if regexm(lower(`" `options' "'), "[ ]`_o'([(]|[ ])") {;
+		di as error "option `_o'() not allowed";
+		exit 198;
+	};
+};
+
 /* the income, then the variables that explain it, written as in regress: i.zone for categories, ib3.zone with the category 3 as the reference. indcat() and indcon() are the former way to write them */
 gettoken _dep _xv : varlist;
 _fv_check_depvar `_dep';
