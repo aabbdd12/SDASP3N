@@ -1,72 +1,147 @@
 {smcl}
-{* August 2021}{...}
+{* 22dec2026}{...}
 {hline}
-{hi:DASP 3.10 : Distributive Analysis Stata Package}{right:{bf:PEP}}
-help for {hi:dmdafg }{right:Dialog box:  {bf:{dialog dmdafg}}}
+{hi:DASP 3.10: Distributive Analysis Stata Package}{right:{bf:PEP}}
+help for {hi:dmdafg}{right:Dialog box: {bf:{dialog dmdafg}}}
 {hline}
 
-{title:Decomposition of the Alkire and Foster (2011) index by population groups} 
+{title:Title}
 
-{p 8 10}{cmd:dmdafg}  {it:varlist}  {cmd:,} [ 
-{cmd:HSize(}{it:varname}{cmd:)} 
-{cmd:HGroup(}{it:varname}{cmd:)} 
-{cmd:w1(}{it:real}{cmd:)}-{cmd:w10(}{it:real}{cmd:)}
-{cmd:DCUT(}{it:real}{cmd:)}
-{cmd:dec(}{it:int}{cmd:)}
-{cmd:DSTE(}{it:int}{cmd:)}
-{cmd:pl1(}{it:real}{cmd:)}-{cmd:pl10(}{it:real}{cmd:)}
-{cmd:XFIL(}{it:string}{cmd:)}
-{cmd:MODREP(}{it:string}{cmd:)}
- {cmd:DGRA(}{it:int}{cmd:)} {cmd:SGRA(}{it:string}{cmd:)} {cmd:EGRA(}{it:string}{cmd:)} {cmd:GCOL(}{it:string}{cmd:)}
- ]
- 
-
-{p}where {p_end}
-{p 8 8} {cmd:varlist} is a list of variables. {p_end}
+{p2colset 5 15 17 2}{...}
+{p2col:{bf:dmdafg} {hline 2}}The decomposition of the index of Alkire and Foster by groups{p_end}
+{p2colreset}{...}
 
 
-{title:Version} 15.0 and higher.
+{marker syntax}{...}
+{title:Syntax}
 
+{p 8 15 2}
+{cmd:dmdafg} {varlist}{cmd:,} {opth hg:roup(varname)} {opt pl1(#)} {opt pl2(#)} ... [{it:options}]
+
+{p 4 4 2}
+{it:varlist} is a list of variables, one for each dimension of welfare: 10 at most.{p_end}
+
+{synoptset 26 tabbed}{...}
+{synopthdr}
+{synoptline}
+{syntab:The persons}
+{synopt:{opth hs:ize(varname)}}size of the household; the results then count persons{p_end}
+{p2coldent:* {opth hg:roup(varname)}}the variable of the groups{p_end}
+
+{syntab:The dimensions}
+{p2coldent:* {opt pl1(#)} ... {opt pl10(#)}}the poverty line of each dimension, in the order of the variables{p_end}
+{synopt:{opt w1(#)} ... {opt w10(#)}}the weight of each dimension; default 1{p_end}
+{synopt:{opt dcut(#)}}the cut-off: the sum of the weights of the deprivations from which a person is poor; default 0.5{p_end}
+
+{syntab:The results}
+{synopt:{opt dec(#)}}the number of decimals; default 3{p_end}
+{synopt:{opt dste(0|1)}}the standard errors, the default, or not{p_end}
+{synopt:{opt dgra(1|4)}}draw the shares: 1 for bars, 4 for rings; default: no graph{p_end}
+{synopt:{opt gcol(soft|vivid|gray #)}}the colours, and their intensity from 1 to 100; default {cmd:soft}{p_end}
+{synopt:{opt sgra(filename)}}save the graph{p_end}
+{synopt:{opt egra(filename)}}export the graph as an image{p_end}
+{synopt:{opt xfil(filename)}}save the four tables in an Excel file, one sheet for each index{p_end}
+{synopt:{opt xtit1(text)} ... {opt xtit4(text)}}the titles of the four sheets{p_end}
+{synopt:{opt modrep(replace|modify)}}write a new Excel file, the default, or add the sheets to the file{p_end}
+{synopt:{opt xlan(fr)}}the titles in French{p_end}
+{synoptline}
+{p 4 6 2}* These options are required.{p_end}
+{p 4 6 2}The sampling weight comes from {help svyset}.{p_end}
+
+
+{marker description}{...}
 {title:Description}
- {p}{cmd:Decomposition of the Alkire and Foster (2011) indices (H0, M0, M1 and M2) by population groups:}  Users should set their surveys' sampling design before using this module 
- (and save their data files). If the sampling design is not set, simple random sampling (SRS) will be automatically assigned 
-by default. 
+
+{pstd}
+Poverty has several dimensions: the house, the school, the health. The index of Alkire and Foster (2011) counts the deprivations
+of each person. {cmd:dmdafg} says which groups of the population contribute the most to this index. The contribution of a group
+is its index multiplied by its share of the population.{p_end}
+
+{pstd}
+The command gives four indices of Alkire and Foster (2011) at once, because the answer can change from one to the other:{p_end}
+
+{phang2}{bf:H0} is the share of the poor;{p_end}
+{phang2}{bf:M0} also counts the number of their deprivations;{p_end}
+{phang2}{bf:M1} and {bf:M2} also count the depth of each deprivation.{p_end}
+
+{pstd}
+Section 9.6 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=166":DASP 3.10 manual} gives
+the method and the examples. The four indices are defined with {help imdpov}, index 8.{p_end}
 
 
+{marker options}{...}
+{title:Options}
 
-{title:Options} 
+{dlgtab:The persons}
 
-{p 2 4} {cmdab:hsize}    Household size. For example, to compute poverty at the individual level, one will want to weight household-level observations by household size (in addition to sampling weights, best set in survey design). {p_end}
+{phang}
+{opth hsize(varname)} is the size of the household. The results then count persons, not households.{p_end}
 
-{p 2 4} {cmdab:hgroup}   Variable that captures a socio-demographic group. For example, this variable could equal 1 for rural households and 2 for urban ones. This option is required. {p_end}
+{phang}
+{opth hgroup(varname)} is the variable of the groups. It is required.{p_end}
+
+{dlgtab:The dimensions}
+
+{phang}
+{opt pl1(#)} to {opt pl10(#)} are the poverty lines of the dimensions, in the order of the variables. They are required.{p_end}
+
+{phang}
+{opt w1(#)} to {opt w10(#)} are the weights of the dimensions: 1 by default.{p_end}
+
+{phang}
+{opt dcut(#)} is the cut-off: a person is poor when the sum of the weights of the dimensions where the person is deprived reaches
+it: 0.5 by default. Write the cut-off, and try another one.{p_end}
+
+{dlgtab:The results}
+
+{phang}
+{opt dec(#)} is the number of decimals: 3 by default.{p_end}
+
+{phang}
+{opt dste(0|1)}: with {cmd:dste(0)}, the standard errors are not displayed.{p_end}
+
+{phang}
+{opt dgra(1|4)} draws the shares: {cmd:1}, bars; {cmd:4}, rings. By default, no graph. With a graph, the options of
+{help twoway_options} are accepted, for example {cmd:title()}.{p_end}
+
+{phang}
+{opt gcol(soft|vivid|gray #)} gives the colours: {cmd:soft}, the default; {cmd:vivid}; or {cmd:gray}, for printing. A number from
+1 to 100 is their intensity: {cmd:gcol(soft 60)}.{p_end}
+
+{phang}
+{opt sgra(filename)} saves the graph in the Stata format (*.gph); {opt egra(filename)} exports it (*.png, *.pdf, *.eps...).{p_end}
+
+{phang}
+{opt xfil(filename)} saves the four tables in an Excel file, one sheet for each index, with the titles {opt xtit1(text)} to
+{opt xtit4(text)}; {opt xlan(fr)} writes the titles in French; {opt modrep(modify)} adds the sheets to the file, in the place of a new file.{p_end}
 
 
-{p 2 4} {cmdab:w"j"}    Weight parameters used to estimate the index (see the detailed description in {help dmdafs}). By default, these parameters are set to 1.  (j is between 1 and 10). {p_end}
+{marker formula}{...}
+{title:How it is calculated}
 
-{p 2 4} {cmdab:dcut}    Parameter used to estimate the index (see the detailed description in {help dmdafs}).  By default, this parameter is set to 0.5.   {p_end}
+{pstd}
+Each index is a mean over the persons. The index of the population is then the mean of the indices of the groups, with the
+share φ_g of each group:{p_end}
 
-{p 2 4} {cmdab:pl"j"}     Poverty line for the attribute j (j is between 1 and 10). {p_end}
+      P = Σ_g φ_g P_g
 
-{p 2 4} {cmdab:dec}      To set the number of decimals used in the display of results. {p_end}
+{pstd}
+The absolute contribution of the group g is φ_g P_g. This is the same calculation as for an FGT index: see {help dfgtg}.{p_end}
 
-{p 2 4} {cmdab:dste}    To display the standard errors, between parentheses under the estimates: dste(1), by default. With dste(0), they are not displayed. {p_end}
 
-{p 2 8} {cmd:xfil}   To indicate the name of the Excel file that will be used to save the results. {p_end}
+{marker remarks}{...}
+{title:Remarks}
 
-{p 2 8} {cmd:xtit}   To indicate the name of the table of the Excel file. {p_end}
+{pstd}
+The sampling design comes from {help svyset}: the weight, the strata and the primary sampling units. Without {cmd:svyset},
+each observation has the same weight and the sample is a simple random sample. The standard errors take the design into account.{p_end}
 
-{p 2 8} {cmd:modrep}   Add the option modrep(modify) to modify the Excel file instead of replacing it. {p_end}
+{pstd}
+An observation with a missing value in a dimension, in {cmd:hsize()} or in {cmd:hgroup()} is left out, with a message that gives the number of
+observations left out.{p_end}
 
-{p 2 8} {cmd:dgra}   The type of the graph of the decomposition: 1 for one bar for the population and for each of the four indices, with the share of each group; 4 for one ring for each index. By default, no graph. {p_end}
 
-{p 2 8} {cmd:sgra}   To save the graph in Stata format (*.gph), indicate the name of the file. {p_end}
-
-{p 2 8} {cmd:egra}   To export the graph (*.png, *.pdf, *.eps...), indicate the name of the file. {p_end}
-
-{p 2 8} {cmd:gcol}   The colours: gcol(soft), by default; gcol(vivid); or gcol(gray), for printing. A number from 1 to 100 is their intensity, and 100 the full colour: gcol(soft 60), or gcol(60) for the vivid colours. {p_end}
-
-{p 2 4} With a graph, the options of {help twoway} are accepted, for example title() or ytitle(). To draw your own results in the same way, see {help decgraph}. {p_end}
-
+{marker examples}{...}
 {title:Examples}
 
 {p 4 4 2}Each example runs by a click on the blue links under it: in the Command window, or in the dialog box filled with the same options.{p_end}
@@ -76,8 +151,7 @@ by default.
 sysuse targeting, clear
 dmdafg tot98eq haz, hgroup(urban92) dcut(0.5) w1(0.5) pl1(1790) w2(0.5) pl2(8)
 
-{txt}      ({stata "dasp_examples ex_dmdafg_01"    :example 1: click to run in command window})
-{txt}      ({stata "dasp_examples ex_dmdafg_db_01" :example 1: click to run in dialog box})
+{txt}      (Example 1: {stata "dasp_examples ex_dmdafg_01":Run in Command Window} || {stata "dasp_examples ex_dmdafg_db_01":Run in Dialog Box})
 
 
 {p 0 4}{cmd:Example 2:}  Three dimensions in Cameroon, by area, with a graph.{p_end}
@@ -85,19 +159,22 @@ dmdafg tot98eq haz, hgroup(urban92) dcut(0.5) w1(0.5) pl1(1790) w2(0.5) pl2(8)
 sysuse imdi_data, clear
 dmdafg nsc_hab nsc_etu nsc_san, hsize(size) hgroup(area) dcut(2) pl1(1) pl2(1) pl3(1) dgra(1)
 
-{txt}      ({stata "dasp_examples ex_dmdafg_02"    :example 2: click to run in command window})
-{txt}      ({stata "dasp_examples ex_dmdafg_db_02" :example 2: click to run in dialog box})
+{txt}      (Example 2: {stata "dasp_examples ex_dmdafg_02":Run in Command Window} || {stata "dasp_examples ex_dmdafg_db_02":Run in Dialog Box})
 
+
+{marker references}{...}
+{title:References}
+
+{phang}
+Alkire, S. and Foster, J. (2011). "Counting and Multidimensional Poverty Measurement". {it:Journal of Public Economics},
+95(7-8), 476-487.{p_end}
+
+
+{marker authors}{...}
 {title:Authors}
 
-Abdelkrim Araar
+{pstd}
+Abdelkrim Araar{p_end}
 
-Jean-Yves Duclos
-
-        
-
-
-
-{title:Contact}
-
-If you note any problems, please contact {bf:Abdelkrim Araar:} {browse "mailto:aabd@ecn.ulaval.ca"}	                          
+{pstd}
+For a problem or a question, write to {browse "mailto:aabd@ecn.ulaval.ca":Abdelkrim Araar}.{p_end}

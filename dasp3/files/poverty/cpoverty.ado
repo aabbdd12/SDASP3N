@@ -4,8 +4,8 @@
 capture program drop cpoverty
 program define cpoverty, rclass
 version 15
-syntax varlist(min=1) [, HSize(varname) PLine(string) HGroup(varname) MIN(real 0) MAX(real 1) CURVE(string) TYPE(string) DIF(string) ///
-	PARTition(string) LRES(int 0) DEC(string) SRES(string) DGRA(int 1) SGRA(string) EGRA(string) *]
+syntax varlist(min=1) [, HSize(varname) PLine(string) HGroup(varname) MIN(real 0) MAX(real 1) CURVE(string) TYPE(string) DIF(string) POP(string) ///
+	PARTition(string) LRES(int 0) DEC(string) SRES(string) DGRA(int 1) SGRA(string) EGRA(string) CONF(string) LEVEL(real 95) DCI(string) XVAL(string) *]
 /* the observations with a missing value are left out, with a warning; the command then runs on the others */
 qui _dasp_left `varlist' `hsize' `hgroup', count
 if (r(N) > 0) {
@@ -23,8 +23,33 @@ if (!inlist("`curve'", "pg", "cpg")) {
 	di as err "curve(`curve') is not possible: write pg (poverty gap) or cpg (cumulative poverty gap)"
 	exit 198
 }
-_dasp_cvchk, type(`type') types(nor not) dif(`dif') difs(c1) partition(`partition') min(`min') max(`max') low(0) upp(1)
+if ("`dci'" == "yes" & "`dif'" != "") {
+	di as err "dif() is for the curves without confidence intervals"
+	exit 198
+}
+_dasp_cvchk, type(`type') types(nor not) dif(`dif') difs(c1) conf(`conf') dci(`dci') level(`level') partition(`partition') min(`min') max(`max') low(0) upp(1)
 local part = r(part)
+* xval(): the curves at given values, with their standard errors, in a table (no graph)
+local xv = ("`xval'" != "")
+if (`xv' & (`lres' == 1 | `"`sres'`sgra'`egra'"' != "")) {
+	di as err "xval() gives a table: lres(), sres(), sgra() and egra() are for the curves"
+	exit 198
+}
+if (`xv') {
+	capture numlist "`xval'", sort range(>=0 <=1)
+	if (_rc) {
+		di as err "xval() must be one or more values of p, between 0 and 1"
+		exit 198
+	}
+	local xval "`r(numlist)'"
+	if ("`dif'" != "") {
+		di as err "xval() gives the curves at given values, not their differences"
+		exit 198
+	}
+	local dci yes
+}
+if (`xv') local min : word 1 of `xval'
+if ("`conf'" == "") local conf ts
 capture confirm number `pline'
 if (!_rc) capture assert `pline' > 0
 if (_rc) {
@@ -41,7 +66,14 @@ if ("`hgroup'" != "") {
 		exit 198
 	}
 }
-if ("`dif'" == "c1" & `K' < 2) {
+* with hgroup(), pop(yes) adds the curve of the population, the first one
+if (!inlist("`pop'", "", "yes", "no")) {
+	di as err "pop(`pop'): yes or no"
+	exit 198
+}
+local withp = ("`hgroup'" != "" & "`pop'" == "yes")
+* the table of xval() has the row of the population, as the other tables
+if ("`dif'" == "c1" & `K' + `withp' < 2) {
 	di as err "dif(c1) needs at least two curves: two variables or more, or the option hgroup()"
 	exit 198
 }
@@ -54,50 +86,141 @@ forvalues k = 1/`K' {
 		if (`"`n`k''"' == "`g'") local n`k' "Group: `g'"
 	}
 }
+local s = cond(`K' + `withp' > 1, "s", "")
+local title = cond("`curve'" == "pg", "Poverty gap curve`s'", "Cumulative poverty gap curve`s'")
+local ytitle "`=cond("`type'" == "nor", "", "Not normalised ")'`C'(p)"
 _dasp_kern
 preserve
 quietly {
 	svyset
+	local sset "`r(settings)'"
 	local w "`r(wvar)'"
-	tempvar fw
-	gen double `fw' = 1
-	if ("`hsize'" != "") replace `fw' = `hsize'
+	tempvar hs fw
+	gen double `hs' = 1
+	if ("`hsize'" != "") replace `hs' = `hsize'
+	gen double `fw' = `hs'
 	if ("`w'" != "") replace `fw' = `fw'*`w'
-	local ys ""
+	local low ""
+	local upp ""
+	if ("`dci'" == "yes") {
+		* the confidence intervals: one curve at a time, with the standard errors of the whole design
+		if ("`sset'" == ", clear") svyset _n, vce(linearized)
+		_dasp_df
+		local tt = invttail(r(N_units) - r(N_strata), (100 - `level')/100/cond("`conf'" == "ts", 2, 1))
+		local npts = `part' + 1
+		local atarg ""
+		if (`xv') {
+			tempname AT
+			matrix `AT' = (`=subinstr("`xval'", " ", "\", .)')
+			local npts : word count `xval'
+			local atarg `", st_matrix("`AT'")"'
+		}
+		local nor = ("`type'" == "nor")
+		tempvar h f y
+		gen double `h' = `hs'
+		gen double `f' = `fw'
+		gen double `y' = `1'
+		local ys ""
+		if (`withp') {
+			tempname Mpop
+			mata: _dk_svpov("`y'", "`h'", "`f'", `pline', "`curve'", `nor', `min', `max', `tt', "`Mpop'", `npts'`atarg')
+			local ys _corypop
+			if ("`conf'" != "ub") local low _corylpop
+			if ("`conf'" != "lb") local upp _coryupop
+		}
+		forvalues k = 1/`K' {
+			if ("`hgroup'" != "") {
+				replace `h' = `hs'*(`hgroup' == `:word `k' of `gl'')
+				replace `f' = `fw'*(`hgroup' == `:word `k' of `gl'')
+			}
+			else replace `y' = ``k''
+			tempname M`k'
+			mata: _dk_svpov("`y'", "`h'", "`f'", `pline', "`curve'", `nor', `min', `max', `tt', "`M`k''", `npts'`atarg')
+			local ys `ys' _cory`k'
+			if ("`conf'" != "ub") local low `low' _coryl`k'
+			if ("`conf'" != "lb") local upp `upp' _coryu`k'
+		}
+		if (`xv') {
+			local ms ""
+			local nms ""
+			forvalues k = 1/`K' {
+				local ms `ms' `M`k''
+				local nms `"`nms' `"`n`k''"'"'
+			}
+			if (`withp') {
+				local ms `Mpop' `ms'
+				local nms `"`"Population"' `nms'"'
+			}
+			noi _dasp_xvtab `ms', names(`nms') values(`xval') xname(p) what(`ytitle') title(`title' (z = `pline')) group(`hgroup') ///
+				`=cond(`withp', "pop", "")' hsize(`hsize') level(`level') conf(`conf') dec(`dec')
+			return add
+			return scalar pline = `pline'
+			exit
+		}
+		drop _all
+		set obs `=`part' + 1'
+		if (`withp') {
+			mata: _dk_tosv("`Mpop'", "_z")
+			rename _z1 _perc
+			rename _z2 _corypop
+			if ("`conf'" != "ub") rename _z4 _corylpop
+			if ("`conf'" != "lb") rename _z5 _coryupop
+			drop _z*
+		}
+		forvalues k = 1/`K' {
+			mata: _dk_tosv("`M`k''", "_z")
+			if (`k' == 1 & !`withp') rename _z1 _perc
+			rename _z2 _cory`k'
+			if ("`conf'" != "ub") rename _z4 _coryl`k'
+			if ("`conf'" != "lb") rename _z5 _coryu`k'
+			drop _z*
+		}
+	}
+	else {
+	local ys = cond(`withp', "_corypop", "")
 	forvalues k = 1/`K' {
 		local ys `ys' _cory`k'
 	}
-	mata: _dk_cvpov(tokens("`varlist'"), "`fw'", "`hgroup'", `pline', "`curve'", `=("`type'" == "nor")', `min', `max', `part')
+	mata: _dk_cvpov(tokens("`varlist'"), "`fw'", "`hgroup'", `pline', "`curve'", `=("`type'" == "nor")', `min', `max', `part', `withp')
 	drop _all
 	mata: _dk_tovars(tokens("_perc `ys'"))
+	}
 	if ("`dif'" == "c1") {
-		forvalues k = `K'(-1)1 {
-			replace _cory`k' = _cory`k' - _cory1
+		* each curve minus the first one: the population, or the first group
+		tempvar b
+		gen double `b' = `=cond(`withp', "_corypop", "_cory1")'
+		foreach v of local ys {
+			replace `v' = `v' - `b'
 		}
+		drop `b'
 	}
 	label variable _perc "Percentiles (p)"
+	if (`withp') {
+		label variable _corypop `"`=cond("`dif'" == "c1", "No difference", "Population")'"'
+		capture label variable _corylpop "Population: lower bound"
+		capture label variable _coryupop "Population: upper bound"
+	}
 	forvalues k = 1/`K' {
 		label variable _cory`k' `"`n`k''"'
-		if ("`dif'" == "c1") label variable _cory`k' `"`=cond(`k' == 1, "No difference", `"`=cond(`K' > 2, `"`n`k''"', `"`C'_`n`k'' - `C'_`n1'"')'"')'"'
+		if ("`dif'" == "c1") label variable _cory`k' `"`=cond(`k' == 1 & !`withp', "No difference", `"`=cond(`K' + `withp' > 2, `"`n`k''"', `"`C'_`n`k'' - `C'_`=cond(`withp', "Population", "`n1'")'"')'"')'"'
+		capture label variable _coryl`k' `"`n`k'': lower bound"'
+		capture label variable _coryu`k' `"`n`k'': upper bound"'
 	}
 }
-local s = cond(`K' > 1, "s", "")
-local title = cond("`curve'" == "pg", "Poverty gap curve`s'", "Cumulative poverty gap curve`s'")
-local ytitle "`=cond("`type'" == "nor", "", "Not normalised ")'`C'(p)"
 local lines `ys'
 local ref ""
 local sub ""
 if ("`dif'" == "c1") {
-	if (`K' > 2) local sub `"subtitle("each curve minus the one of `n1'")"'
+	if (`K' + `withp' > 2) local sub `"subtitle("each curve minus the one of `=cond(`withp', "the population", "`n1'")'")"'
 	local title = "Difference between " + cond("`curve'" == "pg", "poverty gap curves", "cumulative poverty gap curves")
 	local ytitle "Difference"
 	gettoken ref lines : ys
 	local ref "ref(`ref')"
 }
-if (`lres' == 1) _dasp_cvlist `lines', x(_perc) dec(`dec')
+if (`lres' == 1) _dasp_cvlist `lines', x(_perc) low(`low') upp(`upp') level(`level') dec(`dec')
 if (`dgra' != 0 | `"`sgra'`egra'"' != "") {
 	_dasp_curve `lines', x(_perc) title("`title'") `sub' ytitle("`ytitle'") xtitle("Percentiles (p)") min(`min') max(`max') `ref' ///
-		sgra(`"`sgra'"') egra(`"`egra'"') opts(`options')
+		low(`low') upp(`upp') conf(`conf') level(`level') `=cond(`withp' & "`dif'" == "", "pop", "")' sgra(`"`sgra'"') egra(`"`egra'"') opts(`options')
 }
 return scalar points = _N
 return scalar min = `min'

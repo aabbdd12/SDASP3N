@@ -407,7 +407,7 @@ local ytitle = "Relative change";
 
 qui count;
 qui sum `1';
-if ("`min'"  =="")      local min =`r(min)';
+if ("`min'"  =="")      local min = 0;
 if ("`max'"  =="")      local max =`r(max)';
 if ("`type'"  =="")     local type ="yes";
 if (r(N)<101) qui cap set obs 101;

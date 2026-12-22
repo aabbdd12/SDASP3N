@@ -1,69 +1,138 @@
 {smcl}
-{* August 2021}{...}
+{* 22dec2026}{...}
 {hline}
-{hi:DASP 3.10 : Distributive Analysis Stata Package}{right:{bf:PEP}}
-help for {hi:dsineqs }{right:Dialog box:  {bf:{dialog dsineqs}}}
+{hi:DASP 3.10: Distributive Analysis Stata Package}{right:{bf:PEP}}
+help for {hi:dsineqs}{right:Dialog box: {bf:{dialog dsineqs}}}
 {hline}
 
-{title: Decomposition of inequality indices by income components} 
+{title:Title}
 
-{p 8 10}{cmd:dsineqs}  {it:varlist}  {cmd:,} [ 
-{cmd:HSize(}{it:varname}{cmd:)} 
-{cmd:Index(}{it:string}{cmd:)}
-{cmd:EPSilon(}{it:real}{cmd:)}
-{cmd:THETA(}{it:real}{cmd:)}
-{cmd:DEC(}{it:string}{cmd:)}
- {cmd:DGRA(}{it:int}{cmd:)} {cmd:GVAL(}{it:string}{cmd:)} {cmd:SGRA(}{it:string}{cmd:)} {cmd:EGRA(}{it:string}{cmd:)} {cmd:GCOL(}{it:string}{cmd:)}
- ]
- 
-
-{p}where {p_end}
-{p 8 8} {cmd:varlist} is a list of variables (income components or income sources). {p_end}
+{p2colset 5 13 15 2}{...}
+{p2col:{bf:dsineqs} {hline 2}}The decomposition of inequality indices by sources of income, with the Shapley approach{p_end}
+{p2colreset}{...}
 
 
-{title:Version} 15.0 and higher.
+{marker syntax}{...}
+{title:Syntax}
 
+{p 8 13 2}
+{cmd:dsineqs} {varlist} [{cmd:,} {it:options}]
+
+{p 4 4 2}
+{it:varlist} is the list of the sources of income, per person, in the same unit: their sum is the total income.{p_end}
+
+{synoptset 26 tabbed}{...}
+{synopthdr}
+{synoptline}
+{syntab:The persons}
+{synopt:{opth hs:ize(varname)}}size of the household; the results then count persons{p_end}
+
+{syntab:The index}
+{synopt:{opt index(gini|atk|cvar|ge)}}the Gini index, the default, Atkinson, the coefficient of variation, or entropy{p_end}
+{synopt:{opt eps:ilon(#)}}the parameter of the index of Atkinson; default 0.5{p_end}
+{synopt:{opt theta(#)}}the parameter of the entropy index; default 0.5{p_end}
+{synopt:{opt method(mean|zero)}}what replaces a source that is taken away; default {cmd:mean}{p_end}
+
+{syntab:The results}
+{synopt:{opt dec(#)}}the number of decimals; default 6{p_end}
+{synopt:{opt dgra(1|2|3|4)}}a histogram, squares, a pie or a ring; default: no graph{p_end}
+{synopt:{opt gval(legend|graph)}}where the shares are written{p_end}
+{synopt:{opt gcol(soft|vivid|gray #)}}the colours, and their intensity from 1 to 100; default {cmd:soft}{p_end}
+{synopt:{opt sgra(filename)}}save the graph{p_end}
+{synopt:{opt egra(filename)}}export the graph as an image{p_end}
+{synoptline}
+{p 4 6 2}The sampling weight comes from {help svyset}.{p_end}
+
+
+{marker description}{...}
 {title:Description}
-{p} The command {cmd:dsineqs} decomposes inequality indices by income components. 
-The decomposition is performed using the Shapley value. The user can select among the following inequality indices {p_end}
-{p 4 8}{inp:. Gini}{p_end}
-{p 4 8}{inp:. Atkinson}{p_end}
-{p 4 8}{inp:. Coefficient of variation}{p_end}
-{p 4 8}{inp:. Generalised entropy}{p_end}
+
+{pstd}
+The formula of Rao is for the Gini index only. {cmd:dsineqs} divides four indices between the sources, with one method for all of
+them: the Shapley approach. How much inequality comes from the wages? Give to each person the mean of the wages, in the place of
+her own wage, and look at how much the index falls. The fall depends on what was done before to the other sources. So do it in
+all the orders, and take the mean. The parts add up to the index.{p_end}
+
+{pstd}
+Section 9.12 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=192":DASP 3.10 manual} gives
+the method and the examples. {help diginis} gives the standard errors of a contribution to the Gini index.{p_end}
+
+{marker options}{...}
 {title:Options}
 
-{p 0 4} {cmdab:hsize}          Household size. For example, to compute poverty at the individual level, one will want to weight household-level observations by household size (in addition to sampling
-weights, best set in survey design). {p_end}
+{dlgtab:The persons}
 
-{p 0 4} {cmdab:method}        By default, when a component is missing from that set, we replace it by the mean. To replace it by zero, select the option method(zero). {p_end}
+{phang}
+{opth hsize(varname)} is the size of the household. The results then count persons, not households.{p_end}
 
-{p 0 4} {cmdab:index}    To select the inequality index. By default, the Gini index is used.   {p_end}
+{dlgtab:The index}
 
-{p 4 8}{inp:. gini:  Gini}{p_end}
-{p 4 8}{inp:. atk :  Atkinson}{p_end}
-{p 4 8}{inp:. cvar:  Coefficient of variation}{p_end}
-{p 4 8}{inp:. ge  :  Generalised entropy}{p_end}
+{phang}
+{opt index(gini|atk|cvar|ge)} is the index: {cmd:gini}, the default, the Gini index; {cmd:atk}, the index of Atkinson;
+{cmd:cvar}, the coefficient of variation; {cmd:ge}, the generalised entropy index.{p_end}
 
-{p 0 4} {cmdab:epsilon}    To set the Atkinson parameter (epsilon), if this index is selected. By default, epsilon=0.5.   {p_end}
+{phang}
+{opt epsilon(#)} is the parameter of the index of Atkinson: 0.5 by default.{p_end}
 
-{p 0 4} {cmdab:theta}    To set the generalised entropy parameter (theta), if this index is selected. By default, theta=0.5.   {p_end}
+{phang}
+{opt theta(#)} is the parameter of the entropy index: 0.5 by default.{p_end}
 
-{p 0 4} {cmdab:dec}            To set the number of decimals used in the display of results. {p_end}
+{phang}
+{opt method(mean|zero)}: a source that is taken away is replaced by its mean, the default, or by zero. Keep the rule of the
+mean: the rule of zero answers another question.{p_end}
 
-{p 2 8} {cmd:dgra}   The type of the graph of the decomposition: 1 for a histogram, 2 for squares (the area is the share), 3 for a pie, 4 for a ring. The graph shows the contribution of each source;
-the histogram also gives its share of the income. By default, no graph. {p_end}
+{dlgtab:The results}
 
-{p 2 8} {cmd:gval}   Where the shares are written: gval(legend), in the legend; or gval(graph), on the graph. A part that is too small for its number keeps it in the legend. By default, on the graph
-with the squares, and in the legend with the others. {p_end}
+{phang}
+{opt dec(#)} is the number of decimals: 6 by default.{p_end}
 
-{p 2 8} {cmd:sgra}   To save the graph in Stata format (*.gph), indicate the name of the file. {p_end}
+{phang}
+{opt dgra(1|2|3|4)} draws the decomposition: {cmd:1}, a histogram; {cmd:2}, squares, whose area is the share; {cmd:3}, a pie; {cmd:4}, a ring. By default, no graph.{p_end}
 
-{p 2 8} {cmd:egra}   To export the graph (*.png, *.pdf, *.eps...), indicate the name of the file. {p_end}
+{phang}
+{opt gval(legend|graph)} says where the shares are written: in the legend, or on the graph. A part that is too small for its
+number keeps it in the legend. By default, on the graph with the squares, and in the legend with the others.{p_end}
 
-{p 2 8} {cmd:gcol}   The colours: gcol(soft), by default; gcol(vivid); or gcol(gray), for printing. A number from 1 to 100 is their intensity, and 100 the full colour: gcol(soft 60), or gcol(60) for the vivid colours. {p_end}
+{phang}
+{opt gcol(soft|vivid|gray #)} gives the colours: {cmd:soft}, the default; {cmd:vivid}; or {cmd:gray}, for printing. A number from
+1 to 100 is their intensity: {cmd:gcol(soft 60)}; alone, it is for the vivid colours.{p_end}
 
-{p 2 4} With a graph, the options of {help twoway} are accepted, for example title() or ytitle(). To draw your own results in the same way, see {help decgraph}. {p_end}
+{phang}
+{opt sgra(filename)} saves the graph in the Stata format (*.gph); {opt egra(filename)} exports it (*.png, *.pdf, *.eps...).{p_end}
 
+{phang}
+With a graph, the options of {help twoway_options} are accepted, for example {cmd:title()}. To draw other results in the same
+way, see {help decgraph}.{p_end}
+
+
+{marker formula}{...}
+{title:How it is calculated}
+
+{pstd}
+For a group S of sources, let I(S) be the index when the persons have their own income from these sources, and the mean of the
+others. The contribution of the source j is the mean of its effect over all the orders: for each group S of sources without j,
+with s sources,{p_end}
+
+      weight = s! (J − s − 1)! / J!        effect = I(S with j) − I(S)
+
+{pstd}
+and the contribution is the sum of the weights times the effects, where J is the number of sources. When all the sources are
+equal for all, the index is 0: so the contributions add up to the index I. With J sources, the command calculates 2^J indices:
+one more source doubles the time.{p_end}
+
+{marker remarks}{...}
+{title:Remarks}
+
+{pstd}
+The sampling design comes from {help svyset}: the weight, the strata and the primary sampling units. Without {cmd:svyset},
+each observation has the same weight and the sample is a simple random sample. {cmd:dsineqs} gives the estimates only, without standard errors.{p_end}
+
+{pstd}
+An observation with a missing value in a source or in {cmd:hsize()} is left out, with a message that gives the number of observations
+left out.{p_end}
+
+
+{marker examples}{...}
 {title:Examples}
 
 {p 4 4 2}Each example runs by a click on the blue links under it: in the Command window, or in the dialog box filled with the same options.{p_end}
@@ -73,8 +142,7 @@ with the squares, and in the legend with the others. {p_end}
 sysuse Nigeria_2004I, clear
 dsineqs source1 source2, hsize(hhsize)
 
-{txt}      ({stata "dasp_examples ex_dsineqs_01"    :example 1: click to run in command window})
-{txt}      ({stata "dasp_examples ex_dsineqs_db_01" :example 1: click to run in dialog box})
+{txt}      (Example 1: {stata "dasp_examples ex_dsineqs_01":Run in Command Window} || {stata "dasp_examples ex_dsineqs_db_01":Run in Dialog Box})
 
 
 {p 0 4}{cmd:Example 2:}  The six sources, with a graph.{p_end}
@@ -82,17 +150,34 @@ dsineqs source1 source2, hsize(hhsize)
 sysuse Nigeria_2004I, clear
 dsineqs source1-source6, hsize(hhsize) index(gini) dgra(4)
 
-{txt}      ({stata "dasp_examples ex_dsineqs_02"    :example 2: click to run in command window})
-{txt}      ({stata "dasp_examples ex_dsineqs_db_02" :example 2: click to run in dialog box})
+{txt}      (Example 2: {stata "dasp_examples ex_dsineqs_02":Run in Command Window} || {stata "dasp_examples ex_dsineqs_db_02":Run in Dialog Box})
 
-{title:Reference(s)}
-{p 4 4 2} Abdelkrim Araar and Jean-Yves Duclos (2008), {browse "https://dad.ecn.ulaval.ca/pdf_files/shap_dec_aj.pdf":An algorithm for computing the Shapley Value}, Mimeo, PEP and CIRPEE, Universite Laval. {p_end} 
-An algorithm for computing the Shapley Value
 
+{marker results}{...}
+{title:Stored results}
+
+{pstd}
+{cmd:dsineqs} stores in {cmd:e()}:{p_end}
+
+{synoptset 14 tabbed}{...}
+{p2col 5 14 18 2: Scalars}{p_end}
+{synopt:{cmd:e(total)}}the index{p_end}
+{p2col 5 14 18 2: Matrices}{p_end}
+{synopt:{cmd:e(sources)}}for each source, its share of the incomes and its contribution, absolute and relative{p_end}
+
+
+{marker references}{...}
+{title:References}
+
+{phang}
+Araar, A. and Duclos, J.-Y. (2008). "An Algorithm for Computing the Shapley Value". Mimeo, PEP and CIRPEE, Université Laval.{p_end}
+
+
+{marker authors}{...}
 {title:Authors}
-Abdelkrim Araar
-Jean-Yves Duclos
 
+{pstd}
+Abdelkrim Araar and Jean-Yves Duclos{p_end}
 
-{title:Contact}
-If you note any problems, please contact {bf:Abdelkrim Araar:} {browse "mailto:aabd@ecn.ulaval.ca"}
+{pstd}
+For a problem or a question, write to {browse "mailto:aabd@ecn.ulaval.ca":Abdelkrim Araar}.{p_end}

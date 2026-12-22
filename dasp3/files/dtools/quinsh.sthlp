@@ -61,8 +61,7 @@ confidence intervals on the bars; {cmd:keeporder} keeps the order of the groups.
 sysuse bkf94I, clear
 quinsh exppc, hsize(size) partition(5)
 
-{txt}      ({stata "dasp_examples ex_quinsh_01"    :example 1: click to run in command window})
-{txt}      ({stata "dasp_examples ex_quinsh_db_01" :example 1: click to run in dialog box})
+{txt}      (Example 1: {stata "dasp_examples ex_quinsh_01":Run in Command Window} || {stata "dasp_examples ex_quinsh_db_01":Run in Dialog Box})
 
 
 {p 0 4}{cmd:Example 2:}  The cumulative shares of the ten deciles.{p_end}
@@ -70,8 +69,7 @@ quinsh exppc, hsize(size) partition(5)
 sysuse bkf94I, clear
 quinsh exppc, hsize(size) partition(10) type(cum)
 
-{txt}      ({stata "dasp_examples ex_quinsh_02"    :example 2: click to run in command window})
-{txt}      ({stata "dasp_examples ex_quinsh_db_02" :example 2: click to run in dialog box})
+{txt}      (Example 2: {stata "dasp_examples ex_quinsh_02":Run in Command Window} || {stata "dasp_examples ex_quinsh_db_02":Run in Dialog Box})
 
 
 {p 0 4}{cmd:Example 3:}  The shares of the gross income, of the tax and of the transfers, with a graph.{p_end}
@@ -79,8 +77,7 @@ quinsh exppc, hsize(size) partition(10) type(cum)
 sysuse can6, clear
 quinsh X T B, rank(X) partition(5) dgra(3)
 
-{txt}      ({stata "dasp_examples ex_quinsh_03"    :example 3: click to run in command window})
-{txt}      ({stata "dasp_examples ex_quinsh_db_03" :example 3: click to run in dialog box})
+{txt}      (Example 3: {stata "dasp_examples ex_quinsh_03":Run in Command Window} || {stata "dasp_examples ex_quinsh_db_03":Run in Dialog Box})
 
 {title:Authors}
 Abdelkrim Araar

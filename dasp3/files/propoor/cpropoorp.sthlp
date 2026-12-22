@@ -9,7 +9,7 @@ help for {hi:cpropoorp }{right:Dialog box:  {bf:{dialog cpropoorp}}}
 
 {p 8 12}{cmd:cpropoorp}  {it:var1 var2}{cmd:,} {cmd:MAX(}{it:real}{cmd:)} [ {cmd:FILE1(}{it:string}{cmd:)} {cmd:FILE2(}{it:string}{cmd:)} {cmd:HSize1(}{it:varname}{cmd:)}
 {cmd:HSize2(}{it:varname}{cmd:)} {cmd:COND1(}{it:string}{cmd:)} {cmd:COND2(}{it:string}{cmd:)} {cmd:ORDER(}{it:int}{cmd:)} {cmd:APP(}{it:string}{cmd:)} {cmd:CONS(}{it:real}{cmd:)}
-{cmd:MIN(}{it:real}{cmd:)} {cmd:PARTition(}{it:string}{cmd:)} {cmd:LEVEL(}{it:real}{cmd:)} {cmd:CONF(}{it:string}{cmd:)} {cmd:LRES(}{it:int}{cmd:)} {cmd:DEC(}{it:int}{cmd:)}
+{cmd:MIN(}{it:real}{cmd:)} {cmd:PARTition(}{it:string}{cmd:)} {cmd:LEVEL(}{it:real}{cmd:)} {cmd:CONF(}{it:string}{cmd:)} {cmd:XVAL(}{it:numlist}{cmd:)} {cmd:LRES(}{it:int}{cmd:)} {cmd:DEC(}{it:int}{cmd:)}
 {cmd:SRES(}{it:string}{cmd:)} {cmd:DGRA(}{it:int}{cmd:)} {cmd:DHOL(}{it:int}{cmd:)} {cmd:SGRA(}{it:string}{cmd:)} {cmd:EGRA(}{it:string}{cmd:)} ] {p_end}
 
 {syntab :Y-Axis, X-Axis, Title, Caption, Legend, Overall}
@@ -72,13 +72,15 @@ added, and the intervals use the normal law. {p_end}
 
 {p 0 4} {cmdab:min}    The lowest poverty line of the curve: 0 by default. {p_end}
 
-{p 0 4} {cmdab:max}    The highest poverty line of the curve. This option is required. {p_end}
+{p 0 4} {cmdab:max}    The highest poverty line of the curve. By default, the highest of the 95th percentiles of the two distributions, rounded. {p_end}
 
 {p 0 4} {cmdab:partition}    The points of the curve: by default, partition(100), so 101 points between min() and max(). In the dialog box, a range given in the tab X axis goes to the minimum and the maximum of the tab Main. {p_end}
 
 {p 0 4} {cmdab:level}    The confidence level, in percent: 95 by default. {p_end}
 
 {p 0 4} {cmdab:conf}    The type of the confidence interval: "ts" (two-sided, the default), "lb" (lower bound) or "ub" (upper bound). {p_end}
+
+{p 0 4} {cmdab:xval}    The curve at given poverty lines, for example xval(41099 50000): one table for each value, with the estimate, its standard error, t, P>|t| and the confidence interval of level() and conf(). No graph is drawn: lres(), sres(), sgra() and egra() are for the curves. In the dialog box: Estimates, Values at given points (a table). {p_end}
 
 {p 0 4} {cmdab:lres}    If option "1" is selected, the points of the curve are shown in a table. Use partition() for a short table, for example partition(10). {p_end}
 
@@ -95,6 +97,11 @@ added, and the intervals use the normal law. {p_end}
 {p 0 4} {cmdab:egra}    To export the graph in another format, give the name of the file with its extension, for example fig.png, fig.pdf or fig.emf. {p_end}
 
 
+{title:Stored results}
+
+{p 0 4} With xval(): r(est), r(se), r(lb), r(ub), matrices with one column for each value: the estimate, its standard error and the bounds of its confidence interval; r(xval), the values. {p_end}
+
+
 {title:Examples}
 
 {p 4 4 2}Each example runs by a click on the blue links under it: in the Command window, or in the dialog box filled with the same options.{p_end}
@@ -107,8 +114,7 @@ sysuse bkf98I, clear
 save file_1998, replace
 cpropoorp exppc exppc, file1(file_1994) hsize1(size) file2(file_1998) hsize2(size) max(60000)
 
-{txt}      ({stata "dasp_examples ex_cpropoorp_01"    :example 1: click to run in command window})
-{txt}      ({stata "dasp_examples ex_cpropoorp_db_01" :example 1: click to run in dialog box})
+{txt}      (Example 1: {stata "dasp_examples ex_cpropoorp_01":Run in Command Window} || {stata "dasp_examples ex_cpropoorp_db_01":Run in Dialog Box})
 
 
 {p 0 4}{cmd:Example 2:}  The relative curve.{p_end}
@@ -119,8 +125,7 @@ sysuse bkf98I, clear
 save file_1998, replace
 cpropoorp exppc exppc, file1(file_1994) hsize1(size) file2(file_1998) hsize2(size) max(60000) app(rel)
 
-{txt}      ({stata "dasp_examples ex_cpropoorp_02"    :example 2: click to run in command window})
-{txt}      ({stata "dasp_examples ex_cpropoorp_db_02" :example 2: click to run in dialog box})
+{txt}      (Example 2: {stata "dasp_examples ex_cpropoorp_02":Run in Command Window} || {stata "dasp_examples ex_cpropoorp_db_02":Run in Dialog Box})
 
 
 {p 0 4}{cmd:Example 3:}  The relative curve of order 2, with an upper bound.{p_end}
@@ -131,8 +136,7 @@ sysuse bkf98I, clear
 save file_1998, replace
 cpropoorp exppc exppc, file1(file_1994) hsize1(size) file2(file_1998) hsize2(size) max(60000) app(rel) order(2) conf(ub)
 
-{txt}      ({stata "dasp_examples ex_cpropoorp_03"    :example 3: click to run in command window})
-{txt}      ({stata "dasp_examples ex_cpropoorp_db_03" :example 3: click to run in dialog box})
+{txt}      (Example 3: {stata "dasp_examples ex_cpropoorp_03":Run in Command Window} || {stata "dasp_examples ex_cpropoorp_db_03":Run in Dialog Box})
 
 
 {p 0 4}{cmd:Example 4:}  The towns and the villages of one file.{p_end}
@@ -140,8 +144,7 @@ cpropoorp exppc exppc, file1(file_1994) hsize1(size) file2(file_1998) hsize2(siz
 sysuse bkf94I, clear
 cpropoorp exppc exppc, hsize1(size) hsize2(size) cond1(zone==1) cond2(zone==2) max(60000)
 
-{txt}      ({stata "dasp_examples ex_cpropoorp_04"    :example 4: click to run in command window})
-{txt}      ({stata "dasp_examples ex_cpropoorp_db_04" :example 4: click to run in dialog box})
+{txt}      (Example 4: {stata "dasp_examples ex_cpropoorp_04":Run in Command Window} || {stata "dasp_examples ex_cpropoorp_db_04":Run in Dialog Box})
 
 {title:Authors}
 Abdelkrim Araar

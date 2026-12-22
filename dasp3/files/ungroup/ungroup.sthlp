@@ -79,8 +79,7 @@ matrix L = (0.024152, 0.060375, 0.104297, 0.155698, 0.214394, 0.282915, 0.363893
 gen lp = L[1,_n]
 ungroup p lp, fname(mydata.dta) lorenz(1)
 
-{txt}      ({stata "dasp_examples ex_ungroup_01"    :example 1: click to run in command window})
-{txt}      ({stata "dasp_examples ex_ungroup_db_01" :example 1: click to run in dialog box})
+{txt}      (Example 1: {stata "dasp_examples ex_ungroup_01":Run in Command Window} || {stata "dasp_examples ex_ungroup_db_01":Run in Dialog Box})
 
 
 {p 0 4}{cmd:Example 2:}  The same from the shares of the deciles, with a mean of 41,000 and the quadratic Lorenz curve.{p_end}
@@ -93,8 +92,7 @@ gen lp = L[1,_n]
 gen share = 100*(lp - cond(_n == 1, 0, lp[_n-1]))
 ungroup p share, share mean(41000) dist(gqlc) fname(mydata2.dta)
 
-{txt}      ({stata "dasp_examples ex_ungroup_02"    :example 2: click to run in command window})
-{txt}      ({stata "dasp_examples ex_ungroup_db_02" :example 2: click to run in dialog box})
+{txt}      (Example 2: {stata "dasp_examples ex_ungroup_02":Run in Command Window} || {stata "dasp_examples ex_ungroup_db_02":Run in Dialog Box})
 
 {title:Authors}
 Abdelkrim Araar

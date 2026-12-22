@@ -464,8 +464,15 @@ real matrix _dk_fgap(real colvector Y, real colvector H, real rowvector Z, real 
 }
 
 /* mat = (z, estimate, standard error, lower bound, upper bound) at 101 lines; with y2, the difference of the two */
+/* the points of a curve with its standard errors: np points from mn to mx, or the values of the option xval() (at) */
+real colvector _dk_grid(real scalar mn, real scalar mx, real scalar np, real colvector at)
+{
+	if (rows(at)) return(at)
+	return(mn :+ (0::np-1) :* ((mx - mn) / (np - 1)))
+}
+
 void _dk_svfgt(string scalar y1, string scalar h1, string scalar y2, string scalar h2, real scalar mn, real scalar mx,
-	real scalar al, real scalar nor, real scalar tt, string scalar mat, | real scalar np)
+	real scalar al, real scalar nor, real scalar tt, string scalar mat, | real scalar np, real colvector at)
 {
 	struct _dk_des scalar D
 	real colvector Y1, H1, Y2, H2
@@ -474,12 +481,13 @@ void _dk_svfgt(string scalar y1, string scalar h1, string scalar y2, string scal
 	real scalar a, b, B
 	string scalar what
 	if (args() < 11) np = 101
+	if (args() < 12) at = J(0, 1, .)
 	what = (y2 == "" ? "one" : "dif")
 	D = _dk_desget(_dk_known((y1, h1, y2, h2)), 1)
 	Y1 = st_data(D.sel, y1); H1 = st_data(D.sel, h1)
 	Y2 = J(0, 1, .); H2 = Y2; N2 = J(0, 0, .)
 	if (what == "dif") { Y2 = st_data(D.sel, y2); H2 = st_data(D.sel, h2); }
-	Z = mn :+ (0..np-1) :* ((mx - mn) / (np - 1))
+	Z = _dk_grid(mn, mx, np, at)'
 	EST = J(1, np, .); SE = EST; e = .; s = .
 	B = _dk_block(rows(Y1))
 	for (a = 1; a <= np; a = a + B) {
@@ -604,7 +612,8 @@ real matrix _dk_lnum(real colvector Y, real colvector H, real colvector R, real 
 /* mat = (p, ordinate, standard error, lower bound, upper bound) at 101 shares; with y2, the difference of the two.
    f1, f2: the variables size x sampling weight; r1, r2: the ranking variables (empty: the curve of Lorenz) */
 void _dk_svlor(string scalar y1, string scalar h1, string scalar f1, string scalar r1, string scalar y2, string scalar h2,
-	string scalar f2, string scalar r2, real scalar mn, real scalar mx, string scalar type, real scalar tt, string scalar mat, | real scalar np)
+	string scalar f2, string scalar r2, real scalar mn, real scalar mx, string scalar type, real scalar tt, string scalar mat, | real scalar np,
+	real colvector at)
 {
 	struct _dk_des scalar D
 	real colvector Y1, H1, R1, X1, Y2, H2, R2, X2, P, Q1, Q2, V1, V2, L, W, s1
@@ -613,8 +622,9 @@ void _dk_svlor(string scalar y1, string scalar h1, string scalar f1, string scal
 	real scalar a, b, B, two
 	two = (y2 != "")
 	if (args() < 14) np = 101
+	if (args() < 15) at = J(0, 1, .)
 	D = _dk_desget(_dk_known((y1, h1, f1, r1, y2, h2, f2, r2)), 1)
-	P = mn :+ (0::np-1) :* ((mx - mn) / (np - 1))
+	P = _dk_grid(mn, mx, np, at)
 	Y1 = st_data(D.sel, y1); H1 = st_data(D.sel, h1); W = st_data(D.sel, f1)
 	R1 = (r1 == "" ? Y1 : st_data(D.sel, r1))
 	X1 = (type == "nor" ? H1 :* Y1 : H1)
@@ -642,7 +652,7 @@ void _dk_svlor(string scalar y1, string scalar h1, string scalar f1, string scal
 		SE[|a \ b|] = s
 	}
 	/* at p = 1 a normalised curve is 1 whatever the sample */
-	if (type == "nor" & mx == 1) { SE[np] = 0; L[np] = (two ? 0 : 1); }
+	if (type == "nor" & (rows(at) ? P[np] == 1 : mx == 1)) { SE[np] = 0; L[np] = (two ? 0 : 1); }
 	_dk_keep(mat, (P, L, SE', L - tt :* SE', L + tt :* SE'))
 }
 
@@ -1959,13 +1969,14 @@ real colvector _dk_fgtz(real colvector Y, real colvector W, real colvector Z, re
 }
 
 void _dk_cvfgt(string rowvector ys, string scalar w, string scalar g, real scalar mn, real scalar mx, real scalar al,
-	real scalar nor, real scalar part)
+	real scalar nor, real scalar part, | real scalar pop)
 {
 	external real matrix _dk_C
 	struct _dk_cv scalar S
 	real colvector Y, W, R, Z
 	real scalar k
-	S = _dk_cvget(ys, "", w, g, 0)
+	if (args() < 9) pop = 0
+	S = _dk_cvget(ys, "", w, g, pop)
 	Z = _dk_points((part ? J(0, 1, .) : (g == "" ? vec(S.Y) : S.Y[., 1])), mn, mx, part)
 	_dk_C = Z, J(rows(Z), S.K, .)
 	for (k = 1; k <= S.K; k++) {
@@ -2009,13 +2020,14 @@ void _dk_cvlor(string rowvector ys, string scalar r, string scalar w, string sca
 
 /* curve pg: max(0, pl - Q(p)), over pl if nor = 1; cpg: the same gaps, cumulated */
 void _dk_cvpov(string rowvector ys, string scalar w, string scalar g, real scalar pl, string scalar curve, real scalar nor,
-	real scalar mn, real scalar mx, real scalar part)
+	real scalar mn, real scalar mx, real scalar part, | real scalar pop)
 {
 	external real matrix _dk_C
 	struct _dk_cv scalar S
 	real colvector Y, W, R, P, q
 	real scalar k
-	S = _dk_cvget(ys, "", w, g, 0)
+	if (args() < 10) pop = 0
+	S = _dk_cvget(ys, "", w, g, pop)
 	P = _dk_points((part ? J(0, 1, .) : _dk_shares(S)), mn, mx, part)
 	_dk_C = P, J(rows(P), S.K, .)
 	for (k = 1; k <= S.K; k++) {
@@ -2028,6 +2040,108 @@ void _dk_cvpov(string rowvector ys, string scalar w, string scalar g, real scala
 		else q = _dk_lgrid((Y :< pl) :* (pl :- Y), Y, W, "gen", P)
 		_dk_C[., k+1] = (nor ? q :/ pl : q)
 	}
+}
+
+/* one curve of cpoverty with its confidence interval: mat = (p, ordinate, standard error, lower bound, upper bound) at np shares.
+   pg: max(0, pl - Q(p)); its standard error is the one of the quantile Q(p) while Q(p) < pl, 0 above, as in c_quantile.
+   cpg: the generalised concentration curve of the gap max(0, pl - Y), ranked by Y; E[gap | Y = Q(p)] = max(0, pl - Q(p)) exactly.
+   nor = 1: over pl. The ordinates come from the observations with a weight (the group), the standard errors from the whole design */
+void _dk_svpov(string scalar y, string scalar h, string scalar f, real scalar pl, string scalar curve, real scalar nor,
+	real scalar mn, real scalar mx, real scalar tt, string scalar mat, real scalar np, | real colvector at)
+{
+	struct _dk_des scalar D
+	real colvector Y, H, W, P, Q, G, L, V, F, s
+	real rowvector SE, e, z, u
+	real matrix N
+	real scalar a, b, B
+	if (args() < 12) at = J(0, 1, .)
+	D = _dk_desget(_dk_known((y, h, f)), 1)
+	Y = st_data(D.sel, y); H = st_data(D.sel, h); W = st_data(D.sel, f); s = selectindex(W :> 0)
+	P = _dk_grid(mn, mx, np, at)
+	Q = _dk_qgrid(Y[s], W[s], P, mn)
+	V = pl :- Q; V = (V :> 0) :* V
+	if (curve == "pg") {
+		L = V
+		F = _dk_dens(Y[s], W[s], Q, _dk_silv(Y[s], W[s], .9, -1/5), "den", "no", 1, quadsum(W[s]))
+	}
+	else {
+		G = (Y :< pl) :* (pl :- Y)
+		L = _dk_lgrid(G[s], Y[s], W[s], "gen", P)
+	}
+	SE = J(1, np, .); e = .; z = .; B = _dk_block(rows(Y))
+	for (a = 1; a <= np; a = a + B) {
+		b = min((np, a + B - 1)); u = P[|a \ b|]'
+		if (curve == "pg") {
+			N = (J(rows(Y), 1, u) - (J(1, b - a + 1, Y) :<= J(rows(Y), 1, Q[|a \ b|]'))) :/ F[|a \ b|]'
+			N = H :* editmissing(N, 0)
+		}
+		else N = _dk_lnum(G, H, Y, u, Q[|a \ b|]', V[|a \ b|]', "gen")
+		_dk_ratio(D, N, H, J(0, 0, .), J(0, 1, .), "one", 1, e, z)
+		if (curve == "pg") z = z :* (Q[|a \ b|]' :< pl)
+		SE[|a \ b|] = z
+	}
+	if (nor) { L = L :/ pl; SE = SE :/ pl; }
+	_dk_keep(mat, (P, L, SE', L - tt :* SE', L + tt :* SE'))
+}
+
+/* the standard errors of the density (den) or of its derivative (dde) at the points of mat, with the bandwidth h0 taken as given (adapt > 0:
+   the bandwidth of each household too). mat = (y, estimate, ., ., .) becomes (y, estimate, se, lb, ub). The kernel of each observation, c,
+   is the one of _dk_den (adaptive: of _dk_dens); the density is the ratio of the totals sum w H c / (h0 sqrt(2 pi)) and sum w X. H: the size
+   of the household in the curve (0 outside its group); X: H, or the size of all the households for a density over the whole population */
+void _dk_svden(string scalar y, string scalar h, string scalar x, string scalar f, real scalar h0, string scalar type, string scalar bcor,
+	real scalar border, real scalar adapt, real scalar tt, string scalar mat)
+{
+	struct _dk_des scalar D
+	real colvector Y, H, X, W, s, lam, c, u, a, b, K, ll1
+	real matrix M, N
+	real rowvector cc, e, z
+	real scalar j, p, ll, ul, d, q
+	D = _dk_desget(_dk_known((y, h, x, f)), 1)
+	Y = st_data(D.sel, y); H = st_data(D.sel, h); X = st_data(D.sel, x); W = st_data(D.sel, f)
+	s = selectindex(W :> 0)
+	ll = min(Y[s]); ul = max(Y[s]); d = (type == "dde")
+	lam = J(rows(Y), 1, 1)
+	if (adapt > 0 & adapt < .) lam[s] = _dk_lam(Y[s], W[s], h0, adapt)
+	M = st_matrix(mat)
+	N = J(rows(Y), rows(M), 0)
+	for (j = 1; j <= rows(M); j++) {
+		p = M[j, 1]
+		if (adapt > 0 & adapt < .) {
+			/* _dk_dens: sum W/lam^(1+2d) z^d exp(-(z/lam)^2/2), z = (Y - p)/h0, over Y and, reflec, over 2 ll - Y and 2 ul - Y; dde: over h0 */
+			q = 1 + 2 * d
+			u = (Y :- p) :/ h0
+			c = lam :^ (-q) :* exp(-0.5 :* (u :/ lam):^2) :* (d ? u :/ h0 : J(rows(Y), 1, 1))
+			if (bcor == "reflec") {
+				a = (2 * ll :- Y :- p) :/ h0; b = (2 * ul :- Y :- p) :/ h0
+				c = c + lam :^ (-q) :* (exp(-0.5 :* (a :/ lam):^2) :* (d ? a :/ h0 : J(rows(Y), 1, 1)) + exp(-0.5 :* (b :/ lam):^2) :* (d ? b :/ h0 : J(rows(Y), 1, 1)))
+			}
+		}
+		else {
+			/* _dk_den, with the weight 1 */
+			u = (p :- Y) :/ h0
+			K = exp(-0.5 :* u:^2)
+			c = (d ? ((Y :- p) :/ h0^2) :* K : K)
+			if (bcor == "renor") {
+				cc = _dk_renor(p, ll, ul, h0, border)
+				if (border <= 1) c = c :* cc[1]
+				else if (border == 2) c = (cc[1] :+ u :* cc[2]) :* c
+				else c = (cc[1] :+ u :* cc[2] :+ u:^2 :/ 2 :* cc[3]) :* c
+				if (p < ll | p > ul) c = J(rows(c), 1, 0)
+			}
+			else if (bcor == "reflec") {
+				a = (p :+ Y :- 2 * ll) :/ h0; b = (p :+ Y :- 2 * ul) :/ h0
+				if (d) c = c - (a :/ h0) :* exp(-0.5 :* a:^2) - (b :/ h0) :* exp(-0.5 :* b:^2)
+				else c = c + exp(-0.5 :* a:^2) + exp(-0.5 :* b:^2)
+			}
+		}
+		N[., j] = H :* c :/ (h0 * sqrt(2 * pi()))
+	}
+	e = .; z = .
+	_dk_ratio(D, N, X, J(0, 0, .), J(0, 1, .), "one", 1, e, z)
+	/* a density cut at 0 (the renormalisation) or 0 outside the data: no variation */
+	if (!d) z = z :* (M[., 2]' :> 0)
+	M[., 3] = z'; M[., 4] = M[., 2] - tt :* z'; M[., 5] = M[., 2] + tt :* z'
+	st_replacematrix(mat, M)
 }
 
 /* the points in variables, in an empty data set */
@@ -2148,7 +2262,7 @@ void _dk_cvprog(string rowvector zs, real scalar q, real matrix M, string scalar
 /* one curve with its confidence interval: mat = (p, ordinate, standard error, lower bound, upper bound) at np shares. The quantiles and
    the ordinates come from the observations with a weight (the group), the standard errors from the whole design */
 void _dk_svprog(string rowvector zs, real matrix M, string scalar h, string scalar f, string scalar r, real scalar mn, real scalar mx,
-	real scalar tt, string scalar mat, real scalar np)
+	real scalar tt, string scalar mat, real scalar np, | real colvector at)
 {
 	struct _dk_des scalar D
 	real matrix Z, E, N, U, V
@@ -2157,8 +2271,9 @@ void _dk_svprog(string rowvector zs, real matrix M, string scalar h, string scal
 	real scalar a, b, B, m, i, t, j, rc, bw
 	string rowvector nm
 	string scalar cmd
+	if (args() < 11) at = J(0, 1, .)
 	D = _dk_desget(_dk_known((zs, h, f, r)), 1)
-	P = mn :+ (0::np-1) :* ((mx - mn) / (np - 1))
+	P = _dk_grid(mn, mx, np, at)
 	Z = st_data(D.sel, zs); R = st_data(D.sel, r); H = st_data(D.sel, h); W = st_data(D.sel, f)
 	s = selectindex(W :> 0)
 	Q = _dk_qgrid(R[s], W[s], P, mn)
@@ -2195,7 +2310,7 @@ void _dk_svprog(string rowvector zs, real matrix M, string scalar h, string scal
 	}
 	if (!D.fast) st_dropvar(nm)
 	/* at p = 0 and at p = 1 the curve is 0 whatever the sample */
-	for (j = 1; j <= np; j = j + np - 1) {
+	for (j = 1; j <= np; j++) {
 		if (P[j] == 0 | P[j] == 1) { SE[j] = 0; L[j] = 0; }
 	}
 	_dk_keep(mat, (P, L, SE', L - tt :* SE', L + tt :* SE'))
@@ -2592,11 +2707,11 @@ real colvector _dk_npe(real colvector X0, real colvector Y0, real colvector W0, 
    the one of the sum of the l_i r_i: the numbers are those of svy: regress (or svy: mean) with the sampling weight a_i.
    pos: the rows of these households in the design (0: none)                                                                                  */
 real colvector _dk_dse(struct _dk_des scalar D, real colvector pos, real colvector X, real colvector Y, real colvector W, real colvector P, real scalar h,
-	string scalar approach, real colvector lam)
+	string scalar approach, real colvector lam, | string scalar type)
 {
-	real colvector se, a, u, l, s, m, v
+	real colvector se, a, u, l, s, m, v, dd
 	real matrix U, Z, M
-	real scalar j, i, n, b, c, t
+	real scalar j, i, n, b, c, t, mm, md, g, dn
 	real rowvector V
 	string scalar z
 	n = rows(D.sel); se = J(rows(P), 1, .); b = max((1, min((rows(P), floor(2e7 / max((n, 1)))))))
@@ -2615,12 +2730,24 @@ real colvector _dk_dse(struct _dk_des scalar D, real colvector pos, real colvect
 				continue
 			}
 			u = u[s]; v = v[s]; a = (rows(lam) ? W[s] :/ lam[s] : W[s]) :* exp(-.5 * v :^ 2)
+			dn = (args() > 9 ? type == "dnp" : 0)
 			if (approach == "nw") {
-				t = quadsum(a); l = a / t; l = l :* (Y[s] :- quadsum(l :* Y[s]))
+				t = quadsum(a)
+				if (dn) {
+					/* the derivative of the ratio sum a y / sum a, with the slope of the weights d = (X - x)/(h lam^2): its estimate is
+					   g = sum a d (y - m) / (h sum a), and the contribution of each observation a ((d - mean of d)(y - m) - h g) / (h sum a) */
+					dd = (rows(lam) ? v :/ lam[s] : u); mm = quadsum(a :* Y[s]) / t; md = quadsum(a :* dd) / t
+					g = quadsum(a :* dd :* (Y[s] :- mm)) / (h * t)
+					l = (a / (h * t)) :* ((dd :- md) :* (Y[s] :- mm) :- h * g)
+				}
+				else {
+					l = a / t; l = l :* (Y[s] :- quadsum(l :* Y[s]))
+				}
 			}
 			else {
+				/* the local linear regression: its constant (the estimate), or its slope divided by h (the derivative) */
 				Z = (J(rows(s), 1, 1), u, u :^ 2 / 2); M = invsym(quadcross(Z, a, Z)); m = M * quadcross(Z, a, Y[s])
-				l = a :* (Z * M[., 1]) :* (Y[s] - Z * m)
+				l = a :* (Z * M[., (dn ? 2 : 1)]) :* (Y[s] - Z * m) :/ (dn ? h : 1)
 			}
 			m = selectindex(pos[s] :> 0)
 			if (rows(m) * cols(m)) U[pos[s[m]], i] = l[m]
@@ -2698,15 +2825,20 @@ real scalar _dk_silvar(string scalar x, string scalar y, string scalar w, real s
 /* the curves of a variable: cmd = cdf, quantile (type lev, nor, abs), density (type den, dde). H: the widths of window used.
    popb = 2: the density of a group over the whole population */
 void _dk_cvtool(string scalar cmd, string rowvector ys, string scalar w, string scalar g, string scalar type, real scalar mn, real scalar mx,
-	real scalar part, real scalar band, string scalar bcor, real scalar border, real scalar popb, string scalar hs, | real scalar adapt)
+	real scalar part, real scalar band, string scalar bcor, real scalar border, real scalar popb, string scalar hs, | real scalar adapt,
+	real scalar pop, real colvector at)
 {
 	external real matrix _dk_C
 	struct _dk_cv scalar S
 	real colvector Y, W, R, P
 	real scalar k, m
 	real rowvector H
-	S = _dk_cvget(ys, "", w, g, 0)
+	if (args() < 15) pop = 0
+	S = _dk_cvget(ys, "", w, g, pop)
 	P = (cmd == "quantile" ? _dk_points((part ? J(0, 1, .) : _dk_shares(S)), mn, mx, part) : _dk_gpts(S, mn, mx, part))
+	if (args() > 15) {
+		if (rows(at)) P = at
+	}
 	_dk_C = P, J(rows(P), S.K, .); H = J(1, S.K, band)
 	for (k = 1; k <= S.K; k++) {
 		_dk_cvone(S, k, Y, W, R)
@@ -2744,7 +2876,8 @@ real colvector _dk_cvrows(struct _dk_cv scalar S, real scalar k)
 	return(selectindex(s))
 }
 void _dk_cvnpe(string rowvector ys, string scalar x, string scalar w, string scalar g, real scalar pop, string scalar rtype, string scalar approach,
-	string scalar type, real scalar mn, real scalar mx, real scalar part, real scalar band, real scalar bandg, real scalar ci, string scalar hs, | real scalar adapt)
+	string scalar type, real scalar mn, real scalar mx, real scalar part, real scalar band, real scalar bandg, real scalar ci, string scalar hs, | real scalar adapt,
+	real colvector at)
 {
 	external real matrix _dk_C, _dk_E
 	struct _dk_cv scalar S
@@ -2759,6 +2892,9 @@ void _dk_cvnpe(string rowvector ys, string scalar x, string scalar w, string sca
 	if (part < 0) P = mn
 	else if (rtype == "prc") P = _dk_points((part ? J(0, 1, .) : _dk_xshares(S)), mn, mx, part)
 	else P = _dk_points((part ? J(0, 1, .) : S.R), mn, mx, part)
+	if (args() > 16) {
+		if (rows(at)) P = at
+	}
 	_dk_C = P, J(rows(P), S.K, .); H = J(1, S.K, h)
 	if (ci) {
 		_dk_E = J(rows(P), S.K, .)
@@ -2770,10 +2906,15 @@ void _dk_cvnpe(string rowvector ys, string scalar x, string scalar w, string sca
 		_dk_cvone(S, k, Y, W, R)
 		if (rows(Y) == 0) continue
 		if (bandg & rows(S.gv) & !(S.pop & k == 1)) H[k] = _dk_silv(R, W, c, r)
-		Q = (rtype != "prc" ? P : (part < 0 ? _dk_qpoint(R, W, mn) : _dk_qgrid(R, W, P, mn)))
+		if (rtype != "prc") Q = P
+		else if (part < 0) {
+			Q = J(rows(P), 1, .)
+			for (r0 = 1; r0 <= rows(P); r0++) Q[r0] = _dk_qpoint(R, W, P[r0])
+		}
+		else Q = _dk_qgrid(R, W, P, mn)
 		lam = (args() > 15 & adapt > 0 & adapt < . ? _dk_lam(R, W, H[k], adapt) : J(0, 1, .))
 		_dk_C[., k + 1] = _dk_npe(R, Y, W, Q, H[k], approach, type, J(0, 1, .), lam)
-		if (ci) _dk_E[., k] = (approach == "nw" & !rows(lam) & _dk_srs(D) ? _dk_se(R, Y, W, Q, H[k]) : _dk_dse(D, pos[_dk_cvrows(S, k)], R, Y, W, Q, H[k], approach, lam))
+		if (ci) _dk_E[., k] = (approach == "nw" & !rows(lam) & _dk_srs(D) & type == "npr" ? _dk_se(R, Y, W, Q, H[k]) : _dk_dse(D, pos[_dk_cvrows(S, k)], R, Y, W, Q, H[k], approach, lam, type))
 		// no data, no estimate: the curve of a group stops at its lowest and at its highest x
 		if (rtype != "prc") {
 			r0 = selectindex(Q :< min(R) :| Q :> max(R))
@@ -2814,7 +2955,7 @@ void _dk_npgen(string scalar y, string scalar x, string scalar w, real scalar h,
    cdf: H (Y <= z) over H. quantile: Q(p), with the scores (p - (Y <= q)) H / f(q), f the density of the group at q;
    nor: Q(p)/mean, abs: Q(p) - mean, the mean being estimated too */
 void _dk_svtool(string scalar cmd, string scalar y, string scalar h, string scalar f, string scalar type, real scalar mn, real scalar mx,
-	real scalar tt, string scalar mat, real scalar np)
+	real scalar tt, string scalar mat, real scalar np, | real colvector at)
 {
 	struct _dk_des scalar D
 	real colvector Y, H, W, P, Q, F, s, L
@@ -2823,7 +2964,8 @@ void _dk_svtool(string scalar cmd, string scalar y, string scalar h, string scal
 	real scalar a, b, B, m
 	D = _dk_desget(_dk_known((y, h, f)), 1)
 	Y = st_data(D.sel, y); H = st_data(D.sel, h); W = st_data(D.sel, f); s = selectindex(W :> 0)
-	P = mn :+ (0::np - 1) :* ((mx - mn) / (np - 1))
+	if (args() < 11) at = J(0, 1, .)
+	P = _dk_grid(mn, mx, np, at)
 	SE = J(1, np, .); e = .; z = .; B = _dk_block(rows(Y))
 	if (cmd == "cdf") L = _dk_cdfz(Y[s], W[s], P)
 	else {
@@ -3461,4 +3603,6 @@ void _dk_bian(string rowvector fv, string rowvector ev, string rowvector gv, str
 		st_matrix("_bi_sabe", sABE); st_matrix("_bi_sabu", sABU); st_matrix("_bi_spb", sPB)
 	}
 }
+/* the stamp of this kernel: _dasp_kern reads the file again when the kernel in memory has another one */
+string scalar _dk_stamp() return("ea898ee93a3f")
 end

@@ -5,7 +5,7 @@ program define _dasp_prog, rclass
 version 15
 gettoken cmd 0 : 0
 syntax varlist(min=1 numeric) [, ETHIC(string) HWeight(varname) HSize(varname) HGroup(varname) RANK(varname numeric) MIN(real 0) MAX(real 1) TYPE(string) ///
-	APPR(string) PARTition(string) POP(string) DCI(string) CONF(string) LEVEL(real 95) LRES(int 0) DEC(string) SRES(string) DGRA(int 1) SGRA(string) EGRA(string) *]
+	APPR(string) PARTition(string) POP(string) DCI(string) CONF(string) LEVEL(real 95) LRES(int 0) DEC(string) SRES(string) DGRA(int 1) SGRA(string) EGRA(string) XVAL(string) *]
 if ("`rank'" == "") {
 	di as err "rank() is required: the gross income, which ranks the households"
 	exit 198
@@ -33,12 +33,38 @@ _dasp_ethic "`ethic'" `0'
 if ("`hgroup'" != "") _dasp_hgnum `hgroup'
 _dasp_cvchk, conf(`conf') dci(`dci') level(`level') partition(`partition') min(`min') max(`max') low(0) upp(1)
 local part = r(part)
+* xval(): the curves at given values, with their standard errors, in a table (no graph)
+local xv = ("`xval'" != "")
+if (`xv' & (`lres' == 1 | `"`sres'`sgra'`egra'"' != "")) {
+	di as err "xval() gives a table: lres(), sres(), sgra() and egra() are for the curves"
+	exit 198
+}
+if (`xv') {
+	capture numlist "`xval'", sort range(>=0 <=1)
+	if (_rc) {
+		di as err "xval() must be one or more values of p, between 0 and 1"
+		exit 198
+	}
+	local xval "`r(numlist)'"
+	if ("`dif'" != "") {
+		di as err "xval() gives the curves at given values;  gives a difference at a value, with its standard error"
+		exit 198
+	}
+	local dci yes
+}
+if (`xv') local min : word 1 of `xval'
 if ("`conf'" == "") local conf ts
 tokenize `varlist'
 local two = ("`cmd'" == "cprogtb")
 local tax = ("`type'" == "t")
 local K = cond(`two', 1, `: word count `varlist'')
-local withp = ("`hgroup'" != "" & "`dci'" != "yes" & "`pop'" != "no")
+if (!inlist("`pop'", "", "yes", "no")) {
+	di as err "pop(`pop'): yes or no"
+	exit 198
+}
+* with hgroup(), pop(yes) adds the curve of the population, with or without the confidence intervals
+local withp = ("`hgroup'" != "" & "`pop'" == "yes")
+* the table of xval() has the row of the population, as the other tables
 if ("`hgroup'" != "") {
 	qui levelsof `hgroup', local(gl)
 	local K : word count `gl'
@@ -102,9 +128,24 @@ quietly {
 	else {
 		_dasp_df
 		local tt = invttail(r(N_units) - r(N_strata), (100 - `level')/100/cond("`conf'" == "ts", 2, 1))
+		local npts = `part' + 1
+		local atarg ""
+		if (`xv') {
+			tempname AT
+			matrix `AT' = (`=subinstr("`xval'", " ", "\", .)')
+			local npts : word count `xval'
+			local atarg `", st_matrix("`AT'")"'
+		}
 		tempvar h f
 		gen double `h' = `hs'
 		gen double `f' = `fw'
+		if (`withp') {
+			tempname Mpop
+			mata: _dk_svprog(tokens("`=cond(`two', "`varlist'", "`1'")'"), st_matrix("`T'"), "`hs'", "`fw'", "`rank'", `min', `max', `tt', "`Mpop'", `npts'`atarg')
+			local ys _corypop
+			if ("`conf'" != "ub") local low _corylpop
+			if ("`conf'" != "lb") local upp _coryupop
+		}
 		forvalues k = 1/`K' {
 			local v = cond(`two', "`varlist'", "`=cond("`hgroup'" != "", "`1'", "``k''")'")
 			if ("`hgroup'" != "") {
@@ -112,14 +153,37 @@ quietly {
 				replace `f' = `fw'*(`hgroup' == `:word `k' of `gl'')
 			}
 			tempname M`k'
-			mata: _dk_svprog(tokens("`v'"), st_matrix("`T'"), "`h'", "`f'", "`rank'", `min', `max', `tt', "`M`k''", `=`part' + 1')
+			mata: _dk_svprog(tokens("`v'"), st_matrix("`T'"), "`h'", "`f'", "`rank'", `min', `max', `tt', "`M`k''", `npts'`atarg')
 			local ys `ys' _cory`k'
 			if ("`conf'" != "ub") local low `low' _coryl`k'
 			if ("`conf'" != "lb") local upp `upp' _coryu`k'
 		}
+		if (`xv') {
+			local ms ""
+			local nms ""
+			forvalues k = 1/`K' {
+				local ms `ms' `M`k''
+				local nms `"`nms' `"`n`k''"'"'
+			}
+			if (`withp') {
+				local ms `Mpop' `ms'
+				local nms `"`"Population"' `nms'"'
+			}
+			noi _dasp_xvtab `ms', names(`nms') values(`xval') xname(p) what(`=subinstr(subinstr("`ytitle'", "{sub:", "_", .), "}", "", .)') title(`title') group(`hgroup') ///
+				`=cond(`withp', "pop", "")' hsize(`hsize') level(`level') conf(`conf') dec(`dec') rank(`rank')
+			return add
+			exit
+		}
 		drop _all
 		set obs `=`part' + 1'
 		gen double _corx = `min' + (_n - 1)*((`max' - `min')/`part')
+		if (`withp') {
+			mata: _dk_tosv("`Mpop'", "_z")
+			rename _z2 _corypop
+			if ("`conf'" != "ub") rename _z4 _corylpop
+			if ("`conf'" != "lb") rename _z5 _coryupop
+			drop _z*
+		}
 		forvalues k = 1/`K' {
 			tempname Z
 			mata: _dk_tosv("`M`k''", "_z")
@@ -133,6 +197,8 @@ quietly {
 	label variable _corx "Percentiles (p)"
 	label variable _corh "`zero'"
 	capture label variable _corypop "Population"
+	capture label variable _corylpop "Population: lower bound"
+	capture label variable _coryupop "Population: upper bound"
 	forvalues k = 1/`K' {
 		local t `"`n`k''"'
 		label variable _cory`k' `"`t'"'

@@ -753,7 +753,9 @@ db dfgtg2d
 .dfgtg2d_dlg.main.fi_d1.setvalue 2
 .dfgtg2d_dlg.main.fi_d2.setvalue 2
 .dfgtg2d_dlg.main.file_d1.setvalue file_1994.dta
+GetLevels_DB file_1994.dta , mia(en_y_d1  en_hhs_d1) ndb(dfgtg2d) gro(en_gr_d1)
 .dfgtg2d_dlg.main.file_d2.setvalue file_1998.dta
+GetLevels_DB file_1998.dta , mia(en_y_d2  en_hhs_d2) ndb(dfgtg2d) gro(en_gr_d1)
 .dfgtg2d_dlg.main.en_y_d1.setvalue exppc
 .dfgtg2d_dlg.main.en_y_d2.setvalue exppcz
 .dfgtg2d_dlg.main.en_hhs_d1.setvalue size
@@ -788,7 +790,9 @@ db dfgtg2d
 .dfgtg2d_dlg.main.fi_d1.setvalue 2
 .dfgtg2d_dlg.main.fi_d2.setvalue 2
 .dfgtg2d_dlg.main.file_d1.setvalue file_1994.dta
+GetLevels_DB file_1994.dta , mia(en_y_d1  en_hhs_d1) ndb(dfgtg2d) gro(en_gr_d1)
 .dfgtg2d_dlg.main.file_d2.setvalue file_1998.dta
+GetLevels_DB file_1998.dta , mia(en_y_d2  en_hhs_d2) ndb(dfgtg2d) gro(en_gr_d1)
 .dfgtg2d_dlg.main.en_y_d1.setvalue exppc
 .dfgtg2d_dlg.main.en_y_d2.setvalue exppcz
 .dfgtg2d_dlg.main.en_hhs_d1.setvalue size
@@ -827,7 +831,9 @@ db dfgtgr
 .dfgtgr_dlg.main.fi_d1.setvalue 2
 .dfgtgr_dlg.main.fi_d2.setvalue 2
 .dfgtgr_dlg.main.file_d1.setvalue data94
+GetLevels_DB data94 , mia(en_y_d1  en_hhs_d1) ndb(dfgtgr)
 .dfgtgr_dlg.main.file_d2.setvalue data98
+GetLevels_DB data98 , mia(en_y_d2  en_hhs_d2) ndb(dfgtgr)
 .dfgtgr_dlg.main.en_y_d1.setvalue exppc
 .dfgtgr_dlg.main.en_y_d2.setvalue exppc
 .dfgtgr_dlg.main.ed_pl.setvalue 80000
@@ -860,7 +866,9 @@ db dfgtgr
 .dfgtgr_dlg.main.fi_d1.setvalue 2
 .dfgtgr_dlg.main.fi_d2.setvalue 2
 .dfgtgr_dlg.main.file_d1.setvalue data94
+GetLevels_DB data94 , mia(en_y_d1  en_hhs_d1) ndb(dfgtgr)
 .dfgtgr_dlg.main.file_d2.setvalue data98
+GetLevels_DB data98 , mia(en_y_d2  en_hhs_d2) ndb(dfgtgr)
 .dfgtgr_dlg.main.en_y_d1.setvalue exppc
 .dfgtgr_dlg.main.en_y_d2.setvalue exppcz
 .dfgtgr_dlg.main.ed_pl.setvalue 41099
@@ -1562,7 +1570,9 @@ db dombdpov
 .dombdpov_dlg.main.fi_d1.setvalue 2
 .dombdpov_dlg.main.fi_d2.setvalue 2
 .dombdpov_dlg.main.file_d1.setvalue file_1994.dta
+GetLevels_DB file_1994.dta , mia(en_y_d11 en_y_d12   en_hhs_d1) ndb(dombdpov)
 .dombdpov_dlg.main.file_d2.setvalue file_1998.dta
+GetLevels_DB file_1998.dta , mia(en_y_d21 en_y_d22  en_hhs_d2) ndb(dombdpov)
 .dombdpov_dlg.main.en_y_d11.setvalue exppc
 .dombdpov_dlg.main.en_y_d12.setvalue gse
 .dombdpov_dlg.main.en_y_d21.setvalue exppcz
@@ -1602,7 +1612,9 @@ db domineq
 .domineq_dlg.main.fi_d1.setvalue 2
 .domineq_dlg.main.fi_d2.setvalue 2
 .domineq_dlg.main.file_d1.setvalue file_1994
+GetLevels_DB file_1994 , mia(en_y_d1  en_hhs_d1 en_rank_d1) ndb(domineq)
 .domineq_dlg.main.file_d2.setvalue file_1998
+GetLevels_DB file_1998 , mia(en_y_d2  en_hhs_d2 en_rank_d2) ndb(domineq)
 .domineq_dlg.main.en_y_d1.setvalue exppc
 .domineq_dlg.main.en_y_d2.setvalue exppcz
 .domineq_dlg.main.en_hhs_d1.setvalue size
@@ -1633,7 +1645,9 @@ db domineq
 .domineq_dlg.main.fi_d1.setvalue 2
 .domineq_dlg.main.fi_d2.setvalue 2
 .domineq_dlg.main.file_d1.setvalue file_1994
+GetLevels_DB file_1994 , mia(en_y_d1  en_hhs_d1 en_rank_d1) ndb(domineq)
 .domineq_dlg.main.file_d2.setvalue file_1998
+GetLevels_DB file_1998 , mia(en_y_d2  en_hhs_d2 en_rank_d2) ndb(domineq)
 .domineq_dlg.main.en_y_d1.setvalue exppc
 .domineq_dlg.main.en_y_d2.setvalue exppcz
 .domineq_dlg.main.en_hhs_d1.setvalue size
@@ -1700,7 +1714,9 @@ db dompov
 .dompov_dlg.main.fi_d1.setvalue 2
 .dompov_dlg.main.fi_d2.setvalue 2
 .dompov_dlg.main.file_d1.setvalue file_1994
+GetLevels_DB file_1994 , mia(en_y_d1  en_hhs_d1) ndb(dompov)
 .dompov_dlg.main.file_d2.setvalue file_1998
+GetLevels_DB file_1998 , mia(en_y_d2  en_hhs_d2) ndb(dompov)
 .dompov_dlg.main.en_y_d1.setvalue exppc
 .dompov_dlg.main.en_y_d2.setvalue exppcz
 .dompov_dlg.main.en_hhs_d1.setvalue size
@@ -1732,7 +1748,9 @@ db dompov
 .dompov_dlg.main.fi_d1.setvalue 2
 .dompov_dlg.main.fi_d2.setvalue 2
 .dompov_dlg.main.file_d1.setvalue file_1994
+GetLevels_DB file_1994 , mia(en_y_d1  en_hhs_d1) ndb(dompov)
 .dompov_dlg.main.file_d2.setvalue file_1998
+GetLevels_DB file_1998 , mia(en_y_d2  en_hhs_d2) ndb(dompov)
 .dompov_dlg.main.en_y_d1.setvalue exppc
 .dompov_dlg.main.en_y_d2.setvalue exppcz
 .dompov_dlg.main.en_hhs_d1.setvalue size
@@ -1819,7 +1837,7 @@ db c_quantile
 .c_quantile_dlg.main.vn_hhs.setvalue size
 .c_quantile_dlg.main.vn_hhg.setvalue zone
 .c_quantile_dlg.main.ed_max.setvalue 0.95
-.c_quantile_dlg.main.ck_ci.seton
+.c_quantile_dlg.main.cb_gt.setvalue yes
 end
 
 
@@ -1839,7 +1857,6 @@ db cdensity
 .cdensity_dlg.main.vl_var.setvalue exppc
 .cdensity_dlg.main.vn_hhs.setvalue size
 .cdensity_dlg.main.vn_hhg.setvalue zone
-.cdensity_dlg.main.rad_bu4.seton
 .cdensity_dlg.main.ed_max.setvalue 200000
 end
 
@@ -1857,7 +1874,6 @@ db cdensity
 .cdensity_dlg.main.vl_var.setvalue exppc
 .cdensity_dlg.main.vn_hhs.setvalue size
 .cdensity_dlg.main.vn_hhg.setvalue zone
-.cdensity_dlg.main.rad_bu4.seton
 .cdensity_dlg.main.ed_max.setvalue 200000
 .cdensity_dlg.main.cb_hhg.setvalue 2
 .cdensity_dlg.main.ed_part.setvalue 500
@@ -1876,7 +1892,6 @@ discard
 db cdensity
 .cdensity_dlg.main.vl_var.setvalue exppc
 .cdensity_dlg.main.vn_hhs.setvalue size
-.cdensity_dlg.main.rad_bu4.seton
 .cdensity_dlg.main.ed_max.setvalue 200000
 .cdensity_dlg.main.chk_var2.seton
 .cdensity_dlg.main.cb_bias.setvalue renor
@@ -1897,7 +1912,6 @@ db cdensity
 .cdensity_dlg.main.vl_var.setvalue exppc
 .cdensity_dlg.main.vn_hhs.setvalue size
 .cdensity_dlg.main.vn_hhg.setvalue zone
-.cdensity_dlg.main.rad_bu4.seton
 .cdensity_dlg.main.ed_max.setvalue 200000
 .cdensity_dlg.main.ck_ad.seton
 .cdensity_dlg.main.en_ad.setvalue yes
@@ -1917,7 +1931,7 @@ db cdensity
 .cdensity_dlg.main.vl_var.setvalue exppc
 .cdensity_dlg.main.vn_hhs.setvalue size
 .cdensity_dlg.main.vn_hhg.setvalue zone
-.cdensity_dlg.main.rad_bu3.seton
+.cdensity_dlg.main.cb_gt.setvalue xv
 .cdensity_dlg.main.ed_val.setvalue 41099
 end
 
@@ -1972,7 +1986,7 @@ db cdf
 .cdf_dlg.main.vn_hhs.setvalue size
 .cdf_dlg.main.vn_hhg.setvalue zone
 .cdf_dlg.main.ed_max.setvalue 200000
-.cdf_dlg.main.ck_ci.seton
+.cdf_dlg.main.cb_gt.setvalue yes
 end
 
 
@@ -1991,7 +2005,6 @@ discard
 db cnpe
 .cnpe_dlg.main.vl_var.setvalue "N T B"
 .cnpe_dlg.main.var_x.setvalue X
-.cnpe_dlg.main.rad_bu4.seton
 .cnpe_dlg.main.ed_max.setvalue 60000
 end
 
@@ -2008,7 +2021,6 @@ discard
 db cnpe
 .cnpe_dlg.main.vl_var.setvalue "T B"
 .cnpe_dlg.main.var_x.setvalue X
-.cnpe_dlg.main.rad_bu4.seton
 .cnpe_dlg.main.ed_max.setvalue 60000
 .cnpe_dlg.main.cb_reg.setvalue dnp
 end
@@ -2027,9 +2039,8 @@ db cnpe
 .cnpe_dlg.main.vl_var.setvalue size
 .cnpe_dlg.main.var_x.setvalue exppc
 .cnpe_dlg.main.vn_hhg.setvalue zone
-.cnpe_dlg.main.rad_bu4.seton
 .cnpe_dlg.main.ed_max.setvalue 200000
-.cnpe_dlg.main.ck_ci.seton
+.cnpe_dlg.main.cb_gt.setvalue yes
 end
 
 cap program drop ex_cnpe_04
@@ -2046,7 +2057,6 @@ db cnpe
 .cnpe_dlg.main.vl_var.setvalue size
 .cnpe_dlg.main.var_x.setvalue exppc
 .cnpe_dlg.main.vn_hhg.setvalue zone
-.cnpe_dlg.main.rad_bu4.seton
 .cnpe_dlg.main.ed_max.setvalue 200000
 .cnpe_dlg.main.cb_bw.setvalue group
 .cnpe_dlg.main.ck_ad.seton
@@ -2057,7 +2067,7 @@ end
 cap program drop ex_cnpe_05
 program ex_cnpe_05
 sysuse bkf94I, clear
-cnpe size, xvar(exppc) xval(41099) dci(yes)
+cnpe size, xvar(exppc) xval(41099)
 end
 
 cap program drop ex_cnpe_db_05
@@ -2067,9 +2077,8 @@ discard
 db cnpe
 .cnpe_dlg.main.vl_var.setvalue size
 .cnpe_dlg.main.var_x.setvalue exppc
-.cnpe_dlg.main.rad_bu3.seton
+.cnpe_dlg.main.cb_gt.setvalue xv
 .cnpe_dlg.main.ed_val.setvalue 41099
-.cnpe_dlg.main.ck_ci.seton
 end
 
 
@@ -2165,7 +2174,9 @@ db dimean
 .dimean_dlg.main.fi_d1.setvalue 2
 .dimean_dlg.main.fi_d2.setvalue 2
 .dimean_dlg.main.file_d1.setvalue data94
+GetLevels_DB data94 , ndb(dimean) gro(ed_gr)
 .dimean_dlg.main.file_d2.setvalue data98
+GetLevels_DB data98 , ndb(dimean) gro(ed_gr) memory
 .dimean_dlg.main.en_y_d1.setvalue exppc
 .dimean_dlg.main.en_y_d2.setvalue exppcz
 .dimean_dlg.main.en_hhs_d1.setvalue size
@@ -2196,7 +2207,9 @@ db dimean
 .dimean_dlg.main.fi_d1.setvalue 2
 .dimean_dlg.main.fi_d2.setvalue 2
 .dimean_dlg.main.file_d1.setvalue data94
+GetLevels_DB data94 , ndb(dimean) gro(ed_gr)
 .dimean_dlg.main.file_d2.setvalue data98
+GetLevels_DB data98 , ndb(dimean) gro(ed_gr) memory
 .dimean_dlg.main.en_y_d1.setvalue exppc
 .dimean_dlg.main.en_y_d2.setvalue exppcz
 .dimean_dlg.main.en_hhs_d1.setvalue size
@@ -2256,7 +2269,9 @@ db diprop
 .diprop_dlg.main.fi_d1.setvalue 2
 .diprop_dlg.main.fi_d2.setvalue 2
 .diprop_dlg.main.file_d1.setvalue data94
+GetLevels_DB data94 , ndb(diprop) gro(ed_gr)
 .diprop_dlg.main.file_d2.setvalue data98
+GetLevels_DB data98 , ndb(diprop) gro(ed_gr) memory
 .diprop_dlg.main.ed_gr.setvalue gse
 .diprop_dlg.main.en_hhs_d1.setvalue size
 .diprop_dlg.main.en_hhs_d2.setvalue size
@@ -2284,7 +2299,9 @@ db diprop
 .diprop_dlg.main.fi_d1.setvalue 2
 .diprop_dlg.main.fi_d2.setvalue 2
 .diprop_dlg.main.file_d1.setvalue data94
+GetLevels_DB data94 , ndb(diprop) gro(ed_gr)
 .diprop_dlg.main.file_d2.setvalue data98
+GetLevels_DB data98 , ndb(diprop) gro(ed_gr) memory
 .diprop_dlg.main.ed_gr.setvalue gse
 .diprop_dlg.main.en_hhs_d1.setvalue size
 .diprop_dlg.main.en_hhs_d2.setvalue size
@@ -2716,6 +2733,7 @@ db diclorenz
 .diclorenz_dlg.isLoading2.setfalse
 .diclorenz_dlg.main.fi_d2.setvalue 2
 .diclorenz_dlg.main.file_d2.setvalue data98
+GetLevels_DB data98 , mia(en_y_d2  en_hhs_d2 en_rank_d2) ndb(diclorenz)
 .diclorenz_dlg.main.vn_y_d1.setvalue exppc
 .diclorenz_dlg.main.en_y_d2.setvalue exppcz
 .diclorenz_dlg.main.vn_hhs_d1.setvalue size
@@ -2743,6 +2761,7 @@ db diclorenz
 .diclorenz_dlg.isLoading2.setfalse
 .diclorenz_dlg.main.fi_d2.setvalue 2
 .diclorenz_dlg.main.file_d2.setvalue data98
+GetLevels_DB data98 , mia(en_y_d2  en_hhs_d2 en_rank_d2) ndb(diclorenz)
 .diclorenz_dlg.main.vn_y_d1.setvalue exppc
 .diclorenz_dlg.main.en_y_d2.setvalue exppcz
 .diclorenz_dlg.main.vn_hhs_d1.setvalue size
@@ -3147,6 +3166,7 @@ db dicfgt
 .dicfgt_dlg.isLoading2.setfalse
 .dicfgt_dlg.main.fi_d2.setvalue 2
 .dicfgt_dlg.main.file_d2.setvalue data98
+GetLevels_DB data98 , mia(en_y_d2  en_hhs_d2) ndb(dicfgt)
 .dicfgt_dlg.main.vn_y_d1.setvalue exppc
 .dicfgt_dlg.main.en_y_d2.setvalue exppcz
 .dicfgt_dlg.main.vn_hhs_d1.setvalue size
@@ -3478,7 +3498,9 @@ db cpropoord
 .cpropoord_dlg.main.fi_d1.setvalue 2
 .cpropoord_dlg.main.fi_d2.setvalue 2
 .cpropoord_dlg.main.file_d1.setvalue file_1994
+GetLevels_DB file_1994 , mia(en_y_d1  en_hhs_d1) ndb(cpropoord)
 .cpropoord_dlg.main.file_d2.setvalue file_1998
+GetLevels_DB file_1998 , mia(en_y_d2  en_hhs_d2) ndb(cpropoord)
 .cpropoord_dlg.main.en_y_d1.setvalue exppc
 .cpropoord_dlg.main.en_y_d2.setvalue exppc
 .cpropoord_dlg.main.en_hhs_d1.setvalue size
@@ -3511,7 +3533,9 @@ db cpropoord
 .cpropoord_dlg.main.fi_d1.setvalue 2
 .cpropoord_dlg.main.fi_d2.setvalue 2
 .cpropoord_dlg.main.file_d1.setvalue file_1994
+GetLevels_DB file_1994 , mia(en_y_d1  en_hhs_d1) ndb(cpropoord)
 .cpropoord_dlg.main.file_d2.setvalue file_1998
+GetLevels_DB file_1998 , mia(en_y_d2  en_hhs_d2) ndb(cpropoord)
 .cpropoord_dlg.main.en_y_d1.setvalue exppc
 .cpropoord_dlg.main.en_y_d2.setvalue exppc
 .cpropoord_dlg.main.en_hhs_d1.setvalue size
@@ -3543,7 +3567,9 @@ db cpropoord
 .cpropoord_dlg.main.fi_d1.setvalue 2
 .cpropoord_dlg.main.fi_d2.setvalue 2
 .cpropoord_dlg.main.file_d1.setvalue file_1994
+GetLevels_DB file_1994 , mia(en_y_d1  en_hhs_d1) ndb(cpropoord)
 .cpropoord_dlg.main.file_d2.setvalue file_1998
+GetLevels_DB file_1998 , mia(en_y_d2  en_hhs_d2) ndb(cpropoord)
 .cpropoord_dlg.main.en_y_d1.setvalue exppc
 .cpropoord_dlg.main.en_y_d2.setvalue exppc
 .cpropoord_dlg.main.en_hhs_d1.setvalue size
@@ -3598,7 +3624,9 @@ db cpropoorp
 .cpropoorp_dlg.main.fi_d1.setvalue 2
 .cpropoorp_dlg.main.fi_d2.setvalue 2
 .cpropoorp_dlg.main.file_d1.setvalue file_1994
+GetLevels_DB file_1994 , mia(en_y_d1  en_hhs_d1) ndb(cpropoorp)
 .cpropoorp_dlg.main.file_d2.setvalue file_1998
+GetLevels_DB file_1998 , mia(en_y_d2  en_hhs_d2) ndb(cpropoorp)
 .cpropoorp_dlg.main.en_y_d1.setvalue exppc
 .cpropoorp_dlg.main.en_y_d2.setvalue exppc
 .cpropoorp_dlg.main.en_hhs_d1.setvalue size
@@ -3630,7 +3658,9 @@ db cpropoorp
 .cpropoorp_dlg.main.fi_d1.setvalue 2
 .cpropoorp_dlg.main.fi_d2.setvalue 2
 .cpropoorp_dlg.main.file_d1.setvalue file_1994
+GetLevels_DB file_1994 , mia(en_y_d1  en_hhs_d1) ndb(cpropoorp)
 .cpropoorp_dlg.main.file_d2.setvalue file_1998
+GetLevels_DB file_1998 , mia(en_y_d2  en_hhs_d2) ndb(cpropoorp)
 .cpropoorp_dlg.main.en_y_d1.setvalue exppc
 .cpropoorp_dlg.main.en_y_d2.setvalue exppc
 .cpropoorp_dlg.main.en_hhs_d1.setvalue size
@@ -3663,7 +3693,9 @@ db cpropoorp
 .cpropoorp_dlg.main.fi_d1.setvalue 2
 .cpropoorp_dlg.main.fi_d2.setvalue 2
 .cpropoorp_dlg.main.file_d1.setvalue file_1994
+GetLevels_DB file_1994 , mia(en_y_d1  en_hhs_d1) ndb(cpropoorp)
 .cpropoorp_dlg.main.file_d2.setvalue file_1998
+GetLevels_DB file_1998 , mia(en_y_d2  en_hhs_d2) ndb(cpropoorp)
 .cpropoorp_dlg.main.en_y_d1.setvalue exppc
 .cpropoorp_dlg.main.en_y_d2.setvalue exppc
 .cpropoorp_dlg.main.en_hhs_d1.setvalue size
@@ -3723,7 +3755,9 @@ db gicur
 .gicur_dlg.main.fi_d1.setvalue 2
 .gicur_dlg.main.fi_d2.setvalue 2
 .gicur_dlg.main.file_d1.setvalue file_1994
+GetLevels_DB file_1994 , mia(en_y_d1  en_hhs_d1) ndb(gicur)
 .gicur_dlg.main.file_d2.setvalue file_1998
+GetLevels_DB file_1998 , mia(en_y_d2  en_hhs_d2) ndb(gicur)
 .gicur_dlg.main.en_y_d1.setvalue exppc
 .gicur_dlg.main.en_y_d2.setvalue exppc
 .gicur_dlg.main.en_hhs_d1.setvalue size
@@ -3754,7 +3788,9 @@ db gicur
 .gicur_dlg.main.fi_d1.setvalue 2
 .gicur_dlg.main.fi_d2.setvalue 2
 .gicur_dlg.main.file_d1.setvalue file_1994
+GetLevels_DB file_1994 , mia(en_y_d1  en_hhs_d1) ndb(gicur)
 .gicur_dlg.main.file_d2.setvalue file_1998
+GetLevels_DB file_1998 , mia(en_y_d2  en_hhs_d2) ndb(gicur)
 .gicur_dlg.main.en_y_d1.setvalue exppc
 .gicur_dlg.main.en_y_d2.setvalue exppc
 .gicur_dlg.main.en_hhs_d1.setvalue size
@@ -3791,7 +3827,9 @@ db ipropoor
 .ipropoor_dlg.main.fi_d1.setvalue 2
 .ipropoor_dlg.main.fi_d2.setvalue 2
 .ipropoor_dlg.main.file_d1.setvalue file_1994
+GetLevels_DB file_1994 , mia(en_y_d1  en_hhs_d1) ndb(ipropoor)
 .ipropoor_dlg.main.file_d2.setvalue file_1998
+GetLevels_DB file_1998 , mia(en_y_d2  en_hhs_d2) ndb(ipropoor)
 .ipropoor_dlg.main.en_y_d1.setvalue exppc
 .ipropoor_dlg.main.en_y_d2.setvalue exppcz
 .ipropoor_dlg.main.en_hhs_d1.setvalue size
@@ -3823,7 +3861,9 @@ db ipropoor
 .ipropoor_dlg.main.fi_d1.setvalue 2
 .ipropoor_dlg.main.fi_d2.setvalue 2
 .ipropoor_dlg.main.file_d1.setvalue file_1994
+GetLevels_DB file_1994 , mia(en_y_d1  en_hhs_d1) ndb(ipropoor)
 .ipropoor_dlg.main.file_d2.setvalue file_1998
+GetLevels_DB file_1998 , mia(en_y_d2  en_hhs_d2) ndb(ipropoor)
 .ipropoor_dlg.main.en_y_d1.setvalue exppc
 .ipropoor_dlg.main.en_y_d2.setvalue exppcz
 .ipropoor_dlg.main.en_hhs_d1.setvalue size

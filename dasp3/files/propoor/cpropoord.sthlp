@@ -9,7 +9,7 @@ help for {hi:cpropoord }{right:Dialog box:  {bf:{dialog cpropoord}}}
 
 {p 8 12}{cmd:cpropoord}  {it:var1 var2}{cmd:,} [ {cmd:FILE1(}{it:string}{cmd:)} {cmd:FILE2(}{it:string}{cmd:)} {cmd:HSize1(}{it:varname}{cmd:)} {cmd:HSize2(}{it:varname}{cmd:)}
 {cmd:COND1(}{it:string}{cmd:)} {cmd:COND2(}{it:string}{cmd:)} {cmd:CRV(}{it:int}{cmd:)} {cmd:NONA(}{it:string}{cmd:)} {cmd:SMOOTH(}{it:string}{cmd:)} {cmd:BAND(}{it:real}{cmd:)}
-{cmd:MIN(}{it:real}{cmd:)} {cmd:MAX(}{it:real}{cmd:)} {cmd:PARTition(}{it:string}{cmd:)} {cmd:LEVEL(}{it:real}{cmd:)} {cmd:CONF(}{it:string}{cmd:)} {cmd:LRES(}{it:int}{cmd:)} {cmd:DEC(}{it:int}{cmd:)}
+{cmd:MIN(}{it:real}{cmd:)} {cmd:MAX(}{it:real}{cmd:)} {cmd:PARTition(}{it:string}{cmd:)} {cmd:LEVEL(}{it:real}{cmd:)} {cmd:CONF(}{it:string}{cmd:)} {cmd:XVAL(}{it:numlist}{cmd:)} {cmd:LRES(}{it:int}{cmd:)} {cmd:DEC(}{it:int}{cmd:)}
 {cmd:SRES(}{it:string}{cmd:)} {cmd:DGRA(}{it:int}{cmd:)} {cmd:DHOL(}{it:int}{cmd:)} {cmd:SGRA(}{it:string}{cmd:)} {cmd:EGRA(}{it:string}{cmd:)} ] {p_end}
 
 {syntab :Y-Axis, X-Axis, Title, Caption, Legend, Overall}
@@ -88,6 +88,8 @@ added, and the intervals use the normal law. {p_end}
 
 {p 0 4} {cmdab:conf}    The type of the confidence interval: "ts" (two-sided, the default), "lb" (lower bound) or "ub" (upper bound). {p_end}
 
+{p 0 4} {cmdab:xval}    The curve at given values of p, between 0 and 1, for example xval(0.2 0.5): one table for each value, with the estimate, its standard error, t, P>|t| and the confidence interval of level() and conf(). No graph is drawn: lres(), sres(), sgra() and egra() are for the curves. In the dialog box: Estimates, Values at given points (a table). {p_end}
+
 {p 0 4} {cmdab:lres}    If option "1" is selected, the points of the curve are shown in a table. Use partition() for a short table, for example partition(10). {p_end}
 
 {p 0 4} {cmdab:dec}    The number of decimals in the table of lres(1). {p_end}
@@ -103,6 +105,11 @@ added, and the intervals use the normal law. {p_end}
 {p 0 4} {cmdab:egra}    To export the graph in another format, give the name of the file with its extension, for example fig.png, fig.pdf or fig.emf. {p_end}
 
 
+{title:Stored results}
+
+{p 0 4} With xval(): r(est), r(se), r(lb), r(ub), matrices with one column for each value: the estimate, its standard error and the bounds of its confidence interval; r(xval), the values. r(gr): the growth of the mean. {p_end}
+
+
 {title:Examples}
 
 {p 4 4 2}Each example runs by a click on the blue links under it: in the Command window, or in the dialog box filled with the same options.{p_end}
@@ -115,8 +122,7 @@ sysuse bkf98I, clear
 save file_1998, replace
 cpropoord exppc exppc, file1(file_1994) hsize1(size) file2(file_1998) hsize2(size) crv(1) max(0.9)
 
-{txt}      ({stata "dasp_examples ex_cpropoord_01"    :example 1: click to run in command window})
-{txt}      ({stata "dasp_examples ex_cpropoord_db_01" :example 1: click to run in dialog box})
+{txt}      (Example 1: {stata "dasp_examples ex_cpropoord_01":Run in Command Window} || {stata "dasp_examples ex_cpropoord_db_01":Run in Dialog Box})
 
 
 {p 0 4}{cmd:Example 2:}  The relative curve of order 1.{p_end}
@@ -127,8 +133,7 @@ sysuse bkf98I, clear
 save file_1998, replace
 cpropoord exppc exppc, file1(file_1994) hsize1(size) file2(file_1998) hsize2(size) crv(3)
 
-{txt}      ({stata "dasp_examples ex_cpropoord_02"    :example 2: click to run in command window})
-{txt}      ({stata "dasp_examples ex_cpropoord_db_02" :example 2: click to run in dialog box})
+{txt}      (Example 2: {stata "dasp_examples ex_cpropoord_02":Run in Command Window} || {stata "dasp_examples ex_cpropoord_db_02":Run in Dialog Box})
 
 
 {p 0 4}{cmd:Example 3:}  The relative curve of order 2, with a lower bound.{p_end}
@@ -139,8 +144,7 @@ sysuse bkf98I, clear
 save file_1998, replace
 cpropoord exppc exppc, file1(file_1994) hsize1(size) file2(file_1998) hsize2(size) crv(6) conf(lb)
 
-{txt}      ({stata "dasp_examples ex_cpropoord_03"    :example 3: click to run in command window})
-{txt}      ({stata "dasp_examples ex_cpropoord_db_03" :example 3: click to run in dialog box})
+{txt}      (Example 3: {stata "dasp_examples ex_cpropoord_03":Run in Command Window} || {stata "dasp_examples ex_cpropoord_db_03":Run in Dialog Box})
 
 
 {p 0 4}{cmd:Example 4:}  The non-anonymous curve of one file: the same households.{p_end}
@@ -148,8 +152,7 @@ cpropoord exppc exppc, file1(file_1994) hsize1(size) file2(file_1998) hsize2(siz
 sysuse bkf98I, clear
 cpropoord exppc exppcz, hsize1(size) hsize2(size) crv(2) nona(initial)
 
-{txt}      ({stata "dasp_examples ex_cpropoord_04"    :example 4: click to run in command window})
-{txt}      ({stata "dasp_examples ex_cpropoord_db_04" :example 4: click to run in dialog box})
+{txt}      (Example 4: {stata "dasp_examples ex_cpropoord_04":Run in Command Window} || {stata "dasp_examples ex_cpropoord_db_04":Run in Dialog Box})
 
 {title:Authors}
 Abdelkrim Araar

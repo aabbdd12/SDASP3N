@@ -66,8 +66,7 @@ sysuse vat_source_mx_2012, clear
 svyset _n [pweight=factor_hog]
 dprogress iva1_eq iva2_eq iva3_eq iva4_eq iva5_eq iva6_eq iva7_eq iva8_eq iva9_eq iva10_eq, grossinc(Xeq_12) dste(0)
 
-{txt}      ({stata "dasp_examples ex_dprogress_01"    :example 1: click to run in command window})
-{txt}      ({stata "dasp_examples ex_dprogress_db_01" :example 1: click to run in dialog box})
+{txt}      (Example 1: {stata "dasp_examples ex_dprogress_01":Run in Command Window} || {stata "dasp_examples ex_dprogress_db_01":Run in Dialog Box})
 
 
 {p 0 4}{cmd:Example 2:}  The same, with a graph.{p_end}
@@ -76,8 +75,7 @@ sysuse vat_source_mx_2012, clear
 svyset _n [pweight=factor_hog]
 dprogress iva1_eq-iva10_eq, grossinc(Xeq_12) dgra(1)
 
-{txt}      ({stata "dasp_examples ex_dprogress_02"    :example 2: click to run in command window})
-{txt}      ({stata "dasp_examples ex_dprogress_db_02" :example 2: click to run in dialog box})
+{txt}      (Example 2: {stata "dasp_examples ex_dprogress_02":Run in Command Window} || {stata "dasp_examples ex_dprogress_db_02":Run in Dialog Box})
 
 {title:Authors}
 Abdelkrim Araar

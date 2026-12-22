@@ -19,6 +19,13 @@ cpoverty exppc, hsize(size) hgroup(zone) pline(41099) ///
 
 
 *------------------------------------------------------------------------------
+* Values at given ranks, with their standard errors
+*------------------------------------------------------------------------------
+cpoverty exppc, hsize(size) hgroup(zone) pline(41099) ///
+      curve(cpg) xval(0.2 1)
+
+
+*------------------------------------------------------------------------------
 * Exercise: The gaps of men and women
 *------------------------------------------------------------------------------
 cpoverty exppc, hsize(size) hgroup(sex) pline(41099) ///

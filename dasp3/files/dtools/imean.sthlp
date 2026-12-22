@@ -53,8 +53,7 @@ confidence intervals on the bars; {cmd:keeporder} keeps the order of the groups.
 sysuse bkf94I, clear
 imean exppc expeq, hsize(size)
 
-{txt}      ({stata "dasp_examples ex_imean_01"    :example 1: click to run in command window})
-{txt}      ({stata "dasp_examples ex_imean_db_01" :example 1: click to run in dialog box})
+{txt}      (Example 1: {stata "dasp_examples ex_imean_01":Run in Command Window} || {stata "dasp_examples ex_imean_db_01":Run in Dialog Box})
 
 
 {p 0 4}{cmd:Example 2:}  The mean by area and by socio-economic group.{p_end}
@@ -62,8 +61,7 @@ imean exppc expeq, hsize(size)
 sysuse bkf94I, clear
 imean exppc, hsize(size) hgroup(zone gse)
 
-{txt}      ({stata "dasp_examples ex_imean_02"    :example 2: click to run in command window})
-{txt}      ({stata "dasp_examples ex_imean_db_02" :example 2: click to run in dialog box})
+{txt}      (Example 2: {stata "dasp_examples ex_imean_02":Run in Command Window} || {stata "dasp_examples ex_imean_db_02":Run in Dialog Box})
 
 
 {p 0 4}{cmd:Example 3:}  The means of the socio-economic groups, with a graph.{p_end}
@@ -71,8 +69,7 @@ imean exppc, hsize(size) hgroup(zone gse)
 sysuse bkf94I, clear
 imean exppc, hsize(size) hgroup(gse) dgra(1)
 
-{txt}      ({stata "dasp_examples ex_imean_03"    :example 3: click to run in command window})
-{txt}      ({stata "dasp_examples ex_imean_db_03" :example 3: click to run in dialog box})
+{txt}      (Example 3: {stata "dasp_examples ex_imean_03":Run in Command Window} || {stata "dasp_examples ex_imean_db_03":Run in Dialog Box})
 
 {title:Authors}
 Abdelkrim Araar

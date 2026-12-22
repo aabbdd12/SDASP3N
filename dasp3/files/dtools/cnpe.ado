@@ -73,15 +73,21 @@ if (_rc) {
 	di as err "band() must be a number greater than 0, or group: one bandwidth for each group"
 	exit 198
 }
-local point = ("`xval'" != "" & "`max'" == "")
+* xval(): the curves at given values, in a table (no graph)
+local point = ("`xval'" != "")
+if (`point' & (`lres' == 1 | `"`sres'`sgra'`egra'"' != "" | "`vgen'" == "yes" | "`scatter'" != "")) {
+	di as err "xval() gives a table: lres(), sres(), sgra(), egra(), vgen() and scatter() are for the curves"
+	exit 198
+}
 if (`point') {
-	capture confirm number `xval'
+	capture numlist "`xval'", sort`=cond("`rtype'" == "prc", " range(>=0 <=1)", "")'
 	if (_rc) {
-		di as err "xval() must be a number"
+		di as err "xval() must be one or more `=cond("`rtype'" == "prc", "percentiles, between 0 and 1, with rtype(prc)", "numbers")'"
 		exit 198
 	}
-	if ("`rtype'" == "prc" & !inrange(`xval', 0, 1)) {
-		di as err "xval() is a percentile with rtype(prc): between 0 and 1"
+	local xval "`r(numlist)'"
+	if ("`dif'" != "") {
+		di as err "xval() gives the curves at given values, not their differences"
 		exit 198
 	}
 }
@@ -89,8 +95,9 @@ _dasp_cvchk, type(`type') types(npr dnp ksd) dif(`dif') difs(c1) conf(`conf') dc
 	low(`=cond("`rtype'" == "prc", "0", "")') upp(`=cond("`rtype'" == "prc", "1", "")')
 local part = r(part)
 if ("`conf'" == "") local conf ts
-if ("`dci'" == "yes" & "`type'" != "npr") {
-	di as text "(dci(yes): the confidence interval is that of E[Y|X]; this estimate is shown without it)"
+if (`point' & "`type'" != "ksd") local dci yes
+if ("`dci'" == "yes" & "`type'" == "ksd") {
+	di as text "(dci(yes): the confidence intervals are those of E[Y|X] and of its derivative; the standard deviation is shown without them)"
 	local dci no
 }
 if ("`dci'" == "yes" & "`dif'" != "") {
@@ -154,7 +161,7 @@ qui _dasp_left `varlist' `hsize' `xvar' `hweight' `hgroup', count
 if (r(N) > 0) _dasp_left `varlist' `hsize' `xvar' `hweight' `hgroup'
 if ("`hgroup'" != "") _dasp_hgnum `hgroup'
 local grp = ("`hgroup'" != "")
-local withp = (`grp' & ("`pop'" == "yes" | (`point' & "`pop'" != "no")))
+local withp = (`grp' & "`pop'" == "yes")
 if (`grp') {
 	if (`K' > 1) di as text "With hgroup(), only the first variable is used: `1'"
 	local varlist `1'
@@ -215,41 +222,36 @@ quietly {
 	}
 }
 tempname H
-mata: _dk_cvnpe(tokens("`varlist'"), "`xvar'", "`fw'", "`hgroup'", `withp', "`rtype'", "`approach'", "`type'", `=cond(`point', "`xval'", "`min'")', ///
-	`=cond(`point', "`xval'", "`max'")', `=cond(`point', -1, `part')', `band', `bandg', `ci', "`H'", `adapt')
+local x1 : word 1 of `xval'
+if (`point') {
+	tempname AT
+	matrix `AT' = (`=subinstr("`xval'", " ", "\", .)')
+}
+mata: _dk_cvnpe(tokens("`varlist'"), "`xvar'", "`fw'", "`hgroup'", `withp', "`rtype'", "`approach'", "`type'", `=cond(`point', "`x1'", "`min'")', ///
+	`=cond(`point', "`x1'", "`max'")', `=cond(`point', -1, `part')', `band', `bandg', `ci', "`H'", `adapt'`=cond(`point', `", st_matrix("`AT'")"', "")')
 local yy = cond(`K' == 1 | `grp', "`y1'", "Y")
 local en = cond("`type'" == "dnp", "dE[`yy'|`xvar']/d`xvar'", cond("`type'" == "ksd", "SD[`yy'|`xvar']", "E[`yy'|`xvar']"))
 local ap = cond("`type'" == "ksd", "kernel", cond("`approach'" == "nw", "Nadaraya-Watson", "local linear"))
-* ------------------------------------------------------------------------------------------------ one value of x: a table
+* ------------------------------------------------------------------------------------------------ xval(): a table
 if (`point') {
-	tempname D
-	if (`ci') mata: st_matrix("`D'", (_dk_C[|1, 2 \ 1, .|]', _dk_E')); rmexternal("_dk_E")
-	else mata: st_matrix("`D'", _dk_C[|1, 2 \ 1, .|]')
-	mata: rmexternal("_dk_C")
-	di _n as text in white "{col 5}Estimate         :  `en' at `=cond("`rtype'" == "prc", "the percentile ", "`xvar' = ")'`xval'"
-	di as text "{col 5}Approach         :  `ap'"
-	if ("`hsize'" != "") di as text "{col 5}Household size   :  `hsize'"
-	if ("`w'" != "") di as text "{col 5}Sampling weight  :  `w'"
-	if (`adapt' > 0) di as text "{col 5}Bandwidth        :  adaptive, sensitivity `=string(`adapt')'"
-	if ("`dec'" == "") local dec = cond("`type'" == "dnp", 6, 4)
-	local f %18.`dec'f
-	_dasp_tab new, col(`=3 + 3*`ci'') group(`hgroup') level(`level')
-	_dasp_tab numfmt . `f' `=cond(`ci', "`f' `f' `f'", "")' %12.4gc
-	_dasp_tab titles "`=cond(`grp', "Group", "Variable")'" "Estimate" `=cond(`ci', `""STE" "LB" "UB""', "")' "Bandwidth"
-	forvalues j = 1/`K' {
-		* the population comes last
-		local k = cond(`withp', cond(`j' == `K', 1, `j' + 1), `j')
-		if (`withp' & `j' == `K') _dasp_tab sep, mid
-		if (`ci') {
-			local lb = cond("`conf'" == "ub", ., `D'[`k',1] - `tt'*`D'[`k',2])
-			local ub = cond("`conf'" == "lb", ., `D'[`k',1] + `tt'*`D'[`k',2])
-			_dasp_tab row `"`n`k''"' `D'[`k',1] `D'[`k',2] `lb' `ub' `H'[1,`k']
-		}
-		else _dasp_tab row `"`n`k''"' `D'[`k',1] `H'[1,`k']
-		return scalar est`k' = `D'[`k', 1]
+	local nv : word count `xval'
+	local ms ""
+	local nms ""
+	forvalues k = 1/`K' {
+		tempname M`k'
+		if (`ci') mata: st_matrix("`M`k''", (_dk_C[., 1], _dk_C[., `k' + 1], _dk_E[., `k'], _dk_C[., `k' + 1] - `tt' :* _dk_E[., `k'], _dk_C[., `k' + 1] + `tt' :* _dk_E[., `k']))
+		else mata: st_matrix("`M`k''", (_dk_C[., 1], _dk_C[., `k' + 1], J(rows(_dk_C), 3, .)))
+		local ms `ms' `M`k''
+		local nms `"`nms' `"`n`k''"'"'
 	}
-	_dasp_tab sep, bot
-	return matrix est = `D'
+	if (`ci') mata: rmexternal("_dk_E")
+	mata: rmexternal("_dk_C")
+	if ("`dec'" == "" & "`type'" == "dnp") local dec 6
+	local note "`ap'"
+	if (`adapt' > 0) local note "`note'; adaptive bandwidth, sensitivity `=string(`adapt')'"
+	_dasp_xvtab `ms', names(`nms') values(`xval') xname(`=cond("`rtype'" == "prc", "p", "`xvar'")') what(`en') group(`hgroup') `=cond(`withp', "pop", "")' ///
+		hsize(`hsize') level(`level') conf(`conf') dec(`dec') band(`H') `=cond(`ci', "", "nose")' notel(Approach) notev(`note')
+	return add
 	return matrix band = `H'
 	exit
 }

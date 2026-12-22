@@ -92,7 +92,7 @@ sysuse bkf98I, clear
 ipov exppcz, hsize(size) hgroup(gse) alpha(0) pline(41099) sres(y98)
 indgraph ci using y94 y98, series("1994" "1998")
 
-{txt}      ({stata "dasp_examples ex_indgraph_01"    :example 1: click to run in command window})
+{txt}      (Example 1: {stata "dasp_examples ex_indgraph_01":Run in Command Window})
 
 
 {p 0 4}{cmd:Example 2:}  The same, in horizontal bars.{p_end}
@@ -103,7 +103,7 @@ sysuse bkf98I, clear
 ipov exppcz, hsize(size) hgroup(gse) alpha(0) pline(41099) sres(y98)
 indgraph hbar using y94 y98, series("1994" "1998")
 
-{txt}      ({stata "dasp_examples ex_indgraph_02"    :example 2: click to run in command window})
+{txt}      (Example 2: {stata "dasp_examples ex_indgraph_02":Run in Command Window})
 
 
 {p 0 4}{cmd:Example 3:}  The share of each group in the population, and its headcount.{p_end}
@@ -119,7 +119,7 @@ label var share "Share of the population (%)"
 label var head "Headcount (%)"
 indgraph bar share head, names(gse) ytitle("%")
 
-{txt}      ({stata "dasp_examples ex_indgraph_03"    :example 3: click to run in command window})
+{txt}      (Example 3: {stata "dasp_examples ex_indgraph_03":Run in Command Window})
 
 
 {p 0 4}{cmd:Example 4:}  Three estimates and their confidence intervals, typed in.{p_end}
@@ -133,7 +133,7 @@ gen lb = E[_n,2]
 gen ub = E[_n,3]
 indgraph ci est lb ub, names(country) xtitle("Gini index (%)")
 
-{txt}      ({stata "dasp_examples ex_indgraph_04"    :example 4: click to run in command window})
+{txt}      (Example 4: {stata "dasp_examples ex_indgraph_04":Run in Command Window})
 
 {title:Authors}
 Abdelkrim Araar

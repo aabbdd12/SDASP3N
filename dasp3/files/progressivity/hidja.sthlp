@@ -114,8 +114,7 @@ the standard errors with the prefix se_, for example {cmd:r(se_H)}; {cmd:r(band)
 sysuse can6, clear
 hidja X N, seed(1234)
 
-{txt}      ({stata "dasp_examples ex_hidja_01"    :example 1: click to run in command window})
-{txt}      ({stata "dasp_examples ex_hidja_db_01" :example 1: click to run in dialog box})
+{txt}      (Example 1: {stata "dasp_examples ex_hidja_01":Run in Command Window} || {stata "dasp_examples ex_hidja_db_01":Run in Dialog Box})
 
 
 {p 0 4}{cmd:Example 2:}  More weight to the lowest ranks.{p_end}
@@ -123,8 +122,7 @@ hidja X N, seed(1234)
 sysuse can6, clear
 hidja X N, rho(3) seed(1234)
 
-{txt}      ({stata "dasp_examples ex_hidja_02"    :example 2: click to run in command window})
-{txt}      ({stata "dasp_examples ex_hidja_db_02" :example 2: click to run in dialog box})
+{txt}      (Example 2: {stata "dasp_examples ex_hidja_02":Run in Command Window} || {stata "dasp_examples ex_hidja_db_02":Run in Dialog Box})
 
 
 {p 0 4}{cmd:Example 3:}  The estimates only, with another bandwidth.{p_end}
@@ -132,8 +130,7 @@ hidja X N, rho(3) seed(1234)
 sysuse can6, clear
 hidja X N, bandwidth(0.1) se(none)
 
-{txt}      ({stata "dasp_examples ex_hidja_03"    :example 3: click to run in command window})
-{txt}      ({stata "dasp_examples ex_hidja_db_03" :example 3: click to run in dialog box})
+{txt}      (Example 3: {stata "dasp_examples ex_hidja_03":Run in Command Window} || {stata "dasp_examples ex_hidja_db_03":Run in Dialog Box})
 
 {title:References}
 

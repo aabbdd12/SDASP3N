@@ -63,8 +63,7 @@ population with a lower value, plus half of the share of the population with thi
 sysuse can6, clear
 iprog T, ginc(X)
 
-{txt}      ({stata "dasp_examples ex_iprog_01"    :example 1: click to run in command window})
-{txt}      ({stata "dasp_examples ex_iprog_db_01" :example 1: click to run in dialog box})
+{txt}      (Example 1: {stata "dasp_examples ex_iprog_01":Run in Command Window} || {stata "dasp_examples ex_iprog_db_01":Run in Dialog Box})
 
 
 {p 0 4}{cmd:Example 2:}  The progressivity indices of the three transfers.{p_end}
@@ -72,8 +71,7 @@ iprog T, ginc(X)
 sysuse can6, clear
 iprog B1 B2 B3, ginc(X) type(b)
 
-{txt}      ({stata "dasp_examples ex_iprog_02"    :example 2: click to run in command window})
-{txt}      ({stata "dasp_examples ex_iprog_db_02" :example 2: click to run in dialog box})
+{txt}      (Example 2: {stata "dasp_examples ex_iprog_02":Run in Command Window} || {stata "dasp_examples ex_iprog_db_02":Run in Dialog Box})
 
 
 {p 0 4}{cmd:Example 3:}  The same, by the index of Reynolds and Smolensky.{p_end}
@@ -81,8 +79,7 @@ iprog B1 B2 B3, ginc(X) type(b)
 sysuse can6, clear
 iprog B1 B2 B3, ginc(X) type(b) index(rs)
 
-{txt}      ({stata "dasp_examples ex_iprog_03"    :example 3: click to run in command window})
-{txt}      ({stata "dasp_examples ex_iprog_db_03" :example 3: click to run in dialog box})
+{txt}      (Example 3: {stata "dasp_examples ex_iprog_03":Run in Command Window} || {stata "dasp_examples ex_iprog_db_03":Run in Dialog Box})
 
 {title:Authors}
 Abdelkrim Araar

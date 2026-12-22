@@ -8,7 +8,7 @@ program define _dasp_pp, rclass
 version 15
 syntax namelist(min=2 max=2), WHAT(string) [FILE1(string) FILE2(string) HSize1(string) HSize2(string) COND1(string) COND2(string) ///
 	MIN(real 0) MAX(real 1) NP(int 101) ORDER(int 1) APP(string) CONS(real 0) CRV(int 1) NONA(string) SMOOTH(int 1) BAND(real -1) ///
-	LEVEL(real 95) CONF(string)]
+	LEVEL(real 95) CONF(string) AT(string)]
 tokenize `namelist'
 local y1 `1'
 local y2 `2'
@@ -25,6 +25,8 @@ preserve
 local same = ((`"`file1'"' == "" & `"`file2'"' == "") | `"`file1'"' == `"`file2'"')
 * the points
 local Z "(`min' :+ (0..`np'-1) :* ((`max' - `min')/(`np' - 1)))"
+* xval(): the values asked, a row
+if ("`at'" != "") local Z `"(st_matrix("`at'")')"'
 if (`same') {
 	if (`"`file1'"' != "") _dasp_use `"`file1'"'
 	forvalues j = 1/2 {

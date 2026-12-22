@@ -66,8 +66,7 @@ surface, in a page of the web browser that the mouse turns. {p_end}
 sysuse can6, clear
 sjdistrub X N, min1(0) max1(60000) min2(0) max2(60000)
 
-{txt}      ({stata "dasp_examples ex_sjdistrub_01"    :example 1: click to run in command window})
-{txt}      ({stata "dasp_examples ex_sjdistrub_db_01" :example 1: click to run in dialog box})
+{txt}      (Example 1: {stata "dasp_examples ex_sjdistrub_01":Run in Command Window} || {stata "dasp_examples ex_sjdistrub_db_01":Run in Dialog Box})
 
 
 {p 0 4}{cmd:Example 2:}  The same, compared with the one of two independent incomes.{p_end}
@@ -75,8 +74,7 @@ sjdistrub X N, min1(0) max1(60000) min2(0) max2(60000)
 sysuse can6, clear
 sjdistrub X N, min1(0) max1(60000) min2(0) max2(60000) indep(1)
 
-{txt}      ({stata "dasp_examples ex_sjdistrub_02"    :example 2: click to run in command window})
-{txt}      ({stata "dasp_examples ex_sjdistrub_db_02" :example 2: click to run in dialog box})
+{txt}      (Example 2: {stata "dasp_examples ex_sjdistrub_02":Run in Command Window} || {stata "dasp_examples ex_sjdistrub_db_02":Run in Dialog Box})
 
 {title:Authors}
 Abdelkrim Araar

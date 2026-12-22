@@ -7,5 +7,7 @@ version 15
 syntax namelist(min=2 max=2) [, CRV(int 1) *]
 * crv(4), crv(5) or crv(6): the growth of the generalised Lorenz curve, GL2(p)/GL1(p) - 1
 cpropoord `namelist', crv(`=cond(`crv' > 3, 5, 2)') gic `options'
-return scalar gr = r(gr)
+local gr = r(gr)
+return add
+return scalar gr = `gr'
 end

@@ -61,8 +61,7 @@ sysuse bkf98I, clear
 save file_1998, replace
 dompov exppc exppcz, file1(file_1994) hsize1(size) file2(file_1998) hsize2(size) order(2)
 
-{txt}      ({stata "dasp_examples ex_dompov_01"    :example 1: click to run in command window})
-{txt}      ({stata "dasp_examples ex_dompov_db_01" :example 1: click to run in dialog box})
+{txt}      (Example 1: {stata "dasp_examples ex_dompov_01":Run in Command Window} || {stata "dasp_examples ex_dompov_db_01":Run in Dialog Box})
 
 
 {p 0 4}{cmd:Example 2:}  The same, for the lines from 0 to 100,000 francs.{p_end}
@@ -73,8 +72,7 @@ sysuse bkf98I, clear
 save file_1998, replace
 dompov exppc exppcz, file1(file_1994) hsize1(size) file2(file_1998) hsize2(size) order(2) zmin(0) zmax(100000)
 
-{txt}      ({stata "dasp_examples ex_dompov_02"    :example 2: click to run in command window})
-{txt}      ({stata "dasp_examples ex_dompov_db_02" :example 2: click to run in dialog box})
+{txt}      (Example 2: {stata "dasp_examples ex_dompov_02":Run in Command Window} || {stata "dasp_examples ex_dompov_db_02":Run in Dialog Box})
 
 
 {p 0 4}{cmd:Example 3:}  The towns and the villages of one file.{p_end}
@@ -82,8 +80,7 @@ dompov exppc exppcz, file1(file_1994) hsize1(size) file2(file_1998) hsize2(size)
 sysuse bkf94I, clear
 dompov exppc exppc, hsize1(size) hsize2(size) cond1(zone==1) cond2(zone==2)
 
-{txt}      ({stata "dasp_examples ex_dompov_03"    :example 3: click to run in command window})
-{txt}      ({stata "dasp_examples ex_dompov_db_03" :example 3: click to run in dialog box})
+{txt}      (Example 3: {stata "dasp_examples ex_dompov_03":Run in Command Window} || {stata "dasp_examples ex_dompov_db_03":Run in Dialog Box})
 
 {title:Reference}
 {p 4 8}Araar, Abdelkrim (2006),

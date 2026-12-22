@@ -71,8 +71,7 @@ sysuse bkf94I, clear
 save data94, replace
 dimean exppc exppcz, file1(data94) hsize1(size) file2(data98) hsize2(size) test(0)
 
-{txt}      ({stata "dasp_examples ex_dimean_01"    :example 1: click to run in command window})
-{txt}      ({stata "dasp_examples ex_dimean_db_01" :example 1: click to run in dialog box})
+{txt}      (Example 1: {stata "dasp_examples ex_dimean_01":Run in Command Window} || {stata "dasp_examples ex_dimean_db_01":Run in Dialog Box})
 
 
 {p 0 4}{cmd:Example 2:}  The same, by area.{p_end}
@@ -83,8 +82,7 @@ sysuse bkf94I, clear
 save data94, replace
 dimean exppc exppcz, file1(data94) hsize1(size) file2(data98) hsize2(size) hgroup(zone)
 
-{txt}      ({stata "dasp_examples ex_dimean_02"    :example 2: click to run in command window})
-{txt}      ({stata "dasp_examples ex_dimean_db_02" :example 2: click to run in dialog box})
+{txt}      (Example 2: {stata "dasp_examples ex_dimean_02":Run in Command Window} || {stata "dasp_examples ex_dimean_db_02":Run in Dialog Box})
 
 
 {p 0 4}{cmd:Example 3:}  The towns and the villages of one file.{p_end}
@@ -95,8 +93,7 @@ sysuse bkf94I, clear
 save data94, replace
 dimean exppc exppc, hsize1(size) hsize2(size) cond1(zone==1) cond2(zone==2)
 
-{txt}      ({stata "dasp_examples ex_dimean_03"    :example 3: click to run in command window})
-{txt}      ({stata "dasp_examples ex_dimean_db_03" :example 3: click to run in dialog box})
+{txt}      (Example 3: {stata "dasp_examples ex_dimean_03":Run in Command Window} || {stata "dasp_examples ex_dimean_db_03":Run in Dialog Box})
 
 {title:Authors}
 Abdelkrim Araar

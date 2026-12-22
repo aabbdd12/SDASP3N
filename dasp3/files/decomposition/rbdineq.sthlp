@@ -106,8 +106,7 @@ with the squares, and in the legend with the others. {p_end}
 sysuse Nigeria_2004I, clear
 rbdineq income i.zone i.sector hhsize, model(semilog) hsize(hhsize) noconstant dregres(1)
 
-{txt}      ({stata "dasp_examples ex_rbdineq_01"    :example 1: click to run in command window})
-{txt}      ({stata "dasp_examples ex_rbdineq_db_01" :example 1: click to run in dialog box})
+{txt}      (Example 1: {stata "dasp_examples ex_rbdineq_01":Run in Command Window} || {stata "dasp_examples ex_rbdineq_db_01":Run in Dialog Box})
 
 
 {p 0 4}{cmd:Example 2:}  The same with the default model, with a graph.{p_end}
@@ -115,8 +114,7 @@ rbdineq income i.zone i.sector hhsize, model(semilog) hsize(hhsize) noconstant d
 sysuse Nigeria_2004I, clear
 rbdineq income i.zone i.sector hhsize, hsize(hhsize) dgra(1)
 
-{txt}      ({stata "dasp_examples ex_rbdineq_02"    :example 2: click to run in command window})
-{txt}      ({stata "dasp_examples ex_rbdineq_db_02" :example 2: click to run in dialog box})
+{txt}      (Example 2: {stata "dasp_examples ex_rbdineq_02":Run in Command Window} || {stata "dasp_examples ex_rbdineq_db_02":Run in Dialog Box})
 
 
 {p 0 4}{cmd:Example 3:}  The same, with the mean as the reference of the categories.{p_end}
@@ -124,8 +122,7 @@ rbdineq income i.zone i.sector hhsize, hsize(hhsize) dgra(1)
 sysuse Nigeria_2004I, clear
 rbdineq income i.zone i.sector hhsize, hsize(hhsize) refcat(mean)
 
-{txt}      ({stata "dasp_examples ex_rbdineq_03"    :example 3: click to run in command window})
-{txt}      ({stata "dasp_examples ex_rbdineq_db_03" :example 3: click to run in dialog box})
+{txt}      (Example 3: {stata "dasp_examples ex_rbdineq_03":Run in Command Window} || {stata "dasp_examples ex_rbdineq_db_03":Run in Dialog Box})
 
 {title:Reference(s)}
 {p 4 4 2} Abdelkrim Araar and Jean-Yves Duclos (2008), {browse "https://dad.ecn.ulaval.ca/pdf_files/shap_dec_aj.pdf" :An algorithm for computing the Shapley Value}, Mimeo, PEP and CIRPEE, Universite Laval. {p_end} 

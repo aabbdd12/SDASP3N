@@ -140,8 +140,10 @@ BEGIN
             
             
             
-   GROUPBOX chk_per  230    230  400 170,                         ///
-           label("Parameters and options: ")         ///
+   GROUPBOX chk_per  230    190  400 195,                         ///
+           label("Parameters and options: ")
+  TEXT     tx_est   240    +25    100      .,  label("Estimates:")
+  COMBOBOX cb_gt    350    @      250      .,  dropdownlist contents(est_gt) values(est_gt_val) default(no) onselchangelist(est_change)
 
 
      TEXT txt_ref     240    +25    100      .,                 ///  
@@ -151,7 +153,7 @@ BEGIN
   
      COMBOBOX  cb_ref      +110    @     120      .,                  ///
                dropdownlist                                            ///
-               contents(cb_ref)  values(cb_ref_val) option(nona) default(anon)   onselchangelist(ref_change)
+               contents(cb_ref)  values(cb_ref_val) option(nona) default(anon)   onselchange(program refresh)
                
                
                  
@@ -189,6 +191,8 @@ BEGIN
        		
    EDIT    ed_max   520    @      80      .,                 ///
            default(1) option(max) 
+   TEXT    tx_xval  240    @      100      .,  label("Values of p:")
+   EDIT    ed_xval  350    @      250      .,  label("Values") default(0.5)
 
    TEXT    tx_part  240   +30    105      .,                 ///
            label("Intervals: ")
@@ -249,81 +253,34 @@ END
 
 PROGRAM data_change1
 BEGIN
+	call program refresh
         
-if   main.fi_d1.isdefault()  {
-                               call main.file_d1.hide
-							   
-                               call main.vn_y_d1.show
-                               call main.vn_hhs_d1.show
-                               
-							   
-                               call main.en_y_d1.hide
-                               call main.en_hhs_d1.hide
 							  
-                               
-                               
-                              }
-							  
-if  !main.fi_d1.isdefault()  {
-                              call main.file_d1.show
-							  
-                               call main.vn_y_d1.hide
-                               call main.vn_hhs_d1.hide  
-							 
-														   
-                               call main.en_y_d1.show
-                               call main.en_hhs_d1.show
-							 
-
-                              }
 							  
 END
 
 PROGRAM data_change2
 BEGIN
+	call program refresh
         
 
-if   main.fi_d2.isdefault()  {
-                               call main.file_d2.hide
-							   
-                               call main.vn_y_d2.show
-                               call main.vn_hhs_d2.show
-							  
-							   
-                               call main.en_y_d2.hide
-                               call main.en_hhs_d2.hide
-							   
-                               
-                               
-                              }
-if  !main.fi_d2.isdefault()  {
-                              call main.file_d2.show
-							  
-                              call main.vn_hhs_d2.hide
-                              call main.vn_y_d2.hide
-							  
-                              
-                              call main.en_y_d2.show
-                              call main.en_hhs_d2.show
-							 
-                              }         
 END
 
 
 
 PROGRAM cd1_on
 BEGIN
+	call program refresh
         
 
-                call main.ed_d1c1.enable
 
 
 END
 
 PROGRAM cd1_off
 BEGIN
+	call program refresh
         
-                call main.ed_d1c1.disable
 
                 
 END
@@ -331,15 +288,15 @@ END
 
 PROGRAM cd2_on
 BEGIN
+	call program refresh
         
 
-                call main.ed_d2c1.enable         
 
 END
 
 PROGRAM cd2_off
 BEGIN    
- call main.ed_d2c1.disable
+	call program refresh
 END
 
 PROGRAM getLevels
@@ -463,21 +420,13 @@ END
 
 LIST papp_change
 BEGIN
-        program papp1
         program papp2
 END
 
-PROGRAM papp1
-BEGIN
-call main.txt_op3.enable
-call main.cb_nor.enable 
-END
 
 PROGRAM papp2
 BEGIN
 call main.cb_nor.setvalue  "1"
-call main.txt_op3.disable
-call main.cb_nor.disable
 END
 
 
@@ -624,7 +573,7 @@ END
 
 PROGRAM confop_opts
 BEGIN
-		if !H(confop.bu_rarea) & rareaResults {
+		if !H(confop.bu_rarea) & rareaResults & confop.cb_ci.iseq("ts") & !main.cb_gt.iseq("xv") {
 		    put " conf_area_opts("
 			put " " rareaResults
 			put ")"
@@ -635,7 +584,7 @@ END
 
 PROGRAM confop_opts2
 BEGIN
-if ( confop.cb_ccol | confop.cb_clwid | confop.cb_clpat | confop.cb_conn )  { 
+if confop.cb_ccol.isvisible() & confop.cb_ccol.isenabled() & confop.cb_clwid.isvisible() & confop.cb_clwid.isenabled() & confop.cb_clpat.isvisible() & confop.cb_clpat.isenabled() & confop.cb_conn.isvisible() & confop.cb_conn.isenabled() & ( confop.cb_ccol | confop.cb_clwid | confop.cb_clpat | confop.cb_conn ) {
 	put " conf_line_opts("
 	
 	       
@@ -674,6 +623,7 @@ BEGIN
 	has_cd2.setfalse
 	has_cd3.setfalse
         program check_cds
+	program refresh
 
 END
 
@@ -683,6 +633,7 @@ BEGIN
 	has_cd2.settrue
 	has_cd3.setfalse
 	program check_cds
+	program refresh
 END
 
 
@@ -692,6 +643,7 @@ BEGIN
 	has_cd2.setfalse
 	has_cd3.settrue
 	program check_cds
+	program refresh
 END
 
 
@@ -699,27 +651,14 @@ PROGRAM check_cds
 BEGIN
 	if has_cd1 {
 	        call confop.gb_common.setlabel "Confidence interval area options:"
-			 call confop.bu_rarea.show
 			 
 			 
 			 
-		    call confop.tx_bfcolor.hide
-	        call confop.cb_bfcolor.hide
 			
-	        call confop.tx_blwidth.hide   
-		    call confop.cb_blwidth.hide
 		
-		    call confop.tx_blpattern.hide
-		    call confop.cb_blpattern.hide
 		
-		    call confop.tx_conn.hide
-		    call confop.cb_conn.hide
 			
 	
-	        call confop.cb_ccol.hide
-	        call confop.cb_clpat.hide
-			call confop.tx_blwidth.hide
-	        call confop.cb_clwid.hide
 
 	       
 	        
@@ -728,24 +667,12 @@ BEGIN
 	}
 	if has_cd2 {
 		 call confop.gb_common.setlabel "Lower bound line options:"
-		  call confop.bu_rarea.hide
-		 call confop.tx_bfcolor.hide
-		 call confop.cb_bfcolor.hide
     	
 	
 		
-	        call confop.tx_blwidth.show   
-		    call confop.cb_blwidth.show
 		
-		    call confop.tx_blpattern.show
 		   
-		    call confop.tx_conn.show
 			
-			call confop.cb_blpattern.show
-		    call confop.cb_conn.show
-	        call confop.cb_ccol.show
-	        call confop.cb_clpat.show
-	        call confop.cb_clwid.show
 	       
 			 
 	         
@@ -753,22 +680,8 @@ BEGIN
 	}
 	if has_cd3 {
 	        call confop.gb_common.setlabel "Upper bound line options:"
-			 call confop.bu_rarea..hide
-	        call confop.tx_bfcolor.hide
-		call confop.cb_bfcolor.hide
-		call confop.tx_conn.show
-		   call confop.tx_blwidth.show   
-		    call confop.cb_blwidth.show
-	        call confop.cb_conn.show
-	        call confop.cb_ccol.show
-	        call confop.cb_clpat.show
-	        call confop.cb_clwid.show
-			 call confop.tx_conn.show
 	        
 	  
-		 call confop.cb_bfcolor.hide
-		 call confop.cb_blwidth.hide
-		 call confop.cb_blpattern.hide
 		
 	}
 		
@@ -813,6 +726,35 @@ HELP hlp1,   view("help cpropoord")
 RESET res1
 
 
+LIST est_gt
+BEGIN
+  Curve
+  Values at given points (a table)
+END
+
+LIST est_gt_val
+BEGIN
+  no
+  xv
+END
+
+LIST est_change
+BEGIN
+  script est_no
+  script est_xv
+END
+
+SCRIPT est_no
+BEGIN
+	program refresh
+END
+
+* the values at given points: a table; not the range
+SCRIPT est_xv
+BEGIN
+	program refresh
+END
+
 PROGRAM command
 BEGIN
 	call program dasp_xrange
@@ -822,10 +764,24 @@ INCLUDE comon1
 
 		       	
 
-                        optionarg main.ed_min
-			optionarg main.ed_max
-			if !main.ed_part.isdefault() {
-				optionarg main.ed_part
+			if main.cb_gt.iseq("xv") {
+				if main.ed_xval.isvisible() & main.ed_xval.isenabled() {
+					require main.ed_xval
+				}
+				if main.ed_xval.isvisible() & main.ed_xval.isenabled() {
+					put " xval(" main.ed_xval ")"
+				}
+			}
+			if !main.cb_gt.iseq("xv") {
+				if main.ed_min.isvisible() & main.ed_min.isenabled() {
+					optionarg /hidedefault main.ed_min
+				}
+				if main.ed_max.isvisible() & main.ed_max.isenabled() {
+					optionarg /hidedefault main.ed_max
+				}
+				if !main.ed_part.isdefault() & main.ed_part.isvisible() & main.ed_part.isenabled() {
+					optionarg main.ed_part
+				}
 			}
 		        
 		
@@ -839,7 +795,7 @@ INCLUDE comon1
 			if !main.cb_ref.isdefault()    {
 						          optionarg main.cb_ref
 				                        }
-			if !main.cb_smooth.isdefault()    {
+			if !main.cb_smooth.isdefault() & main.cb_smooth.isvisible() & main.cb_smooth.isenabled() {
 									          optionarg main.cb_smooth
 				                        } 
 		
@@ -855,18 +811,30 @@ INCLUDE comon1
 				                        
 			
 	                
-	                optionarg res.fnamec
+	                if !main.cb_gt.iseq("xv") {
+	                	if res.fnamec.isvisible() & res.fnamec.isenabled() {
+		                	optionarg res.fnamec
+	                	}
+	                }
 						
-						optionarg res.fnamegs
-						optionarg res.fnamege
-						if res.chk_op1 {
+						if !main.cb_gt.iseq("xv") {
+							if res.fnamegs.isvisible() & res.fnamegs.isenabled() {
+								optionarg res.fnamegs
+							}
+						}
+						if !main.cb_gt.iseq("xv") {
+							if res.fnamege.isvisible() & res.fnamege.isenabled() {
+								optionarg res.fnamege
+							}
+						}
+						if res.chk_op1 & !main.cb_gt.iseq("xv") & res.chk_op1.isvisible() & res.chk_op1.isenabled() {
 									
 									put "lres("
 									put res.chk_op1
 									put ")"
 					                       }
 					                       
-					        if !res.chk_op3 {
+					        if !res.chk_op3 & !main.cb_gt.iseq("xv") & res.chk_op3.isvisible() & res.chk_op3.isenabled() {
 									
 									put "dgra("
 									put res.chk_op3
@@ -896,4 +864,168 @@ put " " /program gr_overall_output
 
 endoptions	
 	
+END
+
+SCRIPT POSTINIT
+BEGIN
+	program refresh
+END
+
+PROGRAM refresh
+BEGIN
+* the components shown and active, from the values of the switches (the table of the box)
+	if main.fi_d1.isdefault() {
+		call main.vn_y_d1.show
+		call main.vn_hhs_d1.show
+	}
+	else {
+		call main.vn_y_d1.hide
+		call main.vn_hhs_d1.hide
+	}
+	if !main.fi_d1.isdefault() {
+		call main.file_d1.show
+		call main.en_y_d1.show
+		call main.en_hhs_d1.show
+	}
+	else {
+		call main.file_d1.hide
+		call main.en_y_d1.hide
+		call main.en_hhs_d1.hide
+	}
+	if main.chk_cd1 {
+		call main.ed_d1c1.enable
+	}
+	else {
+		call main.ed_d1c1.disable
+	}
+	if main.fi_d2.isdefault() {
+		call main.vn_y_d2.show
+		call main.vn_hhs_d2.show
+	}
+	else {
+		call main.vn_y_d2.hide
+		call main.vn_hhs_d2.hide
+	}
+	if !main.fi_d2.isdefault() {
+		call main.file_d2.show
+		call main.en_y_d2.show
+		call main.en_hhs_d2.show
+	}
+	else {
+		call main.file_d2.hide
+		call main.en_y_d2.hide
+		call main.en_hhs_d2.hide
+	}
+	if main.chk_cd2 {
+		call main.ed_d2c1.enable
+	}
+	else {
+		call main.ed_d2c1.disable
+	}
+	if !main.cb_ref.iseq("anon") {
+		call main.txt_smooth.enable
+		call main.cb_smooth.enable
+	}
+	else {
+		call main.txt_smooth.disable
+		call main.cb_smooth.disable
+	}
+	if !main.cb_gt.iseq("xv") {
+		call main.tx_min.show
+		call main.tx_max.show
+		call main.txt_per.show
+		call main.ed_min.show
+		call main.ed_max.show
+		call main.tx_part.show
+		call main.ed_part.show
+	}
+	else {
+		call main.tx_min.hide
+		call main.tx_max.hide
+		call main.txt_per.hide
+		call main.ed_min.hide
+		call main.ed_max.hide
+		call main.tx_part.hide
+		call main.ed_part.hide
+	}
+	if main.cb_gt.iseq("xv") {
+		call main.tx_xval.show
+		call main.ed_xval.show
+	}
+	else {
+		call main.tx_xval.hide
+		call main.ed_xval.hide
+	}
+	if !main.cb_gt.iseq("xv") {
+		call res.chk_op1.enable
+		call res.txt2.enable
+		call res.fnamec.enable
+		call res.chk_op3.enable
+		call res.txt4.enable
+		call res.fnamegs.enable
+		call res.chk_op5.enable
+		call res.fnamege.enable
+	}
+	else {
+		call res.chk_op1.disable
+		call res.txt2.disable
+		call res.fnamec.disable
+		call res.chk_op3.disable
+		call res.txt4.disable
+		call res.fnamegs.disable
+		call res.chk_op5.disable
+		call res.fnamege.disable
+	}
+	if confop.cb_ci.iseq("ts") {
+		call confop.bu_rarea.show
+	}
+	else {
+		call confop.bu_rarea.hide
+	}
+	if !confop.cb_ci.iseq("ts") {
+		call confop.tx_blcolor.show
+		call confop.cb_ccol.show
+		call confop.tx_blpattern.show
+		call confop.cb_clpat.show
+		call confop.tx_blwidth.show
+		call confop.cb_clwid.show
+		call confop.tx_conn.show
+		call confop.cb_conn.show
+	}
+	else {
+		call confop.tx_blcolor.hide
+		call confop.cb_ccol.hide
+		call confop.tx_blpattern.hide
+		call confop.cb_clpat.hide
+		call confop.tx_blwidth.hide
+		call confop.cb_clwid.hide
+		call confop.tx_conn.hide
+		call confop.cb_conn.hide
+	}
+	call confop.cb_blpattern.hide
+	call confop.cb_blwidth.hide
+	call confop.tx_bfcolor.hide
+	call confop.cb_bfcolor.hide
+	if !main.cb_gt.iseq("xv") {
+		call confop.bu_rarea.enable
+		call confop.tx_blcolor.enable
+		call confop.cb_ccol.enable
+		call confop.tx_blpattern.enable
+		call confop.cb_clpat.enable
+		call confop.tx_blwidth.enable
+		call confop.cb_clwid.enable
+		call confop.tx_conn.enable
+		call confop.cb_conn.enable
+	}
+	else {
+		call confop.bu_rarea.disable
+		call confop.tx_blcolor.disable
+		call confop.cb_ccol.disable
+		call confop.tx_blpattern.disable
+		call confop.cb_clpat.disable
+		call confop.tx_blwidth.disable
+		call confop.cb_clwid.disable
+		call confop.tx_conn.disable
+		call confop.cb_conn.disable
+	}
 END

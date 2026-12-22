@@ -117,3 +117,6 @@ f files/auxiliaries/_dasp_dcv.ado
 f files/auxiliaries/_dasp_mean.ado
 f files/auxiliaries/_dasp_joint.ado
 f files/auxiliaries/_dasp_pp.ado
+f files/auxiliaries/_dasp_xvtab.ado
+f files/auxiliaries/_dasp_qmax.ado
+f files/auxiliaries/dasp_gr_res_pop.idlg

@@ -12,8 +12,8 @@ foreach v of local varlist {
 	qui summarize `v'
 	if (r(N) > 0) local m = max(`m', abs(r(max)), abs(r(min)))
 }
-if ("`dec'" == "") local dec = cond(`m' >= 1000, 2, 4)
-local f %12.`dec'f
+if ("`dec'" == "") local dec = cond(`m' >= 1000, 2, cond(`m' > 0 & `m' < .01, min(12, 4 - floor(log10(`m'))), 4))
+local f %`=max(12, `dec' + 4)'.`dec'f
 local xt : variable label `x'
 local nl : word count `low'
 local nu : word count `upp'

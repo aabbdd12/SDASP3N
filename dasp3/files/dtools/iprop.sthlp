@@ -51,8 +51,7 @@ confidence intervals on the bars; {cmd:keeporder} keeps the order of the groups.
 sysuse bkf94I, clear
 iprop zone gse, hsize(size)
 
-{txt}      ({stata "dasp_examples ex_iprop_01"    :example 1: click to run in command window})
-{txt}      ({stata "dasp_examples ex_iprop_db_01" :example 1: click to run in dialog box})
+{txt}      (Example 1: {stata "dasp_examples ex_iprop_01":Run in Command Window} || {stata "dasp_examples ex_iprop_db_01":Run in Dialog Box})
 
 
 {p 0 4}{cmd:Example 2:}  The shares of the socio-economic groups, with a graph.{p_end}
@@ -60,8 +59,7 @@ iprop zone gse, hsize(size)
 sysuse bkf94I, clear
 iprop gse, hsize(size) dgra(2)
 
-{txt}      ({stata "dasp_examples ex_iprop_02"    :example 2: click to run in command window})
-{txt}      ({stata "dasp_examples ex_iprop_db_02" :example 2: click to run in dialog box})
+{txt}      (Example 2: {stata "dasp_examples ex_iprop_02":Run in Command Window} || {stata "dasp_examples ex_iprop_db_02":Run in Dialog Box})
 
 {title:Authors}
 Abdelkrim Araar

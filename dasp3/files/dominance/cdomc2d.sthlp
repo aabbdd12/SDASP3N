@@ -92,8 +92,7 @@ change the lines one by one, in the order of the legend. {p_end}
 sysuse Namibia_2004, clear
 cdomc2d hcons1 hcons3, inc(apci) hsize(hsize) order(2) pline(262) cnor(yes)
 
-{txt}      ({stata "dasp_examples ex_cdomc2d_01"    :example 1: click to run in command window})
-{txt}      ({stata "dasp_examples ex_cdomc2d_db_01" :example 1: click to run in dialog box})
+{txt}      (Example 1: {stata "dasp_examples ex_cdomc2d_01":Run in Command Window} || {stata "dasp_examples ex_cdomc2d_db_01":Run in Dialog Box})
 
 
 {p 0 4}{cmd:Example 2:}  The ratio of the two curves, from 0 to 1,000 dollars.{p_end}
@@ -101,8 +100,7 @@ cdomc2d hcons1 hcons3, inc(apci) hsize(hsize) order(2) pline(262) cnor(yes)
 sysuse Namibia_2004, clear
 cdomc2d hcons1 hcons3, inc(apci) hsize(hsize) order(2) min(0) max(1000) cnor(yes) est(rat)
 
-{txt}      ({stata "dasp_examples ex_cdomc2d_02"    :example 2: click to run in command window})
-{txt}      ({stata "dasp_examples ex_cdomc2d_db_02" :example 2: click to run in dialog box})
+{txt}      (Example 2: {stata "dasp_examples ex_cdomc2d_02":Run in Command Window} || {stata "dasp_examples ex_cdomc2d_db_02":Run in Dialog Box})
 
 
 {p 0 4}{cmd:Example 3:}  The difference, with confidence intervals.{p_end}
@@ -110,8 +108,7 @@ cdomc2d hcons1 hcons3, inc(apci) hsize(hsize) order(2) min(0) max(1000) cnor(yes
 sysuse Namibia_2004, clear
 cdomc2d hcons1 hcons3, inc(apci) hsize(hsize) order(2) min(0) max(1000) cnor(yes) dci(yes)
 
-{txt}      ({stata "dasp_examples ex_cdomc2d_03"    :example 3: click to run in command window})
-{txt}      ({stata "dasp_examples ex_cdomc2d_db_03" :example 3: click to run in dialog box})
+{txt}      (Example 3: {stata "dasp_examples ex_cdomc2d_03":Run in Command Window} || {stata "dasp_examples ex_cdomc2d_db_03":Run in Dialog Box})
 
 {title:Authors}
 Abdelkrim Araar

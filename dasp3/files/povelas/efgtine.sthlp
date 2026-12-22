@@ -1,105 +1,156 @@
 {smcl}
-{* August 2021}{...}
+{* 22dec2026}{...}
 {hline}
-{hi:DASP 3.10 : Distributive Analysis Stata Package}{right:{bf:PEP}}
-help for {hi:efgtine }{right:Dialog box:  {bf:{dialog efgtine}}}
+{hi:DASP 3.10: Distributive Analysis Stata Package}{right:{bf:PEP}}
+help for {hi:efgtine}{right:Dialog box: {bf:{dialog efgtine}}}
 {hline}
 
-{title:Description}
-{p 8 8} The module {cmd:efgtine} estimates the FGT semi-elasticity and elasticity with respect to inequality.  The user can select among the following approaches to perform the estimation: {p_end}
-{p 4 8}{inp:[1] Analytical;}{p_end}
-{p 4 8}{inp:[2] Simulated -counterfactual-;}{p_end}
-{p 4 8}{inp:[3] Numerical (Kernel density estimation).}{p_end}
+{title:Title}
 
-{p 4 8} For more details, consult the following reference: {p_end}
-
-{p 4 4 2} Araar Abdelkrim (2012). {browse "https://ideas.repec.org/p/lvl/lacicr/1222.html":Expected poverty changes with economic growth and redistribution}, CIRPEE W.P. 12-22, Université Laval. {p_end}
+{p2colset 5 16 18 2}{...}
+{p2col:{bf:efgtine} {hline 2}}The effect of inequality on poverty: three approaches{p_end}
+{p2colreset}{...}
 
 
+{marker syntax}{...}
 {title:Syntax}
-{p 8 10}{cmd:efgtine}  {it:varlist}  {cmd:,} [ 
-{cmd:HSize(}{it:varname}{cmd:)} 
-{cmd:HGroup(}{it:varname}{cmd:)} 
-{cmd:PLine(}{it:real}{cmd:)}  
-{cmd:ALpha(}{it:real}{cmd:)} 
-{cmd:EST(}{it:string}{cmd:)} 
-{cmd:APPR(}{it:string}{cmd:)} 
-{cmd:PERC(}{it:real}{cmd:)} 
-{cmd:DEC(}{it:int}{cmd:)} 
-{cmd:MIN(}{it:real}{cmd:)} 
-{cmd:MAX(}{it:real}{cmd:)}  
-{cmd:LRES(}{it:int}{cmd:)} 
-{cmd:SRES(}{it:string}{cmd:)}
-{cmd:DGRA(}{it:string}{cmd:)} 
-{cmd:SGRA(}{it:string}{cmd:)} 
-{cmd:EGRA(}{it:string}{cmd:)}
-]
- 
 
-{p}where {p_end}
-{p 8 8} {cmd:varlist} Living standards (e.g., income or consumption). {p_end}
+{p 8 16 2}
+{cmd:efgtine} {varlist}{cmd:,} {opt pl:ine(#)} [{it:options}]
+
+{p 4 4 2}
+{it:varlist} is the variable of welfare, for example the income or the expenditure per person. With {cmd:hgroup()}, give one
+variable only.{p_end}
+
+{synoptset 24 tabbed}{...}
+{synopthdr}
+{synoptline}
+{syntab:The persons}
+{synopt:{opth hs:ize(varname)}}size of the household; the results then count persons{p_end}
+{synopt:{opth hg:roup(varname)}}the groups: one row for each group, then the population{p_end}
+
+{syntab:The estimate}
+{synopt:{opt al:pha(#)}}the parameter of the FGT index; default 0{p_end}
+{p2coldent:* {opt pl:ine(#)}}the poverty line{p_end}
+{synopt:{opt appr(name)}}{cmd:analytic}, the default, {cmd:simulated}, {cmd:numeric}, or {cmd:all}{p_end}
+{synopt:{opt est(elas|smelas)}}the elasticity, the default, or the semi-elasticity{p_end}
+{synopt:{opt perc(#)}}the change of the Gini index, in %, with {cmd:est(smelas)}; default 1{p_end}
+{synopt:{opt dec(#)}}the number of decimals; default 6{p_end}
+
+{syntab:The curves}
+{synopt:{opt min(#)} {opt max(#)}}a range of changes of the Gini index, in %: the results are curves{p_end}
+{synopt:{opt lres(0|1)}}list the points of the curves{p_end}
+{synopt:{opt sres(filename)}}save the points of the curves in a Stata file{p_end}
+{synopt:{opt dgra(0|1)}}draw the graph, the default, or not{p_end}
+{synopt:{opt sgra(filename)}}save the graph{p_end}
+{synopt:{opt egra(filename)}}export the graph as an image{p_end}
+{synopt:{it:twoway_options}}any option of {help twoway_options}{p_end}
+{synoptline}
+{p 4 6 2}* This option is required.{p_end}
+{p 4 6 2}The sampling weight comes from {help svyset}.{p_end}
 
 
-{title:Version} 15.0 and higher.
+{marker description}{...}
+{title:Description}
 
-{title:Remark}
- {p} Users should set their surveys' sampling design before using this module 
- (and save their data files). If the sampling design is not set, simple random sampling (SRS) will be automatically assigned 
-by default.
-{p_end}
+{pstd}
+{cmd:efgtine} is to {help efgtineq} what {help efgtgro} is to {help efgtgr}: several ways to estimate the same thing, the effect
+on poverty of an increase of inequality, for a small or a large change. As in {help efgtineq}, every income moves away from the
+average, in proportion to its distance: the average stays the same, and the Gini index increases by the percentage
+given.{p_end}
+
+{p2colset 8 22 24 2}{...}
+{p2col:{bf:Approach}}{bf:What it does, and what it is good for}{p_end}
+{p2col:{cmd:analytic}}the formula of {help efgtineq}, multiplied by the change: for a small change{p_end}
+{p2col:{cmd:simulated}}changes all the incomes of the file, and estimates poverty again: for a large change{p_end}
+{p2col:{cmd:numeric}}the same, with a smooth distribution in place of the incomes of the file (a kernel density){p_end}
+{p2colreset}{...}
+
+{pstd}
+For a small change, {help efgtineq} gives the same estimate for the population, with its standard error. For a large change,
+use {cmd:appr(simulated)} and {cmd:est(smelas)}. With a large spread, the incomes of the poorest become negative: they miss
+more than the line. Keep the changes small enough.{p_end}
+
+{pstd}
+Section 5.4 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=88":DASP 3.10 manual} gives
+the method and the examples.{p_end}
 
 
+{marker options}{...}
 {title:Options}
 
-{p 0 4} {cmdab:hsize}        Household size. For example, to compute poverty at the individual level, one will want to weight household-level observations by household size (in addition to sampling
-weights, best set in survey design). {p_end}
+{dlgtab:The persons}
 
-{p 0 4} {cmdab:hgroup}       Variable that captures the socio-demographic group to be used in the decomposition. For example, for an urban-rural decomposition of poverty, this variable could equal 1
-for rural households and 2 for urban ones. The associated varlist should contain only one variable. With est(elas), when the Gini index increases by 1% in one group only, the change of total poverty,
-in %, is the population share of the group x its estimate. With est(smelas), the row of a group is the change of its own poverty index. {p_end}
+{phang}
+{opth hsize(varname)} is the size of the household. For example, if the welfare is the income per person, each household then
+counts as many times as it has members.{p_end}
 
-{p 0 4} {cmdab:alpha}         To set the FGT parameter (alpha). By default, alpha=0.   {p_end}
+{phang}
+{opth hgroup(varname)} is a numeric variable of groups, for example 1 for the rural households and 2 for the urban ones. With
+{cmd:est(elas)}, the row of a group is the elasticity of the total poverty when the Gini index of this group increases by 1%:
+the change of the total poverty, in %, is the share of the group in the population times its estimate. This is not the first
+table of {help efgtineq}, where the Gini index of the country increases by 1%, because of the group. With {cmd:est(smelas)},
+the row of a group is the change of the poverty index of this group.{p_end}
 
-{p 0 4} {cmdab:pline}        To set the poverty line. This option is required. {p_end}
+{dlgtab:The estimate}
 
-{p 0 4} {cmdab:est}          elas (by default) for the elasticity: the change of poverty in %, for 1% of change. smelas for the semi-elasticity: the change of the poverty index, for a change of perc(). {p_end}
+{phang}
+{opt alpha(#)} is the parameter of the FGT index: 0 by default, the headcount.{p_end}
 
-{p 0 4} {cmdab:perc}          Percentage of change in the Gini inequality, with est(smelas) (by default 1%). {p_end}
+{phang}
+{opt pline(#)} is the poverty line. It is required.{p_end}
 
-{p 0 4} {cmdab:dec}          To set the number of decimals used in the display of results. {p_end}
+{phang}
+{opt appr(name)} is the approach: {cmd:analytic}, the default, {cmd:simulated} or {cmd:numeric}, described above; {cmd:all}
+gives the three of them. With curves, {cmd:appr(all)} draws the curves of one variable for the whole population.{p_end}
 
-{p 0 4} {cmdab:appr}          To select the approach of estimation. {p_end}
+{phang}
+{opt est(elas|smelas)} is the estimate: {cmd:elas}, the default, the elasticity, the change of poverty in % for a change of 1% of the Gini index;
+{cmd:smelas}, the semi-elasticity, the change of the poverty index for a change of {cmd:perc()}.{p_end}
 
-{p 4 8}{inp:(analytic) Analytical;}{p_end}
-{p 4 8}{inp:(simulated) Simulated -counterfactual-;}{p_end}
-{p 4 8}{inp:(numeric) Numerical (Kernel density estimation);}{p_end}
-{p 4 8}{inp:(all) To estimate for each of the three approaches.}{p_end}
+{phang}
+{opt perc(#)} is the change of the Gini index, in %, with {cmd:est(smelas)}: 1 by default.{p_end}
 
-{p 0 4} {cmdab:min}    To indicate the minimum of the range of change (in percentage). {p_end}
- 
-{p 0 4} {cmdab:max}    To indicate the maximum of the range of change (in percentage). {p_end}
- 
-{p 0 4} {cmdab:lres}    If option "1" is selected, the (x,y) coordinates of the curves are listed. {p_end}
+{phang}
+{opt dec(#)} is the number of decimals: 6 by default.{p_end}
 
-{p 0 4} {cmdab:sres}    To save the coordinates of the curves in a Stata file, indicate the name of that file using this option. {p_end}
+{dlgtab:The curves}
 
-{p 0 4} {cmdab:dgra}    If option "0" is selected, the graph is not displayed. By default, the graph is displayed. {p_end}
+{phang}
+{opt min(#)} and {opt max(#)} give a range of changes of the Gini index, in %: the results are then curves, drawn at 101
+changes from {cmd:min()} to {cmd:max()}. Without {cmd:min()}, the curves start at 0%.{p_end}
 
-{p 0 4} {cmdab:sgra}    To save the graph in Stata format (*.gph), indicate the name of the graph file using this option. {p_end}
+{phang}
+{opt lres(1)} lists the coordinates of the points of the curves.{p_end}
 
-{p 0 4} {cmdab:egra}    To export the graph in an EPS or WMF format, indicate the name of the graph file using this option. {p_end}
+{phang}
+{opt sres(filename)} saves the coordinates of the points of the curves in a Stata file.{p_end}
+
+{phang}
+{opt dgra(0)} does not draw the graph. By default, it is drawn.{p_end}
+
+{phang}
+{opt sgra(filename)} saves the graph in the Stata format (*.gph).{p_end}
+
+{phang}
+{opt egra(filename)} exports the graph as an image (*.png, *.eps, *.wmf...).{p_end}
+
+{phang}
+{it:twoway_options} are any of the options of {help twoway_options}: titles, axes, legend...{p_end}
 
 
-{title:Saved results}
+{marker remarks}{...}
+{title:Remarks}
 
-{p 4 4 2} r(est): a matrix with the estimates, one column for each approach. {p_end}
+{pstd}
+The sampling design comes from {help svyset}: the weight, the strata and the primary sampling units. Without {cmd:svyset},
+each observation has the same weight and the sample is a simple random sample.{p_end}
 
-{title:Reference(s)}
+{pstd}
+An observation with a missing value in the welfare, in {cmd:hsize()} or in {cmd:hgroup()} is left out, with a message that
+gives the number of observations left out.{p_end}
 
-{p 4 4 2} Araar, A. (2012) {browse "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2042163&download=yes":Expected poverty changes with economic growth and redistribution}, CIRPEE Working Paper, Université Laval. {p_end}
-{p 4 4 2} Bourguignon, F. (2002) "The growth elasticity of poverty reduction: explaining heterogeneity across countries and time periods", Tech. rep. . {p_end}
-{p 4 4 2} Kakwani, N. (1993) "Poverty and economic growth with application to Côte D’Ivoire", Review of Income and Wealth, 39(2): 121:139. {p_end}
-
+{marker examples}{...}
 {title:Examples}
 
 {p 4 4 2}Each example runs by a click on the blue links under it: in the Command window, or in the dialog box filled with the same options.{p_end}
@@ -109,16 +160,42 @@ in %, is the population share of the group x its estimate. With est(smelas), the
 sysuse Nigeria_2004I, clear
 efgtine income, hsize(hhsize) alpha(1) pline(10000) appr(all) est(elas)
 
-{txt}      ({stata "dasp_examples ex_efgtine_01"    :example 1: click to run in command window})
-{txt}      ({stata "dasp_examples ex_efgtine_db_01" :example 1: click to run in dialog box})
+{txt}      (Example 1: {stata "dasp_examples ex_efgtine_01":Run in Command Window} || {stata "dasp_examples ex_efgtine_db_01":Run in Dialog Box})
 
+
+{marker results}{...}
+{title:Stored results}
+
+{pstd}
+{cmd:efgtine} stores in {cmd:r()}:{p_end}
+
+{synoptset 12 tabbed}{...}
+{p2col 5 12 16 2: Matrices}{p_end}
+{synopt:{cmd:r(est)}}the estimates, one row for each variable or group, one column for each approach{p_end}
+
+
+{marker references}{...}
+{title:References}
+
+{phang}
+Araar, A. (2012).
+{browse "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2042163&download=yes":Expected Poverty Changes with Economic Growth and Redistribution}.
+CIRPEE Working Paper 12-22.{p_end}
+
+{phang}
+Bourguignon, F. (2002). "The Growth Elasticity of Poverty Reduction: Explaining Heterogeneity across Countries and Time
+Periods". Technical report.{p_end}
+
+{phang}
+Kakwani, N. (1993). "Poverty and Economic Growth with Application to Côte d'Ivoire". {it:Review of Income and Wealth}, 39(2),
+121-139.{p_end}
+
+
+{marker authors}{...}
 {title:Authors}
-Abdelkrim Araar
-Jean-Yves Duclos
 
+{pstd}
+Abdelkrim Araar and Jean-Yves Duclos{p_end}
 
-{title:Contact}
-If you note any problems, please contact {bf:Abdelkrim Araar:} {browse "mailto:aabd@ecn.ulaval.ca"}
-
-
-
+{pstd}
+For a problem or a question, write to {browse "mailto:aabd@ecn.ulaval.ca":Abdelkrim Araar}.{p_end}

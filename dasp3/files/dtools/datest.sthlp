@@ -51,16 +51,14 @@ rejected when the probability is lower than the level of significance. {p_end}
 
 datest 0.40, est(0.4446) ste(0.0161)
 
-{txt}      ({stata "dasp_examples ex_datest_01"    :example 1: click to run in command window})
-{txt}      ({stata "dasp_examples ex_datest_db_01" :example 1: click to run in dialog box})
+{txt}      (Example 1: {stata "dasp_examples ex_datest_01":Run in Command Window} || {stata "dasp_examples ex_datest_db_01":Run in Dialog Box})
 
 
 {p 0 4}{cmd:Example 2:}  The same with 429 degrees of freedom, with a graph.{p_end}
 
 datest 0.40, est(0.4446) ste(0.0161) df(429) dgra(1)
 
-{txt}      ({stata "dasp_examples ex_datest_02"    :example 2: click to run in command window})
-{txt}      ({stata "dasp_examples ex_datest_db_02" :example 2: click to run in dialog box})
+{txt}      (Example 2: {stata "dasp_examples ex_datest_02":Run in Command Window} || {stata "dasp_examples ex_datest_db_02":Run in Dialog Box})
 
 {title:Authors}
 Abdelkrim Araar

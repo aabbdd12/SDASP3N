@@ -96,8 +96,7 @@ other quintiles of their region (a dot by region), with the lines of the model. 
 sysuse imbi_data, clear
 imbi u_pri e_pri, welfare(pcexpdr) hregion(state) appr(aq)
 
-{txt}      ({stata "dasp_examples ex_imbi_01"    :example 1: click to run in command window})
-{txt}      ({stata "dasp_examples ex_imbi_db_01" :example 1: click to run in dialog box})
+{txt}      (Example 1: {stata "dasp_examples ex_imbi_01":Run in Command Window} || {stata "dasp_examples ex_imbi_db_01":Run in Dialog Box})
 
 
 {p 0 4}{cmd:Example 2:}  The same, with the standard errors and the graphs, with confidence intervals.{p_end}
@@ -105,8 +104,7 @@ imbi u_pri e_pri, welfare(pcexpdr) hregion(state) appr(aq)
 sysuse imbi_data, clear
 imbi u_pri e_pri, welfare(pcexpdr) hregion(state) appr(aq) dste(1) dgra(1 2) dci(yes)
 
-{txt}      ({stata "dasp_examples ex_imbi_02"    :example 2: click to run in command window})
-{txt}      ({stata "dasp_examples ex_imbi_db_02" :example 2: click to run in dialog box})
+{txt}      (Example 2: {stata "dasp_examples ex_imbi_02":Run in Command Window} || {stata "dasp_examples ex_imbi_db_02":Run in Dialog Box})
 
 
 {p 0 4}{cmd:Example 3:}  A local linear estimate between the percentiles 0.7 and 0.9.{p_end}
@@ -114,8 +112,7 @@ imbi u_pri e_pri, welfare(pcexpdr) hregion(state) appr(aq) dste(1) dgra(1 2) dci
 sysuse imbi_data, clear
 imbi u_pri e_pri, welfare(pcexpdr) hregion(state) min(0.7) max(0.9) band(0.1) appr(dlle)
 
-{txt}      ({stata "dasp_examples ex_imbi_03"    :example 3: click to run in command window})
-{txt}      ({stata "dasp_examples ex_imbi_db_03" :example 3: click to run in dialog box})
+{txt}      (Example 3: {stata "dasp_examples ex_imbi_03":Run in Command Window} || {stata "dasp_examples ex_imbi_db_03":Run in Dialog Box})
 
 {title:Reference(s)}
 

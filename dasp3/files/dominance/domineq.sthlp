@@ -64,8 +64,7 @@ sysuse bkf98I, clear
 save file_1998, replace
 domineq exppc exppcz, file1(file_1994) hsize1(size) file2(file_1998) hsize2(size)
 
-{txt}      ({stata "dasp_examples ex_domineq_01"    :example 1: click to run in command window})
-{txt}      ({stata "dasp_examples ex_domineq_db_01" :example 1: click to run in dialog box})
+{txt}      (Example 1: {stata "dasp_examples ex_domineq_01":Run in Command Window} || {stata "dasp_examples ex_domineq_db_01":Run in Dialog Box})
 
 
 {p 0 4}{cmd:Example 2:}  The same with the generalised Lorenz curves.{p_end}
@@ -76,8 +75,7 @@ sysuse bkf98I, clear
 save file_1998, replace
 domineq exppc exppcz, file1(file_1994) hsize1(size) file2(file_1998) hsize2(size) type(gen)
 
-{txt}      ({stata "dasp_examples ex_domineq_02"    :example 2: click to run in command window})
-{txt}      ({stata "dasp_examples ex_domineq_db_02" :example 2: click to run in dialog box})
+{txt}      (Example 2: {stata "dasp_examples ex_domineq_02":Run in Command Window} || {stata "dasp_examples ex_domineq_db_02":Run in Dialog Box})
 
 
 {p 0 4}{cmd:Example 3:}  Gross and net incomes in Canada.{p_end}
@@ -85,8 +83,7 @@ domineq exppc exppcz, file1(file_1994) hsize1(size) file2(file_1998) hsize2(size
 sysuse can6, clear
 domineq X N
 
-{txt}      ({stata "dasp_examples ex_domineq_03"    :example 3: click to run in command window})
-{txt}      ({stata "dasp_examples ex_domineq_db_03" :example 3: click to run in dialog box})
+{txt}      (Example 3: {stata "dasp_examples ex_domineq_03":Run in Command Window} || {stata "dasp_examples ex_domineq_db_03":Run in Dialog Box})
 
 
 {p 0 4}{cmd:Example 4:}  The concentration curve of the tax against the Lorenz curve of the gross income.{p_end}
@@ -94,8 +91,7 @@ domineq X N
 sysuse can6, clear
 domineq T X, rank1(X)
 
-{txt}      ({stata "dasp_examples ex_domineq_04"    :example 4: click to run in command window})
-{txt}      ({stata "dasp_examples ex_domineq_db_04" :example 4: click to run in dialog box})
+{txt}      (Example 4: {stata "dasp_examples ex_domineq_04":Run in Command Window} || {stata "dasp_examples ex_domineq_db_04":Run in Dialog Box})
 
 {title:Reference}
 {p 4 8}Araar, Abdelkrim (2006),

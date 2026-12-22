@@ -26,14 +26,14 @@ clorenz X T B1 B2 B3, rank(X) partition(10) lres(1) dgra(0)
 * Groups
 *------------------------------------------------------------------------------
 sysuse bkf94I, clear
-clorenz exppc, hsize(size) hgroup(zone) ///
+clorenz exppc, hsize(size) hgroup(zone) pop(yes) ///
       legend(ring(0) pos(11) cols(1))
-clorenz exppc, hsize(size) hgroup(zone) dif(ds) ///
+clorenz exppc, hsize(size) hgroup(zone) pop(yes) dif(ds) ///
       legend(ring(0) pos(6) cols(1))
 
 
 *------------------------------------------------------------------------------
 * Equal, or rich?
 *------------------------------------------------------------------------------
-clorenz exppc, hsize(size) hgroup(zone) type(gen) ///
+clorenz exppc, hsize(size) hgroup(zone) pop(yes) type(gen) ///
       legend(ring(0) pos(11) cols(1))

@@ -6,7 +6,7 @@ program define cpropoorp, rclass
 version 15
 syntax namelist(min=2 max=2) [, FILE1(string) FILE2(string) HSize1(string) HSize2(string) COND1(string) COND2(string) ///
 	ORDER(real 1) APP(string) CONS(real 0) TYPE(string) MIN(string) MAX(string) PARTition(string) LEVEL(real 95) CONF(string) ///
-	LRES(int 0) DEC(string) SRES(string) DGRA(int 1) DHOL(int 1) SGRA(string) EGRA(string) *]
+	LRES(int 0) DEC(string) SRES(string) DGRA(int 1) DHOL(int 1) SGRA(string) EGRA(string) XVAL(string) *]
 if ("`app'" == "") local app abs
 if (!inlist("`app'", "abs", "rel")) {
 	di as err "app(`app') is not possible: write abs (absolute) or rel (relative)"
@@ -17,10 +17,26 @@ if (`order' < 1 | `order' != int(`order')) {
 	exit 198
 }
 if ("`app'" == "rel" & `cons' != 0) di as text "(cons() is for the absolute curve: it is not used with app(rel))"
+* xval(): the curve at given values, with its standard error, in a table (no graph)
+local xv = ("`xval'" != "")
+if (`xv' & (`lres' == 1 | `"`sres'`sgra'`egra'"' != "")) {
+	di as err "xval() gives a table: lres(), sres(), sgra() and egra() are for the curves"
+	exit 198
+}
+if (`xv') {
+	capture numlist "`xval'", sort range(>=0)
+	if (_rc) {
+		di as err "xval() must be one or more poverty lines, 0 or more"
+		exit 198
+	}
+	local xval "`r(numlist)'"
+	if (`"`max'"' == "") local max = max(1, `: word `: word count `xval'' of `xval'')
+}
 if (`"`min'"' == "") local min 0
 if (`"`max'"' == "") {
-	di as err "max() is required: the highest poverty line of the curve"
-	exit 198
+	* without max(): the highest of the 95th percentiles of the two distributions, a round number
+	_dasp_qmax `namelist', file1(`"`file1'"') file2(`"`file2'"') hsize1(`hsize1') hsize2(`hsize2') cond1(`"`cond1'"') cond2(`"`cond2'"')
+	local max = r(max)
 }
 if ("`conf'" == "") local conf ts
 _dasp_cvchk, conf(`conf') dci(yes) level(`level') partition(`partition') min(`min') max(`max')
@@ -30,13 +46,20 @@ if (`part' == 0) {
 	exit 198
 }
 local np = `part' + 1
+local atopt ""
+if (`xv') {
+	local np : word count `xval'
+	tempname AT
+	matrix `AT' = (`=subinstr("`xval'", " ", "\", .)')
+	local atopt "at(`AT')"
+}
 _get_gropts, graphopts(`options') getallowed(conf_area_opts conf_line_opts dif_line_opts hor_line_opts)
 local options `"`s(graphopts)'"'
 foreach o in conf_area_opts conf_line_opts dif_line_opts hor_line_opts {
 	local `o' `"`s(`o')'"'
 }
 _dasp_pp `namelist', what(prim) file1(`file1') file2(`file2') hsize1(`hsize1') hsize2(`hsize2') cond1(`cond1') cond2(`cond2') ///
-	min(`min') max(`max') np(`np') order(`order') app(`app') cons(`cons') level(`level') conf(`conf')
+	min(`min') max(`max') np(`np') order(`order') app(`app') cons(`cons') level(`level') conf(`conf') `atopt'
 preserve
 quietly {
 	drop _all
@@ -55,6 +78,12 @@ qui gen double `nl' = 0
 label variable `nl' "No difference"
 local al = `order' - 1
 local p2 = cond("`app'" == "abs", cond(`cons' == 0, "z", "z + `cons'"), "z μ{subscript:2}/μ{subscript:1}")
+if (`xv') {
+	mata: _dk_keep("_xvd", st_data(., ("_pline", "_dif", "_std", "_lb", "_ub")))
+	_dasp_xvtab _xvd, names(`"Difference"') values(`xval') xname(z) what(`=cond("`app'" == "abs", cond(`cons' == 0, "P_2(z)", "P_2(z + `cons')"), "P_2(z m2/m1)")' - P_1(z), `=uchar(945)' = `al') title(`=cond("`app'" == "abs", "Absolute", "Relative")' pro-poor curve) level(`level') conf(`conf') dec(`dec')
+	return add
+	exit
+}
 if (`dgra' != 0 | `"`sgra'`egra'"' != "") {
 	_dasp_curve _dif, dif x(_pline) low(_lb) upp(_ub) conf(`conf') level(`level') title("`=cond("`app'" == "abs", "Absolute", "Relative")' pro-poor curve") ///
 		subtitle("Order s = `order': P{subscript:2}(`p2') - P{subscript:1}(z), with α = `al'") ytitle("Difference") xtitle("Poverty line (z)") ///

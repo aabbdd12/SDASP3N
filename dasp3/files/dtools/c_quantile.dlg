@@ -16,8 +16,10 @@ BEGIN
   VARNAME  vn_hhs    150    @     280    .,  option(hsize)
   TEXT     tx_l18    20     +30   130    .,  label("Group variable:")
   VARNAME  vn_hhg    150    @     280    .,  option(hgroup)
-  CHECKBOX ck_ci     450    10    430    110,  groupbox label("Confidence intervals of the curves: ") default(0) onclickon(script ci_on) onclickoff(script ci_off)
-  TEXT     tx_l28    460    +25   190    .,  label("Confidence level in (%):")
+  GROUPBOX gb_est    450    10    430    115,  label("Type of estimates: ")
+  TEXT     tx_est    460    +25   190    .,  label("Estimates:")
+  COMBOBOX cb_gt     660    @     210    .,  dropdownlist contents(cb_gt) values(cb_gt_val) default(no) onselchangelist(cond_change)
+  TEXT     tx_l28    460    +30   190    .,  label("Confidence level in (%):")
   SPINNER  sp_level  660    @     210    .,  min(10) default(95) max(99) option(level)
   TEXT     tx_l29    460    +30   190    .,  label("Type of interval:")
   COMBOBOX cb_ci     660    @     210    .,  dropdownlist contents(cb_ci) values(cb_ci_val) default(ts) option(conf) 
@@ -27,6 +29,8 @@ BEGIN
   TEXT     tx_l32    460    +20   190    .,  label("Range of percentiles (p):")
   EDIT     ed_min    660    @     100    .,  option(min) default(0)
   EDIT     ed_max    770    @     100    .,  option(max) default(1)
+  TEXT     tx_xval   460    @     190    .,  label("Values of p:")
+  EDIT     ed_val    660    @     210    .,  option(xval) default(0.5)
   TEXT     tx_l19    460    +30   190    .,  label("Intervals (#, or all):")
   EDIT     ed_part   660    @     210    .,  option(partition) default(100)
   TEXT     tx_l33    460    +30   190    .,  label("Type of curve(s):")
@@ -49,17 +53,6 @@ BEGIN
   ub
 END
 
-SCRIPT ci_on
-BEGIN
-  main.sp_level.enable
-  main.cb_ci.enable
-END
-
-SCRIPT ci_off
-BEGIN
-  main.sp_level.disable
-  main.cb_ci.disable
-END
 
 LIST cb_dif
 BEGIN
@@ -87,7 +80,44 @@ BEGIN
   abs
 END
 
-INCLUDE dasp_gr_res_opts
+LIST cb_gt
+BEGIN
+  Curves
+  Curves with confidence intervals
+  Values at given points (a table)
+END
+
+LIST cb_gt_val
+BEGIN
+  no
+  yes
+  xv
+END
+
+LIST cond_change
+BEGIN
+  script cond1
+  script cond2
+  script cond3
+END
+
+SCRIPT cond1
+BEGIN
+	program refresh
+END
+
+SCRIPT cond2
+BEGIN
+  program ci_part
+	program refresh
+END
+
+SCRIPT cond3
+BEGIN
+	program refresh
+END
+
+INCLUDE dasp_gr_res_pop
 INCLUDE gr_yaxis
 INCLUDE gr_xaxis
 INCLUDE dasp_xrange
@@ -107,37 +137,70 @@ BEGIN
 	beginoptions
 		optionarg main.vn_hhs
 		optionarg main.vn_hhg
-		if main.ck_ci {
+		if res.chk_pop & !main.vn_hhg.isdefault() {
+			put " pop(yes) "
+		}
+		if main.cb_gt.iseq("yes") {
 			put "dci(yes) "
-		if !main.sp_level.isdefault() {
+		}
+		if !main.cb_gt.iseq("no") {
+		if !main.sp_level.isdefault() & main.sp_level.isvisible() & main.sp_level.isenabled() {
 			optionarg main.sp_level
 		}
-		if !main.cb_ci.isdefault() {
+		if !main.cb_ci.isdefault() & main.cb_ci.isvisible() & main.cb_ci.isenabled() {
 			optionarg main.cb_ci
 		}
 		}
-		if !main.ed_min.isdefault() {
-			optionarg main.ed_min
+		if main.cb_gt.iseq("xv") {
+			if main.ed_val.isvisible() & main.ed_val.isenabled() {
+				require main.ed_val
+			}
+			if main.ed_val.isvisible() & main.ed_val.isenabled() {
+				optionarg main.ed_val
+			}
 		}
-		if !main.ed_max.isdefault() {
-			optionarg main.ed_max
+		if !main.ed_min.isdefault() & main.ed_min.isvisible() & main.ed_min.isenabled() {
+			if !main.cb_gt.iseq("xv") {
+				optionarg main.ed_min
+			}
 		}
-		if !main.ed_part.isdefault() {
-			optionarg main.ed_part
+		if !main.ed_max.isdefault() & main.ed_max.isvisible() & main.ed_max.isenabled() {
+			if !main.cb_gt.iseq("xv") {
+				optionarg main.ed_max
+			}
+		}
+		if !main.ed_part.isdefault() & main.ed_part.isvisible() & main.ed_part.isenabled() {
+			if !main.cb_gt.iseq("xv") {
+				optionarg main.ed_part
+			}
 		}
 		if !main.cb_type.isdefault() {
 			optionarg main.cb_type
 		}
-		if !main.cb_dif.isdefault() {
-			optionarg main.cb_dif
+		if !main.cb_dif.isdefault() & main.cb_dif.isvisible() & main.cb_dif.isenabled() {
+			if !main.cb_gt.iseq("xv") {
+				optionarg main.cb_dif
+			}
 		}
-		optionarg res.fnamec
-		optionarg res.fnamegs
-		optionarg res.fnamege
-		if res.chk_op1 {
+		if !main.cb_gt.iseq("xv") {
+			if res.fnamec.isvisible() & res.fnamec.isenabled() {
+				optionarg res.fnamec
+			}
+		}
+		if !main.cb_gt.iseq("xv") {
+			if res.fnamegs.isvisible() & res.fnamegs.isenabled() {
+				optionarg res.fnamegs
+			}
+		}
+		if !main.cb_gt.iseq("xv") {
+			if res.fnamege.isvisible() & res.fnamege.isenabled() {
+				optionarg res.fnamege
+			}
+		}
+		if res.chk_op1 & !main.cb_gt.iseq("xv") & res.chk_op1.isvisible() & res.chk_op1.isenabled() {
 			put "lres(1) "
 		}
-		if !res.chk_op3 {
+		if !res.chk_op3 & !main.cb_gt.iseq("xv") & res.chk_op3.isvisible() & res.chk_op3.isenabled() {
 			put "dgra(0) "
 		}
 		put " " /program gr_yaxis_output
@@ -146,4 +209,87 @@ BEGIN
 		put " " /program gr_legend_output
 		put " " /program gr_overall_output
 	endoptions
+END
+
+PROGRAM ci_part
+BEGIN
+  if main.ed_part.iseq("all") | main.ed_part.iseq("native") {
+    call main.ed_part.setvalue "100"
+  }
+END
+
+SCRIPT POSTINIT
+BEGIN
+	program refresh
+END
+
+PROGRAM refresh
+BEGIN
+* the components shown and active, from the values of the switches (the table of the box)
+	if !main.cb_gt.iseq("no") {
+		call main.tx_l28.show
+		call main.sp_level.show
+		call main.tx_l29.show
+		call main.cb_ci.show
+	}
+	else {
+		call main.tx_l28.hide
+		call main.sp_level.hide
+		call main.tx_l29.hide
+		call main.cb_ci.hide
+	}
+	if main.cb_gt.iseq("no") {
+		call main.tx_l34.show
+		call main.cb_dif.show
+	}
+	else {
+		call main.tx_l34.hide
+		call main.cb_dif.hide
+	}
+	if !main.cb_gt.iseq("xv") {
+		call main.tx_l30.show
+		call main.tx_l31.show
+		call main.tx_l32.show
+		call main.ed_min.show
+		call main.ed_max.show
+		call main.tx_l19.show
+		call main.ed_part.show
+	}
+	else {
+		call main.tx_l30.hide
+		call main.tx_l31.hide
+		call main.tx_l32.hide
+		call main.ed_min.hide
+		call main.ed_max.hide
+		call main.tx_l19.hide
+		call main.ed_part.hide
+	}
+	if main.cb_gt.iseq("xv") {
+		call main.tx_xval.show
+		call main.ed_val.show
+	}
+	else {
+		call main.tx_xval.hide
+		call main.ed_val.hide
+	}
+	if !main.cb_gt.iseq("xv") {
+		call res.chk_op1.enable
+		call res.txt2.enable
+		call res.fnamec.enable
+		call res.chk_op3.enable
+		call res.txt4.enable
+		call res.fnamegs.enable
+		call res.chk_op5.enable
+		call res.fnamege.enable
+	}
+	else {
+		call res.chk_op1.disable
+		call res.txt2.disable
+		call res.fnamec.disable
+		call res.chk_op3.disable
+		call res.txt4.disable
+		call res.fnamegs.disable
+		call res.chk_op5.disable
+		call res.fnamege.disable
+	}
 END

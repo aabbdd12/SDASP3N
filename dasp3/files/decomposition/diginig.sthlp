@@ -1,75 +1,152 @@
 {smcl}
-{* August 2021}{...}
+{* 22dec2026}{...}
 {hline}
-{hi:DASP 3.10 : Distributive Analysis Stata Package}{right:{bf:PEP}}
-help for {hi:diginig }{right:Dialog box:  {bf:{dialog diginig}}}
+{hi:DASP 3.10: Distributive Analysis Stata Package}{right:{bf:PEP}}
+help for {hi:diginig}{right:Dialog box: {bf:{dialog diginig}}}
 {hline}
 
-{title: Decomposition of Gini index of inequality by groups} 
+{title:Title}
 
-{p 8 10}{cmd:diginig}  {it:varname}  {cmd:,} [ 
-{cmd:HSize(}{it:varname}{cmd:)} 
-{cmd:HGroup(}{it:varname}{cmd:)}  
-{cmd:TYPE(}{it:string}{cmd:)} 
-{cmd:XFIL(}{it:string}{cmd:)}
-{cmd:XSHE(}{it:string}{cmd:)}
-{cmd:MODREP(}{it:string}{cmd:)}
-{cmd:DEC(}{it:int}{cmd:)}
-{cmd:DSTE(}{it:int}{cmd:)}
- {cmd:DGRA(}{it:int}{cmd:)} {cmd:GVAL(}{it:string}{cmd:)} {cmd:SGRA(}{it:string}{cmd:)} {cmd:EGRA(}{it:string}{cmd:)} {cmd:GCOL(}{it:string}{cmd:)}
- ]
- 
-
-{p}where {p_end}
-{p 8 8} {cmd:varname} is the variable of interest (e.g., income per capita). {p_end}
+{p2colset 5 13 15 2}{...}
+{p2col:{bf:diginig} {hline 2}}The decomposition of the Gini index by groups{p_end}
+{p2colreset}{...}
 
 
-{title:Version} 15.0 and higher.
+{marker syntax}{...}
+{title:Syntax}
 
+{p 8 13 2}
+{cmd:diginig} {varname}{cmd:,} {opth hg:roup(varname)} [{it:options}]
+
+{p 4 4 2}
+{it:varname} is the variable of welfare, for example the expenditure per person.{p_end}
+
+{synoptset 26 tabbed}{...}
+{synopthdr}
+{synoptline}
+{syntab:The persons}
+{synopt:{opth hs:ize(varname)}}size of the household; the results then count persons{p_end}
+{p2coldent:* {opth hg:roup(varname)}}the variable of the groups{p_end}
+
+{syntab:The index}
+{synopt:{opt type(nor|abs)}}the Gini index, the default, or the absolute Gini index{p_end}
+
+{syntab:The table}
+{synopt:{opt dec(#)}}the number of decimals; default 4{p_end}
+{synopt:{opt dste(0|1)}}the standard errors, the default, or not{p_end}
+{synopt:{opt xfil(filename)}}save the table in an Excel file{p_end}
+{synopt:{opt xshe(name)}}the sheet of the Excel file{p_end}
+{synopt:{opt xtit(text)}}the title of the table in Excel{p_end}
+{synopt:{opt xlan(fr)}}the titles in French{p_end}
+{synopt:{opt modrep(replace|modify)}}write a new Excel file, the default, or add the sheet to the file{p_end}
+
+{syntab:The graph}
+{synopt:{opt dgra(1|2|3|4)}}a histogram, squares, a pie or a ring; default: no graph{p_end}
+{synopt:{opt gval(legend|graph)}}where the shares are written{p_end}
+{synopt:{opt gcol(soft|vivid|gray #)}}the colours, and their intensity from 1 to 100; default {cmd:soft}{p_end}
+{synopt:{opt sgra(filename)}}save the graph{p_end}
+{synopt:{opt egra(filename)}}export the graph as an image{p_end}
+{synoptline}
+{p 4 6 2}* These options are required.{p_end}
+{p 4 6 2}The sampling weight comes from {help svyset}.{p_end}
+
+
+{marker description}{...}
 {title:Description}
-  {cmd:diginig} decomposes the Gini index of inequality by groups and provides standard errors on the elements of the decomposition.
 
-{title:Remark}
-{p}Users should set their surveys' sampling design before using this module  (and then save their data files). If the sampling design is not set, simple random sampling (SRS) will be automatically assigned  by default. {p_end}
+{pstd}
+The Gini index is the best known index of inequality. Can we divide it between groups, as with the entropy index? Yes, but a third
+part appears. {cmd:diginig} gives the three parts: within the groups, between them, and the overlap.{p_end}
 
+{pstd}
+The Gini index ranks all the persons, from the poorest to the richest. Suppose that all the persons of one group are poorer than
+all the persons of the other group. Then two parts are enough. But often the groups mix: some villagers are richer than some
+townspeople. This mix is the third part, the {bf:overlap}. With many groups, the part within them is small, even when each group
+is very unequal.{p_end}
 
+{pstd}
+Section 9.9 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=178":DASP 3.10 manual} gives
+the method and the examples. {help dsineqg} divides the Gini index into two parts, with the Shapley approach: the numbers are not
+the same; write which one you use.{p_end}
+
+{marker options}{...}
 {title:Options}
 
-{p 2 4} {cmdab:hsize}        Household size. For example, to compute inequality at the individual level, one will want to weight household-level observations by household size (in addition to sampling
-weights, best set in survey design). {p_end}
+{dlgtab:The persons}
 
-{p 2 4} {cmdab:hgroup}       Variable that captures the socio-demographic group to be used in the decomposition. For example, for an urban-rural decomposition of poverty, this variable could equal 1
-for rural households and 2 for urban ones. The associated varlist should contain only one variable. {p_end}
+{phang}
+{opth hsize(varname)} is the size of the household. The results then count persons, not households.{p_end}
 
-{p 2 4} {cmdab:type}         If "abs" is selected, the decomposed index is the absolute Gini index. {p_end}
+{phang}
+{opth hgroup(varname)} is the variable of the groups, for example 1 for the rural households and 2 for the urban ones. It is
+required.{p_end}
 
-{p 2 4} {cmdab:dec}          To set the number of decimals used in the display of results. {p_end}
+{dlgtab:The index}
 
-{p 2 4} {cmdab:dste}         If "0" is selected, standard errors are not displayed. {p_end}
+{phang}
+{opt type(nor|abs)}: {cmd:nor}, the default, the Gini index; {cmd:abs}, the absolute Gini index, in the unit of the
+income.{p_end}
 
-{p 2 8} {cmd:xfil}   To indicate the name of the Excel file that will be used to save the results. {p_end}
+{dlgtab:The table}
 
-{p 2 8} {cmd:xshe}   To indicate the name of the sheet of the Excel file. {p_end}
+{phang}
+{opt dec(#)} is the number of decimals: 4 by default.{p_end}
 
-{p 2 8} {cmd:xtit}   To indicate the name of the table of the Excel file. {p_end}
+{phang}
+{opt dste(0|1)}: with {cmd:dste(0)}, the standard errors are not displayed.{p_end}
 
-{p 2 8} {cmd:modrep}   Add the option modrep(modify) to modify the Excel file instead of replacing it. {p_end}
+{phang}
+{opt xfil(filename)} saves the table in an Excel file, in the sheet {opt xshe(name)}, with the title {opt xtit(text)};
+{opt xlan(fr)} writes the titles in French; {opt modrep(modify)} adds the sheet to the file, in the place of a new file.{p_end}
+
+{dlgtab:The graph}
+
+{phang}
+{opt dgra(1|2|3|4)} draws the decomposition: {cmd:1}, a histogram; {cmd:2}, squares, whose area is the share; {cmd:3}, a pie; {cmd:4}, a ring. By default, no graph.{p_end}
+
+{phang}
+{opt gval(legend|graph)} says where the shares are written: in the legend, or on the graph. A part that is too small for its
+number keeps it in the legend. By default, on the graph with the squares, and in the legend with the others.{p_end}
+
+{phang}
+{opt gcol(soft|vivid|gray #)} gives the colours: {cmd:soft}, the default; {cmd:vivid}; or {cmd:gray}, for printing. A number from
+1 to 100 is their intensity: {cmd:gcol(soft 60)}; alone, it is for the vivid colours.{p_end}
+
+{phang}
+{opt sgra(filename)} saves the graph in the Stata format (*.gph); {opt egra(filename)} exports it (*.png, *.pdf, *.eps...).{p_end}
+
+{phang}
+With a graph, the options of {help twoway_options} are accepted, for example {cmd:title()}. To draw other results in the same
+way, see {help decgraph}.{p_end}
 
 
-{p 2 8} {cmd:dgra}   The type of the graph of the decomposition: 1 for a histogram, 2 for squares (the area is the share), 3 for a pie, 4 for a ring. The graph shows the contribution of each group,
-the part between the groups and the overlap; the histogram also gives the share of each group in the population. By default, no graph. {p_end}
+{marker formula}{...}
+{title:How it is calculated}
 
-{p 2 8} {cmd:gval}   Where the shares are written: gval(legend), in the legend; or gval(graph), on the graph. A part that is too small for its number keeps it in the legend. By default, on the graph
-with the squares, and in the legend with the others. {p_end}
+{pstd}
+Let φ_g be the share of the group g in the population, s_g its share of the total income, and I_g its Gini index. Then (Araar
+2006):{p_end}
 
-{p 2 8} {cmd:sgra}   To save the graph in Stata format (*.gph), indicate the name of the file. {p_end}
+      I  =  Σ_g φ_g s_g I_g   +   Ī        +   O
+            within                between      overlap
 
-{p 2 8} {cmd:egra}   To export the graph (*.png, *.pdf, *.eps...), indicate the name of the file. {p_end}
+{pstd}
+Here Ī is the Gini index when each person has the mean income of her group. The overlap O is what remains: it is zero when the
+incomes of the groups do not mix. The weights φ_g s_g do not add up to 1.{p_end}
 
-{p 2 8} {cmd:gcol}   The colours: gcol(soft), by default; gcol(vivid); or gcol(gray), for printing. A number from 1 to 100 is their intensity, and 100 the full colour: gcol(soft 60), or gcol(60) for the vivid colours. {p_end}
+{marker remarks}{...}
+{title:Remarks}
 
-{p 2 4} With a graph, the options of {help twoway} are accepted, for example title() or ytitle(). To draw your own results in the same way, see {help decgraph}. {p_end}
+{pstd}
+The sampling design comes from {help svyset}: the weight, the strata and the primary sampling units. Without {cmd:svyset},
+each observation has the same weight and the sample is a simple random sample. The lines of the groups have standard errors; the three parts Within, Between and Overlap are given without.{p_end}
 
+{pstd}
+An observation with a missing value in the welfare, in {cmd:hsize()} or in {cmd:hgroup()} is left out, with a message that gives the number of observations
+left out.{p_end}
+
+
+{marker examples}{...}
 {title:Examples}
 
 {p 4 4 2}Each example runs by a click on the blue links under it: in the Command window, or in the dialog box filled with the same options.{p_end}
@@ -79,8 +156,7 @@ with the squares, and in the legend with the others. {p_end}
 sysuse bkf98I, clear
 diginig exppc, hgroup(gse) hsize(size) dec(4)
 
-{txt}      ({stata "dasp_examples ex_diginig_01"    :example 1: click to run in command window})
-{txt}      ({stata "dasp_examples ex_diginig_db_01" :example 1: click to run in dialog box})
+{txt}      (Example 1: {stata "dasp_examples ex_diginig_01":Run in Command Window} || {stata "dasp_examples ex_diginig_db_01":Run in Dialog Box})
 
 
 {p 0 4}{cmd:Example 2:}  The same between the towns and the villages, with a graph.{p_end}
@@ -88,21 +164,36 @@ diginig exppc, hgroup(gse) hsize(size) dec(4)
 sysuse bkf94I, clear
 diginig exppc, hgroup(zone) hsize(size) dgra(4)
 
-{txt}      ({stata "dasp_examples ex_diginig_02"    :example 2: click to run in command window})
-{txt}      ({stata "dasp_examples ex_diginig_db_02" :example 2: click to run in dialog box})
+{txt}      (Example 2: {stata "dasp_examples ex_diginig_02":Run in Command Window} || {stata "dasp_examples ex_diginig_db_02":Run in Dialog Box})
 
-{title:Reference(s)}
-{p 4 4 2} Araar Abdelkrim (2006).
-{browse "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=877147":On the Decomposition of the Gini Coefficient: an Exact Approach, with an Illustration Using Cameroonian Data}, Mimeo, CIRPEE and
-PEP, Universite Laval. {p_end}
 
+{marker results}{...}
+{title:Stored results}
+
+{pstd}
+{cmd:diginig} stores in {cmd:r()}:{p_end}
+
+{synoptset 14 tabbed}{...}
+{p2col 5 14 18 2: Scalars}{p_end}
+{synopt:{cmd:r(total)}}the index{p_end}
+{synopt:{cmd:r(within)}}the part within the groups{p_end}
+{synopt:{cmd:r(between)}}the part between the groups{p_end}
+{synopt:{cmd:r(overlap)}}the overlap{p_end}
+
+
+{marker references}{...}
+{title:References}
+
+{phang}
+Araar, A. (2006). "On the Decomposition of the Gini Coefficient: an Exact Approach, with an Illustration Using Cameroonian
+Data". Cahier de recherche 06-02, CIRPEE, Université Laval.{p_end}
+
+
+{marker authors}{...}
 {title:Authors}
-Abdelkrim Araar
-Jean-Yves Duclos
 
+{pstd}
+Abdelkrim Araar and Jean-Yves Duclos{p_end}
 
-{title:Contact}
-If you note any problems, please contact {bf:Abdelkrim Araar:} {browse "mailto:aabd@ecn.ulaval.ca"}
-
-
-
+{pstd}
+For a problem or a question, write to {browse "mailto:aabd@ecn.ulaval.ca":Abdelkrim Araar}.{p_end}

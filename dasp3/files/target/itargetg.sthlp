@@ -1,113 +1,190 @@
 {smcl}
-{* August 2021}{...}
+{* 22dec2026}{...}
 {hline}
-{hi:DASP 3.10 : Distributive Analysis Stata Package}{right:{bf:PEP}}
-help for {hi:itargetg }{right:Dialog box:  {bf:{dialog itargetg}}}
+{hi:DASP 3.10: Distributive Analysis Stata Package}{right:{bf:PEP}}
+help for {hi:itargetg}{right:Dialog box: {bf:{dialog itargetg}}}
 {hline}
 
-{title:Poverty and targeting by population groups}
+{title:Title}
 
-{p 8 12}{cmd:itargetg}  {it:varlist}{cmd:,} [  
-{cmd:HSize(}{it:varname}{cmd:)} 
-{cmd:HGroup(}{it:varname}{cmd:)} 
-{cmd:TYPE(}{it:string}{cmd:)} 
-{cmd:ALpha(}{it:real}{cmd:)} 
-{cmd:PLINE(}{it:real}{cmd:)} 
-{cmd:MIN(}{it:real}{cmd:)} 
-{cmd:MAX(}{it:real}{cmd:)}  
-{cmd:CONSTAM(}{it:real}{cmd:)}
-{cmd:PROP(}{it:real}{cmd:)}
-{cmd:CNOR(}{it:string}{cmd:)}
-{cmd:DEC(}{it:int}{cmd:)}
-{cmd:DSTE(}{it:int}{cmd:)}
-{cmd:DCI(}{it:string}{cmd:)}
-{cmd:LEVEL(}{it:real}{cmd:)}
-{cmd:CONF(}{it:string}{cmd:)}
-{cmd:DIF(}{it:string}{cmd:)}
-{cmd:LRES(}{it:int}{cmd:)} 
-{cmd:SRES(}{it:string}{cmd:)} 
-{cmd:DGRA(}{it:string}{cmd:)} 
-{cmd:SGRA(}{it:string}{cmd:)} 
-{cmd:EGRA(}{it:string}{cmd:)}]
+{p2colset 5 17 19 2}{...}
+{p2col:{bf:itargetg} {hline 2}}Poverty and the targeting of population groups{p_end}
+{p2colreset}{...}
 
-{syntab :Y-Axis, X-Axis, Title, Caption, Legend, Overall}
-{synopt :{it:{help twoway_options}}}any of the options documented in 
-{bind:{bf:[G]} {it:twoway_options}}{p_end}
+
+{marker syntax}{...}
+{title:Syntax}
+
+{p 8 17 2}
+{cmd:itargetg} {varlist}{cmd:,} {c -(}{opt pline(#)} | {opt min(#)} {opt max(#)}{c )-} [{it:options}]
+
+{p 4 4 2}
+{it:varlist} is the variable of welfare, for example the expenditure per person.{p_end}
+
+{synoptset 24 tabbed}{...}
+{synopthdr}
 {synoptline}
- 
-{p}where {cmd:varlist} is a list of variables. {p_end}
+{syntab:The persons}
+{synopt:{opth hs:ize(varname)}}size of the household; the results then count persons{p_end}
+{synopt:{opth hg:roup(varname)}}the groups to compare{p_end}
 
-{title:Version} 15.0 and higher.
+{syntab:The index}
+{synopt:{opt al:pha(#)}}the parameter of the FGT index; default 0{p_end}
+{synopt:{opt pline(#)}}one poverty line: the results are in a table{p_end}
+{synopt:{opt min(#)} {opt max(#)}}a range of poverty lines: the results are curves{p_end}
 
+{syntab:The transfer}
+{synopt:{opt type(lump|prop)}}the same amount for each person, the default, or a percentage of the income{p_end}
+{synopt:{opt constam(#)}}the amount, with {cmd:type(lump)}; default 1{p_end}
+{synopt:{opt prop(#)}}the percentage, with {cmd:type(prop)}; default 1{p_end}
+{synopt:{opt cnor(yes|no)}}the same budget for each group; default {cmd:cnor(no)}{p_end}
+
+{syntab:The table}
+{synopt:{opt dec(#)}}the number of decimals; default 9{p_end}
+{synopt:{opt dste(0|1)}}the standard errors under the estimates, the default, or not{p_end}
+
+{syntab:The curves}
+{synopt:{opt dci(yes|no)}}the confidence interval; default {cmd:dci(no)}{p_end}
+{synopt:{opt level(#)}}its level, in %; default 95{p_end}
+{synopt:{opt conf(ts|lb|ub)}}its type: two-sided, the default, lower bound or upper bound{p_end}
+{synopt:{opt dif(c1)}}the difference between each curve and the first one{p_end}
+{synopt:{opt lres(0|1)}}list the points of the curves{p_end}
+{synopt:{opt sres(filename)}}save the points of the curves in a Stata file{p_end}
+{synopt:{opt dgra(0|1)}}draw the graph, the default, or not{p_end}
+{synopt:{opt sgra(filename)}}save the graph{p_end}
+{synopt:{opt egra(filename)}}export the graph as an image{p_end}
+{synopt:{it:twoway_options}}any option of {help twoway_options}{p_end}
+{synoptline}
+{p 4 6 2}The sampling weight comes from {help svyset}.{p_end}
+
+
+{marker description}{...}
 {title:Description}
- 
- {p}{cmd:itargetg} produces the following estimates and curves for a given list of population groups:{p_end}
- 
-{p 4 8}{inp:. Impact of targeting population groups on FGT indices}{p_end}
-{p 4 8}{inp:. Impact of targeting population groups on FGT curves (along an axis of poverty lines)}{p_end}
-{p 4 8}{inp:. The confidence interval of the impact of targeting population groups on FGT curves (along an axis of poverty lines)}{p_end}
 
-{title:Notes:}
+{pstd}
+{cmd:itargetg} gives a small amount to every person of one group, and estimates how much poverty falls in this group and in the
+whole population. It does it for each group, so that the groups can be compared. With one poverty line, the results are in a
+table: the share of the group in the population, its FGT index, the impact on the poverty of the group and the impact on the
+poverty of the population, with their standard errors. With a range of lines, {cmd:min()} and {cmd:max()}, the impacts are
+curves along the poverty line.{p_end}
 
-{p 0 4} Users should set their surveys' sampling design {help svyset} before using this module 
- (and save their data files). If the sampling design is not set, simple random sampling (SRS) will be automatically assigned 
-by default. {p_end}
- 
- 
-{title:Options:} 
+{pstd}
+The best group depends on the index:{p_end}
 
-{p 0 4} {cmdab:hsize}   Household size. For example, to compute poverty at the individual level, one will want to weight household-level observations by household size (in addition to sampling weights, best set in survey design). {p_end}
-  
-{p 0 4} {cmdab:hgroup}   Variable that captures a socio-demographic group. For example, this variable could equal 1 for rural households and 2 for urban ones. When this option is used, the associated
-varlist should contain only one variable. If the values of variable {it:hgroup} are labelled, the graphs that will be produced will automatically show these labels.  {p_end}
-  
-{p 0 4} {cmdab:alpha}   To set the FGT parameter (alpha). By default, alpha=0. {p_end}
+{phang2}
+{bf:For the headcount}, {cmd:alpha(0)}: the persons {it:just below} the line count, because the transfer takes them above it.{p_end}
 
-{p 0 4} {cmdab:pline}    To set the poverty line. {p_end}
+{phang2}
+{bf:For the poverty gap}, {cmd:alpha(1)}: {it:all} the poor of the group count, because each one comes closer to the line.{p_end}
 
-{p 0 4} {cmdab:min}    To set the minimum value for the range of the horizontal (poverty line) axis.  If the options "min" and "max" of X-axis are indicated, results are displayed with curves automatically.{p_end}
- 
-{p 0 4} {cmdab:max}    To set the maximum value for the range of the horizontal (poverty line) axis. {p_end}
- 
-{p 0 4} {cmdab:type}    The lump-sum targeting is the default scheme of targeting. Select the option "prop" for the proportional scheme of targeting. {p_end}
+{phang2}
+{bf:For the severity}, {cmd:alpha(2)}: the poor again, and above all the poorest.{p_end}
 
-{p 0 4} {cmdab:constam}   To indicate the constant amount of lump-sum targeting. With cnor(yes), it is the budget per head of the whole population, for the two types of transfer. {p_end}
-
-{p 0 4} {cmdab:prop}    To indicate the proportion of the proportional scheme of targeting. {p_end}
-
-{p 0 4} {cmdab:cnor}    Select the option "yes" to divide the impact by the cost of the transfer, per head of the population. By default, cnor(no). {p_end}
-
-{p 0 4} {cmdab:dci}    To draw the confidence interval of curves, select the option "yes". {p_end}
-
-{p 0 4} {cmdab:level}   To set the confidence level of the confidence interval to be produced. {p_end}
-
-{p 0 4} {cmdab:conf}     To set the type of confidence interval desired: "ts" for two-sided, "lb" for lower-bounded and "ub" for upper-bounded.{p_end}
-
-{p 0 4} {cmdab:dec}    To set the number of decimals used in the display of results. {p_end}
-
-{p 0 4} {cmdab:dste}    To display the standard errors, between parentheses under the estimates: dste(1), by default. With dste(0), they are not displayed. {p_end}
-
-{p 0 4} {cmdab:dif}     If option "c1" is selected, the differences between the first curve and the others are displayed.{p_end}
- 
-{p 0 4} {cmdab:lres}    If option "1" is selected, the (x,y) coordinates of the curves are listed. {p_end}
-
-{p 0 4} {cmdab:sres}    To save the coordinates of the curves in a Stata file, indicate the name of that file using this option. {p_end}
-
-{p 0 4} {cmdab:dgra}    If option "0" is selected, the graph is not displayed. By default, the graph is displayed. {p_end}
-
-{p 0 4} {cmdab:sgra}    To save the graph in Stata format (*.gph), indicate the name of the graph file using this option. {p_end}
-
-{p 0 4} {cmdab:egra}    To export the graph in an EPS or WMF format, indicate the name of the graph file using this option. {p_end}
+{pstd}
+Section 4.1 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=49":DASP 3.10 manual} gives
+the method and the examples. {help ogtpr} looks for the amounts of each group that reduce poverty the most with a fixed
+budget.{p_end}
 
 
-{dlgtab:Y-Axis, X-Axis, Title, Caption, Legend, Overall, By}
+{marker options}{...}
+{title:Options}
+
+{dlgtab:The persons}
 
 {phang}
-{it:twoway_options} are any of the options documented in 
-{it:{help twoway_options}}.  These include options for titling the graph 
-(see {it:{help title_options}}), options for saving the graph to disk (see 
-{it:{help saving_option}}), and the {opt by()} option (see 
-{it:{help by_option}}).
+{opth hsize(varname)} is the size of the household. For example, if the welfare is the expenditure per person, each household
+then counts as many times as it has members.{p_end}
+
+{phang}
+{opth hgroup(varname)} is a numeric variable of groups, for example 1 for the rural areas and 2 for the urban areas. The
+labels of its values name the groups in the table and in the graph. Without {cmd:hgroup()}, the transfer goes to the whole
+population.{p_end}
+
+{dlgtab:The index}
+
+{phang}
+{opt alpha(#)} is the parameter of the FGT index: 0 by default, the headcount.{p_end}
+
+{phang}
+{opt pline(#)} is the poverty line. The results are then in a table.{p_end}
+
+{phang}
+{opt min(#)} and {opt max(#)} give a range of poverty lines: the results are then curves, drawn at 101 lines from {cmd:min()} to
+{cmd:max()}. Without {cmd:min()}, the range starts at the lowest welfare. The command needs {cmd:pline()} or {cmd:max()}.{p_end}
+
+{dlgtab:The transfer}
+
+{phang}
+{opt type(lump|prop)} is the scheme of the transfer: {cmd:lump}, the default, gives the same amount to each person of the group;
+{cmd:prop} increases the income of each person of the group by a percentage.{p_end}
+
+{phang}
+{opt constam(#)} is the amount of {cmd:type(lump)}: 1 by default. With {cmd:cnor(yes)}, it is the budget per head of the
+whole population, for the two types of transfer.{p_end}
+
+{phang}
+{opt prop(#)} is the percentage of {cmd:type(prop)}: 1 by default.{p_end}
+
+{phang}
+{opt cnor(yes|no)}: with {cmd:cnor(yes)}, each group receives the same budget: the impact is divided by the cost of the
+transfer, per head of the population. A large group then no longer wins only because it is large. By default, {cmd:cnor(no)}.{p_end}
+
+{dlgtab:The table}
+
+{phang}
+{opt dec(#)} is the number of decimals: 9 by default.{p_end}
+
+{phang}
+{opt dste(0|1)}: with {cmd:dste(1)}, the default, the standard errors are shown between parentheses under the estimates;
+{cmd:dste(0)} does not show them.{p_end}
+
+{dlgtab:The curves}
+
+{phang}
+{opt dci(yes|no)}: with {cmd:dci(yes)}, the graph shows the confidence interval of each curve.{p_end}
+
+{phang}
+{opt level(#)} is the level of the confidence interval, in %: 95 by default.{p_end}
+
+{phang}
+{opt conf(ts|lb|ub)} is the type of the confidence interval: {cmd:ts}, two-sided, the default; {cmd:lb}, a lower bound;
+{cmd:ub}, an upper bound.{p_end}
+
+{phang}
+{opt dif(c1)} draws the difference between each curve and the first one.{p_end}
+
+{phang}
+{opt lres(1)} lists the coordinates of the points of the curves.{p_end}
+
+{phang}
+{opt sres(filename)} saves the coordinates of the points of the curves in a Stata file.{p_end}
+
+{phang}
+{opt dgra(0)} does not draw the graph. By default, it is drawn.{p_end}
+
+{phang}
+{opt sgra(filename)} saves the graph in the Stata format (*.gph).{p_end}
+
+{phang}
+{opt egra(filename)} exports the graph as an image (*.png, *.eps, *.wmf...).{p_end}
+
+{phang}
+{it:twoway_options} are any of the options of {help twoway_options}: titles, axes, legend...{p_end}
+
+
+{marker remarks}{...}
+{title:Remarks}
+
+{pstd}
+The sampling design comes from {help svyset}: the weight, the strata and the primary sampling units. Without {cmd:svyset},
+each observation has the same weight and the sample is a simple random sample.{p_end}
+
+{pstd}
+An observation with a missing value in the welfare, in {cmd:hsize()} or in {cmd:hgroup()} is left out, with a message that gives
+the number of observations left out.{p_end}
+
+
+{marker examples}{...}
 {title:Examples}
 
 {p 4 4 2}Each example runs by a click on the blue links under it: in the Command window, or in the dialog box filled with the same options.{p_end}
@@ -117,8 +194,7 @@ varlist should contain only one variable. If the values of variable {it:hgroup} 
 sysuse Nigeria_2004I, clear
 itargetg income, alpha(0) pline(12000) hsize(hhsize) hgroup(sector) constam(1) cnor(yes)
 
-{txt}      ({stata "dasp_examples ex_itargetg_01"    :example 1: click to run in command window})
-{txt}      ({stata "dasp_examples ex_itargetg_db_01" :example 1: click to run in dialog box})
+{txt}      (Example 1: {stata "dasp_examples ex_itargetg_01":Run in Command Window} || {stata "dasp_examples ex_itargetg_db_01":Run in Dialog Box})
 
 
 {p 0 4}{cmd:Example 2:}  The impact at each line of a transfer proportional to the income.{p_end}
@@ -126,13 +202,14 @@ itargetg income, alpha(0) pline(12000) hsize(hhsize) hgroup(sector) constam(1) c
 sysuse Nigeria_2004I, clear
 itargetg income, hsize(hhsize) hgroup(sector) alpha(0) type(prop) min(0) max(30000)
 
-{txt}      ({stata "dasp_examples ex_itargetg_02"    :example 2: click to run in command window})
-{txt}      ({stata "dasp_examples ex_itargetg_db_02" :example 2: click to run in dialog box})
+{txt}      (Example 2: {stata "dasp_examples ex_itargetg_02":Run in Command Window} || {stata "dasp_examples ex_itargetg_db_02":Run in Dialog Box})
 
+
+{marker authors}{...}
 {title:Authors}
-Abdelkrim Araar and Jean-Yves Duclos
 
+{pstd}
+Abdelkrim Araar and Jean-Yves Duclos{p_end}
 
-{title:Contact}
-If you note any problems, please contact {bf:Abdelkrim Araar:} {browse "mailto:aabd@ecn.ulaval.ca"}  or please contact {bf:Jean-Yves Duclos:} {browse "mailto:jyves@ecn.ulaval.ca"}
-
+{pstd}
+For a problem or a question, write to {browse "mailto:aabd@ecn.ulaval.ca":Abdelkrim Araar}.{p_end}

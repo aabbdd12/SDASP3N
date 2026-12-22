@@ -9,7 +9,7 @@ INCLUDE header
 
 DIALOG main, label("DASP 3.10 | Density curves --> cdensity command") tabtitle("Main")
 BEGIN
-  GROUPBOX gb1       10     10    430    160,  label("Variables of interest: ")
+  GROUPBOX gb1       10     10    430    150,  label("Variables of interest: ")
   TEXT     tx_l35    20     35    130    .,  label("Welfare variable(s):")
   VARLIST  vl_var    150    @     280    .,  label("Variables")
   TEXT     tx_l17    20     +30   130    .,  label("Size variable:")
@@ -18,27 +18,50 @@ BEGIN
   VARNAME  vn_hhg    150    @     280    .,  option(hgroup)
   TEXT     tx_l36    20     +30   130    .,  label("Population base:")
   COMBOBOX cb_hhg    150    @     280    .,  dropdownlist contents(cb_hhg) values(cb_hhg_val) default(1) option(popb) 
-  GROUPBOX gb2       10     180   430    160,  label("Bandwidth and correction: ")
-  CHECKBOX ck_width  20     205   210    .,  label("Bandwidth (not the default one):") default(0) onclickon(main.en_width.enable) onclickoff(main.en_width.disable)
+  GROUPBOX gb2       10     170   430    180,  label("Bandwidth and correction: ")
+  CHECKBOX ck_width  20     195   210    .,  label("Bandwidth (not the default one):") default(0) onclickon(program refresh) onclickoff(program refresh)
   EDIT     en_width  240    @     190    .,  numonly option(band)
-  CHECKBOX ck_ad     20     +30   210    .,  label("Adaptive bandwidth, sensitivity:") default(0) onclickon(main.en_ad.enable) onclickoff(main.en_ad.disable)
+  CHECKBOX ck_ad     20     +30   210    .,  label("Adaptive bandwidth, sensitivity:") default(0) onclickon(program refresh) onclickoff(program refresh)
   EDIT     en_ad     240    @     190    .,  numonly default(0.5)
   CHECKBOX chk_var2  20     +30   210    .,  label("Boundary-bias correction:") default(0) onclickon(program main_bias) onclickoff(program main_bias)
   COMBOBOX cb_bias   240    @     190    .,  dropdownlist contents(cb_bias) values(cb_bias_val) default(renor) option(bcor) onselchange(program main_bias)
   TEXT     tx_l37    40     +30   190    .,  label("Order of the correction:")
   COMBOBOX cb_order  240    @     190    .,  dropdownlist contents(cb_order) values(cb_order_val) default(1) option(border) 
-  GROUPBOX gb3       450    10    430    185,  label("Parameters: ")
-  TEXT     tx_l38    460    35    190    .,  label("Draw:")
+  TEXT     tx_fast   20     +30   210    .,  label("Sum of the local weights:")
+  COMBOBOX cb_fast   240    @     190    .,  dropdownlist contents(cb_fast) values(cb_fast_val) default(a)
+  GROUPBOX gb_est    450    10    430    115,  label("Type of estimates: ")
+  TEXT     tx_est    460    +25   190    .,  label("Estimates:")
+  COMBOBOX cb_gt     660    @     210    .,  dropdownlist contents(cb_gt) values(cb_gt_val) default(no) onselchangelist(cond_change)
+  TEXT     tx_lvl    460    +30   190    .,  label("Confidence level in (%):")
+  SPINNER  sp_level  660    @     210    .,  min(10) default(95) max(99) option(level)
+  TEXT     tx_ci     460    +30   190    .,  label("Type of interval:")
+  COMBOBOX cb_ci     660    @     210    .,  dropdownlist contents(cb_ci) values(cb_ci_val) default(ts) option(conf)
+  GROUPBOX gb3       450    130   430    130,  label("Parameters: ")
+  TEXT     tx_l38    460    +25   190    .,  label("Function:")
   COMBOBOX cb_reg    660    @     210    .,  dropdownlist contents(cb_reg) values(cb_reg_val) default(den) option(type) 
   TEXT     tx_l39    660    +25   100    .,  label("Minimum:")
   TEXT     tx_l40    770    @     100    .,  label("Maximum:")
-  RADIO    rad_bu4   460    +20   190    .,  first label("Range (blank: automatic):") onclickon(script rb_4)
+  TEXT     tx_rng    460    +20   190    .,  label("Range (blank: automatic):")
   EDIT     ed_min    660    @     100    .,  option(min)
   EDIT     ed_max    770    @     100    .,  option(max)
+  TEXT     tx_xval   460    @     190    .,  label("Values of y:")
+  EDIT     ed_val    660    @     210    .,  option(xval)
   TEXT     tx_l19    460    +30   190    .,  label("Intervals (#, or all):")
   EDIT     ed_part   660    @     210    .,  option(partition) default(100)
-  RADIO    rad_bu3   460    +30   190    .,  last label("One value of X (a table):") onclickon(script rb_3)
-  EDIT     ed_val    660    @     210    .,  option(xval)
+END
+
+LIST cb_fast
+BEGIN
+  Automatic: the faster one
+  Pair by pair
+  The fast way, for many points
+END
+
+LIST cb_fast_val
+BEGIN
+  a
+  0
+  1
 END
 
 LIST cb_hhg
@@ -91,40 +114,64 @@ BEGIN
   dde
 END
 
-SCRIPT rb_4
-BEGIN
-  main.ed_min.enable
-  main.ed_max.enable
-  main.ed_part.enable
-  main.ed_val.disable
-END
-
-SCRIPT rb_3
-BEGIN
-  main.ed_min.disable
-  main.ed_max.disable
-  main.ed_part.disable
-  main.ed_val.enable
-END
 
 PROGRAM main_bias
 BEGIN
-  if main.chk_var2 {
-    call main.cb_bias.enable
-    if main.cb_bias.isdefault() {
-      call main.cb_order.enable
-    }
-    if !main.cb_bias.isdefault() {
-      call main.cb_order.disable
-    }
-  }
-  if !main.chk_var2 {
-    call main.cb_bias.disable
-    call main.cb_order.disable
-  }
+	call program refresh
 END
 
-INCLUDE dasp_gr_res_opts
+LIST cb_gt
+BEGIN
+  Curves
+  Curves with confidence intervals
+  Values at given points (a table)
+END
+
+LIST cb_gt_val
+BEGIN
+  no
+  yes
+  xv
+END
+
+LIST cond_change
+BEGIN
+  script cond1
+  script cond2
+  script cond3
+END
+
+LIST cb_ci
+BEGIN
+  Two-sided
+  Lower-bounded
+  Upper-bounded
+END
+
+LIST cb_ci_val
+BEGIN
+  ts
+  lb
+  ub
+END
+
+SCRIPT cond1
+BEGIN
+	program refresh
+END
+
+SCRIPT cond2
+BEGIN
+  program ci_part
+	program refresh
+END
+
+SCRIPT cond3
+BEGIN
+	program refresh
+END
+
+INCLUDE dasp_gr_res_pop
 INCLUDE gr_yaxis
 INCLUDE gr_xaxis
 INCLUDE dasp_xrange
@@ -144,45 +191,90 @@ BEGIN
 	beginoptions
 		optionarg main.vn_hhs
 		optionarg main.vn_hhg
+		if res.chk_pop & !main.vn_hhg.isdefault() {
+			put " pop(yes) "
+		}
 		if !main.cb_hhg.isdefault() {
 			optionarg main.cb_hhg
 		}
 		if !main.cb_reg.isdefault() {
 			optionarg main.cb_reg
 		}
-		if main.rad_bu4 {
-			optionarg main.ed_min
-			optionarg main.ed_max
-		if !main.ed_part.isdefault() {
+		if !main.cb_gt.iseq("xv") {
+			if main.ed_min.isvisible() & main.ed_min.isenabled() {
+				optionarg main.ed_min
+			}
+			if main.ed_max.isvisible() & main.ed_max.isenabled() {
+				optionarg main.ed_max
+			}
+		if !main.ed_part.isdefault() & main.ed_part.isvisible() & main.ed_part.isenabled() {
 			optionarg main.ed_part
 		}
 		}
-		if main.rad_bu3 {
-			require main.ed_val
-			optionarg main.ed_val
+		if main.cb_gt.iseq("xv") {
+			if main.ed_val.isvisible() & main.ed_val.isenabled() {
+				require main.ed_val
+			}
+			if main.ed_val.isvisible() & main.ed_val.isenabled() {
+				optionarg main.ed_val
+			}
+		}
+		if main.cb_gt.iseq("yes") {
+			put " dci(yes)"
+		}
+		if !main.cb_gt.iseq("no") {
+			if !main.sp_level.isdefault() & main.sp_level.isvisible() & main.sp_level.isenabled() {
+				optionarg main.sp_level
+			}
+			if !main.cb_ci.isdefault() & main.cb_ci.isvisible() & main.cb_ci.isenabled() {
+				optionarg main.cb_ci
+			}
 		}
 		if main.ck_width {
-			optionarg main.en_width
+			if main.en_width.isvisible() & main.en_width.isenabled() {
+				optionarg main.en_width
+			}
 		}
 		if main.ck_ad {
-			require main.en_ad
-			put "adapt(" main.en_ad ") "
+			if main.en_ad.isvisible() & main.en_ad.isenabled() {
+				require main.en_ad
+			}
+			if main.en_ad.isvisible() & main.en_ad.isenabled() {
+				put "adapt(" main.en_ad ") "
+			}
+		}
+		if !main.cb_fast.iseq("a") {
+			put "fast(" main.cb_fast ") "
 		}
 		if main.chk_var2 {
-			optionarg main.cb_bias
-			if main.cb_bias.isdefault() {
-		if !main.cb_order.isdefault() {
+			if main.cb_bias.isvisible() & main.cb_bias.isenabled() {
+				optionarg main.cb_bias
+			}
+			if main.cb_bias.isdefault() & main.cb_bias.isvisible() & main.cb_bias.isenabled() {
+		if !main.cb_order.isdefault() & main.cb_order.isvisible() & main.cb_order.isenabled() {
 			optionarg main.cb_order
 		}
 			}
 		}
-		optionarg res.fnamec
-		optionarg res.fnamegs
-		optionarg res.fnamege
-		if res.chk_op1 {
+		if !main.cb_gt.iseq("xv") {
+			if res.fnamec.isvisible() & res.fnamec.isenabled() {
+				optionarg res.fnamec
+			}
+		}
+		if !main.cb_gt.iseq("xv") {
+			if res.fnamegs.isvisible() & res.fnamegs.isenabled() {
+				optionarg res.fnamegs
+			}
+		}
+		if !main.cb_gt.iseq("xv") {
+			if res.fnamege.isvisible() & res.fnamege.isenabled() {
+				optionarg res.fnamege
+			}
+		}
+		if res.chk_op1 & !main.cb_gt.iseq("xv") & res.chk_op1.isvisible() & res.chk_op1.isenabled() {
 			put "lres(1) "
 		}
-		if !res.chk_op3 {
+		if !res.chk_op3 & !main.cb_gt.iseq("xv") & res.chk_op3.isvisible() & res.chk_op3.isenabled() {
 			put "dgra(0) "
 		}
 		put " " /program gr_yaxis_output
@@ -191,4 +283,105 @@ BEGIN
 		put " " /program gr_legend_output
 		put " " /program gr_overall_output
 	endoptions
+END
+
+PROGRAM ci_part
+BEGIN
+  if main.ed_part.iseq("all") | main.ed_part.iseq("native") {
+    call main.ed_part.setvalue "100"
+  }
+END
+
+SCRIPT POSTINIT
+BEGIN
+	program refresh
+END
+
+PROGRAM refresh
+BEGIN
+* the components shown and active, from the values of the switches (the table of the box)
+	if !main.cb_gt.iseq("no") {
+		call main.tx_lvl.show
+		call main.sp_level.show
+		call main.tx_ci.show
+		call main.cb_ci.show
+	}
+	else {
+		call main.tx_lvl.hide
+		call main.sp_level.hide
+		call main.tx_ci.hide
+		call main.cb_ci.hide
+	}
+	if main.cb_gt.iseq("xv") {
+		call main.tx_xval.show
+		call main.ed_val.show
+	}
+	else {
+		call main.tx_xval.hide
+		call main.ed_val.hide
+	}
+	if !main.cb_gt.iseq("xv") {
+		call main.tx_l39.show
+		call main.tx_l40.show
+		call main.tx_rng.show
+		call main.ed_min.show
+		call main.ed_max.show
+		call main.tx_l19.show
+		call main.ed_part.show
+	}
+	else {
+		call main.tx_l39.hide
+		call main.tx_l40.hide
+		call main.tx_rng.hide
+		call main.ed_min.hide
+		call main.ed_max.hide
+		call main.tx_l19.hide
+		call main.ed_part.hide
+	}
+	if !main.cb_gt.iseq("xv") {
+		call res.chk_op1.enable
+		call res.txt2.enable
+		call res.fnamec.enable
+		call res.chk_op3.enable
+		call res.txt4.enable
+		call res.fnamegs.enable
+		call res.chk_op5.enable
+		call res.fnamege.enable
+	}
+	else {
+		call res.chk_op1.disable
+		call res.txt2.disable
+		call res.fnamec.disable
+		call res.chk_op3.disable
+		call res.txt4.disable
+		call res.fnamegs.disable
+		call res.chk_op5.disable
+		call res.fnamege.disable
+	}
+	if main.ck_width {
+		call main.en_width.enable
+	}
+	else {
+		call main.en_width.disable
+	}
+	if main.ck_ad {
+		call main.en_ad.enable
+	}
+	else {
+		call main.en_ad.disable
+	}
+	if main.chk_var2 {
+		call main.cb_bias.enable
+	}
+	else {
+		call main.cb_bias.disable
+	}
+	if main.chk_var2 & main.cb_bias.isdefault() {
+		call main.tx_l37.enable
+		call main.cb_order.enable
+	}
+	else {
+		call main.tx_l37.disable
+		call main.cb_order.disable
+	}
 END

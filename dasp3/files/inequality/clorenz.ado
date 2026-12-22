@@ -5,7 +5,7 @@ capture program drop clorenz
 program define clorenz, rclass
 version 15
 syntax varlist(min=1) [, ETHIC(string) HWeight(varname) HSize(varname) HGroup(varname) RANK(varname) MIN(real 0) MAX(real 1) TYPE(string) ///
-	DIF(string) PARTition(string) LRES(int 0) DEC(string) SRES(string) DGRA(int 1) SGRA(string) EGRA(string) POP(string) CONF(string) LEVEL(real 95) DCI(string) *]
+	DIF(string) PARTition(string) LRES(int 0) DEC(string) SRES(string) DGRA(int 1) SGRA(string) EGRA(string) POP(string) CONF(string) LEVEL(real 95) DCI(string) XVAL(string) *]
 /* the observations with a missing value are left out, with a warning; the command then runs on the others */
 qui _dasp_left `varlist' `hsize' `hweight' `rank' `hgroup', count
 if (r(N) > 0) {
@@ -25,6 +25,25 @@ if ("`dci'" == "yes" & "`dif'" != "") {
 }
 _dasp_cvchk, type(`type') types(nor gen abs) dif(`dif') difs(ds c1) conf(`conf') dci(`dci') level(`level') partition(`partition') min(`min') max(`max') low(0) upp(1)
 local part = r(part)
+* xval(): the curves at given values, with their standard errors, in a table (no graph)
+local xv = ("`xval'" != "")
+if (`xv' & (`lres' == 1 | `"`sres'`sgra'`egra'"' != "")) {
+	di as err "xval() gives a table: lres(), sres(), sgra() and egra() are for the curves"
+	exit 198
+}
+if (`xv') {
+	capture numlist "`xval'", sort range(>=0 <=1)
+	if (_rc) {
+		di as err "xval() must be one or more values of p, between 0 and 1"
+		exit 198
+	}
+	local xval "`r(numlist)'"
+	if ("`dif'" != "") {
+		di as err "xval() gives the curves at given values; diclorenz gives a difference at a value, with its standard error"
+		exit 198
+	}
+	local dci yes
+}
 if ("`conf'" == "") local conf ts
 if ("`dif'" == "ds" & "`type'" != "nor") {
 	di as err "dif(ds), the deficit share p - L(p), needs the normalised curve: type(nor)"
@@ -32,8 +51,18 @@ if ("`dif'" == "ds" & "`type'" != "nor") {
 }
 tokenize `varlist'
 local K : word count `varlist'
-* the curves by group come with the one of the population, unless pop(no); with the confidence intervals, the groups only
-local withp = ("`hgroup'" != "" & "`dci'" != "yes" & ("`pop'" != "no" | "`dif'" == "c1"))
+* with hgroup(), pop(yes) adds the curve of the population, with or without the confidence intervals; with dif(c1), the reference
+if (!inlist("`pop'", "", "yes", "no")) {
+	di as err "pop(`pop'): yes or no"
+	exit 198
+}
+local withp = ("`hgroup'" != "" & ("`pop'" == "yes" | "`dif'" == "c1"))
+* the table of xval() has the row of the population, as the other tables
+if (`xv') {
+	* the population: with pop(yes), as the curves
+	* the lowest value is the first point, as min() on the grid of the curve
+	local min : word 1 of `xval'
+}
 if ("`hgroup'" != "") {
 	qui levelsof `hgroup', local(gl)
 	local K : word count `gl'
@@ -103,10 +132,25 @@ quietly {
 	else {
 		_dasp_df
 		local tt = invttail(r(N_units) - r(N_strata), (100 - `level')/100/cond("`conf'" == "ts", 2, 1))
+		local npts = `part' + 1
+		local atarg ""
+		if (`xv') {
+			tempname AT
+			matrix `AT' = (`=subinstr("`xval'", " ", "\", .)')
+			local npts : word count `xval'
+			local atarg `", st_matrix("`AT'")"'
+		}
 		tempvar h f y
 		gen double `h' = `hs'
 		gen double `f' = `fw'
 		gen double `y' = `1'
+		if (`withp') {
+			tempname Mpop
+			mata: _dk_svlor("`y'", "`h'", "`f'", "`rank'", "", "", "", "", `min', `max', "`type'", `tt', "`Mpop'", `npts'`atarg')
+			local ys _corypop
+			if ("`conf'" != "ub") local low _corylpop
+			if ("`conf'" != "lb") local upp _coryupop
+		}
 		forvalues k = 1/`K' {
 			if ("`hgroup'" != "") {
 				replace `h' = `hs'*(`hgroup' == `:word `k' of `gl'')
@@ -114,14 +158,37 @@ quietly {
 			}
 			else replace `y' = ``k''
 			tempname M`k'
-			mata: _dk_svlor("`y'", "`h'", "`f'", "`rank'", "", "", "", "", `min', `max', "`type'", `tt', "`M`k''", `=`part' + 1')
+			mata: _dk_svlor("`y'", "`h'", "`f'", "`rank'", "", "", "", "", `min', `max', "`type'", `tt', "`M`k''", `npts'`atarg')
 			local ys `ys' _cory`k'
 			if ("`conf'" != "ub") local low `low' _coryl`k'
 			if ("`conf'" != "lb") local upp `upp' _coryu`k'
 		}
+		if (`xv') {
+			local ms ""
+			local nms ""
+			forvalues k = 1/`K' {
+				local ms `ms' `M`k''
+				local nms `"`nms' `"`n`k''"'"'
+			}
+			if (`withp') {
+				local ms `Mpop' `ms'
+				local nms `"`"Population"' `nms'"'
+			}
+			noi _dasp_xvtab `ms', names(`nms') values(`xval') xname(p) what(`ytitle') title(`title') group(`hgroup') ///
+				`=cond(`withp', "pop", "")' hsize(`hsize') level(`level') conf(`conf') dec(`dec') rank(`rank')
+			return add
+			exit
+		}
 		drop _all
 		set obs `=`part' + 1'
 		gen double _corx = `min' + (_n - 1)*((`max' - `min')/`part')
+		if (`withp') {
+			mata: _dk_tosv("`Mpop'", "_z")
+			rename _z2 _corypop
+			if ("`conf'" != "ub") rename _z4 _corylpop
+			if ("`conf'" != "lb") rename _z5 _coryupop
+			drop _z*
+		}
 		forvalues k = 1/`K' {
 			tempname Z
 			mata: _dk_tosv("`M`k''", "_z")
@@ -146,6 +213,8 @@ quietly {
 	}
 	label variable _corx "Percentiles (p)"
 	capture label variable _corypop "Population"
+	capture label variable _corylpop "Population: lower bound"
+	capture label variable _coryupop "Population: upper bound"
 	forvalues k = 1/`K' {
 		local t `"`n`k''"'
 		if (`nl' & `nc') local t "`=cond("`dif'" == "ds", "p - ", "")'`pre'`c`k''(p): `t'"

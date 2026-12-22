@@ -17,7 +17,7 @@ cnpe T B, xvar(X) min(0) max(60000)
 *------------------------------------------------------------------------------
 cnpe T B, xvar(X) min(0) max(60000) type(dnp)
 
-cnpe T B, xvar(X) xval(30000) dci(yes)
+cnpe T B, xvar(X) xval(30000)
 cnpe T B, xvar(X) xval(30000) type(dnp)
 
 

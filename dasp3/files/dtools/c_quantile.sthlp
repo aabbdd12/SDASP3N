@@ -1,72 +1,194 @@
 {smcl}
-{* December 2026}{...}
+{* 22dec2026}{...}
 {hline}
-{hi:DASP 3.10 : Distributive Analysis Stata Package}{right:{bf:PEP}}
-help for {hi:c_quantile }{right:Dialog box:  {bf:{dialog c_quantile}}}
+{hi:DASP 3.10: Distributive Analysis Stata Package}{right:{bf:PEP}}
+help for {hi:c_quantile}{right:Dialog box: {bf:{dialog c_quantile}}}
 {hline}
 
-{title:Quantile curves}
+{title:Title}
 
-{p 8 12}{cmd:c_quantile}  {it:varlist}{cmd:,} [ {cmd:HSize(}{it:varname}{cmd:)} {cmd:HGroup(}{it:varname}{cmd:)} {cmd:MIN(}{it:real}{cmd:)} {cmd:MAX(}{it:real}{cmd:)}
-{cmd:PARTition(}{it:string}{cmd:)} {cmd:TYPE(}{it:string}{cmd:)} {cmd:DCI(}{it:string}{cmd:)} {cmd:LEVEL(}{it:real}{cmd:)} {cmd:CONF(}{it:string}{cmd:)} {cmd:DIF(}{it:string}{cmd:)}
-{cmd:GCOL(}{it:string}{cmd:)} {cmd:LRES(}{it:int}{cmd:)} {cmd:DEC(}{it:int}{cmd:)} {cmd:SRES(}{it:string}{cmd:)} {cmd:DGRA(}{it:int}{cmd:)} {cmd:SGRA(}{it:string}{cmd:)} {cmd:EGRA(}{it:string}{cmd:)}
-] {p_end}
+{p2colset 5 18 20 2}{...}
+{p2col:{bf:c_quantile} {hline 2}}Quantile curves{p_end}
+{p2colreset}{...}
 
-{syntab :Y-Axis, X-Axis, Title, Caption, Legend, Overall}
-{synopt :{it:{help twoway_options}}}any of the options documented in 
-{bind:{bf:[G]} {it:twoway_options}}{p_end}
+
+{marker syntax}{...}
+{title:Syntax}
+
+{p 8 16 2}
+{cmd:c_quantile} {varlist} [{cmd:,} {it:options}]
+
+{p 4 4 2}
+{it:varlist} is one or several variables, for example the income per person. With {cmd:hgroup()}, give one variable
+only.{p_end}
+
+{synoptset 24 tabbed}{...}
+{synopthdr}
 {synoptline}
+{syntab:The curves}
+{synopt:{opth hs:ize(varname)}}size of the household; the results then count persons{p_end}
+{synopt:{opth hg:roup(varname)}}one curve for each group{p_end}
+{synopt:{opt pop(yes)}}with {cmd:hgroup()}, the curve of the population too{p_end}
+{synopt:{opt min(#)} {opt max(#)}}the range of the percentiles, between 0 and 1; default 0 and 1{p_end}
+{synopt:{opt part:ition(#|all)}}the points where the curves are computed{p_end}
+{synopt:{opt type(nor|abs)}}the quantiles divided by the mean, or minus the mean{p_end}
+{synopt:{opt dif(c1)}}each curve minus the first one{p_end}
 
-{title:Version} 15.0 and higher.
+{syntab:Confidence interval}
+{synopt:{opt dci(yes)}}draw the confidence intervals{p_end}
+{synopt:{opt level(#)}}the confidence level; default {cmd:level(95)}{p_end}
+{synopt:{opt conf(ts|lb|ub)}}two-sided, the default, lower bound or upper bound{p_end}
 
+{syntab:Values at given points}
+{synopt:{opt xval(numlist)}}the curves at these values of p, in a table, with their standard errors{p_end}
+
+{syntab:Results}
+{synopt:{opt lres(1)}}show the points of the curves in a table{p_end}
+{synopt:{opt dec(#)}}the decimals of that table{p_end}
+{synopt:{opt sres(filename)}}save the points of the curves in a Stata file{p_end}
+
+{syntab:Graph}
+{synopt:{opt dgra(0)}}no graph; by default, the graph is drawn{p_end}
+{synopt:{opt sgra(filename)}}save the graph in the format of Stata (*.gph){p_end}
+{synopt:{opt egra(filename)}}export the graph: fig.png, fig.pdf, fig.emf...{p_end}
+{synopt:{opt gcol(colours)}}the colours: vivid, the default, soft or gray{p_end}
+{synopt:{it:twoway_options}}any option of {help twoway_options}{p_end}
+{synoptline}
+{p 4 6 2}The sampling weight comes from {help svyset}.{p_end}
+
+{marker description}{...}
 {title:Description}
 
-{p}{cmd:c_quantile} draws the quantile curve Q(p) of one or several variables, or of one variable for each group: a share p of the population has a value of Q(p) or less. Q(0.5) is the median. It is
-the inverse of the cumulative distribution function: see {help cdf}. {p_end}
+{pstd}
+{cmd:c_quantile} draws the quantile curve Q(p): rank the persons from the poorest to the richest; Q(p) is the income of the
+person at the rank p, for every p from {cmd:min()} to {cmd:max()}. Q(0.5) is the median. One curve for each variable of
+{it:varlist}, or one curve for each group of {cmd:hgroup()}.{p_end}
 
-{p}Between two observations, the quantile is computed on a straight line; the curve starts at 0 when min() is 0. The standard error of a quantile is that of the share of the population below it,
-divided by the density at the quantile. {p_end}
+{pstd}
+Each curve has its own ranks: the person at the rank 0.8 of one variable is perhaps not the one at the rank 0.8 of another. The
+vertical distance between two curves compares two distributions; for the change of each household, see {help cnpe}.{p_end}
+
+{pstd}
+Section 13.7 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=295":DASP 3.10 manual} gives the method
+and the examples.{p_end}
 
 
+{marker options}{...}
 {title:Options}
 
-{p 0 4} {cmdab:hsize}    The size of the household, to count persons and not households. The sampling weight comes from {help svyset}. {p_end}
+{dlgtab:The curves}
 
-{p 0 4} {cmdab:hgroup}    A variable of groups: one curve for each group, with the first variable only. {p_end}
+{phang}
+{opth hsize(varname)} is the size of the household. With it, each household counts as many times as it has members: the
+curves are those of the persons, not of the households.{p_end}
 
-{p 0 4} {cmdab:min}    The lowest percentile of the curve, between 0 and 1: 0 by default. {p_end}
+{phang}
+{opth hgroup(varname)} draws one curve for each group, for example rural and urban. With {cmd:hgroup()}, {it:varlist} has one
+variable only. The labels of the values of the variable name the curves.{p_end}
 
-{p 0 4} {cmdab:max}    The highest percentile of the curve, between 0 and 1: 1 by default. With max(0.95), the few highest values do not flatten the curve. {p_end}
+{phang}
+{opt pop(yes)}: with {cmd:hgroup()}, the curve of the population is drawn too, in black, with or without the confidence
+intervals. By default, the curves of the groups only. With {cmd:dif(c1)}, each curve is then the difference with the population. In the dialog box, it is the first box of the tab Graphical Results.{p_end}
 
-{p 0 4} {cmdab:partition}    The number of intervals between min() and max(): 100 by default, so 101 points. Write a larger number for more points, for example partition(500), or partition(all): every
-point of the data. With the confidence intervals, write a number. {p_end}
+{phang}
+{opt min(#)} is the lowest percentile of the curves, between 0 and 1; by default 0.{p_end}
 
-{p 0 4} {cmdab:type}    Select "nor" for the quantiles divided by the mean, "abs" for the quantiles minus the mean. {p_end}
+{phang}
+{opt max(#)} is the highest percentile; by default 1. With {cmd:max(0.95)}, the few highest values do not flatten the curve.{p_end}
 
-{p 0 4} {cmdab:dci}    Select "yes" to draw the curves with their confidence intervals. {p_end}
+{phang}
+{opt partition(#|all)} sets the points where the curves are computed. By default, {cmd:partition(100)}: 100 intervals of the same
+width, so 101 points from {cmd:min()} to {cmd:max()}. With {cmd:partition(all)}, each value of the data is a point: the curve is
+exact. {cmd:partition(all)} is for the curves without confidence intervals.{p_end}
 
-{p 0 4} {cmdab:level}    The confidence level, in percent: 95 by default. {p_end}
+{phang}
+{opt type(nor|abs)} gives the quantiles divided by the mean of their curve, with {cmd:nor}, or minus that mean, with
+{cmd:abs}. By default, the quantiles.{p_end}
 
-{p 0 4} {cmdab:conf}    The type of the confidence interval: "ts" (two-sided, the default), "lb" (lower bound) or "ub" (upper bound). {p_end}
+{phang}
+{opt dif(c1)} draws each curve minus the first one or, with {cmd:pop(yes)}, minus the population. It is for the curves
+without confidence intervals.{p_end}
 
-{p 0 4} {cmdab:dif}    Select "c1" to draw each curve minus the first one. {p_end}
+{dlgtab:Confidence interval}
 
-{p 0 4} {cmdab:gcol}    The colours of the curves: vivid (the default), soft or gray, and an intensity from 1 to 100, for example gcol(gray). The options of Stata lcolor(), lpattern() and lwidth()
-change the lines one by one, in the order of the legend. {p_end}
+{phang}
+{opt dci(yes)} draws the confidence interval of each curve.{p_end}
 
-{p 0 4} {cmdab:lres}    If option "1" is selected, the points of the curves are shown in a table. Use partition() for a short table, for example partition(10). {p_end}
+{phang}
+{opt level(#)} is the confidence level, in percent; by default 95.{p_end}
 
-{p 0 4} {cmdab:dec}    The number of decimals in the table of lres(1). {p_end}
+{phang}
+{opt conf(ts|lb|ub)} is the kind of interval: two-sided, the default, or with a lower bound only, or with an upper bound only.{p_end}
 
-{p 0 4} {cmdab:sres}    To save the points of the curves in a Stata file, give the name of this file. The variables have labels: the points, then one variable for each curve. {p_end}
+{dlgtab:Values at given points}
 
-{p 0 4} {cmdab:dgra}    If option "0" is selected, the graph is not displayed. {p_end}
+{phang}
+{opt xval(numlist)} gives the curves at these values of p, between 0 and 1, for example {cmd:xval(0.1 0.5 0.9)}: one table for each value, with the estimate, its standard error, t, P>|t| and the
+confidence interval of {cmd:level()} and {cmd:conf()}. No graph is drawn. With {cmd:hgroup()} and {cmd:pop(yes)}, the last row of each table is the population, as the curve of the population. The options of the curves, {cmd:lres()}, {cmd:sres()}, {cmd:sgra()} and {cmd:egra()}, are not possible with {cmd:xval()}. Not with {cmd:dif()}. In the
+dialog box: Estimates, Values at given points (a table).{p_end}
 
-{p 0 4} {cmdab:sgra}    To save the graph in the format of Stata (*.gph), give the name of the file. {p_end}
+{dlgtab:Results}
 
-{p 0 4} {cmdab:egra}    To export the graph in another format, give the name of the file with its extension, for example fig.png, fig.pdf or fig.emf. {p_end}
+{phang}
+{opt lres(1)} shows the points of the curves in a table, with their confidence intervals when {cmd:dci(yes)} is given. For a
+short table, use {cmd:partition()}, for example {cmd:partition(10)}.{p_end}
+
+{phang}
+{opt dec(#)} is the number of decimals of that table.{p_end}
+
+{phang}
+{opt sres(filename)} saves the points of the curves in a Stata file: one variable for the horizontal axis, then one variable
+for each curve, each with its label.{p_end}
+
+{dlgtab:Graph}
+
+{phang}
+{opt dgra(0)} gives no graph. By default, the graph is drawn.{p_end}
+
+{phang}
+{opt sgra(filename)} saves the graph in the format of Stata (*.gph).{p_end}
+
+{phang}
+{opt egra(filename)} exports the graph in the format of the extension of the file: fig.png, fig.pdf or fig.emf, for
+example.{p_end}
+
+{phang}
+{opt gcol(colours)} sets the colours of the curves: {cmd:vivid}, the default, {cmd:soft} or {cmd:gray}, and an intensity from 1 to
+100, for example {cmd:gcol(gray 80)}. The options of Stata {cmd:lcolor()}, {cmd:lpattern()} and {cmd:lwidth()} change the lines
+one by one, in the order of the legend: {cmd:lcolor(gs9 navy red)}.{p_end}
+
+{phang}
+{it:twoway_options} are the options of {help twoway_options}: titles, axes, legend, and so on.{p_end}
 
 
+{marker formula}{...}
+{title:How it is calculated}
+
+{pstd}
+The quantile is the inverse of the distribution function: Q(p) is the income y with F(y) = p. Between two values of the data,
+the command follows a straight line. The standard error of a quantile is that of the share below it, divided by the density at
+this income:{p_end}
+
+{p 8 8 2}SE(Q(p)) = SE(F(Q(p))) / f(Q(p)){p_end}
+
+{pstd}
+where f is the density of {help cdensity}, with the bandwidth of Silverman (1986). Where there are few persons, the density is
+low and the quantile is not precise.{p_end}
+
+
+{marker remarks}{...}
+{title:Remarks}
+
+{pstd}
+The sampling design comes from {help svyset}: the weight, the strata and the primary sampling units. Without {cmd:svyset}, each
+observation has the same weight and the sample is a simple random sample.{p_end}
+
+{pstd}
+An observation with a missing value in a variable of the command is left out, with a message that gives the number of observations
+left out.{p_end}
+
+
+{marker examples}{...}
 {title:Examples}
 
 {p 4 4 2}Each example runs by a click on the blue links under it: in the Command window, or in the dialog box filled with the same options.{p_end}
@@ -76,8 +198,7 @@ change the lines one by one, in the order of the legend. {p_end}
 sysuse bkf94I, clear
 c_quantile exppc, hsize(size) hgroup(zone) max(0.95) partition(all)
 
-{txt}      ({stata "dasp_examples ex_c_quantile_01"    :example 1: click to run in command window})
-{txt}      ({stata "dasp_examples ex_c_quantile_db_01" :example 1: click to run in dialog box})
+{txt}      (Example 1: {stata "dasp_examples ex_c_quantile_01":Run in Command Window} || {stata "dasp_examples ex_c_quantile_db_01":Run in Dialog Box})
 
 
 {p 0 4}{cmd:Example 2:}  The same, normalised by the mean.{p_end}
@@ -85,8 +206,7 @@ c_quantile exppc, hsize(size) hgroup(zone) max(0.95) partition(all)
 sysuse bkf94I, clear
 c_quantile exppc, hsize(size) hgroup(zone) max(0.95) type(nor)
 
-{txt}      ({stata "dasp_examples ex_c_quantile_02"    :example 2: click to run in command window})
-{txt}      ({stata "dasp_examples ex_c_quantile_db_02" :example 2: click to run in dialog box})
+{txt}      (Example 2: {stata "dasp_examples ex_c_quantile_02":Run in Command Window} || {stata "dasp_examples ex_c_quantile_db_02":Run in Dialog Box})
 
 
 {p 0 4}{cmd:Example 3:}  The same, with confidence intervals.{p_end}
@@ -94,13 +214,46 @@ c_quantile exppc, hsize(size) hgroup(zone) max(0.95) type(nor)
 sysuse bkf94I, clear
 c_quantile exppc, hsize(size) hgroup(zone) max(0.95) dci(yes)
 
-{txt}      ({stata "dasp_examples ex_c_quantile_03"    :example 3: click to run in command window})
-{txt}      ({stata "dasp_examples ex_c_quantile_db_03" :example 3: click to run in dialog box})
+{txt}      (Example 3: {stata "dasp_examples ex_c_quantile_03":Run in Command Window} || {stata "dasp_examples ex_c_quantile_db_03":Run in Dialog Box})
 
+
+{marker results}{...}
+{title:Stored results}
+
+{pstd}
+{cmd:c_quantile} stores in {cmd:r()}:{p_end}
+
+{synoptset 14 tabbed}{...}
+{p2col 5 14 18 2: Scalars}{p_end}
+{synopt:{cmd:r(points)}}the number of points of the curves{p_end}
+{synopt:{cmd:r(min)}}the lowest percentile{p_end}
+{synopt:{cmd:r(max)}}the highest percentile{p_end}
+
+{p2col 5 14 18 2: Matrices}{p_end}
+{synopt:{cmd:r(est)}}with {cmd:xval()}: the estimates, one row for each curve, one column for each value{p_end}
+{synopt:{cmd:r(se)}}their standard errors{p_end}
+{synopt:{cmd:r(lb)}, {cmd:r(ub)}}the bounds of their confidence intervals{p_end}
+
+{p2col 5 14 18 2: Macros}{p_end}
+{synopt:{cmd:r(xval)}}with {cmd:xval()}: the values{p_end}
+
+
+{marker references}{...}
+{title:References}
+
+{phang}
+Duclos, J.-Y. and Araar, A. (2006). {it:Poverty and Equity: Measurement, Policy and Estimation with DAD}. New York: Springer;
+Ottawa: International Development Research Centre.{p_end}
+
+{phang}
+Silverman, B. W. (1986). {it:Density Estimation for Statistics and Data Analysis}. London: Chapman and Hall.{p_end}
+
+
+{marker authors}{...}
 {title:Authors}
-Abdelkrim Araar
-Jean-Yves Duclos
 
+{pstd}
+Abdelkrim Araar and Jean-Yves Duclos{p_end}
 
-{title:Contact}
-If you note any problems, please contact {bf:Abdelkrim Araar:} {browse "mailto:aabd@ecn.ulaval.ca"}
+{pstd}
+For a problem or a question, write to {browse "mailto:aabd@ecn.ulaval.ca":Abdelkrim Araar}.{p_end}

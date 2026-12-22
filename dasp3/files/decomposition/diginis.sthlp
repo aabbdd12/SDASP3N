@@ -1,79 +1,162 @@
 {smcl}
-{* August 2021}{...}
+{* 22dec2026}{...}
 {hline}
-{hi:DASP 3.10 : Distributive Analysis Stata Package}{right:{bf:PEP}}
-help for {hi:diginis }{right:Dialog box:  {bf:{dialog diginis}}}
+{hi:DASP 3.10: Distributive Analysis Stata Package}{right:{bf:PEP}}
+help for {hi:diginis}{right:Dialog box: {bf:{dialog diginis}}}
 {hline}
 
-{title: Decomposition of the Gini index of inequality by income sources} 
+{title:Title}
 
-{p 8 10}{cmd:diginis}  {it:varlist}  {cmd:,} [ 
-{cmd:HSize(}{it:varname}{cmd:)} 
-{cmd:APPR(}{it:string}{cmd:)} 
-{cmd:SAPPR(}{it:string}{cmd:)} 
-{cmd:TYPE(}{it:string}{cmd:)}
-{cmd:XFIL(}{it:string}{cmd:)}
-{cmd:XSHE(}{it:string}{cmd:)}
-{cmd:MODREP(}{it:string}{cmd:)}
-{cmd:DEC(}{it:int}{cmd:)}
-{cmd:DSTE(}{it:int}{cmd:)}
-{cmd:ETHIC(}{it:string}{cmd:)}
- {cmd:DGRA(}{it:int}{cmd:)} {cmd:GVAL(}{it:string}{cmd:)} {cmd:SGRA(}{it:string}{cmd:)} {cmd:EGRA(}{it:string}{cmd:)} {cmd:GCOL(}{it:string}{cmd:)}
- ]
- 
-
-{p}where {p_end}
-{p 8 8} {cmd:varlist} is a list of variables (income sources). {p_end}
+{p2colset 5 13 15 2}{...}
+{p2col:{bf:diginis} {hline 2}}The decomposition of the Gini index by sources of income{p_end}
+{p2colreset}{...}
 
 
-{title:Version} 15.0 and higher.
+{marker syntax}{...}
+{title:Syntax}
 
+{p 8 13 2}
+{cmd:diginis} {varlist} [{cmd:,} {it:options}]
+
+{p 4 4 2}
+{it:varlist} is the list of the sources of income, per person, in the same unit: their sum is the total income.{p_end}
+
+{synoptset 26 tabbed}{...}
+{synopthdr}
+{synoptline}
+{syntab:The persons}
+{synopt:{opth hs:ize(varname)}}size of the household; the results then count persons{p_end}
+
+{syntab:The method}
+{synopt:{opt appr(rao|lay|ara|sha)}}Rao, the default, Lerman and Yitzhaki, Araar, or Shapley{p_end}
+{synopt:{opt sappr(mean|zero)}}with {cmd:appr(sha)}, what replaces a source that is taken away; default {cmd:mean}{p_end}
+{synopt:{opt type(nor|abs)}}the Gini index, the default, or the absolute Gini index{p_end}
+{synopt:{opt ethic(balanced)}}the same rank for the persons with the same total income{p_end}
+
+{syntab:The table}
+{synopt:{opt dec(#)}}the number of decimals; default 6{p_end}
+{synopt:{opt dste(0|1)}}the standard errors, the default, or not{p_end}
+{synopt:{opt xfil(filename)}}save the table in an Excel file{p_end}
+{synopt:{opt xshe(name)}}the sheet of the Excel file{p_end}
+{synopt:{opt xtit(text)}}the title of the table in Excel{p_end}
+{synopt:{opt xlan(fr)}}the titles in French{p_end}
+{synopt:{opt modrep(replace|modify)}}write a new Excel file, the default, or add the sheet to the file{p_end}
+
+{syntab:The graph}
+{synopt:{opt dgra(1|2|3|4)}}a histogram, squares, a pie or a ring; default: no graph{p_end}
+{synopt:{opt gval(legend|graph)}}where the shares are written{p_end}
+{synopt:{opt gcol(soft|vivid|gray #)}}the colours, and their intensity from 1 to 100; default {cmd:soft}{p_end}
+{synopt:{opt sgra(filename)}}save the graph{p_end}
+{synopt:{opt egra(filename)}}export the graph as an image{p_end}
+{synoptline}
+{p 4 6 2}The sampling weight comes from {help svyset}.{p_end}
+
+
+{marker description}{...}
 {title:Description}
-The command {cmd:diginis} decomposes the Gini index of inequality by income sources and provides standard errors on the elements of the decomposition.
 
-{title:Remark}
-{p}Users should set their surveys' sampling design before using this module  (and save their data files). If the sampling design is not set, simple random sampling (SRS) will be automatically assigned  by default. {p_end}
+{pstd}
+Which source of income makes a country unequal: the wages, the businesses, the harvest? {cmd:diginis} divides the Gini index
+between the sources. Two things count. The first one is the size of the source: its share in the total income. The second one is
+who receives it: a source that goes to the rich increases inequality, and a source that goes to all the persons in the same way
+adds nothing to the gaps. The contribution of a source is the product of the two.{p_end}
 
+{pstd}
+The second number is the {bf:concentration index} of the source: the persons are ranked by their total income, and not by the
+source. It is near 1 when only the rich receive the source, 0 when all the persons receive the same amount, and negative when
+the poor receive more. A source with a contribution smaller than its share of the incomes reduces inequality when it grows.{p_end}
 
+{pstd}
+Section 9.11 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=186":DASP 3.10 manual} gives
+the method and the examples. {help dsineqs} divides four indices with the Shapley approach: the numbers are not the same as
+those of {cmd:diginis}; write which one you use.{p_end}
+
+{marker options}{...}
 {title:Options}
 
-{p 2 4} {cmdab:hsize}        Household size. For example, to compute inequality at the individual level, one will want to weight household-level observations by household size (in addition to sampling
-weights, best set in survey design). {p_end}
+{dlgtab:The persons}
 
-{p 2 4} {cmdab:appr}         By default, Rao's approach (1969) is used. To use the Lerman and Yitzhaki (1985) approach, choose appr(lay). To use the Araar (2006) approach, choose the option appr(ara).
-For the Shapley approach, use the option appr(sha). {p_end}
- 
-{p 2 4} {cmdab:type}         If "abs" is selected, the decomposed index is the absolute Gini index. {p_end}
+{phang}
+{opth hsize(varname)} is the size of the household. The results then count persons, not households.{p_end}
 
-{p 2 4} {cmdab:sappr}        This option is for the Shapley approach. By default, when a component is missing from a set, we replace it by its mean value. To replace it by zero, select the option sappr(zero). {p_end}
+{dlgtab:The method}
 
-{p 2 4} {cmdab:dec}          To set the number of decimals used in the display of results. {p_end}
+{phang}
+{opt appr(rao|lay|ara|sha)} is the approach: {cmd:rao}, the default, Rao (1969); {cmd:lay}, Lerman and Yitzhaki (1985);
+{cmd:ara}, Araar (2006); {cmd:sha}, the Shapley value. A transfer of the same amount to all has a contribution of 0 with the
+approach of Rao: use {cmd:appr(ara)} to see its effect.{p_end}
 
-{p 2 4} {cmdab:ethic}    The households with the same value of the total, which ranks them. By default, they keep the order of the data. With ethic(balanced), they receive the same rank: the share of
-the population with a lower value, plus half of the share of the population with this value. They share their ethical weights: the result does not depend on the order of the data. {p_end}
+{phang}
+{opt sappr(mean|zero)}: with {cmd:appr(sha)}, a source that is taken away is replaced by its mean, the default, or by zero.{p_end}
 
-{p 2 4} {cmdab:dste}         If "0" is selected, standard errors are not displayed. {p_end}
+{phang}
+{opt type(nor|abs)}: {cmd:nor}, the default, the Gini index; {cmd:abs}, the absolute Gini index.{p_end}
 
-{p 2 8} {cmd:xshe}   To indicate the name of the sheet of the Excel file. {p_end}
+{phang}
+{opt ethic(balanced)}: the persons with the same total income, which ranks them, receive the same rank: the share of the
+population with a lower income, plus half of the share with this income. They share their ethical weights, and the result does
+not depend on the order of the data. By default, they keep the order of the data.{p_end}
 
-{p 2 8} {cmd:xtit}   To indicate the name of the table of the Excel file. {p_end}
+{dlgtab:The table}
 
-{p 2 8} {cmd:modrep}   Add the option modrep(modify) to modify the Excel file instead of replacing it. {p_end}
+{phang}
+{opt dec(#)} is the number of decimals: 6 by default.{p_end}
 
-{p 2 8} {cmd:dgra}   The type of the graph of the decomposition: 1 for a histogram, 2 for squares (the area is the share), 3 for a pie, 4 for a ring. The graph shows the contribution of each source;
-the histogram also gives its share of the income. By default, no graph. {p_end}
+{phang}
+{opt dste(0|1)}: with {cmd:dste(0)}, the standard errors are not displayed.{p_end}
 
-{p 2 8} {cmd:gval}   Where the shares are written: gval(legend), in the legend; or gval(graph), on the graph. A part that is too small for its number keeps it in the legend. By default, on the graph
-with the squares, and in the legend with the others. {p_end}
+{phang}
+{opt xfil(filename)} saves the table in an Excel file, in the sheet {opt xshe(name)}, with the title {opt xtit(text)};
+{opt xlan(fr)} writes the titles in French; {opt modrep(modify)} adds the sheet to the file, in the place of a new file.{p_end}
 
-{p 2 8} {cmd:sgra}   To save the graph in Stata format (*.gph), indicate the name of the file. {p_end}
+{dlgtab:The graph}
 
-{p 2 8} {cmd:egra}   To export the graph (*.png, *.pdf, *.eps...), indicate the name of the file. {p_end}
+{phang}
+{opt dgra(1|2|3|4)} draws the decomposition: {cmd:1}, a histogram; {cmd:2}, squares, whose area is the share; {cmd:3}, a pie; {cmd:4}, a ring. By default, no graph.{p_end}
 
-{p 2 8} {cmd:gcol}   The colours: gcol(soft), by default; gcol(vivid); or gcol(gray), for printing. A number from 1 to 100 is their intensity, and 100 the full colour: gcol(soft 60), or gcol(60) for the vivid colours. {p_end}
+{phang}
+{opt gval(legend|graph)} says where the shares are written: in the legend, or on the graph. A part that is too small for its
+number keeps it in the legend. By default, on the graph with the squares, and in the legend with the others.{p_end}
 
-{p 2 4} With a graph, the options of {help twoway} are accepted, for example title() or ytitle(). To draw your own results in the same way, see {help decgraph}. {p_end}
+{phang}
+{opt gcol(soft|vivid|gray #)} gives the colours: {cmd:soft}, the default; {cmd:vivid}; or {cmd:gray}, for printing. A number from
+1 to 100 is their intensity: {cmd:gcol(soft 60)}; alone, it is for the vivid colours.{p_end}
 
+{phang}
+{opt sgra(filename)} saves the graph in the Stata format (*.gph); {opt egra(filename)} exports it (*.png, *.pdf, *.eps...).{p_end}
+
+{phang}
+With a graph, the options of {help twoway_options} are accepted, for example {cmd:title()}. To draw other results in the same
+way, see {help decgraph}.{p_end}
+
+
+{marker formula}{...}
+{title:How it is calculated}
+
+{pstd}
+Let sⱼ be the share of the source j in the total income, Iⱼ its Gini index, and Cⱼ its concentration index when the persons are
+ranked by their total income. Rao (1969) shows that the first equality holds, and Lerman and Yitzhaki (1985) the second one:{p_end}
+
+      I = Σⱼ sⱼ Cⱼ          Cⱼ = Rⱼ Iⱼ
+
+{pstd}
+Here Rⱼ is the Gini correlation between the source and the total income: 1 when the two give the same ranks to the persons, and 0
+when there is no link. When the source j rises by 1%, the index changes by sⱼ Cⱼ / I − sⱼ percent. With {cmd:appr(sha)}, the
+contribution is the mean of what the source adds in all the orders, as in {help dsineqs}.{p_end}
+
+{marker remarks}{...}
+{title:Remarks}
+
+{pstd}
+The sampling design comes from {help svyset}: the weight, the strata and the primary sampling units. Without {cmd:svyset},
+each observation has the same weight and the sample is a simple random sample. The approach of Rao gives the standard errors of all the numbers.{p_end}
+
+{pstd}
+An observation with a missing value in a source or in {cmd:hsize()} is left out, with a message that gives the number of observations
+left out.{p_end}
+
+
+{marker examples}{...}
 {title:Examples}
 
 {p 4 4 2}Each example runs by a click on the blue links under it: in the Command window, or in the dialog box filled with the same options.{p_end}
@@ -83,8 +166,7 @@ with the squares, and in the legend with the others. {p_end}
 sysuse Nigeria_2004I, clear
 diginis source1 source2 source3, hsize(hhsize)
 
-{txt}      ({stata "dasp_examples ex_diginis_01"    :example 1: click to run in command window})
-{txt}      ({stata "dasp_examples ex_diginis_db_01" :example 1: click to run in dialog box})
+{txt}      (Example 1: {stata "dasp_examples ex_diginis_01":Run in Command Window} || {stata "dasp_examples ex_diginis_db_01":Run in Dialog Box})
 
 
 {p 0 4}{cmd:Example 2:}  The same by the Shapley approach.{p_end}
@@ -92,8 +174,7 @@ diginis source1 source2 source3, hsize(hhsize)
 sysuse Nigeria_2004I, clear
 diginis source1 source2 source3, hsize(hhsize) appr(sha)
 
-{txt}      ({stata "dasp_examples ex_diginis_02"    :example 2: click to run in command window})
-{txt}      ({stata "dasp_examples ex_diginis_db_02" :example 2: click to run in dialog box})
+{txt}      (Example 2: {stata "dasp_examples ex_diginis_02":Run in Command Window} || {stata "dasp_examples ex_diginis_db_02":Run in Dialog Box})
 
 
 {p 0 4}{cmd:Example 3:}  The six sources, with a graph.{p_end}
@@ -101,21 +182,30 @@ diginis source1 source2 source3, hsize(hhsize) appr(sha)
 sysuse Nigeria_2004I, clear
 diginis source1-source6, hsize(hhsize) dgra(1)
 
-{txt}      ({stata "dasp_examples ex_diginis_03"    :example 3: click to run in command window})
-{txt}      ({stata "dasp_examples ex_diginis_db_03" :example 3: click to run in dialog box})
+{txt}      (Example 3: {stata "dasp_examples ex_diginis_03":Run in Command Window} || {stata "dasp_examples ex_diginis_db_03":Run in Dialog Box})
 
-{title:Reference(s)}
-{p 4 4 2} Araar Abdelkrim (2006_a).
-{browse "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=877147":On the Decomposition of the Gini Coefficient: an Exact Approach, with an Illustration Using Cameroonian Data}, Mimeo, CIRPEE and
-PEP, Universite Laval. {p_end}
-{p 4 4 2} Araar Abdelkrim (2006_b). {browse "https://dad.ecn.ulaval.ca/technical_notes/note12/Ref/ABS_GINI_Araar.pdf":The Absolute Gini Coefficient: Decomposition and Stochastic Dominance}, Mimeo, CIRPEE and PEP, Universite Laval. {p_end}
-{p 4 4 2} Lerman, R. I. , and S. Yitzhaki. "Income Inequality Effects by Income Source: A New Approach and Applications to the United States." Review of Economics and Statistics 67 (1985): 151-56. {p_end}
-{p 4 4 2} Abdelkrim Araar and Jean-Yves Duclos (2008), {browse "https://dad.ecn.ulaval.ca/pdf_files/shap_dec_aj.pdf":An algorithm for computing the Shapley Value}, Mimeo, PEP and CIRPEE, Universite Laval. {p_end} 
 
+{marker references}{...}
+{title:References}
+
+{phang}
+Araar, A. (2006). "On the Decomposition of the Gini Coefficient: an Exact Approach, with an Illustration Using Cameroonian
+Data". Cahier de recherche 06-02, CIRPEE, Université Laval.{p_end}
+
+{phang}
+Lerman, R. I. and Yitzhaki, S. (1985). "Income Inequality Effects by Income Source: A New Approach and Applications to the
+United States". {it:Review of Economics and Statistics}, 67, 151-156.{p_end}
+
+{phang}
+Rao, V. M. (1969). "Two Decompositions of Concentration Ratio". {it:Journal of the Royal Statistical Society}, Series A, 132,
+418-425.{p_end}
+
+
+{marker authors}{...}
 {title:Authors}
-Abdelkrim Araar
-Jean-Yves Duclos
 
+{pstd}
+Abdelkrim Araar and Jean-Yves Duclos{p_end}
 
-{title:Contact}
-If you note any problems, please contact {bf:Abdelkrim Araar:} {browse "mailto:aabd@ecn.ulaval.ca"}
+{pstd}
+For a problem or a question, write to {browse "mailto:aabd@ecn.ulaval.ca":Abdelkrim Araar}.{p_end}

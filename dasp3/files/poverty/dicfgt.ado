@@ -15,7 +15,9 @@ capture program drop cifgt2d;
 program define cifgt2d, rclass;
 version 9.2;
 syntax namelist [,  HSize1(string) HSize2(string) AL(real 0) MIN(string)
-MAX(string) TYpe(string) LEVEL(real 95) CONF(string) NP(int 101)];
+MAX(string) TYpe(string) LEVEL(real 95) CONF(string) NP(int 101) AT(string)];
+local atarg "";
+if ("`at'" != "") local atarg `", st_matrix("`at'")"';
 /* DASP 3.10: the whole curve in one pass of Mata (_dasp_kern), with the standard errors of svy: ratio */
 _dasp_kern;
 tokenize `namelist';
@@ -25,7 +27,7 @@ local lvl=(100-`level')/100;
 if ("`conf'"=="ts") local lvl=`lvl'/2;
 local tt=invttail(`fr',`lvl');
 local nor = ("`type'"=="nor");
-mata: _dk_svfgt("`1'", "`hsize1'", "`2'", "`hsize2'", `min', `max', `al', `nor', `tt', "_res", `np');
+mata: _dk_svfgt("`1'", "`hsize1'", "`2'", "`hsize2'", `min', `max', `al', `nor', `tt', "_res", `np'`atarg');
 end;
 
 
@@ -34,13 +36,15 @@ capture program drop cifgt2;
 program define cifgt2, rclass;
 version 9.2;
 syntax varlist [,  HSize(string)  AL(real 0) MIN(string)
-MAX(string) TYpe(string) NP(int 101)];
+MAX(string) TYpe(string) NP(int 101) AT(string)];
+local atarg "";
+if ("`at'" != "") local atarg `", st_matrix("`at'")"';
 /* DASP 3.10: the whole curve in one pass of Mata (_dasp_kern), with the standard errors of svy: ratio */
 _dasp_kern;
 tokenize `varlist';
 local nor = ("`type'"=="nor");
 /* the line, the estimate and its variance */
-mata: _dk_svfgt("`1'", "`hsize'", "", "", `min', `max', `al', `nor', 0, "_res", `np');
+mata: _dk_svfgt("`1'", "`hsize'", "", "", `min', `max', `al', `nor', 0, "_res", `np'`atarg');
 mata: _dk_keep("_res", (_dk_kept("_res")[., (1, 2)], _dk_kept("_res")[., 3] :^ 2));
 end;
 
@@ -52,7 +56,7 @@ FILE1(string) FILE2(string)
 HSize1(string) HSize2(string) ALpha(real 0) 
  COND1(string) COND2(string) 
 type(string) LEVEL(real 95)  CONF(string) LRES(int 0) SRES(string) 
- MIN(string) MAX(string) DGRA(int 1) DHOL(int 1) SGRA(string) EGRA(string) PARTition(string) DEC(string) *];
+ MIN(string) MAX(string) DGRA(int 1) DHOL(int 1) SGRA(string) EGRA(string) PARTition(string) DEC(string) XVAL(string) *];
 /* The two distributions are copied in two frames, dropped at the end of the command (an error too). */
 tempname _dasp_f1 _dasp_f2;
 tempfile _dasp_m1 _dasp_m2;
@@ -63,9 +67,10 @@ _dasp_files `_dasp_f1' `_dasp_f2' `"`_dasp_m1'"' `"`_dasp_m2'"' `"`file1'"' `"`f
 if ("`type'"=="")  local type="nor";
 if ("`conf'"=="")  local conf="ts";
 if (`"`min'"'=="") local min=0;
-if (`"`max'"'=="") {;
-dis as error "option max() required: the highest poverty line of the curve";
-exit 198;
+if (`"`max'"'=="" & `"`xval'"'=="") {;
+/* without max(): the highest of the 95th percentiles of the two distributions, a round number */
+_dasp_qmax `namelist', file1(`"`file1'"') file2(`"`file2'"') hsize1(`hsize1') hsize2(`hsize2') cond1(`"`cond1'"') cond2(`"`cond2'"');
+local max = r(max);
 };
 if (`alpha' < 0) {;
 di as err "alpha() must be 0 or more";
@@ -78,6 +83,28 @@ di as err "partition() must be a number with the confidence intervals";
 exit 198;
 };
 local np = `part' + 1;
+local xv = ("`xval'" != "");
+if (`xv' & (`lres' == 1 | `"`sres'`sgra'`egra'"' != "")) {;
+di as err "xval() gives a table: lres(), sres(), sgra() and egra() are for the curves";
+exit 198;
+};
+local atopt "";
+if (`xv') {;
+capture numlist "`xval'", sort`=cond("`type'" == "nor", " range(>0)", "")';
+if (_rc) {;
+di as err "xval() must be one or more poverty lines`=cond("`type'" == "nor", ", above 0", "")'";
+exit 198;
+};
+local xval "`r(numlist)'";
+local min : word 1 of `xval';
+if (`"`max'"'=="") local max : word `: word count `xval'' of `xval';
+};
+if (`xv') {;
+local np : word count `xval';
+tempname AT;
+matrix `AT' = (`=subinstr("`xval'", " ", "\", .)');
+local atopt "at(`AT')";
+};
   _get_gropts , graphopts(`options') getallowed(conf_area_opts conf_line_opts dif_line_opts hor_line_opts);
         local options `"`s(graphopts)'"';
         local conf_area_opts `"`s(conf_area_opts)'"';
@@ -130,7 +157,7 @@ _dasp_wvar;
 if ( "`r(settings)'"==", clear") qui svyset _n, vce(linearized);
 
 cifgt2d `1' `2' ,  hsize1(_ths1) hsize2(_ths2) min(`min') max(`max')
-al(`alpha') type(`type')  level(`level') conf(`conf') np(`np');
+al(`alpha') type(`type')  level(`level') conf(`conf') np(`np') `atopt';
 
 mata: _dk_tosv("_res", "_res");
 rename _res1 _pline;
@@ -165,7 +192,7 @@ exit 2000;
 _dasp_wvar;
 if ( "`r(settings)'"==", clear") qui svyset _n, vce(linearized);
 
-cifgt2 `1' ,  hsize(_ths1 ) min(`min') max(`max') al(`alpha') type(`type') np(`np');
+cifgt2 `1' ,  hsize(_ths1 ) min(`min') max(`max') al(`alpha') type(`type') np(`np') `atopt';
 
 mata: _dk_keep("_res_a", _dk_kept("_res"));
 qui _dasp_df; local _dfa = r(N_units) - r(N_strata);
@@ -189,7 +216,7 @@ exit 2000;
 };
 _dasp_wvar;
 if ( "`r(settings)'"==", clear") qui svyset _n, vce(linearized);
-cifgt2 `2' ,  hsize(_ths2 )  min(`min') max(`max') al(`alpha') type(`type') np(`np');
+cifgt2 `2' ,  hsize(_ths2 )  min(`min') max(`max') al(`alpha') type(`type') np(`np') `atopt';
 mata: _dk_keep("_res_b", _dk_kept("_res"));
 qui _dasp_df; local _dfb = r(N_units) - r(N_strata);
 mata: _dk_dropk("_res");
@@ -208,6 +235,15 @@ qui gen double _ub=_dif-`tt'*_std;
 };
 
 qui keep in 1/`np';
+if (`xv') {;
+* xval(): the difference at the values asked, in a table, with its standard error (no graph);
+local what "`=cond("`type'" == "nor" | `alpha' == 0, "FGT", "Not normalised FGT")'_2(z) - FGT_1(z), `=uchar(945)' = `alpha'";
+local ttl "Difference between FGT curves";
+mata: _dk_keep("_xvd", st_data((1, `np'), ("_pline", "_dif", "_std", "_lb", "_ub")));
+_dasp_xvtab _xvd, names(`"Difference"') values(`xval') xname(z) what(`what') title(`ttl') level(`level') conf(`conf') dec(`dec');
+return add;
+exit;
+};
 local mylist "_pline _dif _std `=cond("`conf'"=="ub", "", "_lb")' `=cond("`conf'"=="lb", "", "_ub")'";
 label variable _pline "Poverty line (z)"; label variable _dif "Estimated difference"; label variable _std "Standard error";
 label variable _lb "Lower bound (`level'%)"; label variable _ub "Upper bound (`level'%)";

@@ -77,8 +77,7 @@ with the squares, and in the legend with the others. {p_end}
 sysuse Nigeria_2004I, clear
 dpolas source1-source6, hsize(hhsize)
 
-{txt}      ({stata "dasp_examples ex_dpolas_01"    :example 1: click to run in command window})
-{txt}      ({stata "dasp_examples ex_dpolas_db_01" :example 1: click to run in dialog box})
+{txt}      (Example 1: {stata "dasp_examples ex_dpolas_01":Run in Command Window} || {stata "dasp_examples ex_dpolas_db_01":Run in Dialog Box})
 
 
 {p 0 4}{cmd:Example 2:}  The same, with a graph.{p_end}
@@ -86,8 +85,7 @@ dpolas source1-source6, hsize(hhsize)
 sysuse Nigeria_2004I, clear
 dpolas source1-source6, hsize(hhsize) dgra(1)
 
-{txt}      ({stata "dasp_examples ex_dpolas_02"    :example 2: click to run in command window})
-{txt}      ({stata "dasp_examples ex_dpolas_db_02" :example 2: click to run in dialog box})
+{txt}      (Example 2: {stata "dasp_examples ex_dpolas_02":Run in Command Window} || {stata "dasp_examples ex_dpolas_db_02":Run in Dialog Box})
 
 {title:Authors}
 Abdelkrim Araar

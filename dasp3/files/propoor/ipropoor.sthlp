@@ -87,8 +87,7 @@ sysuse bkf98I, clear
 save file_1998, replace
 ipropoor exppc exppcz, file1(file_1994) hsize1(size) file2(file_1998) hsize2(size) pline(41099)
 
-{txt}      ({stata "dasp_examples ex_ipropoor_01"    :example 1: click to run in command window})
-{txt}      ({stata "dasp_examples ex_ipropoor_db_01" :example 1: click to run in dialog box})
+{txt}      (Example 1: {stata "dasp_examples ex_ipropoor_01":Run in Command Window} || {stata "dasp_examples ex_ipropoor_db_01":Run in Dialog Box})
 
 
 {p 0 4}{cmd:Example 2:}  The same with the poverty gap.{p_end}
@@ -99,8 +98,7 @@ sysuse bkf98I, clear
 save file_1998, replace
 ipropoor exppc exppcz, file1(file_1994) hsize1(size) file2(file_1998) hsize2(size) pline(41099) alpha(1)
 
-{txt}      ({stata "dasp_examples ex_ipropoor_02"    :example 2: click to run in command window})
-{txt}      ({stata "dasp_examples ex_ipropoor_db_02" :example 2: click to run in dialog box})
+{txt}      (Example 2: {stata "dasp_examples ex_ipropoor_02":Run in Command Window} || {stata "dasp_examples ex_ipropoor_db_02":Run in Dialog Box})
 
 {title:Authors}
 Abdelkrim Araar

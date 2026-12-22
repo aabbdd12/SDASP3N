@@ -72,8 +72,7 @@ with the squares, and in the legend with the others. {p_end}
 sysuse bkf98I, clear
 dpolag exppcz, hgroup(gse) hsize(size)
 
-{txt}      ({stata "dasp_examples ex_dpolag_01"    :example 1: click to run in command window})
-{txt}      ({stata "dasp_examples ex_dpolag_db_01" :example 1: click to run in dialog box})
+{txt}      (Example 1: {stata "dasp_examples ex_dpolag_01":Run in Command Window} || {stata "dasp_examples ex_dpolag_db_01":Run in Dialog Box})
 
 
 {p 0 4}{cmd:Example 2:}  The same, with a graph.{p_end}
@@ -81,8 +80,7 @@ dpolag exppcz, hgroup(gse) hsize(size)
 sysuse bkf98I, clear
 dpolag exppcz, hgroup(gse) hsize(size) dgra(1)
 
-{txt}      ({stata "dasp_examples ex_dpolag_02"    :example 2: click to run in command window})
-{txt}      ({stata "dasp_examples ex_dpolag_db_02" :example 2: click to run in dialog box})
+{txt}      (Example 2: {stata "dasp_examples ex_dpolag_02":Run in Command Window} || {stata "dasp_examples ex_dpolag_db_02":Run in Dialog Box})
 
 {title:Authors}
 Abdelkrim Araar

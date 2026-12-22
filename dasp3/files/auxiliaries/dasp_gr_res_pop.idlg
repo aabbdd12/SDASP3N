@@ -1,0 +1,55 @@
+/* the tab Graphical Results of the boxes of curves with groups: the curve of the population at its top (dasp_gr_res_opts with it) */
+
+
+DIALOG res,  tabtitle("Graphical Results")
+  BEGIN
+    GROUPBOX gb0 10     10    430  55,                      ///
+             label("Curves: ")
+    CHECKBOX   chk_pop     20    +25    400    .,                   ///
+             label("Add the curve of the population (with groups)") default(0)
+
+    GROUPBOX gb1 10     75    430  80,                      ///
+             label("Coordinates: ")
+             
+    CHECKBOX   chk_op1        20    +25    60    .,                   ///
+             label("List:")      
+             
+    TEXT  txt2     20    +25    40      .,                 ///  
+               label("Save:")                                 
+    
+    FILE  fnamec      80    @     340      .,                 ///
+    label ("Browse...")    save option(sres)    
+    
+    
+    
+    GROUPBOX gb2     10     205    430  120,                      ///
+             label("Graph: ")
+             
+    CHECKBOX   chk_op3     20    +25    60    .,                   ///
+             label("Display:") default(1)
+             
+             
+    TEXT  txt4     20    +25    40      .,                 ///  
+               label("Save:")                                  ///      
+         
+    
+    FILE  fnamegs      80    @     340      .,                 ///
+    label ("Browse...")    save option(sgra)                   ///
+    filter("Stata Graph (*.gph)|*.gph|All Files (*.*)|*.*")
+    
+    TEXT  chk_op5     20    +25    40      .,                 ///  
+                   label("Export:")                                  ///      
+            
+        
+        FILE  fnamege      80    @     340      .,                 ///
+        label ("Browse...")    save option(egra)                   ///
+        filter("PNG (*.png)|*.png|PDF (*.pdf)|*.pdf|EPS (*.eps)|*.eps|Enhanced MetaFile (*.emf)|*.emf")
+    
+    
+END
+
+LIST yes_no
+BEGIN
+  yes
+  no
+END

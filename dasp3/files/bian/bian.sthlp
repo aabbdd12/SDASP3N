@@ -149,8 +149,7 @@ total expenditure is available only at the national level. {p_end}
 sysuse perede94I, clear
 bian exppc, mainlab(Public Education) approach(1) frq1(frq_prim) sz1(el_prim) lbs1(Primary) sz2(el_sec) frq2(frq_sec) lbs2(Secondary)
 
-{txt}      ({stata "dasp_examples ex_bian_01"    :example 1: click to run in command window})
-{txt}      ({stata "dasp_examples ex_bian_db_01" :example 1: click to run in dialog box})
+{txt}      (Example 1: {stata "dasp_examples ex_bian_01":Run in Command Window} || {stata "dasp_examples ex_bian_db_01":Run in Dialog Box})
 
 
 {p 0 4}{cmd:Example 2:}  The same, with the public spending of each sector: the unit-cost approach.{p_end}
@@ -158,8 +157,7 @@ bian exppc, mainlab(Public Education) approach(1) frq1(frq_prim) sz1(el_prim) lb
 sysuse perede94I, clear
 bian exppc, mainlab(Education) approach(2) frq1(frq_prim) sz1(el_prim) din1(pri_pub_exp) lbs1(Primary) sz2(el_sec) frq2(frq_sec) din2(sec_pub_exp) lbs2(Secondary)
 
-{txt}      ({stata "dasp_examples ex_bian_02"    :example 2: click to run in command window})
-{txt}      ({stata "dasp_examples ex_bian_db_02" :example 2: click to run in dialog box})
+{txt}      (Example 2: {stata "dasp_examples ex_bian_02":Run in Command Window} || {stata "dasp_examples ex_bian_db_02":Run in Dialog Box})
 
 
 {p 0 4}{cmd:Example 3:}  The same, with the shares of the benefits.{p_end}
@@ -167,8 +165,7 @@ bian exppc, mainlab(Education) approach(2) frq1(frq_prim) sz1(el_prim) din1(pri_
 sysuse perede94I, clear
 bian exppc, mainlab(Education) approach(2) frq1(frq_prim) sz1(el_prim) din1(pri_pub_exp) lbs1(Primary) sz2(el_sec) frq2(frq_sec) din2(sec_pub_exp) lbs2(Secondary) hsize(size) dste(1) dgra(1 4) dci(yes)
 
-{txt}      ({stata "dasp_examples ex_bian_03"    :example 3: click to run in command window})
-{txt}      ({stata "dasp_examples ex_bian_db_03" :example 3: click to run in dialog box})
+{txt}      (Example 3: {stata "dasp_examples ex_bian_03":Run in Command Window} || {stata "dasp_examples ex_bian_db_03":Run in Dialog Box})
 
 {title:References}
 

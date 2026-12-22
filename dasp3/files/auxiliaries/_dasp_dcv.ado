@@ -4,7 +4,7 @@ capture program drop _dasp_dcv
 program define _dasp_dcv, rclass
 version 15
 gettoken cmd 0 : 0
-syntax varlist(min=1 numeric) [, HSize(varname numeric) HGroup(varname) TYPE(string) DIF(string) DCI(string) CONF(string) LEVEL(real 95) ///
+syntax varlist(min=1 numeric) [, HSize(varname numeric) HGroup(varname) TYPE(string) DIF(string) POP(string) DCI(string) CONF(string) LEVEL(real 95) ///
 	MIN(string) MAX(string) PARTition(string) BAND(real 0) ADAPT(string) FAST(string) BCOR(string) BORDER(int 1) POPB(int 1) XVAL(string) ///
 	LRES(int 0) DEC(string) SRES(string) DGRA(int 1) SGRA(string) EGRA(string) *]
 /* the observations with a missing value are left out, with a warning; the command then runs on the others */
@@ -73,11 +73,21 @@ if ("`cmd'" == "cdensity") {
 		exit 198
 	}
 }
-local point = ("`xval'" != "" & "`max'" == "")
+* xval(): the curves at given values, in a table (no graph); with the standard errors, except for cdensity
+local point = ("`xval'" != "")
+if (`point' & (`lres' == 1 | `"`sres'`sgra'`egra'"' != "")) {
+	di as err "xval() gives a table: lres(), sres(), sgra() and egra() are for the curves"
+	exit 198
+}
 if (`point') {
-	capture confirm number `xval'
+	capture numlist "`xval'", sort`=cond("`cmd'" == "c_quantile", " range(>=0 <=1)", "")'
 	if (_rc) {
-		di as err "xval() must be a number"
+		di as err "xval() must be one or more `=cond("`cmd'" == "c_quantile", "values of p, between 0 and 1", "numbers")'"
+		exit 198
+	}
+	local xval "`r(numlist)'"
+	if ("`dif'" != "") {
+		di as err "xval() gives the curves at given values, not their differences"
 		exit 198
 	}
 }
@@ -94,7 +104,14 @@ if ("`hgroup'" != "") {
 		exit 198
 	}
 }
-if ("`dif'" == "c1" & `K' < 2) {
+* with hgroup(), pop(yes) adds the curve of the population, the first one
+if (!inlist("`pop'", "", "yes", "no")) {
+	di as err "pop(`pop'): yes or no"
+	exit 198
+}
+local withp = ("`hgroup'" != "" & "`pop'" == "yes")
+* the table of xval() has the row of the population, as the other tables
+if ("`dif'" == "c1" & `K' + `withp' < 2) {
 	di as err "dif(c1) needs at least two curves: two variables or more, or the option hgroup()"
 	exit 198
 }
@@ -137,46 +154,142 @@ quietly {
 }
 tempname H
 local what = cond("`cmd'" == "c_quantile", "quantile", cond("`cmd'" == "cdf", "cdf", "density"))
-* ------------------------------------------------------------------------------------------------ the density at one value: a table
-if (`point' & "`cmd'" == "cdensity") {
-	mata: _dk_cvtool("density", tokens("`varlist'"), "`fw'", "`hgroup'", "`type'", `xval', `xval' + 1, 2, `band', "`bcor'", `border', `popb', "`H'", `adapt')
-	tempname D
-	mata: st_matrix("`D'", _dk_C[|1, 2 \ 1, .|]'); rmexternal("_dk_C")
-	di _n as text in white "{col 5}Estimate         :  `=cond("`type'" == "dde", "derivative of the density", "density")' at `xval'"
-	if ("`hsize'" != "") di as text "{col 5}Household size   :  `hsize'"
-	if ("`w'" != "") di as text "{col 5}Sampling weight  :  `w'"
-	if ("`hgroup'" != "") di as text "{col 5}Variable         :  `1'"
-	if (`adapt' > 0) di as text "{col 5}Bandwidth        :  adaptive, sensitivity `=string(`adapt')'"
-	mata: st_local("m", strofreal(max(abs(st_matrix("`D'")))))
-	if ("`dec'" == "") local dec = min(12, max(4, cond(`m' > 0, 4 - floor(log10(`m')), 4)))
-	_dasp_tab new, col(3) group(`hgroup')
-	_dasp_tab numfmt . %20.`dec'f %12.4gc
-	_dasp_tab titles "`=cond("`hgroup'" != "", "Group", "Variable")'" "Estimate" "Bandwidth"
+* ------------------------------------------------------------------------------------------------ xval(): a table
+if (`point') {
+	tempname AT
+	matrix `AT' = (`=subinstr("`xval'", " ", "\", .)')
+	local nv : word count `xval'
+	* the lowest value is the first point, as min() on the grid of the curve
+	local min : word 1 of `xval'
+	local ms ""
+	local nms = cond(`withp', `""Population""', "")
 	forvalues k = 1/`K' {
-		_dasp_tab row `"`n`k''"' `D'[`k',1] `H'[1,`k']
+		local nms `"`nms' `"`n`k''"'"'
 	}
-	_dasp_tab sep, bot
-	return matrix est = `D'
-	return matrix band = `H'
-	return scalar xval = `xval'
+	quietly {
+		if ("`cmd'" == "cdensity") {
+			mata: _dk_cvtool("density", tokens("`varlist'"), "`fw'", "`hgroup'", "`type'", `min', `max', 2, `band', "`bcor'", `border', `popb', "`H'", `adapt', `withp', st_matrix("`AT'"))
+			forvalues k = 1/`=`K' + `withp'' {
+				tempname M`k'
+				mata: st_matrix("`M`k''", (_dk_C[., 1], _dk_C[., `k' + 1], J(rows(_dk_C), 3, .)))
+				local ms `ms' `M`k''
+			}
+			mata: rmexternal("_dk_C")
+			* the standard errors, with the bandwidths taken as given: the density is then a ratio of two totals
+			_dasp_df
+			local tt = invttail(r(N_units) - r(N_strata), (100 - `level')/100/cond("`conf'" == "ts", 2, 1))
+			tempvar h f y x
+			gen double `h' = `hs'
+			gen double `f' = `fw'
+			gen double `y' = `1'
+			gen double `x' = `hs'
+			if (`withp') mata: _dk_svden("`y'", "`h'", "`x'", "`f'", st_matrix("`H'")[1, 1], "`type'", "`bcor'", `border', `adapt', `tt', "`M1'")
+			forvalues k = 1/`K' {
+				if ("`hgroup'" != "") {
+					replace `h' = `hs'*(`hgroup' == `:word `k' of `gl'')
+					replace `f' = `fw'*(`hgroup' == `:word `k' of `gl'')
+					if (`popb' != 2) replace `x' = `h'
+				}
+				else replace `y' = ``k''
+				local j = `k' + `withp'
+				mata: _dk_svden("`y'", "`h'", "`x'", "`f'", st_matrix("`H'")[1, `j'], "`type'", "`bcor'", `border', `adapt', `tt', "`M`j''")
+			}
+		}
+		else {
+			_dasp_df
+			local tt = invttail(r(N_units) - r(N_strata), (100 - `level')/100/cond("`conf'" == "ts", 2, 1))
+			tempvar h f y
+			gen double `h' = `hs'
+			gen double `f' = `fw'
+			gen double `y' = `1'
+			if (`withp') {
+				tempname Mpop
+				mata: _dk_svtool("`what'", "`y'", "`h'", "`f'", "`type'", `min', `max', `tt', "`Mpop'", `nv', st_matrix("`AT'"))
+				local ms `Mpop'
+			}
+			forvalues k = 1/`K' {
+				if ("`hgroup'" != "") {
+					replace `h' = `hs'*(`hgroup' == `:word `k' of `gl'')
+					replace `f' = `fw'*(`hgroup' == `:word `k' of `gl'')
+				}
+				else replace `y' = ``k''
+				tempname M`k'
+				mata: _dk_svtool("`what'", "`y'", "`h'", "`f'", "`type'", `min', `max', `tt', "`M`k''", `nv', st_matrix("`AT'"))
+				local ms `ms' `M`k''
+			}
+		}
+	}
+	local xn = cond("`cmd'" == "c_quantile", "p", "y")
+	local ew = cond("`cmd'" == "cdf", "F(y)", cond("`cmd'" == "c_quantile", "Q(p)`=cond("`type'" == "nor", " / mean", cond("`type'" == "abs", " - mean", ""))'", cond("`type'" == "dde", "df(y)/dy", "f(y)")))
+	local et = cond("`cmd'" == "cdf", "cumulative distribution function", cond("`cmd'" == "c_quantile", "quantile curve", cond("`type'" == "dde", "derivative of the density", "density")))
+	if ("`hgroup'" == "" & `K' == 1) local nms `"`"`1'"'"'
+	_dasp_xvtab `ms', names(`nms') values(`xval') xname(`xn') what(`ew') title(`et') group(`hgroup') `=cond(`withp', "pop", "")' hsize(`hsize') ///
+		level(`level') conf(`conf') dec(`dec') `=cond("`cmd'" == "cdensity", "band(`H')", "")' `=cond("`cmd'" == "cdf", "share", "")' ///
+		`=cond(`adapt' > 0, "notel(Bandwidth) notev(adaptive, sensitivity `=string(`adapt')')", "")'
+	return add
+	if ("`cmd'" == "cdensity") return matrix band = `H'
 	exit
 }
 * ------------------------------------------------------------------------------------------------ the curves
 quietly {
-	local ys ""
+	local ys = cond(`withp', "_corypop", "")
 	forvalues k = 1/`K' {
 		local ys `ys' _cory`k'
 	}
 	local low ""
 	local upp ""
-	if ("`dci'" == "yes" & "`cmd'" == "cdensity") {
-		noi di as text "(dci(yes) is not for cdensity: the curves are drawn without confidence intervals)"
-		local dci no
-	}
 	if ("`dci'" != "yes") {
-		mata: _dk_cvtool("`what'", tokens("`varlist'"), "`fw'", "`hgroup'", "`type'", `min', `max', `part', `band', "`bcor'", `border', `popb', "`H'", `adapt')
+		mata: _dk_cvtool("`what'", tokens("`varlist'"), "`fw'", "`hgroup'", "`type'", `min', `max', `part', `band', "`bcor'", `border', `popb', "`H'", `adapt', `withp')
 		drop _all
 		mata: _dk_tovars(tokens("_corx `ys'"))
+	}
+	else if ("`cmd'" == "cdensity") {
+		* the curves as without dci(), and the standard errors at their points, the bandwidths taken as given (as with xval())
+		mata: _dk_cvtool("density", tokens("`varlist'"), "`fw'", "`hgroup'", "`type'", `min', `max', `part', `band', "`bcor'", `border', `popb', "`H'", `adapt', `withp')
+		forvalues j = 1/`=`K' + `withp'' {
+			tempname D`j'
+			mata: st_matrix("`D`j''", (_dk_C[., 1], _dk_C[., `j' + 1], J(rows(_dk_C), 3, .)))
+		}
+		mata: rmexternal("_dk_C")
+		_dasp_df
+		local tt = invttail(r(N_units) - r(N_strata), (100 - `level')/100/cond("`conf'" == "ts", 2, 1))
+		tempvar h f y x
+		gen double `h' = `hs'
+		gen double `f' = `fw'
+		gen double `y' = `1'
+		gen double `x' = `hs'
+		if (`withp') mata: _dk_svden("`y'", "`h'", "`x'", "`f'", st_matrix("`H'")[1, 1], "`type'", "`bcor'", `border', `adapt', `tt', "`D1'")
+		forvalues k = 1/`K' {
+			if ("`hgroup'" != "") {
+				replace `h' = `hs'*(`hgroup' == `:word `k' of `gl'')
+				replace `f' = `fw'*(`hgroup' == `:word `k' of `gl'')
+				if (`popb' != 2) replace `x' = `h'
+			}
+			else replace `y' = ``k''
+			local j = `k' + `withp'
+			mata: _dk_svden("`y'", "`h'", "`x'", "`f'", st_matrix("`H'")[1, `j'], "`type'", "`bcor'", `border', `adapt', `tt', "`D`j''")
+		}
+		drop _all
+		set obs `=rowsof(`D1')'
+		mata: _dk_keep("`D1'", st_matrix("`D1'")); _dk_tosv("`D1'", "_z")
+		rename _z1 _corx
+		drop _z*
+		forvalues j = 1/`=`K' + `withp'' {
+			local sfx = cond(`withp' & `j' == 1, "pop", "`=`j' - `withp''")
+			mata: _dk_keep("`D`j''", st_matrix("`D`j''")); _dk_tosv("`D`j''", "_z")
+			rename _z2 _cory`sfx'
+			* a density is 0 or more
+			if ("`type'" == "den") replace _z4 = max(0, _z4)
+			if ("`conf'" != "ub") {
+				rename _z4 _coryl`sfx'
+				local low `low' _coryl`sfx'
+			}
+			if ("`conf'" != "lb") {
+				rename _z5 _coryu`sfx'
+				local upp `upp' _coryu`sfx'
+			}
+			drop _z*
+		}
 	}
 	else {
 		_dasp_df
@@ -185,6 +298,12 @@ quietly {
 		gen double `h' = `hs'
 		gen double `f' = `fw'
 		gen double `y' = `1'
+		if (`withp') {
+			tempname Mpop
+			mata: _dk_svtool("`what'", "`y'", "`h'", "`f'", "`type'", `min', `max', `tt', "`Mpop'", `=`part' + 1')
+			if ("`conf'" != "ub") local low _corylpop
+			if ("`conf'" != "lb") local upp _coryupop
+		}
 		forvalues k = 1/`K' {
 			if ("`hgroup'" != "") {
 				replace `h' = `hs'*(`hgroup' == `:word `k' of `gl'')
@@ -199,6 +318,17 @@ quietly {
 		drop _all
 		set obs `=`part' + 1'
 		gen double _corx = `min' + (_n - 1)*((`max' - `min')/`part')
+		if (`withp') {
+			mata: _dk_tosv("`Mpop'", "_z")
+			rename _z2 _corypop
+			if ("`cmd'" == "cdf") {
+				replace _z4 = max(0, _z4)
+				replace _z5 = min(1, _z5) if _z5 < .
+			}
+			if ("`conf'" != "ub") rename _z4 _corylpop
+			if ("`conf'" != "lb") rename _z5 _coryupop
+			drop _z*
+		}
 		forvalues k = 1/`K' {
 			mata: _dk_tosv("`M`k''", "_z")
 			rename _z2 _cory`k'
@@ -216,20 +346,29 @@ quietly {
 	local yn = cond("`cmd'" == "cdf", "F(y)", cond("`cmd'" == "c_quantile", "Q(p)`=cond("`type'" == "nor", " / mean", cond("`type'" == "abs", " - mean", ""))'", cond("`type'" == "dde", "df(y)/dy", "f(y)")))
 	label variable _corx "`xt'"
 	if ("`dif'" == "c1") {
-		forvalues k = `K'(-1)1 {
-			replace _cory`k' = _cory`k' - _cory1
+		* each curve minus the first one: the population, or the first group
+		tempvar b
+		gen double `b' = `=cond(`withp', "_corypop", "_cory1")'
+		foreach v of local ys {
+			replace `v' = `v' - `b'
 		}
+		drop `b'
+	}
+	if (`withp') {
+		label variable _corypop `"`=cond("`dif'" == "c1", "No difference", "Population")'"'
+		capture label variable _corylpop "Population: lower bound"
+		capture label variable _coryupop "Population: upper bound"
 	}
 	forvalues k = 1/`K' {
 		label variable _cory`k' `"`n`k''"'
-		if ("`dif'" == "c1") label variable _cory`k' `"`=cond(`k' == 1, "No difference", `"`=cond(`K' > 2, `"`n`k''"', `"`n`k'' - `n1'"')'"')'"'
+		if ("`dif'" == "c1") label variable _cory`k' `"`=cond(`k' == 1 & !`withp', "No difference", `"`=cond(`K' + `withp' > 2, `"`n`k''"', `"`n`k'' - `=cond(`withp', "Population", "`n1'")'"')'"')'"'
 		capture label variable _coryl`k' `"`n`k'': lower bound"'
 		capture label variable _coryu`k' `"`n`k'': upper bound"'
 	}
 }
 local t = cond("`cmd'" == "cdf", "Cumulative distribution function", cond("`cmd'" == "cdensity", cond("`type'" == "dde", "Derivative of the density", "Density curve"), ///
 	cond("`type'" == "nor", "Normalised quantile curve", cond("`type'" == "abs", "Quantile curve, minus the mean", "Quantile curve"))))
-if (`K' > 1) {
+if (`K' + `withp' > 1) {
 	local t : subinstr local t "curve" "curves"
 	local t : subinstr local t "function" "functions"
 }
@@ -237,7 +376,7 @@ local lines `ys'
 local ref ""
 local sub ""
 if ("`dif'" == "c1") {
-	if (`K' > 2) local sub `"subtitle("each curve minus the one of `n1'")"'
+	if (`K' + `withp' > 2) local sub `"subtitle("each curve minus the one of `=cond(`withp', "the population", "`n1'")'")"'
 	local t = "Difference between " + cond("`cmd'" == "cdf", "cumulative distribution functions", cond("`cmd'" == "cdensity", "density curves", "quantile curves"))
 	local yn "Difference"
 	gettoken ref lines : ys
@@ -250,7 +389,7 @@ if (`lres' == 1) {
 			qui summarize `v'
 			local m = max(`m', abs(r(max)), abs(r(min)))
 		}
-		local dec = min(12, max(4, cond(`m' > 0, 4 - floor(log10(`m')), 4)))
+		local dec = min(14, max(4, cond(`m' > 0, 4 - floor(log10(`m')), 4)))
 	}
 	_dasp_cvlist `lines', x(_corx) low(`low') upp(`upp') level(`level') dec(`dec')
 }
@@ -258,7 +397,7 @@ if (`dgra' != 0 | `"`sgra'`egra'"' != "") {
 	local fr = cond("`cmd'" == "cdensity", "", "frame")
 	local js = cond("`cmd'" == "cdf" & `part' == 0, "connect(J)", "")
 	_dasp_curve `lines', x(_corx) title("`t'") `sub' ytitle("`yn'") xtitle("`xt'") min(`min') max(`max') `ref' ///
-		low(`low') upp(`upp') conf(`conf') level(`level') `fr' `=cond(`nomax' | ("`cmd'" == "c_quantile" & "`min'`max'" != "01"), "xlab(#6)", "")' sgra(`"`sgra'"') egra(`"`egra'"') opts(`js' `options')
+		low(`low') upp(`upp') conf(`conf') level(`level') `=cond(`withp' & "`dif'" == "", "pop", "")' `fr' `=cond(`nomax' | ("`cmd'" == "c_quantile" & "`min'`max'" != "01"), "xlab(#6)", "")' sgra(`"`sgra'"') egra(`"`egra'"') opts(`js' `options')
 }
 return scalar points = _N
 return scalar min = `min'

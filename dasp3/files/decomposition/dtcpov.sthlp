@@ -1,81 +1,128 @@
-
 {smcl}
-{* August 2021}{...}
+{* 22dec2026}{...}
 {hline}
-{hi:DASP 3.10 : Distributive Analysis Stata Package}{right:{bf:PEP}}
-help for {hi:dtcpov }{right:Dialog box:  {bf:{dialog dtcpov}}}
+{hi:DASP 3.10: Distributive Analysis Stata Package}{right:{bf:PEP}}
+help for {hi:dtcpov}{right:Dialog box: {bf:{dialog dtcpov}}}
 {hline}
 
-{title:Transient and chronic poverty} 
+{title:Title}
 
-{title:Description}
-{p 8 8} 
-The module {cmd:dtcpov} decomposes the poverty of a panel (the same households, visited in several periods) into a
-chronic part, the poverty that would remain if each household had its mean living standard of the periods, and a
-transient part, the poverty that comes from the moves of the living standard from one period to the other.
+{p2colset 5 15 17 2}{...}
+{p2col:{bf:dtcpov} {hline 2}}Chronic and transient poverty{p_end}
+{p2colreset}{...}
 
+
+{marker syntax}{...}
 {title:Syntax}
 
-{p 8 10}{cmd:dtcpov}  {it:varlist} {cmd:,} {cmd:PLine(}{it:real}{cmd:)} {cmd:ALpha(}{it:real}{cmd:)}
-[ 
-{cmd:HSize(}{it:varname}{cmd:)}  
-{cmd:APPRoach(}{it:jr|dag}{cmd:)}
-{cmd:CBIas(}{it:anal|boot}{cmd:)} 
-{cmd:NRep(}{it:int}{cmd:)} 
-{cmd:Cens(}{it:yes|no}{cmd:)}
-{cmd:DEC(}{it:int}{cmd:)}
-]
- 
+{p 8 15 2}
+{cmd:dtcpov} {varlist}{cmd:,} {opt pl:ine(#)} {opt al:pha(#)} [{it:options}]
 
-{p}where {p_end}
-{p 8 8} {cmd:varlist} is the living standard of each period (e.g., inc_1998 inc_2000 ...), one row per household: at least
-two periods. The poverty line is the same for all the periods: the living standards should be in the prices of the same
-period. {p_end}
+{p 4 4 2}
+{it:varlist} is the living standard of each period (for example, inc_1998 inc_2000...), one row for each household: at least
+two periods.{p_end}
+
+{synoptset 24 tabbed}{...}
+{synopthdr}
+{synoptline}
+{syntab:The variables}
+{synopt:{opth hs:ize(varname)}}size of the household, to count persons{p_end}
+
+{syntab:The decomposition}
+{p2coldent:* {opt pl:ine(#)}}the poverty line{p_end}
+{p2coldent:* {opt al:pha(#)}}the parameter of the FGT index{p_end}
+{synopt:{opt appr:oach(jr|dag)}}Jalan and Ravallion, the default, or Duclos, Araar and Giles{p_end}
+{synopt:{opt cbi:as(anal|boot)}}the correction of the bias of a few periods{p_end}
+{synopt:{opt nr:ep(#)}}with {cmd:cbias(boot)} and more than 8 periods, the number of draws; default 100{p_end}
+{synopt:{opt c:ens(yes|no)}}censored incomes; default {cmd:cens(no)}{p_end}
+
+{syntab:The results}
+{synopt:{opt dec(#)}}the number of decimals; default 3{p_end}
+{synoptline}
+{p 4 6 2}* These options are required.{p_end}
+{p 4 6 2}The sampling weight comes from {help svyset}.{p_end}
 
 
-{title:Version} 15.0 and higher.
+{marker description}{...}
+{title:Description}
 
-{title:Remark}
- {p} Users should set their surveys' sampling design before using this module 
- (and save their data files). If the sampling design is not set, simple random sampling (SRS) will be automatically assigned 
-by default.
-{p_end}
+{pstd}
+A household can be poor in all the periods, or only in some of them. Its poverty is {it:chronic} when it would stay poor even if
+its good and bad years were averaged out. It is {it:transient} when it comes from the moves of its living standard: a bad
+harvest, a lost job. {cmd:dtcpov} splits the total poverty of a panel (the same households, visited in several periods) into
+these two parts, with their standard errors.{p_end}
 
+{pstd}
+Section 6.1 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=97":DASP 3.10 manual} gives the
+method and the examples. {help povsp} counts the periods spent in poverty; {help povul} estimates the vulnerability to poverty
+from one survey.{p_end}
+
+
+{marker options}{...}
 {title:Options}
 
-{p 0 4} {cmdab:hsize}   Household size. For example, if variable of interest is income per capita, one should weight observations by household size.{p_end}
+{dlgtab:The variables}
 
-{p 0 4} {cmdab:pline}   The poverty line (needed). {p_end}
+{phang}
+{opth hsize(varname)} is the size of the household. For example, if the living standard is the income per person, each
+household then counts as many times as it has members.{p_end}
 
-{p 0 4} {cmdab:alpha}   The parameter alpha of the FGT index (needed). With alpha below 1, the transient part of the approach of
-Jalan and Ravallion may be negative: the authors use alpha = 2. {p_end}
+{dlgtab:The decomposition}
 
-{p 0 4} {cmdab:approach} {cmd:jr} (by default): the approach of Jalan and Ravallion (1998). The total is the FGT index of all
-the persons and periods; the chronic part is the FGT index of the mean living standards of the households; the transient part
-is the difference. {cmd:dag}: the approach of Duclos, Araar and Giles (2010), with alpha of 1 or more. The total is the
-equally distributed equivalent gap, the FGT index to the power 1/alpha; the transient part is the mean, over the persons, of
-the gap between the mean of order alpha of their relative gaps over the periods and their simple mean; the chronic part is the
-difference. The results also give Gamma_1, the mean relative gap, and C_alpha, the chronic part minus Gamma_1: what the
-inequality of the gaps between the persons adds. {p_end}
+{phang}
+{opt pline(#)} is the poverty line. The same line serves all the periods: the living standards should be in the prices of the
+same period. It is required.{p_end}
 
-{p 0 4} {cmdab:cbias}   If option "anal" is chosen, the bias correction is analytical. You can also choose "boot" for a bootstrap correction. The bias shown is the chronic poverty without correction
-minus the chronic poverty with correction: it is positive when the few periods make chronic poverty look larger. {p_end}
+{phang}
+{opt alpha(#)} is the parameter of the FGT index. It is required. With alpha below 1, the transient part of the approach of
+Jalan and Ravallion may be negative: the authors use alpha = 2.{p_end}
 
-{p 0 4} {cmdab:nrep}    The number of draws of each person, with cbias(boot) and more than 8 periods (100 by default). Up to 8 periods, all the possible draws of the periods are used, with their
-probabilities: nothing is drawn at random, and the results are the same at each run. {p_end}
+{phang}
+{opt approach(jr|dag)} is the decomposition.{p_end}
+{phang2}{cmd:jr}, the default, the approach of Jalan and Ravallion (1998). The total is the FGT index of all the persons and
+periods; the chronic part is the FGT index of the mean living standards of the households; the transient part is the
+difference.{p_end}
+{phang2}{cmd:dag}, the approach of Duclos, Araar and Giles (2010), with alpha of 1 or more. The total is the equally distributed
+equivalent gap, the FGT index to the power 1/alpha; the transient part is the mean, over the persons, of the gap between the
+mean of order alpha of their relative gaps over the periods and their simple mean; the chronic part is the difference. The
+results also give Gamma_1, the mean relative gap, and C_alpha, the chronic part minus Gamma_1: what the inequality of the gaps
+between the persons adds.{p_end}
 
-{p 0 4} {cmdab:cens}    With {cmd:cens(yes)}, a living standard above the line is set to the line before the mean of each
-household is computed: a good period above the line no longer makes up for a bad one. All the results change, those
-without the bias correction included. {p_end}
+{phang}
+{opt cbias(anal|boot)} corrects the bias of a few periods: with few periods, the mean of each household is itself noisy, and
+chronic poverty looks larger than it is. {cmd:anal} gives an analytical correction, {cmd:boot} a bootstrap correction. The bias
+shown is the chronic poverty without the correction minus the chronic poverty with it: it is positive when the few periods make
+chronic poverty look larger.{p_end}
 
-{p 0 4} {cmdab:dec}     The number of decimals (default 3). {p_end}
+{phang}
+{opt nrep(#)} is the number of draws of each person, with {cmd:cbias(boot)} and more than 8 periods: 100 by default. Up to 8
+periods, all the possible draws of the periods are used, with their probabilities: nothing is drawn at random, and the results
+are the same at each run.{p_end}
 
-{title:Saved results}
+{phang}
+{opt cens(yes|no)}: with {cmd:cens(yes)}, a living standard above the line is set to the line before the mean of each household
+is computed: a good period above the line no longer makes up for a bad one. All the results change, those without the bias
+correction included.{p_end}
 
-{p 4 4}{cmd:r(tfgt)}, {cmd:r(cfgt)} and {cmd:r(trfgt)}: the total, the chronic and the transient parts. With {cmd:cbias()}:
-{cmd:r(bias)} and the corrected parts ({cmd:r(bcfgt)}, {cmd:r(btrfgt)}; with {cmd:approach(dag)}, {cmd:r(ccfgt)},
-{cmd:r(ctrfgt)}). With {cmd:approach(dag)}: {cmd:r(gaanal)} (Gamma_1) and {cmd:r(calpha)} (C_alpha). {p_end}
+{dlgtab:The results}
 
+{phang}
+{opt dec(#)} is the number of decimals: 3 by default.{p_end}
+
+
+{marker remarks}{...}
+{title:Remarks}
+
+{pstd}
+The sampling design comes from {help svyset}: the weight, the strata and the primary sampling units. Without {cmd:svyset},
+each observation has the same weight and the sample is a simple random sample.{p_end}
+
+{pstd}
+An observation with a missing value in a period or in {cmd:hsize()} is left out, with a message that gives the number of
+observations left out.{p_end}
+
+
+{marker examples}{...}
 {title:Examples}
 
 {p 4 4 2}Each example runs by a click on the blue links under it: in the Command window, or in the dialog box filled with the same options.{p_end}
@@ -85,8 +132,7 @@ without the bias correction included. {p_end}
 sysuse china_rur, clear
 dtcpov pccon87 pccon89 pccon91 pccon93, pline(1.0) alpha(2.0) hsize(hs) dec(6)
 
-{txt}      ({stata "dasp_examples ex_dtcpov_01"    :example 1: click to run in command window})
-{txt}      ({stata "dasp_examples ex_dtcpov_db_01" :example 1: click to run in dialog box})
+{txt}      (Example 1: {stata "dasp_examples ex_dtcpov_01":Run in Command Window} || {stata "dasp_examples ex_dtcpov_db_01":Run in Dialog Box})
 
 
 {p 0 4}{cmd:Example 2:}  The same, with the analytic correction of the bias of a few periods.{p_end}
@@ -94,8 +140,7 @@ dtcpov pccon87 pccon89 pccon91 pccon93, pline(1.0) alpha(2.0) hsize(hs) dec(6)
 sysuse china_rur, clear
 dtcpov pccon87 pccon89 pccon91 pccon93, pline(1.0) alpha(2.0) hsize(hs) dec(6) cbias(anal)
 
-{txt}      ({stata "dasp_examples ex_dtcpov_02"    :example 2: click to run in command window})
-{txt}      ({stata "dasp_examples ex_dtcpov_db_02" :example 2: click to run in dialog box})
+{txt}      (Example 2: {stata "dasp_examples ex_dtcpov_02":Run in Command Window} || {stata "dasp_examples ex_dtcpov_db_02":Run in Dialog Box})
 
 
 {p 0 4}{cmd:Example 3:}  The same, with censored incomes and the bootstrap correction.{p_end}
@@ -103,24 +148,50 @@ dtcpov pccon87 pccon89 pccon91 pccon93, pline(1.0) alpha(2.0) hsize(hs) dec(6) c
 sysuse china_rur, clear
 dtcpov pccon87 pccon89 pccon91 pccon93, pline(1.0) alpha(2.0) hsize(hs) dec(6) cbias(boot) cens(yes) nrep(100)
 
-{txt}      ({stata "dasp_examples ex_dtcpov_03"    :example 3: click to run in command window})
-{txt}      ({stata "dasp_examples ex_dtcpov_db_03" :example 3: click to run in dialog box})
-
-{title:Reference(s)}
-{p 4 8} Jalan, Jyotsna, and Martin Ravallion. (1998) "Transient Poverty in Postreform Rural China" Journal of Comparative Economics, 26(2), pp. 338-57{p_end}
-{p 4 8} Jalan, Jyotsna and Martin Ravallion. (2000) "Is Transient Poverty Different? Evidence for Rural China," Journal of Development Studies, Vol. 36(6), August 2000, pp. 82-99{p_end}
-{p 4 8} Duclos, Jean-Yves, Abdelkrim Araar, and John Giles (2010). "Chronic and Transient Poverty: Measurement and Estimation, with
-Evidence from China." Journal of Development Economics, 91(2), 266-277.{p_end}
-{p 4 8} Duclos Jean-Yves, Abdelkrim Araar, and John Giles (2006).
-{browse "https://ideas.repec.org/p/lvl/lacicr/0611.html":Chronic and Transient Poverty: Measurement and Estimation, with evidence from China}, CIRPEE WP-11-06, Universite Laval.{p_end}
+{txt}      (Example 3: {stata "dasp_examples ex_dtcpov_03":Run in Command Window} || {stata "dasp_examples ex_dtcpov_db_03":Run in Dialog Box})
 
 
+{marker results}{...}
+{title:Stored results}
+
+{pstd}
+{cmd:dtcpov} stores in {cmd:r()}:{p_end}
+
+{synoptset 16 tabbed}{...}
+{p2col 5 16 20 2: Scalars}{p_end}
+{synopt:{cmd:r(tfgt)}}the total poverty{p_end}
+{synopt:{cmd:r(cfgt)}}the chronic part{p_end}
+{synopt:{cmd:r(trfgt)}}the transient part{p_end}
+{synopt:{cmd:r(bias)}}with {cmd:cbias()}, the bias{p_end}
+{synopt:{cmd:r(bcfgt)}}with {cmd:cbias()}, the corrected chronic part{p_end}
+{synopt:{cmd:r(btrfgt)}}with {cmd:cbias()}, the corrected transient part{p_end}
+{synopt:{cmd:r(gaanal)}}with {cmd:approach(dag)}, Gamma_1{p_end}
+{synopt:{cmd:r(calpha)}}with {cmd:approach(dag)}, C_alpha{p_end}
+{synopt:{cmd:r(ccfgt)}}with {cmd:approach(dag)} and {cmd:cbias()}, the corrected chronic part{p_end}
+{synopt:{cmd:r(ctrfgt)}}with {cmd:approach(dag)} and {cmd:cbias()}, the corrected transient part{p_end}
+
+
+{marker references}{...}
+{title:References}
+
+{phang}
+Duclos, J.-Y., Araar, A. and Giles, J. (2010). "Chronic and Transient Poverty: Measurement and Estimation, with Evidence from
+China". {it:Journal of Development Economics}, 91(2), 266-277.{p_end}
+
+{phang}
+Jalan, J. and Ravallion, M. (1998). "Transient Poverty in Postreform Rural China". {it:Journal of Comparative Economics},
+26(2), 338-357.{p_end}
+
+{phang}
+Jalan, J. and Ravallion, M. (2000). "Is Transient Poverty Different? Evidence for Rural China".
+{it:Journal of Development Studies}, 36(6), 82-99.{p_end}
+
+
+{marker authors}{...}
 {title:Authors}
-Abdelkrim Araar
-Jean-Yves Duclos
 
+{pstd}
+Abdelkrim Araar and Jean-Yves Duclos{p_end}
 
-{title:Contact}
-If you note any problems, please contact {bf:Abdelkrim Araar:} {browse "mailto:aabd@ecn.ulaval.ca"}
-
-
+{pstd}
+For a problem or a question, write to {browse "mailto:aabd@ecn.ulaval.ca":Abdelkrim Araar}.{p_end}

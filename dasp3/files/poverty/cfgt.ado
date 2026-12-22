@@ -5,7 +5,7 @@ capture program drop cfgt
 program define cfgt, rclass
 version 15
 syntax varlist(min=1) [, HSize(varname) HGroup(varname) ALpha(real 0) TYPE(string) PARTition(string) LRES(int 0) DEC(string) SRES(string) ///
-	CONF(string) LEVEL(real 95) DCI(string) DIF(string) MIN(string) MAX(string) DGRA(int 1) SGRA(string) EGRA(string) *]
+	CONF(string) LEVEL(real 95) DCI(string) DIF(string) POP(string) MIN(string) MAX(string) DGRA(int 1) SGRA(string) EGRA(string) XVAL(string) *]
 /* the observations with a missing value are left out, with a warning; the command then runs on the others */
 qui _dasp_left `varlist' `hsize' `hgroup', count
 if (r(N) > 0) {
@@ -24,6 +24,25 @@ if ("`dci'" == "yes" & "`dif'" != "") {
 }
 _dasp_cvchk, type(`type') types(nor not) dif(`dif') difs(c1) conf(`conf') dci(`dci') level(`level') partition(`partition') min(`min') max(`max')
 local part = r(part)
+* xval(): the curves at given values, with their standard errors, in a table (no graph)
+local xv = ("`xval'" != "")
+if (`xv' & (`lres' == 1 | `"`sres'`sgra'`egra'"' != "")) {
+	di as err "xval() gives a table: lres(), sres(), sgra() and egra() are for the curves"
+	exit 198
+}
+if (`xv') {
+	capture numlist "`xval'", sort`=cond("`type'" == "nor", " range(>0)", "")'
+	if (_rc) {
+		di as err "xval() must be one or more poverty lines`=cond("`type'" == "nor", ", above 0", "")'"
+		exit 198
+	}
+	local xval "`r(numlist)'"
+	if ("`dif'" != "") {
+		di as err "xval() gives the curves at given values; dicfgt gives a difference at a value, with its standard error"
+		exit 198
+	}
+	local dci yes
+}
 if ("`conf'" == "") local conf ts
 if (`alpha' < 0) {
 	di as err "alpha() must be 0 or more"
@@ -42,7 +61,14 @@ if ("`hgroup'" != "") {
 		exit 198
 	}
 }
-if ("`dif'" == "c1" & `K' < 2) {
+* with hgroup(), pop(yes) adds the curve of the population, the first one
+if (!inlist("`pop'", "", "yes", "no")) {
+	di as err "pop(`pop'): yes or no"
+	exit 198
+}
+local withp = ("`hgroup'" != "" & "`pop'" == "yes")
+* the table of xval() has the row of the population, as the other tables
+if ("`dif'" == "c1" & `K' + `withp' < 2) {
 	di as err "dif(c1) needs at least two curves: two variables or more, or the option hgroup()"
 	exit 198
 }
@@ -82,33 +108,72 @@ quietly {
 	local nor = ("`type'" == "nor")
 	local ys ""
 	if ("`dci'" != "yes") {
+		if (`withp') local ys _corypop
 		forvalues k = 1/`K' {
 			local ys `ys' _cory`k'
 		}
-		mata: _dk_cvfgt(tokens("`varlist'"), "`fw'", "`hgroup'", `min', `max', `alpha', `nor', `part')
+		mata: _dk_cvfgt(tokens("`varlist'"), "`fw'", "`hgroup'", `min', `max', `alpha', `nor', `part', `withp')
 		drop _all
 		mata: _dk_tovars(tokens("_corx `ys'"))
 	}
 	else {
 		_dasp_df
 		local tt = invttail(r(N_units) - r(N_strata), (100 - `level')/100/cond("`conf'" == "ts", 2, 1))
+		local npts = `part' + 1
+		local atarg ""
+		if (`xv') {
+			tempname AT
+			matrix `AT' = (`=subinstr("`xval'", " ", "\", .)')
+			local npts : word count `xval'
+			local atarg `", st_matrix("`AT'")"'
+		}
 		tempvar h y
 		gen double `h' = `hs'
 		gen double `y' = `1'
 		local low ""
 		local upp ""
+		if (`withp') {
+			tempname Mpop
+			mata: _dk_svfgt("`y'", "`h'", "", "", `min', `max', `alpha', `nor', `tt', "`Mpop'", `npts'`atarg')
+			local ys _corypop
+			if ("`conf'" != "ub") local low _corylpop
+			if ("`conf'" != "lb") local upp _coryupop
+		}
 		forvalues k = 1/`K' {
 			if ("`hgroup'" != "") replace `h' = `hs'*(`hgroup' == `:word `k' of `gl'')
 			else replace `y' = ``k''
 			tempname M`k'
-			mata: _dk_svfgt("`y'", "`h'", "", "", `min', `max', `alpha', `nor', `tt', "`M`k''", `=`part' + 1')
+			mata: _dk_svfgt("`y'", "`h'", "", "", `min', `max', `alpha', `nor', `tt', "`M`k''", `npts'`atarg')
 			local ys `ys' _cory`k'
 			if ("`conf'" != "ub") local low `low' _coryl`k'
 			if ("`conf'" != "lb") local upp `upp' _coryu`k'
 		}
+		if (`xv') {
+			local ms ""
+			local nms ""
+			forvalues k = 1/`K' {
+				local ms `ms' `M`k''
+				local nms `"`nms' `"`n`k''"'"'
+			}
+			if (`withp') {
+				local ms `Mpop' `ms'
+				local nms `"`"Population"' `nms'"'
+			}
+			noi _dasp_xvtab `ms', names(`nms') values(`xval') xname(z) what(`=cond(`nor' | `alpha' == 0, "FGT", "Not normalised FGT")'(z, `=uchar(945)' = `alpha')) title(FGT curves) group(`hgroup') ///
+				`=cond(`withp', "pop", "")' hsize(`hsize') level(`level') conf(`conf') dec(`dec') 
+			return add
+			exit
+		}
 		drop _all
 		set obs `=`part' + 1'
 		gen double _corx = `min' + (_n - 1)*((`max' - `min')/`part')
+		if (`withp') {
+			mata: _dk_tosv("`Mpop'", "_z")
+			rename _z2 _corypop
+			if ("`conf'" != "ub") rename _z4 _corylpop
+			if ("`conf'" != "lb") rename _z5 _coryupop
+			drop _z*
+		}
 		forvalues k = 1/`K' {
 			tempname Z
 			mata: _dk_tosv("`M`k''", "_z")
@@ -119,25 +184,34 @@ quietly {
 		}
 	}
 	if ("`dif'" == "c1") {
-		forvalues k = `K'(-1)1 {
-			replace _cory`k' = _cory`k' - _cory1
+		* each curve minus the first one: the population, or the first group
+		tempvar b
+		gen double `b' = `=cond(`withp', "_corypop", "_cory1")'
+		foreach v of local ys {
+			replace `v' = `v' - `b'
 		}
+		drop `b'
 	}
 	label variable _corx "Poverty line (z)"
+	if (`withp') {
+		label variable _corypop `"`=cond("`dif'" == "c1", "No difference", "Population")'"'
+		capture label variable _corylpop "Population: lower bound"
+		capture label variable _coryupop "Population: upper bound"
+	}
 	forvalues k = 1/`K' {
 		label variable _cory`k' `"`n`k''"'
-		if ("`dif'" == "c1") label variable _cory`k' `"`=cond(`k' == 1, "No difference", `"`=cond(`K' > 2, `"`n`k''"', `"FGT_`n`k'' - FGT_`n1'"')'"')'"'
+		if ("`dif'" == "c1") label variable _cory`k' `"`=cond(`k' == 1 & !`withp', "No difference", `"`=cond(`K' + `withp' > 2, `"`n`k''"', `"FGT_`n`k'' - FGT_`=cond(`withp', "Population", "`n1'")'"')'"')'"'
 		capture label variable _coryl`k' `"`n`k'': lower bound"'
 		capture label variable _coryu`k' `"`n`k'': upper bound"'
 	}
 }
-local title "FGT curve`=cond(`K' > 1, "s", "")' (α = `alpha')"
+local title "FGT curve`=cond(`K' + `withp' > 1, "s", "")' (α = `alpha')"
 local ytitle "`=cond(`nor' | `alpha' == 0, "FGT", "Not normalised FGT")'(z, α = `alpha')"
 local lines `ys'
 local ref ""
 local sub ""
 if ("`dif'" == "c1") {
-	if (`K' > 2) local sub `"subtitle("each curve minus the one of `n1'")"'
+	if (`K' + `withp' > 2) local sub `"subtitle("each curve minus the one of `=cond(`withp', "the population", "`n1'")'")"'
 	local title "Difference between FGT curves (α = `alpha')"
 	local ytitle "Difference"
 	gettoken ref lines : ys
@@ -146,7 +220,7 @@ if ("`dif'" == "c1") {
 if (`lres' == 1) _dasp_cvlist `lines', x(_corx) low(`low') upp(`upp') level(`level') dec(`dec')
 if (`dgra' != 0 | `"`sgra'`egra'"' != "") {
 	_dasp_curve `lines', x(_corx) title("`title'") `sub' ytitle("`ytitle'") xtitle("Poverty line (z)") min(`min') max(`max') `ref' ///
-		low(`low') upp(`upp') conf(`conf') level(`level') `=cond(`alpha' == 0 & `part' == 0, "stair", "")' `=cond(`nomax', "xlab(#6)", "")' sgra(`"`sgra'"') egra(`"`egra'"') opts(`options')
+		low(`low') upp(`upp') conf(`conf') level(`level') `=cond(`withp' & "`dif'" == "", "pop", "")' `=cond(`alpha' == 0 & `part' == 0, "stair", "")' `=cond(`nomax', "xlab(#6)", "")' sgra(`"`sgra'"') egra(`"`egra'"') opts(`options')
 }
 return scalar points = _N
 return scalar min = `min'

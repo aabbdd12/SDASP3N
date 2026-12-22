@@ -1,165 +1,240 @@
 {smcl}
-{* August 2021}{...}
+{* 22dec2026}{...}
 {hline}
-{hi:DASP 3.10 : Distributive Analysis Stata Package}{right:{bf:PEP}}
-help for {hi:dipov }{right:Dialog box:  {bf:{dialog dipov}}}
+{hi:DASP 3.10: Distributive Analysis Stata Package}{right:{bf:PEP}}
+help for {hi:dipov}{right:Dialog box: {bf:{dialog dipov}}}
 {hline}
 
-{title: Differences between poverty indices} 
+{title:Title}
 
-{p 8 10}{cmd:dipov}  {it:varlist}  {cmd:,} [ 
-{cmd:FILE1(}{it:string}{cmd:)}  
-{cmd:FILE2(}{it:string}{cmd:)} 
-{cmd:HSIZE1(}{it:string}{cmd:)}  
-{cmd:HSIZE2(}{it:string}{cmd:)} 
-{cmd:COND1(}{it:string}{cmd:)}  
-{cmd:COND2(}{it:string}{cmd:)}  
-{cmd:HGroup(}{it:varlist}{cmd:)} 
-{cmd:INDEX(}{it:string}{cmd:)}
-{cmd:ALpha(}{it:real}{cmd:)}
-{cmd:PLINE1(}{it:real}{cmd:)} 
-{cmd:OPL1(}{it:string}{cmd:)} 
-{cmd:PROP1(}{it:real}{cmd:)}
-{cmd:PERC1(}{it:real}{cmd:)}
-{cmd:PLINE2(}{it:real}{cmd:)}  
-{cmd:OPL2(}{it:string}{cmd:)} 
-{cmd:PROP2(}{it:real}{cmd:)}
-{cmd:PERC2(}{it:real}{cmd:)} 
-{cmd:TYPE(}{it:string}{cmd:)} 
-{cmd:LEVEL(}{it:real}{cmd:)}
-{cmd:CONF(}{it:string}{cmd:)}
-{cmd:TEST(}{it:real}{cmd:)}
- {cmd:DGRA(}{it:int}{cmd:)} {cmd:SRES(}{it:string}{cmd:)} {cmd:SGRA(}{it:string}{cmd:)} {cmd:EGRA(}{it:string}{cmd:)} {cmd:GCOL(}{it:string}{cmd:)} {cmd:INTErval} {cmd:KEEPorder} {cmd:noVALues}
-]
+{p2colset 5 14 16 2}{...}
+{p2col:{bf:dipov} {hline 2}}The difference between the poverty indices of two distributions{p_end}
+{p2colreset}{...}
 
-{p}where {p_end}
 
-{p 8 8} {cmd:varlist} is a list of two variables of welfare (variable of welfare of the first distribution followed by that of the second distribution).  {p_end}
+{marker syntax}{...}
+{title:Syntax}
 
-{title:Version} 15.0 and higher.
+{p 8 14 2}
+{cmd:dipov} {it:var1} {it:var2} [{cmd:,} {it:options}]
 
+{p 4 4 2}
+{it:var1} is the living standard of the first distribution, {it:var2} that of the second one.{p_end}
+
+{synoptset 30 tabbed}{...}
+{synopthdr}
+{synoptline}
+{syntab:The two distributions}
+{synopt:{opt file1(name)}}the first distribution: a Stata file or an open frame; default: the data in memory{p_end}
+{synopt:{opt file2(name)}}the second distribution, in the same way{p_end}
+{synopt:{opt hs:ize1(varname)}}the size of the household, in the first distribution{p_end}
+{synopt:{opt hs:ize2(varname)}}the size of the household, in the second distribution{p_end}
+{synopt:{opt cond1(exp)}}only the households of the first distribution for which the condition is true{p_end}
+{synopt:{opt cond2(exp)}}the same for the second distribution{p_end}
+{synopt:{opt hg:roup(varlist)}}one or several variables of groups, common to the two distributions{p_end}
+
+{syntab:The index}
+{synopt:{opt index(fgt|ede|watts|sst)}}the family of the index; default {cmd:index(fgt)}{p_end}
+{synopt:{opt al:pha(#)}}the parameter of FGT and EDE; default {cmd:alpha(0)}{p_end}
+{synopt:{opt type(nor|not)}}FGT and EDE: normalised by the line, the default, or not{p_end}
+
+{syntab:The poverty lines}
+{synopt:{opt pline1(#|varname)}}the line of the first distribution: a value, or a variable{p_end}
+{synopt:{opt pline2(#|varname)}}the line of the second distribution{p_end}
+{synopt:{opt opl1(mean|median|quantile)}}or a relative line, for the first distribution{p_end}
+{synopt:{opt opl2(mean|median|quantile)}}or a relative line, for the second distribution{p_end}
+{synopt:{opt prop1(#)}, {opt prop2(#)}}the share of the mean or of the quantile, in %; default 50{p_end}
+{synopt:{opt perc1(#)}, {opt perc2(#)}}the percentile of {cmd:opl(quantile)}; default 0.4{p_end}
+
+{syntab:The confidence interval and the test}
+{synopt:{opt level(#)}}the confidence level, in %; default {cmd:level(95)}{p_end}
+{synopt:{opt conf(ts|lb|ub)}}two-sided, the default, lower bound only, or upper bound only{p_end}
+{synopt:{opt test(#)}}test that the difference is equal to this value{p_end}
+
+{syntab:The graph}
+{synopt:{opt dgra(1|2|3)}}points with their intervals, horizontal bars or vertical bars; default: no graph{p_end}
+{synopt:{opt inte:rval}}with the bars, the confidence intervals too{p_end}
+{synopt:{opt keep:order}}the groups in the order of their codes{p_end}
+{synopt:{opt noval:ues}}without the numbers at the right of the intervals{p_end}
+{synopt:{opt gcol(colours)}}the colours: soft, the default, vivid or gray, and their intensity{p_end}
+{synopt:{opt sres(filename)}}keep the estimates in a Stata file, for {help indgraph}{p_end}
+{synopt:{opt sgra(filename)}}save the graph (*.gph){p_end}
+{synopt:{opt egra(filename)}}export the graph: fig.png, fig.pdf, fig.eps...{p_end}
+
+{syntab:The results}
+{synopt:{opt dec(#)}}the decimals; default 4{p_end}
+{synopt:{opt dec1(#)}}the decimals of the estimates and of their intervals{p_end}
+{synopt:{opt dec2(#)}}the decimals of the standard errors{p_end}
+{synopt:{opt xfil(filename)}}save the table in an Excel file{p_end}
+{synopt:{opt xshe(name)}}the sheet of the Excel file; default {cmd:xshe(Table 01)}{p_end}
+{synopt:{opt modrep(replace|modify)}}write a new Excel file, the default, or add a sheet{p_end}
+{synopt:{opt inisave(filename)}}save the dialog box in a file{p_end}
+{synoptline}
+{p 4 6 2}The sampling weight of each distribution comes from {help svyset}.{p_end}
+
+
+{marker description}{...}
 {title:Description}
- {p}{cmd:dipov}: To estimate the difference between poverty indices: {p_end}
- 
-{p 4 8}{inp:- FGT index.}{p_end}
-{p 4 8}{inp:- Normalised FGT index.}{p_end}
-{p 4 8}{inp:- EDE-FGT indices.}{p_end}
-{p 4 8}{inp:- Normalised EDE-FGT index.}{p_end}
-{p 4 8}{inp:- Watts poverty index.}{p_end}
-{p 4 8}{inp:- Sen-Shorrocks-Thon poverty indices.}{p_end}
- 
 
-{title:Remarks:}
-{p 4 6}{inp:1- Differences between FGT poverty indices}  Users should set their surveys' sampling design before using this module 
- (and save their data files). If the sampling design is not set, simple random sampling (SRS) will be automatically assigned 
-by default. {p_end}
- {p 4 6}{inp:2- For each of the two distributions, users can use the data file currently in memory or a stored data file.} {p_end}
+{pstd}
+Has poverty fallen since the last survey? Is it higher in one region than in another? What would it be with a transfer? Each
+question compares two distributions. {cmd:dipov} estimates the poverty index of each one, their difference, and the standard
+error and the confidence interval of this difference. The indices are those of {help ipov}: FGT, EDE-FGT, Watts and
+Sen-Shorrocks-Thon.{p_end}
 
-{title:Common options:}
+{pstd}
+{bf:Two samples or one?} When the two distributions come from two surveys, the errors of the two estimates are independent,
+and their variances add up. When they come from the same households (their incomes before and after a policy, or two groups of
+one survey), the two estimates move together from one sample to the next, and {cmd:dipov} takes their covariance into account.
+The user does not choose: {cmd:dipov} looks at where the data come from.{p_end}
 
-{p 0 4} {cmdab:file1}    The data of the first distribution: a stored file, or the name of an open frame (Stata 16 or higher). By default, the data in memory are used as they are, with the changes that are not saved. {p_end}
-
-{p 0 4} {cmdab:file2}    The data of the second distribution: a stored file, or the name of an open frame (Stata 16 or higher). By default, the data in memory are used as they are, with the changes that are not saved. {p_end}
-
-{p 0 4} {cmdab:hsize1}    Household size for the first distribution. For example, to compute poverty at the individual level, one will want to weight household-level observations by household size (in
-addition to sampling weights, best set in survey design).{p_end}
-
-{p 0 4} {cmdab:hsize2}    Household size for the second distribution. For example, to compute poverty at the individual level, one will want to weight household-level observations by household size
-(in addition to sampling weights, best set in survey design). {p_end}
-
-{p 0 4} {cmdab:pline1}    To set the poverty line for the first distribution  (value or varname). {p_end}
-
-{p 0 4} {cmdab:pline2}    To set the poverty line for the second distribution  (value or varname). {p_end}
-
-{p 0 4} {cmdab:cond1}    To set a logical expression that will capture a socio-demographic group for the first distribution (for example, zone==3). See the help for {help operator}. {p_end}
-
-{p 0 4} {cmdab:cond2}    To set a logical expression that will capture a socio-demographic group for the second distribution (for example, zone==2 & education==5). See the help for {help operator}.{p_end}
-
-{p 0 4} {cmdab:hgroup}   Variable(s) that captures a socio-demographic group. For example, this variable could equal 1 for rural households and 2 for urban ones. The variable must be in the data of
-the two distributions, with the same codes. 
-                         Note that one can indicate more than one group variable. For instance: hgroup(gse sex zone).  {p_end}
-						 
-{p 0 4} {cmdab:level}     To set the confidence level of the confidence interval to be produced.{p_end}
-
-{p 0 4} {cmdab:conf}     To set the type of confidence interval desired: "ts" for two-sided, "lb" for lower-bounded and "ub" for upper-bounded.{p_end}
-
-{p 0 4} {cmdab:test}   To test if the difference is equal to a given value. For instance, test(0.03). {p_end}
+{pstd}
+Section 3.2 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=28":DASP 3.10 manual} gives the
+method and the examples.{p_end}
 
 
+{marker options}{...}
+{title:Options}
 
-{p 0 4} {cmdab:index}  To indicate the desired poverty index (by default, index(fgt)): {p_end}
+{dlgtab:The two distributions}
 
-{p 3 4} {cmdab:fgt:  }  The FGT poverty index. {p_end}
-{p 3 4} {cmdab:ede:  }  The equally-distributed-equivalent (EDE) index. {p_end}
-{p 3 4} {cmdab:watts:}  The Watts poverty index. {p_end}
-{p 3 4} {cmdab:sst:  }  The Sen-Shorrocks-Thon index. {p_end}
+{phang}
+{opt file1(name)} gives the data of the first distribution: a Stata file, or the name of an open frame (Stata 16 or higher).
+By default, the data in memory, as they are, with the changes that are not saved.{p_end}
+
+{phang}
+{opt file2(name)} gives the data of the second distribution, in the same way.{p_end}
+
+{phang}
+{opt hsize1(varname)} and {opt hsize2(varname)} are the sizes of the households in each distribution: the indices are then
+those of the persons.{p_end}
+
+{phang}
+{opt cond1(exp)} and {opt cond2(exp)} keep only the households for which the condition is true, for example {cmd:cond1(sex==1)}
+and {cmd:cond2(sex==2)}: the two groups of one survey. See {help operator}.{p_end}
+
+{phang}
+{opt hgroup(varlist)} gives one row for each group, and a last row for the population. The variables must be in the data of the
+two distributions, with the same codes. Several variables give the groups of each one in turn: {cmd:hgroup(sex zone)}.{p_end}
+
+{dlgtab:The index}
+
+{phang}
+{opt index(fgt|ede|watts|sst)} is the family of the index: {cmd:fgt}, the default, {cmd:ede}, {cmd:watts} or {cmd:sst}.{p_end}
+
+{phang}
+{opt alpha(#)} is the parameter of the FGT and EDE indices, 0 or more; 0 by default. With {cmd:index(ede)}, it must be greater
+than 0.{p_end}
+
+{phang}
+{opt type(nor|not)}: with {cmd:nor}, the default, the gap of a poor person is divided by the line; with {cmd:not}, it is
+not.{p_end}
+
+{dlgtab:The poverty lines}
+
+{phang}
+{opt pline1(#|varname)} and {opt pline2(#|varname)} are the poverty lines of the two distributions: a value, or a variable
+when the line is not the same for everyone.{p_end}
+
+{phang}
+{opt opl1(mean|median|quantile)} and {opt opl2(mean|median|quantile)} give relative lines instead, for the FGT and EDE indices:
+a share of the mean, of the median or of a quantile of the distribution. The sampling error of an estimated line enters the
+standard error.{p_end}
+
+{phang}
+{opt prop1(#)} and {opt prop2(#)} are these shares, in percent: 50 by default.{p_end}
+
+{phang}
+{opt perc1(#)} and {opt perc2(#)} are the percentiles of {cmd:opl(quantile)}, between 0 and 1: 0.4 by default.{p_end}
+
+{dlgtab:The confidence interval and the test}
+
+{phang}
+{opt level(#)} is the confidence level, in percent: 95 by default.{p_end}
+
+{phang}
+{opt conf(ts|lb|ub)} is the kind of interval: two-sided, the default, with a lower bound only, or with an upper bound
+only.{p_end}
+
+{phang}
+{opt test(#)} tests that the difference is equal to this value, for example {cmd:test(0)}: the statistic and its
+probability are shown under the table.{p_end}
+
+{dlgtab:The graph}
+
+{phang}
+{opt dgra(1|2|3)} draws the differences: 1, a point and a line, the difference and its confidence interval; 2, horizontal
+bars; 3, vertical bars. With groups, the population is drawn apart. By default, no graph.{p_end}
+
+{phang}
+{opt interval} draws the confidence intervals on the bars too, with {cmd:dgra(2)} or {cmd:dgra(3)}.{p_end}
+
+{phang}
+{opt keeporder} draws the groups in the order of their codes. By default, the largest difference comes first.{p_end}
+
+{phang}
+{opt novalues} draws the intervals without the numbers at their right.{p_end}
+
+{phang}
+{opt gcol(colours)} sets the colours: {cmd:soft}, the default, {cmd:vivid}, or {cmd:gray} for printing, and their intensity
+from 1 to 100: {cmd:gcol(soft 60)}.{p_end}
+
+{phang}
+{opt sres(filename)} keeps the estimates in a Stata file, for {help indgraph}.{p_end}
+
+{phang}
+{opt sgra(filename)} saves the graph in the format of Stata (*.gph); {opt egra(filename)} exports it in the format of the
+extension of the file: fig.png, fig.pdf or fig.eps.{p_end}
+
+{pstd}
+With a graph, the options of {help twoway} are accepted, for example {cmd:title()}.{p_end}
+
+{dlgtab:The results}
+
+{phang}
+{opt dec(#)} sets the number of decimals of the table: 4 by default. {opt dec1(#)} sets those of the estimates and of their
+confidence intervals, {opt dec2(#)} those of the standard errors.{p_end}
+
+{phang}
+{opt xfil(filename)} saves the table in an Excel file (*.xlsx), in the sheet {opt xshe(name)}: {cmd:Table 01} by default.
+{opt modrep(modify)} adds the sheet to an existing file; {cmd:modrep(replace)}, the default, writes a new file.{p_end}
+
+{phang}
+{opt inisave(filename)} saves the information of the dialog box in this file; its button {it:Load} reads it again.{p_end}
 
 
-{title:Options of the graph:}
+{marker remarks}{...}
+{title:Remarks}
 
-{p 2 8} {cmd:dgra}   The type of the graph of the differences: 1 for a point and a line, the difference and its confidence interval; 2 for horizontal bars; 3 for vertical bars. With groups, the
-population is apart. By default, no graph. {p_end}
+{pstd}
+The sampling design of each distribution comes from {help svyset}, in its own data. Without {cmd:svyset}, each observation has
+the same weight and the sample is a simple random sample. When only one of the two distributions has a sampling design, a
+warning is given: type {cmd:svyset} in each file before the comparison.{p_end}
 
-{p 2 8} {cmd:interval}   With dgra(2) or dgra(3), the confidence intervals are drawn on the bars too. {p_end}
-
-{p 2 8} {cmd:sres}   To keep the estimates in a Stata file, indicate its name. The command {help indgraph} compares several of these files in one graph, for example two years. {p_end}
-
-{p 2 8} {cmd:sgra}   To save the graph in Stata format (*.gph), indicate the name of the file. {p_end}
-
-{p 2 8} {cmd:egra}   To export the graph (*.png, *.pdf, *.eps...), indicate the name of the file. {p_end}
-
-{p 2 8} {cmd:gcol}   The colours: gcol(soft), by default; gcol(vivid); or gcol(gray), for printing. A number from 1 to 100 is their intensity, and 100 the full colour: gcol(soft 60), or gcol(60) for the vivid colours. {p_end}
-
-{p 2 8} {cmd:keeporder}   The groups in the order of their codes. By default, the largest estimate comes first. {p_end}
-
-{p 2 8} {cmd:novalues}   Without the numbers at the right of the intervals. {p_end}
-
-{p 2 4} With a graph, the options of {help twoway} are accepted, for example title() or ytitle(). {p_end}
-
-{title:Specific index options:}
-{p 0 4} {cmdab:FGT indices} {p_end}
-
-{p 0 4} {cmdab:alpha}    To set the FGT parameter (alpha). By default, alpha=0.   {p_end}
+{pstd}
+An observation with a missing value in a variable of the command is left out, with a message that gives the number of
+observations left out.{p_end}
 
 
-{p 0 4} {cmdab:opl1}    To set the poverty line as a proportion of the mean "mean", the median "median" or the quantile "quantile" for the first distribution. {p_end}
+{marker examples}{...}
+{title:Examples}
 
-{p 0 4} {cmdab:prop1}    To set the value to be used as the proportion of the mean or quantile for the first distribution. {p_end}
-
-{p 0 4} {cmdab:perc1}    To set the percentile to be used if the option "quantile" is selected in option "opl1" for the first distribution. {p_end}
-
-
-{p 0 4} {cmdab:opl2}    To set the poverty line as a proportion of the mean "mean", the median "median" or the quantile "quantile" for the second distribution. {p_end}
-
-{p 0 4} {cmdab:prop2}    To set the value to be used as the proportion of the mean or quantile for the second distribution. {p_end}
-
-{p 0 4} {cmdab:perc2}    To set the percentile to be used if the option "quantile" is selected in option "opl2" for the second distribution. {p_end}
-
-{p 0 4} {cmdab:type}  To estimate non-normalised FGT (not normalised by the poverty line), select the option "not".  {p_end}
-
-
-
-{p 4 10 2}
-NOTE: All the examples illustrated in the present and in the following sections
-      can be run by clicking on the blue hyperlinks.
-
+{p 4 4 2}Each example runs by a click on the blue links under it: in the Command window, or in the dialog box filled with the same options.{p_end}
 
 {p 0 4}   {cmd:Example 1:}  Estimating the  difference in FGT0 indices between male- (sex=1) and female-headed households (sex=2). {p_end}
 
-sysuse bkf98I, replace
+sysuse bkf98I, clear
 dipov exppc exppc, hsize1(size) cond1(sex==1) hsize2(size) cond2(sex==2) pline1(60000) pline2(60000) alpha(0) inisave(myexample) index(fgt)
 
-{txt}      ({stata "dasp_examples ex_dipov_01"    :example 1: click to run in command window})
-{txt}      ({stata "dasp_examples ex_dipov_db_01 ":example 1: click to run in dialog box})
+{txt}      (Example 1: {stata "dasp_examples ex_dipov_01":Run in Command Window} || {stata "dasp_examples ex_dipov_db_01":Run in Dialog Box})
 
 
 
 {p 0 4}  {cmd:Example 2:}  Estimating the difference in FGT0 indices between 1994 and 1998, with a poverty line of 60,000 in 1994 and the variable pline in 1998. {p_end}
 
-sysuse bkf98I.dta , replace
+sysuse bkf98I.dta, clear
 dipov exppc exppc, file1(https://aabbdd12.github.io/SDASP3N/dasp3/examples/data/bkf94I.dta) hsize1(size) hsize2(size) pline1(60000) pline2(pline) alpha(0) inisave(myexample) index(fgt)
-{txt}      ({stata "dasp_examples ex_dipov_02"    :example 2: click to run in command window})
-{txt}      ({stata "dasp_examples ex_dipov_db_02 ":example 2: click to run in dialog box})
+{txt}      (Example 2: {stata "dasp_examples ex_dipov_02":Run in Command Window} || {stata "dasp_examples ex_dipov_db_02":Run in Dialog Box})
 
 
 {p 0 4}  {cmd:With a graph:}  The results of the groups, in a graph. {p_end}
@@ -167,10 +242,23 @@ dipov exppc exppc, file1(https://aabbdd12.github.io/SDASP3N/dasp3/examples/data/
 dipov exppc exppcz, file1(data94) file2(data98) hsize1(size) hsize2(size) pline1(41099) pline2(41099) hgroup(gse) dgra(2)
 
 
+{marker references}{...}
+{title:References}
+
+{phang}
+Duclos, J.-Y. and Araar, A. (2006). {it:Poverty and Equity: Measurement, Policy and Estimation with DAD}. New York: Springer;
+Ottawa: International Development Research Centre.{p_end}
+
+{phang}
+Foster, J., Greer, J. and Thorbecke, E. (1984). "A Class of Decomposable Poverty Measures". {it:Econometrica}, 52(3),
+761-776.{p_end}
+
+
+{marker authors}{...}
 {title:Authors}
-Abdelkrim Araar
-Jean-Yves Duclos
 
+{pstd}
+Abdelkrim Araar and Jean-Yves Duclos{p_end}
 
-{title:Contact}
-If you note any problems, please contact {bf:Abdelkrim Araar:} {browse "mailto:aabd@ecn.ulaval.ca"}
+{pstd}
+For a problem or a question, write to {browse "mailto:aabd@ecn.ulaval.ca":Abdelkrim Araar}.{p_end}

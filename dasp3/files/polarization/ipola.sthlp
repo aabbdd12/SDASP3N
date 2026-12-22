@@ -1,140 +1,261 @@
 {smcl}
-{* August 2021}{...}
+{* 22dec2026}{...}
 {hline}
-{hi:DASP 3.10 : Distributive Analysis Stata Package}{right:{bf:PEP}}
-help for {hi:ipola }{right:Dialog box:  {bf:{dialog ipola}}}
+{hi:DASP 3.10: Distributive Analysis Stata Package}{right:{bf:PEP}}
+help for {hi:ipola}{right:Dialog box: {bf:{dialog ipola}}}
 {hline}
-{title: Polarization Indices} 
-{p 8 10}{cmd:ipola}  {it:varlist}  {cmd:,}
-[ 
-{cmd:ALpha(}{it:real}{cmd:)}  
-{cmd:FAST(}{it:int}{cmd:)} 
-{cmd:BAND(}{it:real}{cmd:)} 
-{cmd:NG(}{it:int}{cmd:)} 
-{cmd:Beta(}{it:real}{cmd:)}  
-{cmd:NITR(}{it:int}{cmd:)}  
-{cmd:PRCS(}{it:real}{cmd:)}   
-{cmd:GNumber(}{it:int}{cmd:)} 
-{cmd:HSize(}{it:varname}{cmd:)} 
-{cmd:HGroup(}{it:varname}{cmd:)} 
-{cmd:INDEX(}{it:string}{cmd:)} 
-{cmd:LEVEL(}{it:real}{cmd:)}
-{cmd:CONF(}{it:string}{cmd:)} 
-{cmd:DEC(}{it:int}{cmd:)} 
-{cmd:INISAVE(}{it:string}{cmd:)}
- {cmd:DGRA(}{it:int}{cmd:)} {cmd:SRES(}{it:string}{cmd:)} {cmd:SGRA(}{it:string}{cmd:)} {cmd:EGRA(}{it:string}{cmd:)} {cmd:GCOL(}{it:string}{cmd:)} {cmd:INTErval} {cmd:KEEPorder} {cmd:noVALues}
-]
- 
 
-{p}where {p_end}
-{p 8 8} {cmd:varlist} is a list of variables. With hgroup(), and with the indices egr and ip, write one variable. {p_end}
+{title:Title}
+
+{p2colset 5 14 16 2}{...}
+{p2col:{bf:ipola} {hline 2}}Polarization indices{p_end}
+{p2colreset}{...}
 
 
-{title:Version} 15.0 and higher.
+{marker syntax}{...}
+{title:Syntax}
 
+{p 8 14 2}
+{cmd:ipola} {varlist} [{cmd:,} {it:options}]
+
+{p 4 4 2}
+{it:varlist} is one or several variables of welfare, for example the expenditure per person. With {cmd:hgroup()}, give one
+variable only.{p_end}
+
+{synoptset 24 tabbed}{...}
+{synopthdr}
+{synoptline}
+{syntab:The persons}
+{synopt:{opth hs:ize(varname)}}size of the household; the index then counts persons{p_end}
+{synopt:{opth hg:roup(varname)}}the variable of the groups; needed with {cmd:index(ip)}{p_end}
+
+{syntab:The index}
+{synopt:{opt index(der|fw|egr|ip)}}the index; default {cmd:index(der)}{p_end}
+{synopt:{opt al:pha(#)}}the weight of the identification; default 0.5, or 1 with {cmd:index(egr)}{p_end}
+{synopt:{opt band(#)}}with {cmd:der} and {cmd:ip}, the bandwidth, as a share of the mean; default: the rule{p_end}
+{synopt:{opt ng(#)}}with {cmd:egr}, the number of groups; default 4{p_end}
+{synopt:{opt b:eta(#)}}with {cmd:egr}, the weight of the error; default 1{p_end}
+{synopt:{opt nitr(#)}}with {cmd:egr}, the largest number of iterations; default 16{p_end}
+{synopt:{opt prcs(#)}}with {cmd:egr}, the precision that stops the iterations; default 0.000001{p_end}
+{synopt:{opt gn:umber(#)}}with {cmd:egr} and {cmd:hgroup()}, the code of one group, to estimate this group only{p_end}
+
+{syntab:The confidence interval}
+{synopt:{opt level(#)}}the confidence level, in %; default 95{p_end}
+{synopt:{opt conf(ts|lb|ub)}}two-sided, the default, lower bound only, upper bound only{p_end}
+
+{syntab:The graph}
+{synopt:{opt dgra(1|2|3)}}with {cmd:der} and {cmd:fw}, draw the estimates: points with their intervals, horizontal or vertical
+bars{p_end}
+{synopt:{opt inte:rval}}with the bars, the confidence intervals too{p_end}
+{synopt:{opt sres(filename)}}keep the estimates in a Stata file, for {help indgraph}{p_end}
+{synopt:{opt sgra(filename)}}save the graph{p_end}
+{synopt:{opt egra(filename)}}export the graph as an image{p_end}
+{synopt:{opt gcol(soft|vivid|gray #)}}the colours, and their intensity from 1 to 100; default {cmd:soft}{p_end}
+{synopt:{opt keep:order}}the groups in the order of their codes; default: the largest first{p_end}
+{synopt:{opt noval:ues}}without the numbers at the right of the intervals{p_end}
+
+{syntab:The results}
+{synopt:{opt dec(#)}}the number of decimals; default 6{p_end}
+{synopt:{opt inisave(filename)}}save the dialog box; its button {it:Load} reads it again{p_end}
+{synoptline}
+{p 4 6 2}The sampling weight comes from {help svyset}.{p_end}
+
+
+{marker description}{...}
 {title:Description}
- {p}{cmd:Polarization indices}  Users should set their surveys' sampling design before using this module 
- (and save their data files). If the sampling design is not set, simple random sampling (SRS) will be automatically assigned 
-by default. With {cmd:ipola}, the following polarization indices will be estimated, with their standard errors (except for the index of Esteban, Gradin and Ray): {p_end}
 
-{p 4 8}{inp:- Duclos, Esteban and Ray index of polarization (2004).}{p_end}
-{p 4 8}{inp:- Foster and Wolfson (1992).}{p_end}
-{p 4 8}{inp:- Esteban, Gradin and Ray (1999).}{p_end}
-{p 4 8}{inp:- Permanyer (2008): social polarization.}{p_end}
-  
-{title:Common options:}
+{pstd}
+{cmd:ipola} gives four indices of polarization: the one of Duclos, Esteban and Ray, the one of Foster and Wolfson, the one of
+Esteban, Gradín and Ray, and the index of social polarization of Permanyer. Polarization rests on two feelings:{p_end}
 
-{p 0 4} {cmdab:hsize}   Household size. For example, to compute polarization at the individual level, one will want to weight household-level observations by household size (in addition to sampling
-weights, best set in survey design). {p_end}
+{phang2}
+{bf:Identification.} A person feels close to those who have about the same income. The more they are, the stronger the
+feeling.{p_end}
 
-{p 0 4} {cmdab:hgroup}  Variable that captures a socio-demographic group. For example, this variable could equal 1 for rural households and 2 for urban ones. When this option is used, the associated
-varlist should contain only one variable. With the index egr, the index of every group is estimated, then that of the population. {p_end}
+{phang2}
+{bf:Alienation.} A person feels far from those who have another income. The larger the gap, the stronger the feeling.{p_end}
 
-{p 0 4} {cmdab:level}   To set the confidence level of the confidence interval to be produced. {p_end}
+{pstd}
+Polarization needs the two together: groups that are united inside, and far from each other. Inequality uses only the second one.
+So a change can reduce inequality and increase polarization. Which index?{p_end}
 
-{p 0 4} {cmdab:conf}     To set the type of confidence interval desired: "ts" for two-sided, "lb" for lower-bounded and "ub" for upper-bounded.{p_end}
+{p2colset 8 46 48 2}{...}
+{p2col:{bf:The question}}{bf:The index}{p_end}
+{p2col:Is there a middle class?}{cmd:index(fw)}: two halves, around the median{p_end}
+{p2col:Are there blocks in the distribution?}{cmd:index(der)}: the density finds them{p_end}
+{p2col:How far are the poor, the middle and the rich?}{cmd:index(egr) ng(3)}: the number of groups is chosen{p_end}
+{p2col:Do the groups of the society oppose each other?}{cmd:index(ip) hgroup()}: the groups are in the data{p_end}
+{p2colreset}{...}
 
-{p 0 4} {cmdab:dec}    To set the number of decimals used in the display of results. {p_end}
-
-
-{p 0 4} {cmdab:index}  To indicate the desired polarization index. By default, der. {p_end}
-
-{p 3 4}  {cmdab:der:}  Duclos, Esteban and Ray index of polarization (2004).{p_end}
-{p 3 4}  {cmdab:fw:}  Foster and Wolfson (1992).{p_end}
-{p 3 4}  {cmdab:egr:}  Esteban, Gradin and Ray (1999).{p_end}
-{p 3 4}  {cmdab:ip:}  Permanyer (2008), social polarization between the groups of hgroup(), which is required. {p_end}
-
-{p 0 4} {cmdab:inisave} To save the information of the dialog box in this file. In another session, open the dialog box and use its button Load to find the information again. {p_end}
-
-{title:Options of the graph:}
-
-{p 2 8} {cmd:dgra}   The type of the graph of the estimates: 1 for a point and a line, the estimate and its confidence interval; 2 for horizontal bars; 3 for vertical bars. With groups, the population
-is apart. For index(der) and index(fw). By default, no graph. {p_end}
-
-{p 2 8} {cmd:interval}   With dgra(2) or dgra(3), the confidence intervals are drawn on the bars too. {p_end}
-
-{p 2 8} {cmd:sres}   To keep the estimates in a Stata file, indicate its name. The command {help indgraph} compares several of these files in one graph, for example two years. {p_end}
-
-{p 2 8} {cmd:sgra}   To save the graph in Stata format (*.gph), indicate the name of the file. {p_end}
-
-{p 2 8} {cmd:egra}   To export the graph (*.png, *.pdf, *.eps...), indicate the name of the file. {p_end}
-
-{p 2 8} {cmd:gcol}   The colours: gcol(soft), by default; gcol(vivid); or gcol(gray), for printing. A number from 1 to 100 is their intensity, and 100 the full colour: gcol(soft 60), or gcol(60) for the vivid colours. {p_end}
-
-{p 2 8} {cmd:keeporder}   The groups in the order of their codes. By default, the largest estimate comes first. {p_end}
-
-{p 2 8} {cmd:novalues}   Without the numbers at the right of the intervals. {p_end}
-
-{p 2 4} With a graph, the options of {help twoway} are accepted, for example title() or ytitle(). {p_end}
-
-{title:Specific options of indices:}
-{p 0 4} {cmdab:Duclos, Esteban and Ray index of polarization (2004)} {p_end}
-{p 2 4} {cmdab:alpha}   The parameter alpha, the weight of the identification (default value 0.5). The authors propose a value between 0.25 and 1. With alpha(0), the index is the Gini index. {p_end}
-{p 2 4} {cmdab:fast}    Kept for the programs written for earlier versions. The density at every observation is now computed exactly and quickly, even with large data sets: fast(1) and fast(0) give the same results. {p_end}
-{p 2 4} {cmdab:band}    The bandwidth of the density, as a share of the mean income: band(0.1) is 10% of the mean. By default, it is the one that Duclos, Esteban and Ray (2004) propose for this index. {p_end}
+{pstd}
+Section 8.1 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=132":DASP 3.10 manual} gives
+the method and the examples. {help dipola} compares the index of two distributions.{p_end}
 
 
-{p 0 4} {cmdab:Esteban, Gradin and Ray (1999)} {p_end}
-{p 2 4} {cmdab:alpha}   The parameter alpha (default value 1). The authors propose a value between 1 and 1.6. {p_end}
-{p 2 4} {cmdab:beta}   The parameter beta (default value 1). {p_end}
-{p 2 4} {cmdab:ng}   Number of groups for the partition. By default, it is equal to 4. {p_end}
-{p 2 4} {cmdab:nitr}   Maximum number of iterations for convergence to the optimal partitioning of groups. By default, it is equal to 16. {p_end}
-{p 2 4} {cmdab:gnumber}   With hgroup(): the code of one group, to estimate the index of this group only. {p_end}
-{p 2 4} {cmdab:prcs}   Level of precision for convergence to the optimal partition of groups. By default, it is equal to 0.000001. {p_end}
+{marker options}{...}
+{title:Options}
+
+{dlgtab:The persons}
+
+{phang}
+{opth hsize(varname)} is the size of the household. The index then counts persons, not households.{p_end}
+
+{phang}
+{opth hgroup(varname)} is a numeric variable of groups, for example 1 for the rural households and 2 for the urban ones: one row
+for each group, then the population. With {cmd:index(egr)}, the index of every group is estimated, then that of the population.
+With {cmd:index(ip)}, it gives the groups of the society, and it is required. Give one welfare variable only.{p_end}
+
+{dlgtab:The index}
+
+{phang}
+{opt index(der|fw|egr|ip)} is the index: {cmd:der}, the default, Duclos, Esteban and Ray (2004); {cmd:fw}, Foster and Wolfson;
+{cmd:egr}, Esteban, Gradín and Ray; {cmd:ip}, Permanyer, the social polarization between the groups of {cmd:hgroup()}.{p_end}
+
+{phang}
+{opt alpha(#)} is the weight of the identification. With {cmd:der} and {cmd:ip}, 0.5 by default: the authors propose a value
+between 0.25 and 1, and with {cmd:alpha(0)} the index is the Gini index. With {cmd:egr}, 1 by default: the authors propose a
+value between 1 and 1.6.{p_end}
+
+{phang}
+{opt band(#)} is the bandwidth of the density, as a share of the mean income: {cmd:band(0.1)} is 10% of the mean. By default,
+the rule that Duclos, Esteban and Ray (2004) propose for their index: the more observations, the smaller the bandwidth; for a
+group, the number of observations of this group. A large bandwidth hides the blocks: change it only to check that a conclusion
+does not depend on it.{p_end}
+
+{phang}
+{opt ng(#)} is the number of groups of {cmd:egr}: 4 by default. It changes the result: compare two years or two countries with
+the same number.{p_end}
+
+{phang}
+{opt beta(#)} is the weight of the error of {cmd:egr}, the inequality inside the groups: 1 by default.{p_end}
+
+{phang}
+{opt nitr(#)} is the largest number of iterations of {cmd:egr} to find the best groups: 16 by default.{p_end}
+
+{phang}
+{opt prcs(#)} is the precision that stops these iterations: 0.000001 by default.{p_end}
+
+{phang}
+{opt gnumber(#)}: with {cmd:egr} and {cmd:hgroup()}, the code of one group, to estimate the index of this group only.{p_end}
+
+{dlgtab:The confidence interval}
+
+{phang}
+{opt level(#)} is the confidence level, in %: 95 by default.{p_end}
+
+{phang}
+{opt conf(ts|lb|ub)} is the type of the confidence interval: {cmd:ts}, two-sided, the default; {cmd:lb}, a lower bound;
+{cmd:ub}, an upper bound.{p_end}
+
+{dlgtab:The graph}
+
+{phang}
+{opt dgra(1|2|3)} draws the estimates, with {cmd:der} and {cmd:fw}: {cmd:1}, a point and a line, the estimate and its
+confidence interval; {cmd:2}, horizontal bars; {cmd:3}, vertical bars. With groups, the population is apart. By default, no
+graph.{p_end}
+
+{phang}
+{opt interval}: with {cmd:dgra(2)} or {cmd:dgra(3)}, the confidence intervals are drawn on the bars too.{p_end}
+
+{phang}
+{opt sres(filename)} keeps the estimates in a Stata file. The command {help indgraph} compares several of these files in one
+graph, for example two years.{p_end}
+
+{phang}
+{opt sgra(filename)} saves the graph in the Stata format (*.gph); {opt egra(filename)} exports it (*.png, *.pdf, *.eps...).{p_end}
+
+{phang}
+{opt gcol(soft|vivid|gray #)} gives the colours: {cmd:soft}, the default; {cmd:vivid}; or {cmd:gray}, for printing. A number
+from 1 to 100 is their intensity: {cmd:gcol(soft 60)}.{p_end}
+
+{phang}
+{opt keeporder} draws the groups in the order of their codes. By default, the largest estimate comes first.{p_end}
+
+{phang}
+{opt novalues} draws the graph without the numbers at the right of the intervals.{p_end}
+
+{phang}
+With a graph, the options of {help twoway_options} are accepted, for example {cmd:title()} or {cmd:ytitle()}.{p_end}
+
+{dlgtab:The results}
+
+{phang}
+{opt dec(#)} is the number of decimals: 6 by default.{p_end}
+
+{phang}
+{opt inisave(filename)} saves the information of the dialog box in this file. In another session, open the dialog box and use its
+button {it:Load} to find the information again.{p_end}
 
 
-{p 0 4} {cmdab:Permanyer (2008)} {p_end}
+{marker formulas}{...}
+{title:Formulas of the indices}
 
-{p 2 4} {cmdab:alpha}   The parameter alpha, the weight of the identification (default value 0.5). The authors propose a value between 0.25 and 1. With alpha(0), the index is the Gini index. {p_end}
-{p 2 4} {cmdab:fast}    Kept for the programs written for earlier versions. The density at every observation is now computed exactly and quickly, even with large data sets: fast(1) and fast(0) give the same results. {p_end}
-{p 2 4} {cmdab:band}    The bandwidth of the density, as a share of the mean income: band(0.1) is 10% of the mean. By default, it is the one that Duclos, Esteban and Ray (2004) propose for this index. {p_end}
+{pstd}
+The income of the household i is yᵢ, its weight wᵢ is the sampling weight times the size, μ is the mean income, f the density of
+the incomes, I the Gini index, Q(p) the income at rank p and GL(p) the generalised Lorenz curve.{p_end}
+
+{pstd}
+{bf:Duclos, Esteban and Ray.} Let aᵢ be the mean gap between the income of the household i and all the incomes of the population:
+its alienation. Its identification is f(yᵢ)^α. The index is the mean of their product:{p_end}
+
+      D(α) = Σᵢ wᵢ f(yᵢ)^α aᵢ / ( 2 μ^(1−α) Σᵢ wᵢ )
+
+{pstd}
+{bf:Foster and Wolfson.} Start from the mean, take away two times the incomes of the poorest half, then the absolute Gini index.
+The gaps inside a half make it less united, so the Gini index comes with a minus sign:{p_end}
+
+      B = (2 / Q(0.5)) × [ μ − 2 GL(0.5) − μ I ]
+
+{pstd}
+{bf:Esteban, Gradín and Ray.} The persons are put in {cmd:ng()} groups, the best ones for the index. With φ_g the share of the
+group g in the population, μ_g its mean and I_G the Gini index between the groups:{p_end}
+
+      D_G(α, β) = Σ_g Σ_h φ_g^(1+α) φ_h |μ_g − μ_h| / μ  −  β (I − I_G)
+
+{pstd}
+{bf:Permanyer.} Each group of {cmd:hgroup()} adds a part inside the group and a part between the groups. Inside a group, the
+distance between two persons is the gap between their incomes; between two groups, it is the {it:sum} of their incomes. So the
+part between the groups is always large: use this index when the groups really oppose each other, and compare it only with the
+same groups.{p_end}
 
 
+{marker remarks}{...}
+{title:Remarks}
 
- 
+{pstd}
+The sampling design comes from {help svyset}: the weight, the strata and the primary sampling units. Without {cmd:svyset},
+each observation has the same weight and the sample is a simple random sample.{p_end}
 
-{p 4 10 2}
-NOTE: All the examples illustrated in the present and in the following sections
-      can be run by clicking on the blue hyperlinks.
+{pstd}
+The standard errors are calculated by linearisation, with the sampling design. For the index of Foster and Wolfson, they take
+into account that the median is estimated; for {cmd:der} and {cmd:ip}, that the density is estimated. The index of Esteban,
+Gradín and Ray has no standard error.{p_end}
 
+{pstd}
+An observation with a missing value in a variable of the command is left out, with a message that gives the number of
+observations left out.{p_end}
+
+
+{marker examples}{...}
+{title:Examples}
+
+{p 4 4 2}Each example runs by a click on the blue links under it: in the Command window, or in the dialog box filled with the same options.{p_end}
 
 {p 0 4}   {cmd:Example 1:}  Estimating the Duclos, Esteban and Ray index of polarization across the socio-professional groups. {p_end}
 
-sysuse bkf98I, replace
+sysuse bkf98I, clear
 ipola exppc, hsize(size) hgroup(gse) index(der) inisave(myexample)
 
-{txt}      ({stata "dasp_examples ex_ipola_01"    :example 1: click to run in command window})
-{txt}      ({stata "dasp_examples ex_ipola_db_01 ":example 1: click to run in dialog box})
+{txt}      (Example 1: {stata "dasp_examples ex_ipola_01":Run in Command Window} || {stata "dasp_examples ex_ipola_db_01":Run in Dialog Box})
 
 
 
 {p 0 4}  {cmd:Example 2:}  Estimating the Foster and Wolfson indices across the socio-professional groups.  {p_end}
 
-sysuse bkf98I, replace
+sysuse bkf98I, clear
 ipola exppc, hsize(size) hgroup(gse) index(fw) inisave(myexample)
 
-{txt}      ({stata "dasp_examples ex_ipola_02"    :example 2: click to run in command window})
-{txt}      ({stata "dasp_examples ex_ipola_db_02 ":example 2: click to run in dialog box})
+{txt}      (Example 2: {stata "dasp_examples ex_ipola_02":Run in Command Window} || {stata "dasp_examples ex_ipola_db_02":Run in Dialog Box})
 
 
 {p 0 4}  {cmd:With a graph:}  The results of the groups, in a graph. {p_end}
@@ -143,22 +264,35 @@ sysuse bkf94I, clear
 ipola exppc, hsize(size) hgroup(zone) index(der) dgra(1)
 
 
+{marker references}{...}
+{title:References}
+
+{phang}
+Duclos, J.-Y., Esteban, J. and Ray, D. (2004).
+{browse "https://ideas.repec.org/a/ecm/emetrp/v72y2004i6p1737-1772.html":Polarization: Concepts, Measurement, Estimation}.
+{it:Econometrica}, 72(6), 1737-1772.{p_end}
+
+{phang}
+Esteban, J., Gradín, C. and Ray, D. (2007). "An Extension of a Measure of Polarization, with an Application to the Income
+Distribution of Five OECD Countries". {it:Journal of Economic Inequality}, 5(1), 1-19.{p_end}
+
+{phang}
+Esteban, J. and Ray, D. (1994). "On the Measurement of Polarization". {it:Econometrica}, 62(4), 819-851.{p_end}
+
+{phang}
+Foster, J. and Wolfson, M. (2010). "Polarization and the Decline of the Middle Class: Canada and the U.S.".
+{it:Journal of Economic Inequality}, 8(2), 247-273. First version: 1992.{p_end}
+
+{phang}
+Permanyer, I. (2012). "The Conceptualization and Measurement of Social Polarization". {it:Journal of Economic Inequality},
+10(1), 45-74. First version: 2008.{p_end}
+
+
+{marker authors}{...}
 {title:Authors}
-Abdelkrim Araar
-Jean-Yves Duclos
 
+{pstd}
+Abdelkrim Araar and Jean-Yves Duclos{p_end}
 
-{title:References}  
-
-{p 4 4 2} 1_ Duclos, J.-Y., J. Esteban and D. Ray (2004)  {browse "https://ideas.repec.org/a/ecm/emetrp/v72y2004i6p1737-1772.html":Polarization: Concepts, Measurement, Estimation}, Econometrica 72(6), 1737-1772. {p_end}
-{p 4 4 2} 2_ Foster, J. and M. Wolfson (1992, published in 2010)  {browse "https://doi.org/10.1007/s10888-009-9122-7":Polarization and the decline of the middle class: Canada and the U.S.}, Journal of
-Economic Inequality 8(2), 247-273. {p_end}
-{p 4 4 2} 3_ Esteban, J., C. Gradin and D. Ray (1999, published in 2007) 
-{browse "https://doi.org/10.1007/s10888-006-9032-x":An extension of a measure of polarization, with an application to the income distribution of five OECD countries}, Journal of Economic Inequality
-5(1), 1-19. {p_end}
-{p 4 4 2} 4_ Permanyer, I. (2008, published in 2012)  {browse "https://doi.org/10.1007/s10888-010-9143-2":The conceptualization and measurement of social polarization}, Journal of Economic Inequality 10(1), 45-74. {p_end}
-
-
-
-{title:Contact}
-If you note any problems, please contact {bf:Abdelkrim Araar:} {browse "mailto:aabd@ecn.ulaval.ca"}
+{pstd}
+For a problem or a question, write to {browse "mailto:aabd@ecn.ulaval.ca":Abdelkrim Araar}.{p_end}

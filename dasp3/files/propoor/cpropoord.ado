@@ -6,7 +6,7 @@ program define cpropoord, rclass
 version 15
 syntax namelist(min=2 max=2) [, FILE1(string) FILE2(string) HSize1(string) HSize2(string) COND1(string) COND2(string) ///
 	CRV(int 1) APP(string) TYPE(string) NONA(string) SMOOTH(string) BAND(real -1) MIN(string) MAX(string) PARTition(string) ///
-	LEVEL(real 95) CONF(string) LRES(int 0) DEC(string) SRES(string) DGRA(int 1) DHOL(int 1) SGRA(string) EGRA(string) GIC *]
+	LEVEL(real 95) CONF(string) LRES(int 0) DEC(string) SRES(string) DGRA(int 1) DHOL(int 1) SGRA(string) EGRA(string) GIC XVAL(string) *]
 if (!inrange(`crv', 1, 6)) {
 	di as err "crv() must be 1, 2, 3 (with the quantiles) or 4, 5, 6 (with the generalised Lorenz curves)"
 	exit 198
@@ -23,6 +23,20 @@ if (!inlist("`smooth'", "yes", "no")) {
 	di as err "smooth(`smooth') is not possible: write yes or no"
 	exit 198
 }
+* xval(): the curve at given values, with its standard error, in a table (no graph)
+local xv = ("`xval'" != "")
+if (`xv' & (`lres' == 1 | `"`sres'`sgra'`egra'"' != "")) {
+	di as err "xval() gives a table: lres(), sres(), sgra() and egra() are for the curves"
+	exit 198
+}
+if (`xv') {
+	capture numlist "`xval'", sort range(>=0 <=1)
+	if (_rc) {
+		di as err "xval() must be one or more values of p, between 0 and 1"
+		exit 198
+	}
+	local xval "`r(numlist)'"
+}
 if (`"`min'"' == "") local min 0
 if (`"`max'"' == "") local max 1
 if ("`conf'" == "") local conf ts
@@ -33,13 +47,20 @@ if (`part' == 0) {
 	exit 198
 }
 local np = `part' + 1
+local atopt ""
+if (`xv') {
+	local np : word count `xval'
+	tempname AT
+	matrix `AT' = (`=subinstr("`xval'", " ", "\", .)')
+	local atopt "at(`AT')"
+}
 _get_gropts, graphopts(`options') getallowed(conf_area_opts conf_line_opts dif_line_opts hor_line_opts)
 local options `"`s(graphopts)'"'
 foreach o in conf_area_opts conf_line_opts dif_line_opts hor_line_opts {
 	local `o' `"`s(`o')'"'
 }
 _dasp_pp `namelist', what(dual) file1(`file1') file2(`file2') hsize1(`hsize1') hsize2(`hsize2') cond1(`cond1') cond2(`cond2') ///
-	min(`min') max(`max') np(`np') order(`order') crv(`c') nona(`nona') smooth(`=("`smooth'" == "yes")') band(`band') level(`level') conf(`conf')
+	min(`min') max(`max') np(`np') order(`order') crv(`c') nona(`nona') smooth(`=("`smooth'" == "yes")') band(`band') level(`level') conf(`conf') `atopt'
 local gr = r(gr)
 return scalar gr = `gr'
 preserve
@@ -76,6 +97,12 @@ if ("`gic'" != "") local ti "Growth incidence curve"
 else local ti "`=cond("`nona'" == "", "", "Non-anonymous ")'`=cond(`c' == 3, "relative", "absolute")' pro-poor curve"
 local ti = upper(substr("`ti'", 1, 1)) + substr("`ti'", 2, .)
 local st "`=cond("`nona'" == "", "", "Reference: the `nona' period; ")'`=cond("`gic'" != "", "", "`=cond("`nona'" == "", "O", "o")'rder s = `order': ")'`fo'"
+if (`xv') {
+	mata: _dk_keep("_xvd", st_data(., ("_corx", "_dif", "_std", "_lb", "_ub")))
+	_dasp_xvtab _xvd, names(`"Difference"') values(`xval') xname(p) what(`=subinstr(subinstr(subinstr("`fo'", "{subscript:", "_", .), "}", "", .), uchar(956), "m", .)') title(`ti') level(`level') conf(`conf') dec(`dec')
+	return add
+	exit
+}
 * no standard error (nona at the order 1 without smooth): the curve alone
 qui count if _std < .
 local band = cond(r(N), "low(_lb) upp(_ub)", "")

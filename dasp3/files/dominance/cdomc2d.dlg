@@ -164,7 +164,7 @@ DIALOG res,  tabtitle(" Graphical Results")
   BEGIN
     
 
-     GROUPBOX gb0 10     10    430  100,                      ///
+     GROUPBOX gb0 10     10    430  125,                      ///
              label("Curves ")
     
     TEXT  txt0     20    +25    150      .,                 ///  
@@ -174,6 +174,8 @@ DIALOG res,  tabtitle(" Graphical Results")
              dropdownlist                                          ///
              contents(cb_gt)  values(cb_gt_val)      ///
              default(no)   onselchangelist(cond_change)	 option(dci) 
+    CHECKBOX   chk_pop     20    +25    340    .,                   ///
+             label("Add the curve of the population (with groups)") default(0)
 
     TEXT     sp_txt  20      +25      150      .,                            /*
                 */ label("Confidence level in (%) : ")  
@@ -190,7 +192,7 @@ COMBOBOX cb_ci       +150    @   240      .,                 ///
             contents(cb_ci) values(cb_ci_val)              ///
             dropdownlist default(ts)   option(conf)  onselchangelist(cd_change)		
 
-    GROUPBOX gb1 10     110    430  80,                      ///
+    GROUPBOX gb1 10     135    430  80,                      ///
              label("Coordinates: ")
              
     CHECKBOX   chk_op1        20    +25    60    .,                   ///
@@ -204,7 +206,7 @@ COMBOBOX cb_ci       +150    @   240      .,                 ///
     
     
     
-    GROUPBOX gb2     10     200  430  120,                      ///
+    GROUPBOX gb2     10     225  430  120,                      ///
              label("Graph: ")
              
     CHECKBOX   chk_op3     20    +25    60    .,                   ///
@@ -263,6 +265,7 @@ BEGIN
         has_cond1.setfalse
         has_cond2.settrue
         program check_conds
+        program ci_part
 END
 
 
@@ -400,6 +403,9 @@ BEGIN
 						put ")"
 		                       }
 		                       
+		        if res.chk_pop {
+						put " pop(yes)"
+		                       }
 		        if !res.chk_op3 {
 						
 						put "dgra("
@@ -421,3 +427,9 @@ put " " /program gr_overall_output
         
 END
 
+PROGRAM ci_part
+BEGIN
+  if main.ed_part.iseq("all") | main.ed_part.iseq("native") {
+    call main.ed_part.setvalue "100"
+  }
+END

@@ -8,7 +8,7 @@ help for {hi:cprogtb }{right:Dialog box:  {bf:{dialog cprogtb}}}
 {title:Is a transfer more progressive than a tax?}
 
 {p 8 12}{cmd:cprogtb}  {it:transfer tax}{cmd:,} {cmd:RANK(}{it:varname}{cmd:)} [ {cmd:APPR(}{it:string}{cmd:)} {cmd:HSize(}{it:varname}{cmd:)} {cmd:HGroup(}{it:varname}{cmd:)}
-{cmd:PARTition(}{it:string}{cmd:)} {cmd:DCI(}{it:string}{cmd:)} {cmd:LEVEL(}{it:real}{cmd:)} {cmd:CONF(}{it:string}{cmd:)} {cmd:POP(}{it:string}{cmd:)} {cmd:ETHIC(}{it:string}{cmd:)}
+{cmd:PARTition(}{it:string}{cmd:)} {cmd:DCI(}{it:string}{cmd:)} {cmd:LEVEL(}{it:real}{cmd:)} {cmd:CONF(}{it:string}{cmd:)} {cmd:POP(}{it:string}{cmd:)} {cmd:XVAL(}{it:numlist}{cmd:)} {cmd:ETHIC(}{it:string}{cmd:)}
 {cmd:MIN(}{it:real}{cmd:)} {cmd:MAX(}{it:real}{cmd:)} {cmd:GCOL(}{it:string}{cmd:)} {cmd:LRES(}{it:int}{cmd:)} {cmd:DEC(}{it:int}{cmd:)} {cmd:SRES(}{it:string}{cmd:)} {cmd:DGRA(}{it:int}{cmd:)}
 {cmd:SGRA(}{it:string}{cmd:)} {cmd:EGRA(}{it:string}{cmd:)} ] {p_end}
 
@@ -41,9 +41,9 @@ income after the tax or the transfer are compared with the shares of the gross i
 {p 0 4} {cmdab:hsize}    Household size. For example, to compute inequality at the individual level, one will want to weight household-level observations by household size (in addition to sampling
 weights, best set in survey design). {p_end}
 
-{p 0 4} {cmdab:hgroup}    A variable of groups: one curve for each group, and the curve of the population, in black. {p_end}
+{p 0 4} {cmdab:hgroup}    A variable of groups: one curve for each group. {p_end}
 
-{p 0 4} {cmdab:pop}    With hgroup(), select "no" to leave out the curve of the population. {p_end}
+{p 0 4} {cmdab:pop}    With hgroup(), select "yes" to add the curve of the population, in black, with or without the confidence intervals. {p_end}
 
 {p 0 4} {cmdab:ethic}    The households with the same value of the ranking variable. By default, they keep the order of the data. With ethic(balanced), they receive the same rank: the share of the
 population with a lower value, plus half of the share of the population with this value. They share their ethical weights: the result does not depend on the order of the data. {p_end}
@@ -53,6 +53,8 @@ population with a lower value, plus half of the share of the population with thi
 {p 0 4} {cmdab:level}    The confidence level, in percent: 95 by default. {p_end}
 
 {p 0 4} {cmdab:conf}    The type of the confidence interval: "ts" (two-sided, the default), "lb" (lower bound) or "ub" (upper bound). {p_end}
+
+{p 0 4} {cmdab:xval}    The curves at given values of p, between 0 and 1, for example xval(0.3 0.5): one table for each value, with the estimate, its standard error, t, P>|t| and the confidence interval of level() and conf(). No graph is drawn. With hgroup() and pop(yes), the last row of each table is the population. lres(), sres(), sgra() and egra() are for the curves: not with xval(). In the dialog box: Estimates, Values at given points (a table). {p_end}
 
 {p 0 4} {cmdab:min}    The lowest percentile of the curve, between 0 and 1. By default, 0. {p_end}
 
@@ -78,6 +80,13 @@ change the lines one by one, in the order of the legend. {p_end}
 {p 0 4} {cmdab:egra}    To export the graph in another format, give the name of the file with its extension, for example fig.png, fig.pdf or fig.emf. {p_end}
 
 
+{title:Stored results}
+
+{p 0 4} r(points), r(min), r(max): the number of points of the curves, the lowest and the highest percentile. {p_end}
+
+{p 0 4} With xval(): r(est), r(se), r(lb), r(ub), matrices with one row for each curve and one column for each value: the estimates, their standard errors and the bounds of their confidence intervals; r(xval), the values. {p_end}
+
+
 {title:Examples}
 
 {p 4 4 2}Each example runs by a click on the blue links under it: in the Command window, or in the dialog box filled with the same options.{p_end}
@@ -87,8 +96,7 @@ change the lines one by one, in the order of the legend. {p_end}
 sysuse can6, clear
 cprogtb B1 T, rank(X)
 
-{txt}      ({stata "dasp_examples ex_cprogtb_01"    :example 1: click to run in command window})
-{txt}      ({stata "dasp_examples ex_cprogtb_db_01" :example 1: click to run in dialog box})
+{txt}      (Example 1: {stata "dasp_examples ex_cprogtb_01":Run in Command Window} || {stata "dasp_examples ex_cprogtb_db_01":Run in Dialog Box})
 
 
 {p 0 4}{cmd:Example 2:}  The same, with a confidence interval.{p_end}
@@ -96,8 +104,7 @@ cprogtb B1 T, rank(X)
 sysuse can6, clear
 cprogtb B1 T, rank(X) dci(yes)
 
-{txt}      ({stata "dasp_examples ex_cprogtb_02"    :example 2: click to run in command window})
-{txt}      ({stata "dasp_examples ex_cprogtb_db_02" :example 2: click to run in dialog box})
+{txt}      (Example 2: {stata "dasp_examples ex_cprogtb_02":Run in Command Window} || {stata "dasp_examples ex_cprogtb_db_02":Run in Dialog Box})
 
 
 {p 0 4}{cmd:Example 3:}  The same, with the approach of the income.{p_end}
@@ -105,8 +112,7 @@ cprogtb B1 T, rank(X) dci(yes)
 sysuse can6, clear
 cprogtb B1 T, rank(X) appr(ir)
 
-{txt}      ({stata "dasp_examples ex_cprogtb_03"    :example 3: click to run in command window})
-{txt}      ({stata "dasp_examples ex_cprogtb_db_03" :example 3: click to run in dialog box})
+{txt}      (Example 3: {stata "dasp_examples ex_cprogtb_03":Run in Command Window} || {stata "dasp_examples ex_cprogtb_db_03":Run in Dialog Box})
 
 {title:Authors}
 Abdelkrim Araar

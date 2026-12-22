@@ -15,7 +15,9 @@ capture program drop cilorenz2d;
 program define cilorenz2d, rclass;
 version 9.2;
 syntax namelist [,  HS1(string) HS2(string) RANK1(string) RANK2(string) MIN(real 0)
-MAX(real 1) TYpe(string) LEVEL(real 95) CONF(string) NP(int 101)];
+MAX(real 1) TYpe(string) LEVEL(real 95) CONF(string) NP(int 101) AT(string)];
+local atarg "";
+if ("`at'" != "") local atarg `", st_matrix("`at'")"';
 /* DASP 3.10: the whole curve in one pass of Mata (_dasp_kern), with the standard errors of svy: ratio */
 _dasp_kern;
 preserve;
@@ -38,14 +40,16 @@ if (`"`hweight'"'~="") {;
 qui replace `fw1'=`fw1'*`hweight';
 qui replace `fw2'=`fw2'*`hweight';
 };
-mata: _dk_svlor("`1'", "`hs1'", "`fw1'", "`rank1'", "`2'", "`hs2'", "`fw2'", "`rank2'", `min', `max', "`type'", `tt', "_res", `np');
+mata: _dk_svlor("`1'", "`hs1'", "`fw1'", "`rank1'", "`2'", "`hs2'", "`fw2'", "`rank2'", `min', `max', "`type'", `tt', "_res", `np'`atarg');
 restore;
 end;
 
 capture program drop cilorenz2;
 program define cilorenz2, rclass;
 version 9.2;
-syntax  varlist(min=1 max=1) [, hs(varname) rank(varname) min(real 0) max(real 1) type(string) np(int 101)];
+syntax  varlist(min=1 max=1) [, hs(varname) rank(varname) min(real 0) max(real 1) type(string) np(int 101) at(string)];
+local atarg "";
+if ("`at'" != "") local atarg `", st_matrix("`at'")"';
 /* DASP 3.10: the whole curve in one pass of Mata (_dasp_kern), with the standard errors of svy: ratio */
 _dasp_kern;
 tokenize `varlist';
@@ -58,7 +62,7 @@ tempvar fw;
 qui gen double `fw'=`hs';
 if (`"`hweight'"'~="") qui replace `fw'=`fw'*`hweight';
 /* the share, the ordinate and its variance */
-mata: _dk_svlor("`1'", "`hs'", "`fw'", "`rank'", "", "", "", "", `min', `max', "`type'", 0, "_res", `np');
+mata: _dk_svlor("`1'", "`hs'", "`fw'", "`rank'", "", "", "", "", `min', `max', "`type'", 0, "_res", `np'`atarg');
 mata: _dk_keep("_res", (_dk_kept("_res")[., (1, 2)], _dk_kept("_res")[., 3] :^ 2));
 restore;
 end;
@@ -72,7 +76,7 @@ RANK1(string) RANK2(string)
 HSize1(string) HSize2(string)  
 COND1(string) COND2(string) 
 type(string) LEVEL(real 95)  CONF(string) LRES(int 0) SRES(string) 
- MIN(real 0) MAX(real 1) DGRA(int 1) DHOL(int 1) SGRA(string) EGRA(string) PARTition(string) DEC(string) *];
+ MIN(real 0) MAX(real 1) DGRA(int 1) DHOL(int 1) SGRA(string) EGRA(string) PARTition(string) DEC(string) XVAL(string) *];
 _dasp_ethic "`ethic'" `0';
 /* The two distributions are copied in two frames, dropped at the end of the command (an error too). */
 tempname _dasp_f1 _dasp_f2;
@@ -90,6 +94,28 @@ di as err "partition() must be a number with the confidence intervals";
 exit 198;
 };
 local np = `part' + 1;
+local xv = ("`xval'" != "");
+if (`xv' & (`lres' == 1 | `"`sres'`sgra'`egra'"' != "")) {;
+di as err "xval() gives a table: lres(), sres(), sgra() and egra() are for the curves";
+exit 198;
+};
+local atopt "";
+if (`xv') {;
+capture numlist "`xval'", sort range(>=0 <=1);
+if (_rc) {;
+di as err "xval() must be one or more values of p, between 0 and 1";
+exit 198;
+};
+local xval "`r(numlist)'";
+local min : word 1 of `xval';
+if (`"`max'"'=="") local max : word `: word count `xval'' of `xval';
+};
+if (`xv') {;
+local np : word count `xval';
+tempname AT;
+matrix `AT' = (`=subinstr("`xval'", " ", "\", .)');
+local atopt "at(`AT')";
+};
   _get_gropts , graphopts(`options') getallowed(conf_area_opts conf_line_opts dif_line_opts hor_line_opts);
         local options `"`s(graphopts)'"';
         local conf_area_opts `"`s(conf_area_opts)'"';
@@ -144,7 +170,7 @@ exit 2000;
 _dasp_wvar;
 if ( "`r(settings)'"==", clear") qui svyset _n, vce(linearized);
 
-cilorenz2d `1' `2' ,  hs1(_ths1) hs2(_ths2) rank1(`rank1') rank2(`rank2')   min(`min') max(`max') type(`type')  level(`level') conf(`conf') np(`np');
+cilorenz2d `1' `2' ,  hs1(_ths1) hs2(_ths2) rank1(`rank1') rank2(`rank2')   min(`min') max(`max') type(`type')  level(`level') conf(`conf') np(`np') `atopt';
 
 mata: _dk_tosv("_res", "_res");
 rename _res1 _corx;
@@ -179,7 +205,7 @@ exit 2000;
 _dasp_wvar;
 if ( "`r(settings)'"==", clear") qui svyset _n, vce(linearized);
 
-cilorenz2 `1' ,  hs(_ths1 ) rank(`rank1') min(`min') max(`max') type(`type') np(`np');
+cilorenz2 `1' ,  hs(_ths1 ) rank(`rank1') min(`min') max(`max') type(`type') np(`np') `atopt';
 
 mata: _dk_keep("_res_a", _dk_kept("_res"));
 qui _dasp_df; local _dfa = r(N_units) - r(N_strata);
@@ -203,7 +229,7 @@ exit 2000;
 };
 _dasp_wvar;
 if ( "`r(settings)'"==", clear") qui svyset _n, vce(linearized);
-cilorenz2 `2' ,  hs(_ths2 ) rank(`rank2')  min(`min') max(`max') type(`type') np(`np');
+cilorenz2 `2' ,  hs(_ths2 ) rank(`rank2')  min(`min') max(`max') type(`type') np(`np') `atopt';
 mata: _dk_keep("_res_b", _dk_kept("_res"));
 qui _dasp_df; local _dfb = r(N_units) - r(N_strata);
 mata: _dk_dropk("_res");
@@ -222,6 +248,17 @@ qui gen double _ub=_dif-`tt'*_std;
 };
 
 qui keep in 1/`np';
+if (`xv') {;
+* xval(): the difference at the values asked, in a table, with its standard error (no graph);
+local w1 = cond("`type'"=="gen", "G", cond("`type'"=="abs", "A", "")) + cond("`rank1'"~="", "C", "L");
+local w2 = cond("`type'"=="gen", "G", cond("`type'"=="abs", "A", "")) + cond("`rank2'"~="", "C", "L");
+local what "`w2'_2(p) - `w1'_1(p)";
+local ttl "Difference between `=cond("`type'"=="gen", "generalised ", cond("`type'"=="abs", "absolute ", ""))'`tit' curves";
+mata: _dk_keep("_xvd", st_data((1, `np'), ("_corx", "_dif", "_std", "_lb", "_ub")));
+_dasp_xvtab _xvd, names(`"Difference"') values(`xval') xname(p) what(`what') title(`ttl') level(`level') conf(`conf') dec(`dec');
+return add;
+exit;
+};
 local mylist "_corx _dif _std `=cond("`conf'"=="ub", "", "_lb")' `=cond("`conf'"=="lb", "", "_ub")'";
 label variable _corx "Percentiles (p)"; label variable _dif "Estimated difference"; label variable _std "Standard error";
 label variable _lb "Lower bound (`level'%)"; label variable _ub "Upper bound (`level'%)";

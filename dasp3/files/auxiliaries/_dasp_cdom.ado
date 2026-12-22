@@ -75,7 +75,7 @@ if (`grp') {
 		exit 198
 	}
 }
-local withp = (`grp' & "`pop'" != "no" & "`dif'" == "" & (!`curve' | "`dci'" != "yes"))
+local withp = (`grp' & "`dif'" == "" & cond(`curve', "`pop'" == "yes", "`pop'" != "no"))
 if ("`dif'" == "c1" & `K' < 2) {
 	di as err "dif(c1) needs at least two curves: two components or more, or the option hgroup()"
 	exit 198

@@ -69,8 +69,7 @@ help for {hi:sjdensity }{right:Dialog box:  {bf:{dialog sjdensity}}}
 sysuse can6, clear
 sjdensity X N, min1(0) max1(60000) min2(0) max2(60000)
 
-{txt}      ({stata "dasp_examples ex_sjdensity_01"    :example 1: click to run in command window})
-{txt}      ({stata "dasp_examples ex_sjdensity_db_01" :example 1: click to run in dialog box})
+{txt}      (Example 1: {stata "dasp_examples ex_sjdensity_01":Run in Command Window} || {stata "dasp_examples ex_sjdensity_db_01":Run in Dialog Box})
 
 
 {p 0 4}{cmd:Example 2:}  The same, as a map of levels.{p_end}
@@ -78,8 +77,7 @@ sjdensity X N, min1(0) max1(60000) min2(0) max2(60000)
 sysuse can6, clear
 sjdensity X N, min1(0) max1(60000) min2(0) max2(60000) tgr(2)
 
-{txt}      ({stata "dasp_examples ex_sjdensity_02"    :example 2: click to run in command window})
-{txt}      ({stata "dasp_examples ex_sjdensity_db_02" :example 2: click to run in dialog box})
+{txt}      (Example 2: {stata "dasp_examples ex_sjdensity_02":Run in Command Window} || {stata "dasp_examples ex_sjdensity_db_02":Run in Dialog Box})
 
 {title:Authors}
 Abdelkrim Araar

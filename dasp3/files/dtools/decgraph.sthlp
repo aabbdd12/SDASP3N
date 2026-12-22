@@ -81,7 +81,7 @@ sysuse bkf94I, clear
 collapse (sum) totexp [pw=weight], by(gse)
 decgraph ring totexp, names(gse) center("Expenditures" "Burkina Faso, 1994")
 
-{txt}      ({stata "dasp_examples ex_decgraph_01"    :example 1: click to run in command window})
+{txt}      (Example 1: {stata "dasp_examples ex_decgraph_01":Run in Command Window})
 
 
 {p 0 4}{cmd:Example 2:}  The changes of a headcount, in a waterfall.{p_end}
@@ -93,7 +93,7 @@ matrix C = (-15, -9.5, 4)
 gen change = C[1,_n]
 decgraph waterfall change, names(source) start(60) first("1994") last("1998") ytitle("Headcount (%)")
 
-{txt}      ({stata "dasp_examples ex_decgraph_02"    :example 2: click to run in command window})
+{txt}      (Example 2: {stata "dasp_examples ex_decgraph_02":Run in Command Window})
 
 
 {p 0 4}{cmd:Example 3:}  Two series, side by side: the shares of the population and of the expenditures.{p_end}
@@ -110,7 +110,7 @@ label var persons "Share of the population"
 label var income "Share of the expenditures"
 decgraph hist persons income, names(gse) xtitle("%")
 
-{txt}      ({stata "dasp_examples ex_decgraph_03"    :example 3: click to run in command window})
+{txt}      (Example 3: {stata "dasp_examples ex_decgraph_03":Run in Command Window})
 
 {title:Authors}
 Abdelkrim Araar

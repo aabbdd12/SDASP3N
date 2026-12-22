@@ -1,101 +1,215 @@
 {smcl}
-{* August 2021}{...}
+{* 22dec2026}{...}
 {hline}
-{hi:DASP 3.10 : Distributive Analysis Stata Package}{right:{bf:PEP}}
-help for {hi:diclorenz }{right:Dialog box:  {bf:{dialog diclorenz}}}
+{hi:DASP 3.10: Distributive Analysis Stata Package}{right:{bf:PEP}}
+help for {hi:diclorenz}{right:Dialog box: {bf:{dialog diclorenz}}}
 {hline}
 
-{title: Difference between Lorenz/concentration curves} 
+{title:Title}
 
-{p 8 10}{cmd:diclorenz}  {it:varlist}  {cmd:,} [ 
-{cmd:FILE1(}{it:string}{cmd:)}  
-{cmd:FILE2(}{it:string}{cmd:)} 
-{cmd:RANK1(}{it:varname}{cmd:)}  
-{cmd:RANK2(}{it:varname}{cmd:)} 
-{cmd:HSIZE1(}{it:string}{cmd:)}  
-{cmd:HSIZE2(}{it:string}{cmd:)} 
-{cmd:COND1(}{it:string}{cmd:)}  
-{cmd:COND2(}{it:string}{cmd:)}  
-{cmd:LEVEL(}{it:real}{cmd:)}
-{cmd:CONF(}{it:string}{cmd:)}
-{cmd:LRES(}{it:int}{cmd:)} 
-{cmd:SRES(}{it:string}{cmd:)} 
-{cmd:DGRA(}{it:string}{cmd:)} 
-{cmd:SGRA(}{it:string}{cmd:)} 
-{cmd:EGRA(}{it:string}{cmd:)}
-{cmd:ETHIC(}{it:string}{cmd:)}
- {cmd:PARTition(}{it:string}{cmd:)} {cmd:DEC(}{it:int}{cmd:)} {cmd:TYPE(}{it:string}{cmd:)}]
+{p2colset 5 18 20 2}{...}
+{p2col:{bf:diclorenz} {hline 2}}The difference between the Lorenz or concentration curves of two distributions{p_end}
+{p2colreset}{...}
 
-{syntab :Y-Axis, X-Axis, Title, Caption, Legend, Overall}
-{synopt :{it:{help twoway_options}}}any of the options documented in 
-{bind:{bf:[G]} {it:twoway_options}}{p_end}
+
+{marker syntax}{...}
+{title:Syntax}
+
+{p 8 18 2}
+{cmd:diclorenz} {it:var1} {it:var2} [{cmd:,} {it:options}]
+
+{p 4 4 2}
+{it:var1} is the variable of the first distribution, {it:var2} that of the second one: an income, a tax or a transfer.{p_end}
+
+{synoptset 24 tabbed}{...}
+{synopthdr}
 {synoptline}
+{syntab:The two distributions}
+{synopt:{opt file1(name)}}the first distribution: a Stata file or an open frame; default: the data in memory{p_end}
+{synopt:{opt file2(name)}}the second distribution, in the same way{p_end}
+{synopt:{opt hs:ize1(varname)}}the size of the household, in the first distribution{p_end}
+{synopt:{opt hs:ize2(varname)}}the size of the household, in the second distribution{p_end}
+{synopt:{opt cond1(exp)}}only the households of the first distribution for which the condition is true{p_end}
+{synopt:{opt cond2(exp)}}the same for the second distribution{p_end}
+{synopt:{opt rank1(varname)}}the ranking variable of the first distribution: a concentration curve{p_end}
+{synopt:{opt rank2(varname)}}the ranking variable of the second distribution{p_end}
 
-{p}where {p_end}
+{syntab:The curves}
+{synopt:{opt ty:pe(nor|gen|abs)}}Lorenz curves, the default, generalised, or absolute{p_end}
+{synopt:{opt ethic(balanced)}}the same rank for equal values of the ranking variable{p_end}
+{synopt:{opt min(#)} {opt max(#)}}the percentiles, between 0 and 1; default 0 and 1{p_end}
+{synopt:{opt part:ition(#)}}the points where the curve is computed; default {cmd:partition(100)}{p_end}
 
-{p 8 8} {cmd:varlist} is a list of two variables (variables of interest for the first and the second distributions).  {p_end}
+{syntab:The confidence interval}
+{synopt:{opt level(#)}}the confidence level, in %; default {cmd:level(95)}{p_end}
+{synopt:{opt conf(ts|lb|ub)}}two-sided, the default, lower bound only, or upper bound only{p_end}
 
-{title:Version} 15.0 and higher.
+{syntab:Values at given points}
+{synopt:{opt xval(numlist)}}the difference at these values of p, in a table, with its standard error{p_end}
 
+{syntab:Results}
+{synopt:{opt lres(1)}}show the points of the curve in a table{p_end}
+{synopt:{opt dec(#)}}the decimals of that table{p_end}
+{synopt:{opt sres(filename)}}save the points of the curves in a Stata file{p_end}
+
+{syntab:Graph}
+{synopt:{opt dgra(0)}}no graph; by default, the graph is drawn{p_end}
+{synopt:{opt dhol(0)}}without the horizontal line at 0{p_end}
+{synopt:{opt sgra(filename)}}save the graph in the format of Stata (*.gph){p_end}
+{synopt:{opt egra(filename)}}export the graph: fig.png, fig.pdf, fig.emf...{p_end}
+{synopt:{it:twoway_options}}any option of {help twoway_options}{p_end}
+{synoptline}
+{p 4 6 2}The sampling weight of each distribution comes from {help svyset}.{p_end}
+
+
+{marker description}{...}
 {title:Description}
- {p}{cmd:diclorenz}: To estimate: {p_end}
- 
-{p 4 8}{inp:. The difference between Lorenz/concentration curves for two distributions and their confidence interval.}{p_end}
 
- 
+{pstd}
+Two Lorenz curves are often very close. Is the distance between them larger than the errors of the surveys? {cmd:diclorenz} draws
+the difference between the curves of two distributions, L2(p) − L1(p), at each rank p, with its confidence interval. The curves
+can be Lorenz or concentration curves, generalised or not.{p_end}
 
-{title:Remark(s)}
-{p 4 6}{inp:1- Difference between Lorenz/concentration curves}  Users should set their surveys' sampling design before using this module 
- (and save their data files). If the sampling design is not set, simple random sampling (SRS) will be automatically assigned 
-by default. {p_end}
- {p 4 6}{inp:2- For each of the two distributions, users can use the data file currently in memory or a stored data file.} {p_end}
+{pstd}
+Above zero, the second curve is higher: up to this rank, the poorest have a larger share in the second distribution. Two indices
+can show a small change of inequality; the band says if the survey can see it, and at which ranks. Compare shares with the
+Lorenz curves, and amounts with the generalised ones.{p_end}
 
+{pstd}
+Section 10.5 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=233":DASP 3.10 manual} gives
+the method and the examples. {help clorenz} draws the curves themselves.{p_end}
+
+
+{marker options}{...}
 {title:Options}
 
+{dlgtab:The two distributions}
 
-{p 0 4} {cmdab:file1}    The data of the first distribution: a stored file, or the name of an open frame (Stata 16 or higher). By default, the data in memory are used as they are, with the changes that are not saved. {p_end}
+{phang}
+{opt file1(name)} gives the data of the first distribution: a Stata file, or the name of an open frame (Stata 16 or higher).
+By default, the data in memory, as they are, with the changes that are not saved.{p_end}
 
-{p 0 4} {cmdab:file2}    The data of the second distribution: a stored file, or the name of an open frame (Stata 16 or higher). By default, the data in memory are used as they are, with the changes that are not saved. {p_end}
+{phang}
+{opt file2(name)} gives the data of the second distribution, in the same way.{p_end}
 
-{p 0 4} {cmdab:hsize1}    Household size for the first distribution. For example, to compute inequality at the individual level, one will want to weight household-level observations by household size
-(in addition to sampling weights, best set in survey design).{p_end}
+{phang}
+{opt hsize1(varname)} and {opt hsize2(varname)} are the sizes of the households in each distribution: the curves are then those
+of the persons.{p_end}
 
-{p 0 4} {cmdab:hsize2}    Household size for the second distribution. For example, to compute inequality at the individual level, one will want to weight household-level observations by household size
-(in addition to sampling weights, best set in survey design). {p_end}
+{phang}
+{opt cond1(exp)} and {opt cond2(exp)} keep only the households for which the condition is true, for example
+{cmd:cond1(sex==1)} and {cmd:cond2(sex==2)}. See {help operator}.{p_end}
 
-{p 0 4} {cmdab:rank1}    To set the ranking variable for the first distribution. {p_end}
+{phang}
+{opt rank1(varname)} and {opt rank2(varname)} are the variables that rank the persons of each distribution. The curves are then
+concentration curves. By default, each variable ranks the persons itself: Lorenz curves.{p_end}
 
-{p 0 4} {cmdab:rank2}    To set the ranking variable for the second distribution.{p_end}
+{dlgtab:The curves}
 
-{p 0 4} {cmdab:ethic}    The households with the same value of the ranking variable. By default, they keep the order of the data. With ethic(balanced), they receive the same rank: the share of the
-population with a lower value, plus half of the share of the population with this value. They share their ethical weights: the result does not depend on the order of the data. {p_end}
+{phang}
+{opt type(nor|gen|abs)} is the kind of curve: {cmd:nor}, the default, the Lorenz curve; {cmd:gen}, the generalised Lorenz curve;
+{cmd:abs}, the absolute Lorenz curve.{p_end}
 
-{p 0 4} {cmdab:cond1}    To set a logical expression that will capture a socio-demographic group for the first distribution (for example, zone==3). See the help for {help operator}. {p_end}
+{phang}
+{opt ethic(balanced)}: the persons with the same value of the ranking variable receive the same rank: the share of the
+population with a lower value, plus half of the share of the population with this value. They share their ethical weights. By
+default, they keep the order of the data.{p_end}
 
-{p 0 4} {cmdab:cond2}    To set a logical expression that will capture a socio-demographic group for the second distribution (for example, zone==2 & education==5). See the help for {help operator}.{p_end}
+{phang}
+{opt min(#)} and {opt max(#)} are the lowest and the highest percentiles, between 0 and 1: 0 and 1 by default.{p_end}
 
-{p 0 4} {cmdab:type}    Select option "gen" to compute the difference between the generalized Lorenz/concentration curves. {p_end}
+{phang}
+{opt partition(#)} sets the points where the curve is computed. By default, {cmd:partition(100)}: 100 intervals of the same
+width, so 101 points from {cmd:min()} to {cmd:max()}. With the confidence interval, a number is needed: {cmd:all} is not
+possible.{p_end}
 
-{p 0 4} {cmdab:partition}    The points where the curve is computed. By default, partition(100): 100 intervals of the same width, so 101 points between min() and max(). In the dialog box, a range
-given in the tab X axis goes to the minimum and the maximum of the tab Main. Another number gives another precision. {p_end}
+{dlgtab:The confidence interval}
 
-{p 0 4} {cmdab:lres}    If option "1" is selected, the points of the curves are shown in a table, with the standard error, t and the confidence interval of the difference. Use partition() for a short
-table, for example partition(10). {p_end}
+{phang}
+{opt level(#)} is the confidence level, in percent: 95 by default.{p_end}
 
-{p 0 4} {cmdab:dec}    The number of decimals in the table of lres(1): by default 4, or 2 for large numbers. {p_end}
+{phang}
+{opt conf(ts|lb|ub)} is the kind of interval: two-sided, the default, with a lower bound only, or with an upper bound
+only.{p_end}
 
-{p 0 4} {cmdab:sres}    To save the coordinates of the curves in a Stata file, indicate the name of that file using this option. The variables have labels: the points, then one variable for each curve. {p_end}
+{dlgtab:Values at given points}
 
-{p 0 4} {cmdab:dgra}    If option "0" is selected, the graph is not displayed. By default, the graph is displayed. {p_end}
+{phang}
+{opt xval(numlist)} gives the difference at these values of p, between 0 and 1, for example {cmd:xval(0.3 0.5)}: one table for each value, with the estimate, its standard error, t, P>|t| and the
+confidence interval of {cmd:level()} and {cmd:conf()}. No graph is drawn: {cmd:lres()}, {cmd:sres()}, {cmd:sgra()} and {cmd:egra()} are for the curve. In the dialog box: Estimates, Values at given points (a table).{p_end}
 
-{p 0 4} {cmdab:sgra}    To save the graph in Stata format (*.gph), indicate the name of the graph file using this option. {p_end}
+{dlgtab:Results}
 
-{p 0 4} {cmdab:egra}    To export the graph in another format, indicate the name of the file with its extension, for example fig.png, fig.pdf or fig.emf. {p_end}
+{phang}
+{opt lres(1)} shows the points of the curve in a table, with the standard error, t and the confidence interval of the
+difference. For a short table, use {cmd:partition()}, for example {cmd:partition(10)}.{p_end}
 
-{p 0 4} {cmdab:level}   To set the confidence level of the confidence interval to be produced. {p_end}
+{phang}
+{opt dec(#)} is the number of decimals of that table: by default 4, or 2 for large numbers.{p_end}
 
-{p 0 4} {cmdab:conf}     To set the type of confidence interval desired: "ts" for two-sided, "lb" for lower-bounded and "ub" for upper-bounded.{p_end}
+{phang}
+{opt sres(filename)} saves the points of the curves in a Stata file: one variable for the percentiles, then one variable for each
+curve, each with its label.{p_end}
 
+{dlgtab:Graph}
+
+{phang}
+{opt dgra(0)} gives no graph. By default, the graph is drawn.{p_end}
+
+{phang}
+{opt dhol(0)} draws the graph without the horizontal line at 0.{p_end}
+
+{phang}
+{opt sgra(filename)} saves the graph in the format of Stata (*.gph).{p_end}
+
+{phang}
+{opt egra(filename)} exports the graph in the format of the extension of the file: fig.png, fig.pdf or fig.emf, for
+example.{p_end}
+
+{phang}
+{it:twoway_options} are the options of {help twoway_options}: titles, axes, legend, and so on.{p_end}
+
+
+{marker formula}{...}
+{title:How it is calculated}
+
+{pstd}
+At each rank, the difference is L2(p) − L1(p), or the same with the concentration curves C(p), the generalised curves GL(p) or
+the absolute ones AL(p). The values dᵢ(p) of {help clorenz} give its standard error. With two surveys, the two variances are added.
+With one file, the command first takes the difference between the linearised values of the two curves for each household: the
+two incomes of a household move together, and their covariance is taken into account. At p = 0 and p = 1, two Lorenz curves are
+always equal, so their difference is zero, without error.{p_end}
+
+
+{marker remarks}{...}
+{title:Remarks}
+
+{pstd}
+The sampling design of each distribution comes from {help svyset}, in its own data. Without {cmd:svyset}, each observation has
+the same weight and the sample is a simple random sample.{p_end}
+
+{pstd}
+An observation with a missing value in a variable of the command is left out, with a message that gives the number of
+observations left out.{p_end}
+
+
+{marker results}{...}
+{title:Stored results}
+
+{pstd}
+With {cmd:xval()}, {cmd:diclorenz} stores the following in {cmd:r()}:{p_end}
+
+{synoptset 16 tabbed}{...}
+{p2col 5 14 18 2: Matrices}{p_end}
+{synopt:{cmd:r(est)}}the difference, one column for each value{p_end}
+{synopt:{cmd:r(se)}}its standard errors{p_end}
+{synopt:{cmd:r(lb)}, {cmd:r(ub)}}the bounds of its confidence intervals{p_end}
+
+{p2col 5 14 18 2: Macros}{p_end}
+{synopt:{cmd:r(xval)}}the values{p_end}
+
+
+{marker examples}{...}
 {title:Examples}
 
 {p 4 4 2}Each example runs by a click on the blue links under it: in the Command window, or in the dialog box filled with the same options.{p_end}
@@ -107,8 +221,7 @@ save data98, replace
 sysuse bkf94I, clear
 diclorenz exppc exppcz, hsize1(size) file2(data98) hsize2(size)
 
-{txt}      ({stata "dasp_examples ex_diclorenz_01"    :example 1: click to run in command window})
-{txt}      ({stata "dasp_examples ex_diclorenz_db_01" :example 1: click to run in dialog box})
+{txt}      (Example 1: {stata "dasp_examples ex_diclorenz_01":Run in Command Window} || {stata "dasp_examples ex_diclorenz_db_01":Run in Dialog Box})
 
 
 {p 0 4}{cmd:Example 2:}  The same with the generalised Lorenz curves.{p_end}
@@ -118,8 +231,7 @@ save data98, replace
 sysuse bkf94I, clear
 diclorenz exppc exppcz, hsize1(size) file2(data98) hsize2(size) type(gen)
 
-{txt}      ({stata "dasp_examples ex_diclorenz_02"    :example 2: click to run in command window})
-{txt}      ({stata "dasp_examples ex_diclorenz_db_02" :example 2: click to run in dialog box})
+{txt}      (Example 2: {stata "dasp_examples ex_diclorenz_02":Run in Command Window} || {stata "dasp_examples ex_diclorenz_db_02":Run in Dialog Box})
 
 
 {p 0 4}{cmd:Example 3:}  One file: the Lorenz curves of the gross and of the net incomes.{p_end}
@@ -127,15 +239,25 @@ diclorenz exppc exppcz, hsize1(size) file2(data98) hsize2(size) type(gen)
 sysuse can6, clear
 diclorenz X N, conf(lb)
 
-{txt}      ({stata "dasp_examples ex_diclorenz_03"    :example 3: click to run in command window})
-{txt}      ({stata "dasp_examples ex_diclorenz_db_03" :example 3: click to run in dialog box})
+{txt}      (Example 3: {stata "dasp_examples ex_diclorenz_03":Run in Command Window} || {stata "dasp_examples ex_diclorenz_db_03":Run in Dialog Box})
 
+
+{marker references}{...}
+{title:References}
+
+{phang}
+Jenkins, S. P. and Lambert, P. J. (1997). "Three 'I's of Poverty Curves, with an Analysis of UK Poverty Trends".
+{it:Oxford Economic Papers}, 49(3), 317-327.{p_end}
+
+{phang}
+Shorrocks, A. F. (1983). "Ranking Income Distributions". {it:Economica}, 50(197), 3-17.{p_end}
+
+
+{marker authors}{...}
 {title:Authors}
-Abdelkrim Araar
-Jean-Yves Duclos
 
+{pstd}
+Abdelkrim Araar and Jean-Yves Duclos{p_end}
 
-{title:Contact}
-If you note any problems, please contact {bf:Abdelkrim Araar:} {browse "mailto:aabd@ecn.ulaval.ca"}
-
-
+{pstd}
+For a problem or a question, write to {browse "mailto:aabd@ecn.ulaval.ca":Abdelkrim Araar}.{p_end}

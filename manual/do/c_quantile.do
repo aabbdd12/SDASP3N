@@ -34,3 +34,6 @@ input y
 10
 end
 c_quantile y, min(0.5) max(0.7) partition(2) lres(1) dgra(0)
+
+sysuse bkf94I, clear
+c_quantile exppc, hsize(size) hgroup(zone) xval(0.5)

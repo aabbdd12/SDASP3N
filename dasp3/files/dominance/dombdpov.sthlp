@@ -164,8 +164,7 @@ sysuse bkf98I, clear
 save file_1998, replace
 dombdpov exppc gse exppcz gse, alpha1(0) alpha2(0) max1(100000) max2(4) file1(file_1994.dta) hsize1(size) file2(file_1998.dta) hsize2(size)
 
-{txt}      ({stata "dasp_examples ex_dombdpov_01"    :example 1: click to run in command window})
-{txt}      ({stata "dasp_examples ex_dombdpov_db_01" :example 1: click to run in dialog box})
+{txt}      (Example 1: {stata "dasp_examples ex_dombdpov_01":Run in Command Window} || {stata "dasp_examples ex_dombdpov_db_01":Run in Dialog Box})
 
 {title:Authors}
 Abdelkrim Araar
