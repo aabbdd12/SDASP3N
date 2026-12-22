@@ -31,6 +31,14 @@ if (`1'[`nclass']!=1 & `2'[`nclass']==1 ) {;
 exit;
 };
 
+if ((`pbot'>0) != (`bnobs'>0)) {;
+        di in r "pbot() and bnobs() go together: the bottom group needs its share of the population and its number of observations.";
+	  exit 198;
+};
+if ((`ptop'>0) != (`tnobs'>0)) {;
+        di in r "ptop() and tnobs() go together: the top group needs its share of the population and its number of observations.";
+	  exit 198;
+};
 local nbt=`bnobs'+`tnobs';
 if (`nbt'>=`nobs' ) {;
         di in r "The number of bottom-tail observations plus that of the top-tail observations must be lower than the total number of observations.";
@@ -39,7 +47,7 @@ exit;
 };
 
 local pbt=`pbot'+`ptop';
-if (`pbt'>=1-`pbt' ) {;
+if (`pbt'>=1 ) {;
         di in r "The proportion of bottom group plus that of the top group must be lower than 100%.";
 	  exit 198;
 exit;

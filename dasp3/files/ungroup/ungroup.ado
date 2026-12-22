@@ -13,7 +13,7 @@
 capture program drop ungroup;
 program define ungroup, rclass;
 version 9.2;
-syntax varlist(min=2 max=2)[,  nobs(int 1000) pbot(real 0) ptop(real 0) bnobs(int 0)   tnobs(real 0) FNAME(string) ADJust(int 1) dist(string) LORenz(int 0)];
+syntax varlist(min=2 max=2)[,  nobs(int 1000) pbot(real 0) ptop(real 0) bnobs(int 0)   tnobs(real 0) FNAME(string) ADJust(int 1) dist(string) LORenz(int 0) MEAN(real 1) SHARE DTAB(int 1)];
 preserve;
 
  tokenize `varlist';
@@ -29,6 +29,7 @@ local ptop=`ptop'/100;
 qui drop if (`1'==. | `1' == 0  ); 
 qui drop if (`2'==. | `2' <= 0  );
 qui sort `1', stable;
+if ("`share'"!="") qui replace `2' = sum(`2');
 qui count;  local nclass   = `r(N)';
 local nclass_1 = `nclass'-1;
 qui replace `2'=`2'/`2'[`nclass'];  
@@ -69,6 +70,29 @@ if (`adjust'==1)  qui _expadj _y, group(`group') tmuk(`tmuk') weight(_w);
 /* Plotting the Lorenz graph (DASP must be installed)  */
 if (`lorenz'==1) clorenz `tmuk' _y , hweight(_w) legend(label(1 "line_45°"       ) label(2 "Aggregated data") label(3 "Ungrouped data"  ) ); 
 
+/* The Lorenz curve of the generated data at the given percentiles */
+if (`dtab'==1) {;
+tempvar wy;
+qui gen double `wy' = _w*_y in 1/`nobs';
+qui sum `wy' in 1/`nobs', meanonly; local ty = r(sum);
+forvalues k=1/`nclass' {;
+qui sum `wy' if `group' <= `k' in 1/`nobs', meanonly;
+local gl`k' = r(sum)/`ty';
+};
+di _n as text "{col 5}The Lorenz curve, given and generated (`nobs' observations, form `dist')";
+_dasp_tab new, col(3);
+_dasp_tab width 20| 16 16;
+_dasp_tab numfmt %16.0g %16.4f %16.4f;
+_dasp_tab sep, top;
+_dasp_tab titles "Percentiles (p)" "L(p): given" "L(p): generated";
+_dasp_tab sep, mid;
+forvalues k=1/`nclass' {;
+_dasp_tab row "`=string(`1'[`k'], "%9.4g")'" `2'[`k'] `gl`k'';
+};
+_dasp_tab sep, bot;
+};
+if (`mean'!=1) qui replace _y = _y*`mean';
+label data "ungroup: the generated sample";
 /* Saving the generated data    */
 if `tb'==0 keep _y ;
 if `tb'==1 keep _w _y;

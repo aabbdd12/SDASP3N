@@ -61,10 +61,10 @@ tempname g;  matrix `g'= e(b);
 local a=`g'[1,1]; 
 local b=`g'[1,2]; 
 local c=`g'[1,3]; 
-local e=(`a'+`b'+`c'+1);
-local m=`b'^2-4*`a';
-local n=-2*`b'*`e'-4*`c';    
-qui gen _y = - `b'/2 - (2*`m'*`3' + `n')/(4*(`m'*`3'^2+`n'*`3'+ `e'^2)^0.5) ;
+local e=((`a')+(`b')+(`c')+1);
+local m=(`b')^2-4*(`a');
+local n=-2*(`b')*(`e')-4*(`c');    
+qui gen _y = - (`b')/2 - (2*(`m')*`3' + (`n'))/(4*((`m')*`3'^2+(`n')*`3'+ (`e')^2)^0.5) ;
 qui count if _y!=.;
 
 if (`r(N)'==0) {;
@@ -89,7 +89,7 @@ tempname c;  matrix `c'= e(b);
 local gam=    `c'[1,1]; 
 local del=    `c'[1,2]; 
 local tet=exp(`c'[1,3]);
-qui gen _y = 1 - `tet'*`3'^`gam'*(1-`3')^`del'*(`gam'/`3' - `del'/(1-`3')) ;
+qui gen _y = 1 - (`tet')*`3'^(`gam')*(1-`3')^(`del')*((`gam')/`3' - (`del')/(1-`3')) ;
 qui count if _y!=.;
 
 if (`r(N)'==0) {;
@@ -117,7 +117,11 @@ if ("`dist'"=="sima") {;
 	qui replace  `trueMu_k' = (`2'[_n]-`2'[_n-1])/(`1'[_n]-`1'[_n-1]) in 2/`nclass';
 
       global Sima "`trueMu_k'";
-      ml model lf _sima (a: `avar') (b: `bvar')  (q: `qvar')  [aw=`twe'] in 1/`nclass', maximize  ; 
+      cap qui ml model lf _sima (a: `avar') (b: `bvar')  (q: `qvar')  [aw=`twe'] in 1/`nclass', maximize  ;
+      if (_rc) {;
+        di in r "The Singh-Maddala distribution could not be fitted to these classes: select another form.";
+        exit _rc;
+      }; 
 	tempname c; matrix `c' = e(b); 
 	local a = `c'[1,1]; local b = `c'[1,2]; local q = `c'[1,3];
       qui gen _y = `b' * ( (1-`3')^(-1/`q') - 1 )^(1/`a');

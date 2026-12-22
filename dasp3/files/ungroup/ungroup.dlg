@@ -22,7 +22,7 @@ DIALOG main, label("DASP 3.10 | Disaggregation of aggregated data --> ungroup co
 
 BEGIN
   
-   GROUPBOX main_info 10    10    430 100,                      ///
+   GROUPBOX main_info 10    10    430 125,                      ///
            label("Basic information on the aggregated data:")
            
   TEXT     tx_var1      20     30    200      .,                 ///
@@ -31,8 +31,15 @@ VARNAME  vn_p      +200    @     200      .
 
 
   TEXT     tx_var2      20    +25    200      .,                 ///
-           label("Cumulative income shares or Lorenz ordinates (L(p)):  ")  
+           label("Lorenz curve L(p), or shares: ")  
   VARNAME  vn_lp      +200    @     200      .,                 ///
+
+  CHECKBOX chk_share    20    +25    400      .,                 ///
+           label("The second variable gives the share of each class (not cumulated)") option(share)
+  TEXT     tx_mean      20    +25    200      .,                 ///
+           label("Mean of the generated incomes: ")
+  EDIT     ed_mean      +200    @     200      .,                 ///
+           default(1) option(mean)
       
 
 
@@ -55,7 +62,7 @@ VARNAME  vn_p      +200    @     200      .
            label("Adjustment:") 
 
         CHECKBOX    chk_adj      20    +20     390      .,/*
- */      label("Adjust the generated sample to match the aggregated data information.")                                ///
+ */      label("Adjust the sample to match the aggregated data")                                ///
                  default(1)  option(adjust)
 
             
@@ -104,7 +111,7 @@ VARNAME  vn_p      +200    @     200      .
          
  	
 
-   GROUPBOX results  450    160  4300 50,                         ///
+   GROUPBOX results  450    160  430 50,                         ///
            label("Saving the generated distribution")         ///
 
 
@@ -116,7 +123,7 @@ VARNAME  vn_p      +200    @     200      .
         label ("Browse...")    save option("fname")                   ///
         filter("MetaFile (*.dta)|*.dta|*.* (*.*)|*.*") 
 
-   GROUPBOX graphs  450    230  4300 50,                         ///
+   GROUPBOX graphs  450    230  430 50,                         ///
            label("Plotting the Lorenz curves")         ///
 
 
@@ -197,6 +204,10 @@ BEGIN
        	beginoptions  
 
                         optionarg main.fname
+			option main.chk_share
+			if !main.ed_mean.isdefault(){
+			optionarg main.ed_mean
+			}
 			if !main.chk_bot.isdefault(){
 			optionarg main.ed_bperc
 			optionarg main.ed_bnobs

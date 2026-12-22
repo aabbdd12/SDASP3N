@@ -17,6 +17,9 @@ help for {hi:ungroup }{right:Dialog box:  {bf:{dialog ungroup}}}
 {cmd:ADJUST(}{it:int}{cmd:)}
 {cmd:LORENZ(}{it:int}{cmd:)}
 {cmd:FNAME(}{it:string}{cmd:)}
+{cmd:SHARE}
+{cmd:MEAN(}{it:real}{cmd:)}
+{cmd:DTAB(}{it:int}{cmd:)}
  ]
  
 
@@ -33,7 +36,13 @@ help for {hi:ungroup }{right:Dialog box:  {bf:{dialog ungroup}}}
 
 {p 0 4} {cmdab:nobs}        The total number of observations of the data to be generated. By default, this number is set to 1000. {p_end}
 
-{p 0 4} {cmdab:pbot}          The percentage of the population that composes the bottom group.   {p_end}
+{p 0 4} {cmdab:share}       The second variable gives the share of each class in the total income (2.4, 3.6, ... or 0.024, 0.036, ...), not the cumulated shares: the command adds them up. {p_end}
+
+{p 0 4} {cmdab:mean}        The mean of the generated incomes. By default, it is 1: a Lorenz curve does not give the level of the incomes. With the mean income of another source, the generated incomes are in money, and a poverty line can be used. {p_end}
+
+{p 0 4} {cmdab:dtab}        The table of the Lorenz curve, given and generated, at the percentiles of the classes, is shown by default; dtab(0) hides it. {p_end}
+
+{p 0 4} {cmdab:pbot}          The percentage of the population that composes the bottom group. pbot() and bnobs() go together, and so do ptop() and tnobs(); the two groups together have less than 100% of the population.   {p_end}
 
 {p 0 4} {cmdab:bnobs}        The number of observations of the bottom group. {p_end}
 
@@ -71,6 +80,8 @@ input p lp
  0.9 0.603820
  1.0 1.00000
  ungroup p lp, fname(mydata.dta) lorenz(1)
+ gen share = 100*(lp - cond(_n == 1, 0, lp[_n-1]))
+ ungroup p share, share mean(41000) dist(gqlc) fname(mydata2.dta)
 
 
 {title:Authors}
