@@ -86,7 +86,7 @@ the method and the examples. {help clorenz} draws the curves themselves.{p_end}
 {dlgtab:The two distributions}
 
 {phang}
-{opt file1(name)} gives the data of the first distribution: a Stata file, or the name of an open frame (Stata 16 or higher).
+{opt file1(name)} gives the data of the first distribution: a Stata file, or the name of an open frame.
 By default, the data in memory, as they are, with the changes that are not saved.{p_end}
 
 {phang}

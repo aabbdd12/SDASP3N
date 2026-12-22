@@ -60,7 +60,7 @@ Section 14.1 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANU
 
 {phang}
 {opt file1(name)} and {opt file2(name)} give the data of each distribution, for example two years: a stored file, or the
-name of an open frame (Stata 16 or higher). By default, the data in memory, with the changes that are not saved.{p_end}
+name of an open frame. By default, the data in memory, with the changes that are not saved.{p_end}
 
 {phang}
 {opt hsize1(varname)} and {opt hsize2(varname)} are the sizes of the households. The results then count persons, not
