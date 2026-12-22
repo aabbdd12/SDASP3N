@@ -72,7 +72,7 @@ use {cmd:appr(simulated)} and {cmd:est(smelas)}. With a large spread, the income
 more than the line. Keep the changes small enough.{p_end}
 
 {pstd}
-Section 5.4 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=88":DASP 3.10 manual} gives
+Section 5.4 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=89":DASP 3.10 manual} gives
 the method and the examples.{p_end}
 
 

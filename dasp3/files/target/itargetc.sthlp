@@ -83,7 +83,7 @@ growth also costs more.{p_end}
 this money that goes to the poor.{p_end}
 
 {pstd}
-Section 4.4 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=70":DASP 3.10 manual} gives
+Section 4.4 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=71":DASP 3.10 manual} gives
 the method and the examples. {help itargetg} targets population groups.{p_end}
 
 

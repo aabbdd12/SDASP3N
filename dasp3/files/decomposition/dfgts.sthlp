@@ -67,7 +67,7 @@ orders: the Shapley value. The absolute contributions add up to P − 1; the rel
 its share of the incomes when it goes to the poor.{p_end}
 
 {pstd}
-Section 9.3 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=150":DASP 3.10 manual} gives
+Section 9.3 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=151":DASP 3.10 manual} gives
 the method and the examples.{p_end}
 
 

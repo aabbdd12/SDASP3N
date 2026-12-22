@@ -10,6 +10,12 @@
 mata:
 mata set matastrict off
 
+/* a point of a grid: the number written with 15 significant digits (0.3, not 0.30000000000000004 = 3 x 0.1) */
+real matrix _dk_dec(real matrix X)
+{
+	return(strtoreal(strofreal(X, "%21.15g")))
+}
+
 /* the rows where X, Y and the weight are all known: the sample of the estimation */
 real colvector _dk_rows(string scalar xv, string scalar yv, string scalar wv)
 {
@@ -151,7 +157,7 @@ void _dk_curve(string scalar xv, string scalar yv, string scalar wv, real scalar
 	real colvector r, X, Y, W, P, est, se
 	r = _dk_rows(xv, yv, wv)
 	X = st_data(r, xv); Y = st_data(r, yv); W = st_data(r, wv)
-	P = mn :+ (0::100) :* ((mx - mn) / 100)
+	P = _dk_dec(mn :+ (0::100) :* ((mx - mn) / 100))
 	if (rtype == "prc") P = _dk_qgrid(X, W, P, mn)
 	if (!ci & rows(X) > 5000) _dk_ties(X, Y, W)
 	est = _dk_est(X, Y, W, P, h, approach, type, J(0, 1, .))
@@ -259,7 +265,7 @@ void _dk_dcurve(string scalar yv, string scalar wv, real scalar mn, real scalar 
 {
 	real colvector r
 	r = selectindex(rowmissing(st_data(., (yv, wv))) :== 0)
-	st_matrix(mat, _dk_den(st_data(r, yv), st_data(r, wv), mn :+ (0::100) :* ((mx - mn) / 100), h, type, bcor,
+	st_matrix(mat, _dk_den(st_data(r, yv), st_data(r, wv), _dk_dec(mn :+ (0::100) :* ((mx - mn) / 100)), h, type, bcor,
 		border, ll, ul, Wt))
 }
 
@@ -468,7 +474,7 @@ real matrix _dk_fgap(real colvector Y, real colvector H, real rowvector Z, real 
 real colvector _dk_grid(real scalar mn, real scalar mx, real scalar np, real colvector at)
 {
 	if (rows(at)) return(at)
-	return(mn :+ (0::np-1) :* ((mx - mn) / (np - 1)))
+	return(_dk_dec(mn :+ (0::np-1) :* ((mx - mn) / (np - 1))))
 }
 
 void _dk_svfgt(string scalar y1, string scalar h1, string scalar y2, string scalar h2, real scalar mn, real scalar mx,
@@ -537,7 +543,7 @@ void _dk_svcd(string scalar y, string scalar h1, string scalar m1, string scalar
 		M2 = (m2 == "" ? J(rows(Y), 1, sgn) : sgn :* st_data(D.sel, m2))
 	}
 	if (np >= .) np = 101
-	Z = (np == 1 ? mn : mn :+ (0..np-1) :* ((mx - mn) / (np - 1)))
+	Z = (np == 1 ? mn : _dk_dec(mn :+ (0..np-1) :* ((mx - mn) / (np - 1))))
 	EST = J(1, np, .); SE = EST; e = .; s = .
 	B = _dk_block(rows(Y))
 	for (a = 1; a <= np; a = a + B) {
@@ -1889,7 +1895,7 @@ mata:
 real colvector _dk_points(real colvector X, real scalar mn, real scalar mx, real scalar part)
 {
 	real colvector Z
-	if (part) return(mn :+ (0::part) :* ((mx - mn) / part))
+	if (part) return(_dk_dec(mn :+ (0::part) :* ((mx - mn) / part)))
 	Z = select(X, (X :> mn) :& (X :< mx))
 	return(rows(Z) ? mn \ uniqrows(Z) \ mx : mn \ mx)
 }
@@ -3032,7 +3038,7 @@ void _dk_joint(string scalar v1, string scalar v2, string scalar w, string scala
 	real scalar i, j, n, S, step
 	r = _dk_rows(v1, v2, w); W = st_data(r, w); r = select(r, W :> 0)
 	X = st_data(r, v1); Y = st_data(r, v2); W = st_data(r, w); n = rows(r); S = quadsum(W)
-	a = mn1 :+ (0..p1) :* ((mx1 - mn1) / p1); b = mn2 :+ (0..p2) :* ((mx2 - mn2) / p2)
+	a = _dk_dec(mn1 :+ (0..p1) :* ((mx1 - mn1) / p1)); b = _dk_dec(mn2 :+ (0..p2) :* ((mx2 - mn2) / p2))
 	F = J(p1 + 1, p2 + 1, 0); step = max((1000, floor(8e6 / (p1 + p2 + 2))))
 	for (i = 1; i <= n; i = j + 1) {
 		j = min((n, i + step - 1))
@@ -3604,5 +3610,5 @@ void _dk_bian(string rowvector fv, string rowvector ev, string rowvector gv, str
 	}
 }
 /* the stamp of this kernel: _dasp_kern reads the file again when the kernel in memory has another one */
-string scalar _dk_stamp() return("ea898ee93a3f")
+string scalar _dk_stamp() return("27d5e5886ee5")
 end

@@ -192,7 +192,7 @@ quietly {
 		}
 		drop _all
 		set obs `=`part' + 1'
-		gen double _corx = `min' + (_n - 1)*((`max' - `min')/`part')
+		gen double _corx = real(string(`min' + (_n - 1)*((`max' - `min')/`part'), "%21.15g"))
 		if (`withp') {
 			mata: _dk_tosv("`Mpop'", "_z")
 			rename _z2 _corypop

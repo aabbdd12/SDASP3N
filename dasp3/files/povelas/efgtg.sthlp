@@ -61,7 +61,7 @@ the group in the population, the impact on inequality, the impact on poverty, an
 by the impact on inequality, so that two sources of inequality are compared for the same increase of the S-Gini index.{p_end}
 
 {pstd}
-Section 5.5 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=89":DASP 3.10 manual} gives
+Section 5.5 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=90":DASP 3.10 manual} gives
 the method and the examples. {help efgtineq} gives the elasticity with respect to the Gini index of the whole population.{p_end}
 
 

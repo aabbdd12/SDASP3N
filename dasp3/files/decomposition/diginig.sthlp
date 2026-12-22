@@ -65,7 +65,7 @@ townspeople. This mix is the third part, the {bf:overlap}. With many groups, the
 is very unequal.{p_end}
 
 {pstd}
-Section 9.9 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=178":DASP 3.10 manual} gives
+Section 9.9 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=179":DASP 3.10 manual} gives
 the method and the examples. {help dsineqg} divides the Gini index into two parts, with the Shapley approach: the numbers are not
 the same; write which one you use.{p_end}
 

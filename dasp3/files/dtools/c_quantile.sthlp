@@ -69,7 +69,7 @@ Each curve has its own ranks: the person at the rank 0.8 of one variable is perh
 vertical distance between two curves compares two distributions; for the change of each household, see {help cnpe}.{p_end}
 
 {pstd}
-Section 13.7 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=295":DASP 3.10 manual} gives the method
+Section 13.7 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=299":DASP 3.10 manual} gives the method
 and the examples.{p_end}
 
 

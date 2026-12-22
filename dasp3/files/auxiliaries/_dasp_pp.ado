@@ -24,7 +24,7 @@ _dasp_kern
 preserve
 local same = ((`"`file1'"' == "" & `"`file2'"' == "") | `"`file1'"' == `"`file2'"')
 * the points
-local Z "(`min' :+ (0..`np'-1) :* ((`max' - `min')/(`np' - 1)))"
+local Z `"(strtoreal(strofreal(`min' :+ (0..`np'-1) :* ((`max' - `min')/(`np' - 1)), "%21.15g")))"'
 * xval(): the values asked, a row
 if ("`at'" != "") local Z `"(st_matrix("`at'")')"'
 if (`same') {

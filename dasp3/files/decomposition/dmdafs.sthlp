@@ -68,7 +68,7 @@ The command gives four indices of Alkire and Foster (2011) at once, because the 
 {phang2}{bf:M1} and {bf:M2} also count the depth of each deprivation.{p_end}
 
 {pstd}
-Section 9.7 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=170":DASP 3.10 manual} gives
+Section 9.7 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=171":DASP 3.10 manual} gives
 the method and the examples. The four indices are defined with {help imdpov}, index 8.{p_end}
 
 

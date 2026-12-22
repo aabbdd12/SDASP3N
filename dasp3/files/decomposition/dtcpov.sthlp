@@ -53,7 +53,7 @@ harvest, a lost job. {cmd:dtcpov} splits the total poverty of a panel (the same 
 these two parts, with their standard errors.{p_end}
 
 {pstd}
-Section 6.1 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=97":DASP 3.10 manual} gives the
+Section 6.1 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=98":DASP 3.10 manual} gives the
 method and the examples. {help povsp} counts the periods spent in poverty; {help povul} estimates the vulnerability to poverty
 from one survey.{p_end}
 

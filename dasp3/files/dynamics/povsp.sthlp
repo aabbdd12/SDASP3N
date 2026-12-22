@@ -52,7 +52,7 @@ are never poor, sometimes poor, or always poor; which part of poverty is chronic
 poverty, by duration and from one visit to the next; and the moves between two visits.{p_end}
 
 {pstd}
-Section 6.2 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=101":DASP 3.10 manual} gives
+Section 6.2 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=102":DASP 3.10 manual} gives
 the method and the examples. {help dtcpov} splits poverty into its chronic and transient parts from the mean living standard of
 each household; {help povul} estimates the vulnerability to poverty from one survey.{p_end}
 

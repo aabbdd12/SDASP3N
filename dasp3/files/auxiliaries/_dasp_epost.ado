@@ -24,7 +24,8 @@ program define _dasp_epost, eclass
 			* no table of estimates: the e() that the command left stays; else the e() of the user comes back
 			* (e(wvar) alone: left by _dasp_wvar, not a result)
 			local em : e(macros)
-			local em : list em - wvar
+			local _wv wvar
+			local em : list em - _wv
 			if ("`e(cmd)'" == "" & trim(`"`: e(scalars)' `em' `: e(matrices)'"') != "" & "$dasp_hold" != "") capture _estimates drop $dasp_hold
 			exit
 		}
@@ -51,7 +52,8 @@ program define _dasp_epost, eclass
 				local kt`kk' s
 			}
 			local em : e(macros)
-			local em : list em - wvar
+			local _wv wvar
+			local em : list em - _wv
 			foreach s of local em {
 				local ++kk
 				local K`kk' `"`e(`s')'"'

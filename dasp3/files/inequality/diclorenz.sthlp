@@ -76,7 +76,7 @@ can show a small change of inequality; the band says if the survey can see it, a
 Lorenz curves, and amounts with the generalised ones.{p_end}
 
 {pstd}
-Section 10.5 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=233":DASP 3.10 manual} gives
+Section 10.5 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=234":DASP 3.10 manual} gives
 the method and the examples. {help clorenz} draws the curves themselves.{p_end}
 
 

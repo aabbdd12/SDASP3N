@@ -80,7 +80,7 @@ Foster). The eight indices, with their formulas below:{p_end}
 {p2colreset}{...}
 
 {pstd}
-Section 3.3 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=36":DASP 3.10 manual} gives the
+Section 3.3 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=37":DASP 3.10 manual} gives the
 method and the examples.{p_end}
 
 

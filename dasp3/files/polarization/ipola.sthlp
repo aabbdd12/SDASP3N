@@ -88,7 +88,7 @@ So a change can reduce inequality and increase polarization. Which index?{p_end}
 {p2colreset}{...}
 
 {pstd}
-Section 8.1 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=132":DASP 3.10 manual} gives
+Section 8.1 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=133":DASP 3.10 manual} gives
 the method and the examples. {help dipola} compares the index of two distributions.{p_end}
 
 

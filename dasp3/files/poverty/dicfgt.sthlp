@@ -75,7 +75,7 @@ Where the whole interval is above 0, the second distribution has significantly m
 (two groups of one survey, or incomes before and after a policy) are compared with their covariance.{p_end}
 
 {pstd}
-Section 10.3 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=224":DASP 3.10 manual} gives
+Section 10.3 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=225":DASP 3.10 manual} gives
 the method and the examples.{p_end}
 
 

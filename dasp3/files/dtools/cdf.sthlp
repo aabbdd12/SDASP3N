@@ -67,7 +67,7 @@ At a poverty line z, the distribution function is the headcount: F(z) = P(z; 0).
 means more poverty for every line in that range.{p_end}
 
 {pstd}
-Section 13.6 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=292":DASP 3.10 manual} gives the method
+Section 13.6 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=296":DASP 3.10 manual} gives the method
 and the examples.{p_end}
 
 

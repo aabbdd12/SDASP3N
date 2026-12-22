@@ -63,7 +63,7 @@ in the income, the impact on inequality, the impact on poverty, and the elastici
 on inequality, so that the sources are compared for the same increase of the Gini index.{p_end}
 
 {pstd}
-Section 5.6 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=92":DASP 3.10 manual} gives
+Section 5.6 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=93":DASP 3.10 manual} gives
 the method and the examples. {help efgtg} separates the inequality within and between population groups.{p_end}
 
 

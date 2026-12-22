@@ -59,7 +59,7 @@ falls. Then remove the other one. The answer depends on which one goes first. So
 command then divides the part within the groups between them, with the Shapley approach again.{p_end}
 
 {pstd}
-Section 9.10 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=182":DASP 3.10 manual} gives
+Section 9.10 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=183":DASP 3.10 manual} gives
 the method and the examples.{p_end}
 
 {marker options}{...}

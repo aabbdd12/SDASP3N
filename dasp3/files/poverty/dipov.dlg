@@ -74,7 +74,7 @@ INCLUDE basic_pov
             option(pline1)  
   
   COMBOBOX   en_pl1 	110    @     320 	.,	///
-  dropdown contents(levels)  option(pline1)  		   
+  dropdown contents(levels1)  option(pline1)  		   
            
   RADIO    rb_r1     30         +30        90         .,                        ///
                  onclickon(program main_rb) last                ///
@@ -671,7 +671,7 @@ BEGIN
 	// this list will be populated by d1_work.ado
 END
 
-LIST levels
+LIST levels1
 BEGIN
 	// intentionally empty
 	// this list will be populated by d1_work.ado

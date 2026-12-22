@@ -1,75 +1,176 @@
 {smcl}
-{* August 2021}{...}
+{* 22dec2026}{...}
 {hline}
-{hi:DASP 3.10 : Distributive Analysis Stata Package}{right:{bf:PEP}}
-help for {hi:dpolag }{right:Dialog box:  {bf:{dialog dpolag}}}
+{hi:DASP 3.10: Distributive Analysis Stata Package}{right:{bf:PEP}}
+help for {hi:dpolag}{right:Dialog box: {bf:{dialog dpolag}}}
 {hline}
 
-{title:Decomposition of the Duclos, Esteban and Ray polarization index by population groups} 
+{title:Title}
 
-{p 8 10}{cmd:dpolag}  {it:varname}  {cmd:,} 
-[   
-{cmd:HSize(}{it:varname}{cmd:)} 
-{cmd:HGroup(}{it:varname}{cmd:)} 
-{cmd:ALpha(}{it:real}{cmd:)}
-{cmd:FAST(}{it:int}{cmd:)}
-{cmd:DEC(}{it:int}{cmd:)}
- {cmd:DGRA(}{it:int}{cmd:)} {cmd:GVAL(}{it:string}{cmd:)} {cmd:SGRA(}{it:string}{cmd:)} {cmd:EGRA(}{it:string}{cmd:)} {cmd:GCOL(}{it:string}{cmd:)}
- ]
- 
-
-{p}where {p_end}
-{p 8 8} {cmd:varname} is the variable on which differences are measured (living standards, incomes, or values for instance). {p_end}
+{p2colset 5 12 14 2}{...}
+{p2col:{bf:dpolag} {hline 2}}The decomposition of the DER polarization index by population groups{p_end}
+{p2colreset}{...}
 
 
-{title:Version} 15.0 and higher.
+{marker syntax}{...}
+{title:Syntax}
 
+{p 8 12 2}
+{cmd:dpolag} {varname}{cmd:,} {opth hg:roup(varname)} [{it:options}]
+
+{p 4 4 2}
+{it:varname} is the variable of welfare, for example the expenditure per person.{p_end}
+
+{synoptset 26 tabbed}{...}
+{synopthdr}
+{synoptline}
+{syntab:The persons}
+{synopt:{opth hs:ize(varname)}}size of the household; the results then count persons{p_end}
+{p2coldent:* {opth hg:roup(varname)}}the variable of the groups{p_end}
+
+{syntab:The index}
+{synopt:{opt al:pha(#)}}how much the identification counts, from 0.25 to 1; default 0.5{p_end}
+{synopt:{opt op:tion(1|2)}}the rule of the bandwidth of the densities of the groups; default 1{p_end}
+
+{syntab:The table}
+{synopt:{opt dec(#)}}the number of decimals; default 3{p_end}
+
+{syntab:The graph}
+{synopt:{opt dgra(1|2|3|4)}}a histogram, squares, a pie or a ring; default: no graph{p_end}
+{synopt:{opt gval(legend|graph)}}where the shares are written{p_end}
+{synopt:{opt gcol(soft|vivid|gray #)}}the colours, and their intensity from 1 to 100; default {cmd:soft}{p_end}
+{synopt:{opt sgra(filename)}}save the graph{p_end}
+{synopt:{opt egra(filename)}}export the graph as an image{p_end}
+{synoptline}
+{p 4 6 2}* This option is required.{p_end}
+{p 4 6 2}The sampling weight comes from {help svyset}.{p_end}
+
+
+{marker description}{...}
 {title:Description}
-{p} This module can be used to perform a decomposition of the DER polarization index (see reference 2) by population groups. {p_end} 
-{p} Users should set their surveys' sampling design before using this module (and save their data files). If the sampling design is not set, simple random sampling (SRS) will be automatically assigned by default. {p_end}
 
+{pstd}
+A society is polarized when its members gather in groups that are far from each other. Are these poles the towns and the
+villages? Or are they inside each of them? {cmd:dpolag} divides the index of Duclos, Esteban and Ray (DER), the one of
+{help ipola}, between the groups.{p_end}
 
+{pstd}
+The DER index adds up two feelings. A person feels close to those who have her income: this is the identification. She feels
+far from the others: this is the alienation. Divide the population into groups. One part of the index remains inside each group,
+when its members look only at each other. The rest comes from the gaps between the groups.{p_end}
+
+{pstd}
+The output has three tables. The first one splits the index of the population in two parts: inside the groups, and between them.
+The second one gives the share of each group in the population and in the incomes, its own index, and the ratio R. The third one
+gives the contribution of each group, with its deficit (D) and its surplus (S).{p_end}
+
+{pstd}
+Section 9.15 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=211":DASP 3.10 manual} gives the method and the examples.{p_end}
+
+{marker options}{...}
 {title:Options}
 
-{p 0 4} {cmdab:hsize}   Household size. For example, to compute polarization at the individual level, one will want to weight household-level observations by household size (in addition to sampling
-weights, best set in survey design). {p_end}
+{dlgtab:The persons}
 
-{p 0 4} {cmdab:hgroup}   Variable that identifies the socio-demographic groups. For example, this variable could equal 1 for rural households and 2 for urban ones. When this option is used, the
-associated varlist should contain only one variable. {p_end}
+{phang}
+{opth hsize(varname)} is the size of the household. The results then count persons, not households.{p_end}
 
-{p 0 4} {cmdab:alpha}   The parameter alpha (see references). {p_end}
+{phang}
+{opth hgroup(varname)} is the variable of the groups, for example 1 for the rural households and 2 for the urban ones. It is
+required.{p_end}
 
-{p 0 4} {cmdab:fast}    Kept for the programs written for earlier versions. The density at every observation is now computed exactly and quickly, even with large data sets: fast(1) and fast(0) give the same results. {p_end}
+{dlgtab:The index}
 
-{p 0 4} {cmdab:dec}    To set the number of decimals used in the display of results. {p_end}
+{phang}
+{opt alpha(#)} says how much the identification counts: from 0.25 to 1, 0.5 by default. With 0, the index is the
+Gini index.{p_end}
 
-{p 2 8} {cmd:dgra}   The type of the graph of the decomposition: 1 for a histogram, 2 for squares (the area is the share), 3 for a pie, 4 for a ring. The graph shows the contribution of each group and
-the part between the groups; the histogram also gives the share of each group in the population. By default, no graph. {p_end}
+{phang}
+{opt option(1|2)} is the rule of the bandwidth of the density of each group, from Duclos, Esteban and Ray (2004):
+{cmd:1}, 4.7 N^(−1/2) σ α^0.1, for a distribution close to the normal one; {cmd:2}, their rule for a skewed distribution, with the
+interquartile range and the standard deviation of the logarithms. When the skewness of the incomes passes 6, rule 2 is
+used.{p_end}
 
-{p 2 8} {cmd:gval}   Where the shares are written: gval(legend), in the legend; or gval(graph), on the graph. A part that is too small for its number keeps it in the legend. By default, on the graph
-with the squares, and in the legend with the others. {p_end}
+{dlgtab:The table}
 
-{p 2 8} {cmd:sgra}   To save the graph in Stata format (*.gph), indicate the name of the file. {p_end}
+{phang}
+{opt dec(#)} is the number of decimals: 3 by default.{p_end}
 
-{p 2 8} {cmd:egra}   To export the graph (*.png, *.pdf, *.eps...), indicate the name of the file. {p_end}
+{dlgtab:The graph}
 
-{p 2 8} {cmd:gcol}   The colours: gcol(soft), by default; gcol(vivid); or gcol(gray), for printing. A number from 1 to 100 is their intensity, and 100 the full colour: gcol(soft 60), or gcol(60) for the vivid colours. {p_end}
+{phang}
+{opt dgra(1|2|3|4)} draws the decomposition: {cmd:1}, a histogram; {cmd:2}, squares, whose area is the share; {cmd:3}, a pie;
+{cmd:4}, a ring. By default, no graph.{p_end}
 
-{p 2 4} With a graph, the options of {help twoway} are accepted, for example title() or ytitle(). To draw your own results in the same way, see {help decgraph}. {p_end}
+{phang}
+{opt gval(legend|graph)} says where the shares are written: in the legend, or on the graph. A part that is too small for its
+number keeps it in the legend. By default, on the graph with the squares, and in the legend with the others.{p_end}
 
-{title:Reference(s)}
-{p 4 4 2} 1_ Araar Abdelkrim (2008) {browse "https://ideas.repec.org/p/lvl/lacicr/0806.html":On the Decomposition of Polarization Indices: Illustrations with Chinese and Nigerian Household Surveys}, CIRPEE W.P. 08-06 {p_end}
-{p 4 4 2} 2_ Duclos, Esteban and Ray (2004)  {browse "https://ideas.repec.org/a/ecm/emetrp/v72y2004i6p1737-1772.html":Polarization: Concepts, Measurement, Estimation}, Econometrica 72(6), 1737-1772 (2004){p_end}
+{phang}
+{opt gcol(soft|vivid|gray #)} gives the colours: {cmd:soft}, the default; {cmd:vivid}; or {cmd:gray}, for printing. A number from
+1 to 100 is their intensity: {cmd:gcol(soft 60)}; alone, it is for the vivid colours.{p_end}
 
+{phang}
+{opt sgra(filename)} saves the graph in the Stata format (*.gph); {opt egra(filename)} exports it (*.png, *.pdf, *.eps...).{p_end}
+
+{phang}
+With a graph, the options of {help twoway_options} are accepted, for example {cmd:title()}. To draw other results in the same
+way, see {help decgraph}.{p_end}
+
+
+{marker formula}{...}
+{title:How it is calculated}
+
+{pstd}
+Let D(α) be the index of the population, and D_g(α) the one of the group g alone. Let φ_g be its share of the population and s_g
+its share of the incomes. Then (Araar 2008):{p_end}
+
+      D(α)  =  Σ_g φ_g^(1+α) s_g^(1−α) R_g D_g(α)   +   D̃(α)
+
+{pstd}
+The first part is inside the groups; the second one, D̃(α), is between them. The number R_g corrects the index of the group for
+the other groups: in the population, a person also meets persons of other groups who have her income, so her identification is
+not the one she has inside her group.{p_end}
+
+{pstd}
+A person is far from those who are richer: this is the deficit (D). She is also far from those who are poorer: this is the surplus
+(S). For the whole population, D + S is the index.{p_end}
+
+{pstd}
+The line {it:Pure between-group polarization index} is the index when each person has the mean of her group. It is close to the
+part between the groups, but not equal to it.{p_end}
+
+{marker remarks}{...}
+{title:Remarks}
+
+{pstd}
+The sampling design comes from {help svyset}: the weight, the strata and the primary sampling units. Without {cmd:svyset},
+each observation has the same weight and the sample is a simple random sample.{p_end}
+
+{pstd}
+The index of a group is the one that {help ipola} gives with {cmd:hgroup()}: its density is calculated with the observations of the
+group only.{p_end}
+
+{pstd}
+The command gives the estimates only. For the standard error of the index of the population or of a group, use
+{help ipola}.{p_end}
+
+{pstd}
+An observation with a missing value in the variable, in {cmd:hsize()} or in {cmd:hgroup()} is left out, with a message that gives the number of observations
+left out.{p_end}
 
 
 {marker results}{...}
 {title:Stored results}
 
 {pstd}
-{cmd:dpolag} stores in {cmd:e()} the estimates of its tables, in their order: {cmd:e(b)} and {cmd:e(se)}, the estimates and their standard errors, and {cmd:e(table)}, with the rows b, se, t, pvalue, ll, ul, df and crit, as the {cmd:r(table)} of Stata. The names come from the tables: the row, after the column as an equation when a table has several columns of estimates. After Example 1, the first one is {cmd:Absolute_Contribution:Intra_Group}: {cmd:display _b[Absolute_Contribution:Intra_Group]} gives the estimate, {cmd:display _se[Absolute_Contribution:Intra_Group]} its standard error. Also {cmd:e(df_r)}, {cmd:e(level)}, {cmd:e(conf)}, {cmd:e(cmd)}, {cmd:e(cmdline)} and {cmd:e(title)}. The estimates of the user (a regression, for example) are put aside while {cmd:dpolag} runs: they come back when it leaves no table of estimates.{p_end}
+{cmd:dpolag} stores in {cmd:e()} the estimates of its tables, in their order: {cmd:e(b)} and {cmd:e(se)}, the estimates and their standard errors, and {cmd:e(table)}, with the rows b, se, t, pvalue,
+ll, ul, df and crit, as the {cmd:r(table)} of Stata. The names come from the tables: the row, after the column as an equation when a table has several columns of estimates. After Example 1, the first
+one is {cmd:Absolute_Contribution:Intra_Group}: {cmd:display _b[Absolute_Contribution:Intra_Group]} gives the estimate, {cmd:display _se[Absolute_Contribution:Intra_Group]} its standard error. Also
+{cmd:e(df_r)}, {cmd:e(level)}, {cmd:e(conf)}, {cmd:e(cmd)}, {cmd:e(cmdline)} and {cmd:e(title)}. The estimates of the user (a regression, for example) are put aside while {cmd:dpolag} runs: they come
+back when it leaves no table of estimates.{p_end}
 
-
+{marker examples}{...}
 {title:Examples}
 
 {p 4 4 2}Each example runs by a click on the blue links under it: in the Command window, or in the dialog box filled with the same options.{p_end}
@@ -89,10 +190,23 @@ dpolag exppcz, hgroup(gse) hsize(size) dgra(1)
 
 {txt}      (Example 2: {stata "dasp_examples ex_dpolag_02":Run in Command Window} || {stata "dasp_examples ex_dpolag_db_02":Run in Dialog Box})
 
+
+{marker references}{...}
+{title:References}
+
+{phang}
+Araar, A. (2008). "On the Decomposition of Polarization Indices: Illustrations with Chinese and Nigerian Household Surveys". Cahier de recherche 08-06, CIRPEE, Université Laval.
+{browse "https://ideas.repec.org/p/lvl/lacicr/0806.html":ideas.repec.org}{p_end}
+
+{phang}
+Duclos, J.-Y., J. Esteban and D. Ray (2004). "Polarization: Concepts, Measurement, Estimation". {it:Econometrica}, 72(6), 1737-1772.{p_end}
+
+
+{marker authors}{...}
 {title:Authors}
-Abdelkrim Araar
-Jean-Yves Duclos
 
+{pstd}
+Abdelkrim Araar and Jean-Yves Duclos{p_end}
 
-{title:Contact}
-If you note any problems, please contact {bf:Abdelkrim Araar:} {browse "mailto:aabd@ecn.ulaval.ca"}
+{pstd}
+For a problem or a question, write to {browse "mailto:aabd@ecn.ulaval.ca":Abdelkrim Araar}.{p_end}

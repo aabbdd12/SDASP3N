@@ -69,7 +69,7 @@ The effect of a group is its change multiplied by its share of the population. R
 group by group.{p_end}
 
 {pstd}
-Section 9.5 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=160":DASP 3.10 manual} gives
+Section 9.5 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=161":DASP 3.10 manual} gives
 the method and the examples. {help dfgtgr} divides the change between growth and redistribution.{p_end}
 
 

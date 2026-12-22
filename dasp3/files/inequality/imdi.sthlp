@@ -63,7 +63,7 @@ The {it:hybrid} index is between the two. A number, lambda, goes from the first 
 table shows the contribution of each dimension, in % of the index.{p_end}
 
 {pstd}
-Section 7.3 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=127":DASP 3.10 manual} gives
+Section 7.3 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=128":DASP 3.10 manual} gives
 the method and the examples.{p_end}
 
 

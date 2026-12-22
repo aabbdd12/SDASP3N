@@ -219,7 +219,7 @@ global dasp_hold "`_ue'";
 _dasp_tab keep;
 syntax varlist(min=1)[, HSize(varname)    GROSSINC(varname) TYPE(string) CONF(string)
 LEVEL(real 95) DEC(int 4) DSTE(int 1) 
-XFIL(string) XSHE(string) XLAN(string) XTIT(string) DGRA(int 0) SGRA(string) EGRA(string) *
+XFIL(string) XSHE(string) XLAN(string) XTIT(string) MODREP(string) DGRA(int 0) SGRA(string) EGRA(string) *
 ];/* options of earlier versions that did nothing: refused */
 foreach _o in hgroup {;
 	if regexm(lower(`" `options' "'), "[ ]`_o'([(]|[ ])") {;

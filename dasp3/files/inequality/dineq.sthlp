@@ -85,7 +85,7 @@ one survey), the two estimates move together from one sample to the next, and {c
 The user does not choose: {cmd:dineq} looks at where the data come from.{p_end}
 
 {pstd}
-Section 7.2 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=122":DASP 3.10 manual} gives the
+Section 7.2 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=123":DASP 3.10 manual} gives the
 method and the examples.{p_end}
 
 

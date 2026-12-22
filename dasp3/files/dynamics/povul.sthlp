@@ -58,7 +58,7 @@ welfare and its risk. The vulnerability V of a household is then the probability
 line.{p_end}
 
 {pstd}
-Section 6.3 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=106":DASP 3.10 manual} gives
+Section 6.3 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=107":DASP 3.10 manual} gives
 the method and the examples. {help povsp} counts the periods spent in poverty in a panel; {help dtcpov} splits poverty into its
 chronic and transient parts.{p_end}
 

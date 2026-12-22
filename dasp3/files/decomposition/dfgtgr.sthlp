@@ -70,7 +70,7 @@ inequality stays the same. How does poverty change?{p_end}
 A change close to zero can hide two large effects in opposite directions.{p_end}
 
 {pstd}
-Section 9.4 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=156":DASP 3.10 manual} gives
+Section 9.4 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=157":DASP 3.10 manual} gives
 the method and the examples. {help dfgtg2d} divides the change between the groups of the population.{p_end}
 
 

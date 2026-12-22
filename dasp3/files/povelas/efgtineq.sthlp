@@ -58,7 +58,7 @@ Below the average, the incomes fall; above it, they rise. The average stays the 
 population.{p_end}
 
 {pstd}
-Section 5.3 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=84":DASP 3.10 manual} gives
+Section 5.3 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=85":DASP 3.10 manual} gives
 the method and the examples. {help efgtine} estimates the effect of a large change, and {help efgtgr} the elasticity with
 respect to growth.{p_end}
 

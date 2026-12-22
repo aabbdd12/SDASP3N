@@ -18,7 +18,7 @@
   
    /* EDIT     en_y_d1      120    @     240      .,                 ///  */
   COMBOBOX  en_y_d1 	150    @     280 	.,	///
-	dropdown contents(levels) 
+	dropdown contents(levels1) 
            
   
   VARNAME  vn_y_d1      150    @     280      .,                 ///
@@ -32,7 +32,7 @@
   
    /* EDIT     en_y_d1      120    @     240      .,                 ///  */
   COMBOBOX  en_rank_d1 	150    @     280 	.,	///
-	dropdown contents(levels)    option(rank1) 
+	dropdown contents(levels1)    option(rank1) 
            
   
   VARNAME   vn_rank_d1      150    @     280      .,                 ///
@@ -45,7 +45,7 @@
            label("Size  variable:   ")  
   
   COMBOBOX  en_hhs_d1 	150    @     280 	.,	///
-	dropdown contents(levels)  option(hsize1)  
+	dropdown contents(levels1)  option(hsize1)  
            
  
   VARNAME  vn_hhs_d1      150    @     280      .,                 ////

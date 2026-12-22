@@ -72,7 +72,7 @@ The part between the groups depends on the groups and on theta: compare only res
 theta.{p_end}
 
 {pstd}
-Section 9.8 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=173":DASP 3.10 manual} gives
+Section 9.8 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=174":DASP 3.10 manual} gives
 the method and the examples. {help diginig} does the same with the Gini index, and {help dsineqg} with four indices.{p_end}
 
 {marker options}{...}

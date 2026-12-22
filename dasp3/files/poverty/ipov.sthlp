@@ -85,7 +85,7 @@ With alpha = 0, the share of the poor; with alpha = 1, the poverty gap; with alp
 {bf:Sen-Shorrocks-Thon}: the poverty gap multiplied by 1 plus the Gini index of the relative gaps of the whole population.{p_end}
 
 {pstd}
-Section 3.1 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=20":DASP 3.10 manual} gives the
+Section 3.1 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=21":DASP 3.10 manual} gives the
 formulas and the examples.{p_end}
 
 

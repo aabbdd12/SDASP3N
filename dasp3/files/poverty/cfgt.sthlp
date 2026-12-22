@@ -69,7 +69,7 @@ distribution has less poverty for every line in that range, and for every povert
 dominance of order alpha + 1.{p_end}
 
 {pstd}
-Section 10.2 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=220":DASP 3.10 manual} gives the method
+Section 10.2 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=221":DASP 3.10 manual} gives the method
 and the examples.{p_end}
 
 

@@ -55,7 +55,7 @@ her own wage, and look at how much the index falls. The fall depends on what was
 all the orders, and take the mean. The parts add up to the index.{p_end}
 
 {pstd}
-Section 9.12 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=192":DASP 3.10 manual} gives
+Section 9.12 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=193":DASP 3.10 manual} gives
 the method and the examples. {help diginis} gives the standard errors of a contribution to the Gini index.{p_end}
 
 {marker options}{...}

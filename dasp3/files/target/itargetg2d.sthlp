@@ -71,7 +71,7 @@ spill-over. In these tables, a sign such as {cmd:0<-:1} says that the impact of 
 of the group 1, at the level of {cmd:slevel()}.{p_end}
 
 {pstd}
-Section 4.3 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=63":DASP 3.10 manual} gives
+Section 4.3 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=64":DASP 3.10 manual} gives
 the method and the examples. {help itargetg} does the same with one dimension.{p_end}
 
 

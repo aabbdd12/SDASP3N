@@ -53,7 +53,7 @@ all the incomes grow by 1%. All the incomes grow by the same percentage, so the 
 population.{p_end}
 
 {pstd}
-Section 5.1 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=76":DASP 3.10 manual} gives
+Section 5.1 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=77":DASP 3.10 manual} gives
 the method and the examples. {help efgtgro} estimates the effect of a large growth, and {help efgtineq} the elasticity with
 respect to inequality.{p_end}
 

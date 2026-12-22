@@ -68,7 +68,7 @@ contributions add up to the index: with a share of 80% of poverty, a group gives
 the gaps by the same percentage.{p_end}
 
 {pstd}
-Section 9.2 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=146":DASP 3.10 manual} gives
+Section 9.2 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=147":DASP 3.10 manual} gives
 the method and the examples.{p_end}
 
 

@@ -67,7 +67,7 @@ source. It is near 1 when only the rich receive the source, 0 when all the perso
 the poor receive more. A source with a contribution smaller than its share of the incomes reduces inequality when it grows.{p_end}
 
 {pstd}
-Section 9.11 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=186":DASP 3.10 manual} gives
+Section 9.11 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=187":DASP 3.10 manual} gives
 the method and the examples. {help dsineqs} divides four indices with the Shapley approach: the numbers are not the same as
 those of {cmd:diginis}; write which one you use.{p_end}
 

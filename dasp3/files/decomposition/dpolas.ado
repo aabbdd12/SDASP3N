@@ -135,8 +135,8 @@ tempname _ue;
 _estimates hold `_ue', restore nullok;
 global dasp_hold "`_ue'";
 _dasp_tab keep;
-syntax varlist(min=1)[, ETHIC(string) HSize(varname)  HGroup(varname)    DEC(int 6)  ALpha(real 0.5) OPtion(int 1) FAst(int 0) DGRA(int 0) SGRA(string) EGRA(string) GVAL(string) * ];/* options of earlier versions that did nothing: refused */
-foreach _o in appr dste {;
+syntax varlist(min=1)[, ETHIC(string) HSize(varname)  HGroup(varname)    DEC(int 6)  ALpha(real 0.5) OPtion(int 1) DGRA(int 0) SGRA(string) EGRA(string) GVAL(string) * ];/* options of earlier versions that did nothing: refused */
+foreach _o in appr dste fast {;
 	if regexm(lower(`" `options' "'), "[ ]`_o'([(]|[ ])") {;
 		di as error "option `_o'() not allowed";
 		exit 198;
@@ -224,7 +224,7 @@ gen __fker=_fker;
 
 
 global der=1;
-polas `totinc',  hw(`hweight') hs(`hsize') alpha(`alpha') fast(`fast') option(`option');
+polas `totinc',  hw(`hweight') hs(`hsize') alpha(`alpha') option(`option');
 
 local tder  =  `r(der)';
 global der  =  `r(der)';
@@ -246,7 +246,7 @@ if ("`appr'"=="rao" | "`appr'"=="lay") {;
 
 forvalues k = 1/$indica {;
 qui replace `Variable' = "`k': ``k''" in `k';
-polas ``k'' , hweight(`hweight') rank(`totinc') hsize(`_ths') alpha(`alpha') fast(`fast') option(`option');
+polas ``k'' , hweight(`hweight') rank(`totinc') hsize(`_ths') alpha(`alpha') option(`option');
 qui replace `INCS'         = `r(incs)'    in `k';
 qui replace `CONC'         = `r(der)'     in `k';
 qui replace `ABSC'         = `r(absc)'    in `k';

@@ -73,7 +73,7 @@ line, twice the growth for twice the effect, while the true effect becomes small
 poverty do not count any more.{p_end}
 
 {pstd}
-Section 5.2 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=81":DASP 3.10 manual} gives
+Section 5.2 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=82":DASP 3.10 manual} gives
 the method and the examples.{p_end}
 
 

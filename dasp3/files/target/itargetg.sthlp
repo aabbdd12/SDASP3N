@@ -81,7 +81,7 @@ The best group depends on the index:{p_end}
 {bf:For the severity}, {cmd:alpha(2)}: the poor again, and above all the poorest.{p_end}
 
 {pstd}
-Section 4.1 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=49":DASP 3.10 manual} gives
+Section 4.1 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=50":DASP 3.10 manual} gives
 the method and the examples. {help ogtpr} looks for the amounts of each group that reduce poverty the most with a fixed
 budget.{p_end}
 

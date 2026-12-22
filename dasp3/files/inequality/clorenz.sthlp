@@ -86,7 +86,7 @@ The generalised Lorenz curve counts the level of the incomes and their equality:
 distribution is better for those who prefer more to less and less inequality to more (Shorrocks 1983).{p_end}
 
 {pstd}
-Section 10.4 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=227":DASP 3.10 manual} gives
+Section 10.4 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=229":DASP 3.10 manual} gives
 the method and the examples. {help diclorenz} draws the difference between two curves, with its confidence interval.{p_end}
 
 

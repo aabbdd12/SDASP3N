@@ -208,7 +208,13 @@ _estimates hold `_ue', restore nullok;
 global dasp_hold "`_ue'";
 _dasp_tab keep;
 
-syntax varlist (min=1 max=1) [, HGroup(varname) HSize(varname) ALpha(real 0.5) FAst(int 0) DEC(int 3) OPtion(int 1) DGRA(int 0) SGRA(string) EGRA(string) GVAL(string) *];
+syntax varlist (min=1 max=1) [, HGroup(varname) HSize(varname) ALpha(real 0.5) DEC(int 3) OPtion(int 1) DGRA(int 0) SGRA(string) EGRA(string) GVAL(string) *];/* options of earlier versions that did nothing: refused */
+foreach _o in fast {;
+	if regexm(lower(`" `options' "'), "[ ]`_o'([(]|[ ])") {;
+		di as error "option `_o'() not allowed";
+		exit 198;
+	};
+};
 _dasp_gask, dgra(`dgra') sgra(`sgra') egra(`egra') types(1 2 3 4) `options';
 local _gask = r(ask); local _gtype = r(type);
 if (!inlist("`gval'", "", "legend", "graph")) {;
@@ -281,7 +287,7 @@ qui gen __fker=_fker;
 
 
 
-pola `1',  hw(`hweight') hs(`hsize') alpha(`alpha') fast(`fast') option(`option') dname(population);
+pola `1',  hw(`hweight') hs(`hsize') alpha(`alpha') option(`option') dname(population);
 local tder  = `r(tder)';
 global mu = `r(mu)';
 poldep `1', hs(`hsize')  hw(`hweight') alpha(`alpha');
@@ -340,7 +346,7 @@ if ( "`grlab`k''" == "") local grlab`k' = "Group_`kk'";
 local ll=max(`ll',length(" `grlab`k''"));
 qui replace `Variable' = " `grlab`k''" in `k';
 local gg=gn1[`k'];
- pola `1',  hw(`hweight') hs(`hsize') hgroup(`hgroup') gn(`gg') alpha(`alpha') fast(`fast') option(`option') dname("`grlab`k''" );
+ pola `1',  hw(`hweight') hs(`hsize') hgroup(`hgroup') gn(`gg') alpha(`alpha') option(`option') dname("`grlab`k''" );
 qui replace `POLG' = `r(der)' in `k';
 qui replace `RATG'   = `r(rg)'  in `k' ;
 qui replace _dg_V_g   = `r(vg)'  in `k';

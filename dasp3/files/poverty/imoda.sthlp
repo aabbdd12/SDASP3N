@@ -63,7 +63,7 @@ the poor have at least that number of deprivations, and each one counts for its 
 M0 is the mean of the headcounts of the dimensions; with the highest cut-off, it is the intersection.{p_end}
 
 {pstd}
-Section 3.4 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=43":DASP 3.10 manual} gives the
+Section 3.4 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=44":DASP 3.10 manual} gives the
 method and the examples.{p_end}
 
 

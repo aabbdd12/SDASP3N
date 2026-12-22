@@ -70,7 +70,7 @@ perfect targeting of the same budget, and their ratio, {it:the quality of the in
 make the groups.{p_end}
 
 {pstd}
-Section 4.2 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=56":DASP 3.10 manual} gives
+Section 4.2 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=57":DASP 3.10 manual} gives
 the method and the examples. {help itargetg} gives the impact of a small transfer to each group.{p_end}
 
 

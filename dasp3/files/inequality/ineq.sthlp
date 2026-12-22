@@ -90,7 +90,7 @@ a large theta can depend on a few very rich households. The index of a group com
 groups.{p_end}
 
 {pstd}
-Section 7.1 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=113":DASP 3.10 manual} gives
+Section 7.1 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=114":DASP 3.10 manual} gives
 the method and the examples. {help dineq} compares the index of two distributions.{p_end}
 
 

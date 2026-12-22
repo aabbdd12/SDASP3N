@@ -211,7 +211,7 @@ local upp ""
 quietly {
 	drop _all
 	set obs `=`part' + 1'
-	gen double _corx = `min' + (_n - 1)*((`max' - `min')/`part')
+	gen double _corx = real(string(`min' + (_n - 1)*((`max' - `min')/`part'), "%21.15g"))
 	forvalues k = `=1 - `withp''/`K' {
 		tempname Z
 		mata: _dk_tosv("`M`k''", "_z")
