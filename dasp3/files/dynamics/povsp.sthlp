@@ -77,9 +77,9 @@ ranks: there are always 25% of the persons in each quarter, even if every one ge
 limits are estimated from the sample: Table 7 gives no standard error. {p_end}
 
 {p 0 4} {cmdab:graph}   The graphs to draw, one or more of 1 2 3 4. {cmd:graph(1)}: how many times
-poor, the proportion (in %) of the persons, or of the households without {cmd:hsize()}, for 0 to T periods
-in poverty. {cmd:graph(2)}: the longest spell in poverty, the proportion of the persons (or of the households)
-for a maximum of 1 to T successive periods in poverty (the never poor are in graph(1)). {cmd:graph(3)}: the chances to leave
+poor, the proportion (in %) of the persons, or of the households without {cmd:hsize()}, for 1 to T periods
+in poverty; the share of the never poor is given in a note. {cmd:graph(2)}: the longest spell in poverty, the proportion of the persons (or of the households)
+for a maximum of 1 to T successive periods in poverty (the never poor are in the note of graph(1)). {cmd:graph(3)}: the chances to leave
 and to enter poverty by duration (it also gives Tables 4 and 5). {cmd:graph(4)}: the poverty rate
 at each visit, with its 95% confidence interval. The graphs are named povsp_1 to povsp_4. {p_end}
 

@@ -488,9 +488,11 @@ if "`graph'" != "" {
         qui clear
         if `gr' == 1 {
             qui svmat double `G1', names(c)
-            twoway (bar c2 c1, barwidth(.7) color(navy) lwidth(none)) ///
-                (scatter c2 c1, msymbol(none) mlabel(c2) mlabformat(%4.1f) mlabposition(12) mlabcolor(black) mlabsize(small)) ///
-                , xlabel(0(1)`T', noticks) xtitle("Number of periods in poverty") ytitle("Proportion (in %)", margin(r=2)) ///
+            qui sum c2 if c1 == 0, meanonly
+            local never : di %4.1f r(mean)
+            twoway (bar c2 c1 if c1 > 0, barwidth(.7) color(navy) lwidth(none)) ///
+                (scatter c2 c1 if c1 > 0, msymbol(none) mlabel(c2) mlabformat(%4.1f) mlabposition(12) mlabcolor(black) mlabsize(small)) ///
+                , note("Never poor: `=trim("`never'")'%", size(small)) xlabel(1(1)`T', noticks) xtitle("Number of periods in poverty") ytitle("Proportion (in %)", margin(r=2)) ///
                   ylabel(#5, angle(horizontal)) yscale(range(0)) plotregion(margin(b=0)) graphregion(fcolor(white) margin(medlarge)) ///
                   title("How many times poor") legend(off) name(povsp_1, replace)
         }
