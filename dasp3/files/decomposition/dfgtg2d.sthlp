@@ -45,11 +45,14 @@ help for {hi:dfgtg2d }{right:Dialog box:  {bf:{dialog dfgtg2d}}}
 
 {p 0 4} {cmdab:file2}    The data of the second distribution: a stored file, or the name of an open frame (Stata 16 or higher). By default, the data in memory are used as they are, with the changes that are not saved. {p_end}
 
-{p 0 4} {cmdab:hsize1}    Household size for the first distribution. For example, to compute poverty at the individual level, one will want to weight household-level observations by household size (in addition to sampling weights, best set in survey design).{p_end}
+{p 0 4} {cmdab:hsize1}    Household size for the first distribution. For example, to compute poverty at the individual level, one will want to weight household-level observations by household size (in
+addition to sampling weights, best set in survey design).{p_end}
 
-{p 0 4} {cmdab:hsize2}    Household size for the second distribution. For example, to compute poverty at the individual level, one will want to weight household-level observations by household size (in addition to sampling weights, best set in survey design). {p_end}
+{p 0 4} {cmdab:hsize2}    Household size for the second distribution. For example, to compute poverty at the individual level, one will want to weight household-level observations by household size
+(in addition to sampling weights, best set in survey design). {p_end}
 
-{p 0 4} {cmdab:hgroup}    Variable that captures a socio-demographic group. For example, this variable could equal 1 for rural households and 2 for urban ones. The variable must be in the data of the two distributions, with the same codes. {p_end}
+{p 0 4} {cmdab:hgroup}    Variable that captures a socio-demographic group. For example, this variable could equal 1 for rural households and 2 for urban ones. The variable must be in the data of the
+two distributions, with the same codes. {p_end}
 
 {p 0 8} {cmdab: The variable must have the same name and the same categories in the two distributions.} 
 
@@ -76,13 +79,31 @@ help for {hi:dfgtg2d }{right:Dialog box:  {bf:{dialog dfgtg2d}}}
 {p 2 4} With a graph, the options of {help twoway} are accepted, for example title() or ytitle(). To draw your own results in the same way, see {help decgraph}. {p_end}
 
 {title:Examples}
-sysuse bkf94I,  replace
+
+{p 4 4 2}Each example runs by a click on the blue links under it: in the Command window, or in the dialog box filled with the same options.{p_end}
+
+{p 0 4}{cmd:Example 1:}  The change of the headcount between 1994 and 1998, split by the sex of the head.{p_end}
+
+sysuse bkf94I, clear
 save file_1994, replace
-sysuse bkf98I,  replace
+sysuse bkf98I, clear
 save file_1998, replace
 dfgtg2d exppc exppcz, file1(file_1994.dta) hsize1(size) file2(file_1998.dta) hsize2(size) alpha(0) pline(40000) hgroup(sex) ref(0)
+
+{txt}      ({stata "dasp_examples ex_dfgtg2d_01"    :example 1: click to run in command window})
+{txt}      ({stata "dasp_examples ex_dfgtg2d_db_01" :example 1: click to run in dialog box})
+
+
+{p 0 4}{cmd:Example 2:}  The same by area, at the line of 41,099 francs, with a graph.{p_end}
+
+sysuse bkf94I, clear
+save file_1994, replace
+sysuse bkf98I, clear
+save file_1998, replace
 dfgtg2d exppc exppcz, file1(file_1994.dta) hsize1(size) file2(file_1998.dta) hsize2(size) alpha(0) pline(41099) hgroup(zone) ref(0) dgra(1)
 
+{txt}      ({stata "dasp_examples ex_dfgtg2d_02"    :example 2: click to run in command window})
+{txt}      ({stata "dasp_examples ex_dfgtg2d_db_02" :example 2: click to run in dialog box})
 
 {title:Authors}
 Abdelkrim Araar

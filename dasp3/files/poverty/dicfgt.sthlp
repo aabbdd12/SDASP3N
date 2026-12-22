@@ -57,9 +57,11 @@ by default. {p_end}
 
 {p 0 4} {cmdab:file2}    The data of the second distribution: a stored file, or the name of an open frame (Stata 16 or higher). By default, the data in memory are used as they are, with the changes that are not saved. {p_end}
 
-{p 0 4} {cmdab:hsize1}    Household size for the first distribution. For example, to compute poverty at the individual level, one will want to weight household-level observations by household size (in addition to sampling weights, best set in survey design).{p_end}
+{p 0 4} {cmdab:hsize1}    Household size for the first distribution. For example, to compute poverty at the individual level, one will want to weight household-level observations by household size (in
+addition to sampling weights, best set in survey design).{p_end}
 
-{p 0 4} {cmdab:hsize2}    Household size for the second distribution. For example, to compute poverty at the individual level, one will want to weight household-level observations by household size (in addition to sampling weights, best set in survey design). {p_end}
+{p 0 4} {cmdab:hsize2}    Household size for the second distribution. For example, to compute poverty at the individual level, one will want to weight household-level observations by household size
+(in addition to sampling weights, best set in survey design). {p_end}
 
 {p 0 4} {cmdab:cond1}    To set a logical expression that will capture a socio-demographic group for the first distribution (for example, zone==3). See the help for {help operator}. {p_end}
 
@@ -73,9 +75,11 @@ by default. {p_end}
  
 {p 0 4} {cmdab:type}  To estimate non-normalised FGT (not normalised by the poverty line) curves, select the option "not".  {p_end}
 
-{p 0 4} {cmdab:partition}    The points where the curve is computed. By default, partition(100): 100 intervals of the same width, so 101 points between min() and max(). In the dialog box, a range given in the tab X axis goes to the minimum and the maximum of the tab Main. Another number gives another precision. {p_end}
+{p 0 4} {cmdab:partition}    The points where the curve is computed. By default, partition(100): 100 intervals of the same width, so 101 points between min() and max(). In the dialog box, a range
+given in the tab X axis goes to the minimum and the maximum of the tab Main. Another number gives another precision. {p_end}
 
-{p 0 4} {cmdab:lres}    If option "1" is selected, the points of the curves are shown in a table, with the standard error, t and the confidence interval of the difference. Use partition() for a short table, for example partition(10). {p_end}
+{p 0 4} {cmdab:lres}    If option "1" is selected, the points of the curves are shown in a table, with the standard error, t and the confidence interval of the difference. Use partition() for a short
+table, for example partition(10). {p_end}
 
 {p 0 4} {cmdab:dec}    The number of decimals in the table of lres(1): by default 4, or 2 for large numbers. {p_end}
 
@@ -92,14 +96,27 @@ by default. {p_end}
 {p 0 4} {cmdab:conf}     To set the type of confidence interval desired: "ts" for two-sided, "lb" for lower-bounded and "ub" for upper-bounded.{p_end}
 
 {title:Examples}
+
+{p 4 4 2}Each example runs by a click on the blue links under it: in the Command window, or in the dialog box filled with the same options.{p_end}
+
+{p 0 4}{cmd:Example 1:}  The difference between the headcount curves of the men and of the women.{p_end}
+
 sysuse bkf98I, clear
 dicfgt exppc exppc, hsize1(size) cond1(sex==1) hsize2(size) cond2(sex==2) alpha(0) min(0) max(100000)
-* 1994 and 1998: the second distribution is in a file
+
+{txt}      ({stata "dasp_examples ex_dicfgt_01"    :example 1: click to run in command window})
+{txt}      ({stata "dasp_examples ex_dicfgt_db_01" :example 1: click to run in dialog box})
+
+
+{p 0 4}{cmd:Example 2:}  1994 and 1998: the poverty gap curves, with the second distribution in a file.{p_end}
+
 sysuse bkf98I, clear
 save data98, replace
 sysuse bkf94I, clear
 dicfgt exppc exppcz, hsize1(size) file2(data98) hsize2(size) alpha(1) min(0) max(100000) partition(200)
 
+{txt}      ({stata "dasp_examples ex_dicfgt_02"    :example 2: click to run in command window})
+{txt}      ({stata "dasp_examples ex_dicfgt_db_02" :example 2: click to run in dialog box})
 
 {title:Authors}
 Abdelkrim Araar

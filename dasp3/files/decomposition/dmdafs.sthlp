@@ -99,11 +99,25 @@ p(X_i, z) is the individual poverty function that determines the contribution of
 {p 2 4} With a graph, the options of {help twoway} are accepted, for example title() or ytitle(). To draw your own results in the same way, see {help decgraph}. {p_end}
 
 {title:Examples}
-sysuse targeting.dta, replace
-dmdafs tot98eq haz, dcut(0.5) pl1(1790) pl2(8)		
+
+{p 4 4 2}Each example runs by a click on the blue links under it: in the Command window, or in the dialog box filled with the same options.{p_end}
+
+{p 0 4}{cmd:Example 1:}  The index of Alkire and Foster with two dimensions, split between the dimensions.{p_end}
+
+sysuse targeting, clear
+dmdafs tot98eq haz, dcut(0.5) pl1(1790) pl2(8)
+
+{txt}      ({stata "dasp_examples ex_dmdafs_01"    :example 1: click to run in command window})
+{txt}      ({stata "dasp_examples ex_dmdafs_db_01" :example 1: click to run in dialog box})
+
+
+{p 0 4}{cmd:Example 2:}  Three dimensions in Cameroon, with a graph.{p_end}
+
 sysuse imdi_data, clear
 dmdafs nsc_hab nsc_etu nsc_san, hsize(size) dcut(2) pl1(1) pl2(1) pl3(1) dgra(1)
 
+{txt}      ({stata "dasp_examples ex_dmdafs_02"    :example 2: click to run in command window})
+{txt}      ({stata "dasp_examples ex_dmdafs_db_02" :example 2: click to run in dialog box})
 
 {title:Authors}
 

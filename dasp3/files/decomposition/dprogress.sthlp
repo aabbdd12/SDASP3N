@@ -34,7 +34,8 @@ The command {cmd:dprogress} decomposes the Kakwani progressivity index  by tax s
 
 {title:Options}
 
-{p 2 8} {cmdab:hsize}        Household size. For example, to compute inequality at the individual level, one will want to weight household-level observations by household size (in addition to sampling weights, best set in survey design). {p_end}
+{p 2 8} {cmdab:hsize}        Household size. For example, to compute inequality at the individual level, one will want to weight household-level observations by household size (in addition to sampling
+weights, best set in survey design). {p_end}
 
 {p 2 8} {cmdab:dec}          To set the number of decimals used in the display of results. {p_end}
 
@@ -56,13 +57,27 @@ The command {cmd:dprogress} decomposes the Kakwani progressivity index  by tax s
 {p 2 4} With a graph, the options of {help twoway} are accepted, for example title() or ytitle(). {p_end}
 
 {title:Examples}
-sysuse vat_source_mx_2012.dta, clear
+
+{p 4 4 2}Each example runs by a click on the blue links under it: in the Command window, or in the dialog box filled with the same options.{p_end}
+
+{p 0 4}{cmd:Example 1:}  The progressivity of the value added tax, split between ten groups of goods.{p_end}
+
+sysuse vat_source_mx_2012, clear
 svyset _n [pweight=factor_hog]
 dprogress iva1_eq iva2_eq iva3_eq iva4_eq iva5_eq iva6_eq iva7_eq iva8_eq iva9_eq iva10_eq, grossinc(Xeq_12) dste(0)
+
+{txt}      ({stata "dasp_examples ex_dprogress_01"    :example 1: click to run in command window})
+{txt}      ({stata "dasp_examples ex_dprogress_db_01" :example 1: click to run in dialog box})
+
+
+{p 0 4}{cmd:Example 2:}  The same, with a graph.{p_end}
+
 sysuse vat_source_mx_2012, clear
 svyset _n [pweight=factor_hog]
 dprogress iva1_eq-iva10_eq, grossinc(Xeq_12) dgra(1)
 
+{txt}      ({stata "dasp_examples ex_dprogress_02"    :example 2: click to run in command window})
+{txt}      ({stata "dasp_examples ex_dprogress_db_02" :example 2: click to run in dialog box})
 
 {title:Authors}
 Abdelkrim Araar
@@ -72,7 +87,9 @@ Abdelkrim Araar
 If you note any problems, please contact {bf:Abdelkrim Araar:} {browse "mailto:aabd@ecn.ulaval.ca"}
 
 {title:Reference(s)}
-Huesca, Luis & Araar, Abdelkrim (2014). {browse  "https://www.researchgate.net/publication/260124997_Progressivity_of_Taxes_and_Transfers_The_Mexican_Case_2012" : Progressivity of Taxes and Transfers: The Mexican Case 2012}. SSRN Electronic Journal. 10.2139/ssrn.2408682. 
+{p 0 4 2}Huesca, Luis & Araar, Abdelkrim (2014).
+{browse  "https://www.researchgate.net/publication/260124997_Progressivity_of_Taxes_and_Transfers_The_Mexican_Case_2012" : Progressivity of Taxes and Transfers: The Mexican Case 2012}. SSRN Electronic
+Journal. 10.2139/ssrn.2408682. {p_end}
 
 
 

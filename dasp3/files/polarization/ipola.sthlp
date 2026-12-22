@@ -44,9 +44,11 @@ by default. With {cmd:ipola}, the following polarization indices will be estimat
   
 {title:Common options:}
 
-{p 0 4} {cmdab:hsize}   Household size. For example, to compute polarization at the individual level, one will want to weight household-level observations by household size (in addition to sampling weights, best set in survey design). {p_end}
+{p 0 4} {cmdab:hsize}   Household size. For example, to compute polarization at the individual level, one will want to weight household-level observations by household size (in addition to sampling
+weights, best set in survey design). {p_end}
 
-{p 0 4} {cmdab:hgroup}  Variable that captures a socio-demographic group. For example, this variable could equal 1 for rural households and 2 for urban ones. When this option is used, the associated varlist should contain only one variable. With the index egr, the index of every group is estimated, then that of the population. {p_end}
+{p 0 4} {cmdab:hgroup}  Variable that captures a socio-demographic group. For example, this variable could equal 1 for rural households and 2 for urban ones. When this option is used, the associated
+varlist should contain only one variable. With the index egr, the index of every group is estimated, then that of the population. {p_end}
 
 {p 0 4} {cmdab:level}   To set the confidence level of the confidence interval to be produced. {p_end}
 
@@ -66,7 +68,8 @@ by default. With {cmd:ipola}, the following polarization indices will be estimat
 
 {title:Options of the graph:}
 
-{p 2 8} {cmd:dgra}   The type of the graph of the estimates: 1 for a point and a line, the estimate and its confidence interval; 2 for horizontal bars; 3 for vertical bars. With groups, the population is apart. For index(der) and index(fw). By default, no graph. {p_end}
+{p 2 8} {cmd:dgra}   The type of the graph of the estimates: 1 for a point and a line, the estimate and its confidence interval; 2 for horizontal bars; 3 for vertical bars. With groups, the population
+is apart. For index(der) and index(fw). By default, no graph. {p_end}
 
 {p 2 8} {cmd:interval}   With dgra(2) or dgra(3), the confidence intervals are drawn on the bars too. {p_end}
 
@@ -148,8 +151,11 @@ Jean-Yves Duclos
 {title:References}  
 
 {p 4 4 2} 1_ Duclos, J.-Y., J. Esteban and D. Ray (2004)  {browse "https://ideas.repec.org/a/ecm/emetrp/v72y2004i6p1737-1772.html":Polarization: Concepts, Measurement, Estimation}, Econometrica 72(6), 1737-1772. {p_end}
-{p 4 4 2} 2_ Foster, J. and M. Wolfson (1992, published in 2010)  {browse "https://doi.org/10.1007/s10888-009-9122-7":Polarization and the decline of the middle class: Canada and the U.S.}, Journal of Economic Inequality 8(2), 247-273. {p_end}
-{p 4 4 2} 3_ Esteban, J., C. Gradin and D. Ray (1999, published in 2007)  {browse "https://doi.org/10.1007/s10888-006-9032-x":An extension of a measure of polarization, with an application to the income distribution of five OECD countries}, Journal of Economic Inequality 5(1), 1-19. {p_end}
+{p 4 4 2} 2_ Foster, J. and M. Wolfson (1992, published in 2010)  {browse "https://doi.org/10.1007/s10888-009-9122-7":Polarization and the decline of the middle class: Canada and the U.S.}, Journal of
+Economic Inequality 8(2), 247-273. {p_end}
+{p 4 4 2} 3_ Esteban, J., C. Gradin and D. Ray (1999, published in 2007) 
+{browse "https://doi.org/10.1007/s10888-006-9032-x":An extension of a measure of polarization, with an application to the income distribution of five OECD countries}, Journal of Economic Inequality
+5(1), 1-19. {p_end}
 {p 4 4 2} 4_ Permanyer, I. (2008, published in 2012)  {browse "https://doi.org/10.1007/s10888-010-9143-2":The conceptualization and measurement of social polarization}, Journal of Economic Inequality 10(1), 45-74. {p_end}
 
 

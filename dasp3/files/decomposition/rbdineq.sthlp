@@ -26,7 +26,8 @@ help for {hi:rbdineq }{right:Dialog box:  {bf:{dialog rbdineq}}}
 
 {p}where {p_end}
 {p 8 8} {it:depvar} is the income, not its logarithm. {p_end}
-{p 8 8} {it:indepvars} are the variables that explain it, written as in {help regress}: {cmd:i.zone} for a variable with categories, {cmd:ib3.zone} to take its category 3 as the reference, {cmd:hhsize} for a continuous variable, {cmd:i.zone#c.hhsize} for an interaction (see {help fvvarlist}). {p_end}
+{p 8 8} {it:indepvars} are the variables that explain it, written as in {help regress}: {cmd:i.zone} for a variable with categories, {cmd:ib3.zone} to take its category 3 as the reference,
+{cmd:hhsize} for a continuous variable, {cmd:i.zone#c.hhsize} for an interaction (see {help fvvarlist}). {p_end}
 {p 8 8} The former options {cmd:indcat(}{it:varlist}{cmd:)}, the variables with categories, and {cmd:indcon(}{it:varlist}{cmd:)}, the continuous ones, still work. {p_end}
 
 
@@ -47,7 +48,8 @@ The decomposition is performed using the Shapley value or the analytical approac
 
 {title:Options}
 
-{p 0 4} {cmdab:hsize}          Household size. For example, to compute inequality at the individual level, one will want to weight household-level observations by household size (in addition to sampling weights, best set in survey design). {p_end}
+{p 0 4} {cmdab:hsize}          Household size. For example, to compute inequality at the individual level, one will want to weight household-level observations by household size (in addition to
+sampling weights, best set in survey design). {p_end}
 
 {p 0 4} {cmdab:appr}        By default, the Shapley approach  is used. To use the analytical one, select the option appr(analytic). {p_end}
 
@@ -62,7 +64,10 @@ The decomposition is performed using the Shapley value or the analytical approac
 {p 4 8}{inp:. ge  :  Generalized entropy}{p_end}
 
 
-{p 0 4} {cmdab:refcat}     How the categories of a variable are compared. By default, refcat(base): each category is a source of income, compared with the one of reference, which is not shown; its contribution depends on this choice. With refcat(mean), the variable is one source of income, and its contribution does not depend on the category of reference; this contribution is then divided between all the categories, each one compared with the mean of the variable. It needs method(mean) and the constant. With more than about 10 categories, only the contribution of the variable is given. An interaction has one line, and its contribution depends on the categories of reference. {p_end}
+{p 0 4} {cmdab:refcat}     How the categories of a variable are compared. By default, refcat(base): each category is a source of income, compared with the one of reference, which is not shown; its
+contribution depends on this choice. With refcat(mean), the variable is one source of income, and its contribution does not depend on the category of reference; this contribution is then divided
+between all the categories, each one compared with the mean of the variable. It needs method(mean) and the constant. With more than about 10 categories, only the contribution of the variable is given.
+An interaction has one line, and its contribution depends on the categories of reference. {p_end}
 {p 0 4} {cmdab:epsilon}    To set the Atkinson parameter (epsilon), if this index is selected. By default, epsilon=0.5.   {p_end}
 
 {p 0 4} {cmdab:theta}      To set the generalized entropy parameter (theta), if this index is selected. By default, theta=0.5.   {p_end}
@@ -75,11 +80,14 @@ The decomposition is performed using the Shapley value or the analytical approac
 
 {p 0 4} {cmdab:dec}          To set the number of decimals used in the display of results. {p_end}
 
-{p 0 4} {cmdab:ethic}    The households with the same value of the total, which ranks them. By default, they keep the order of the data. With ethic(balanced), they receive the same rank: the share of the population with a lower value, plus half of the share of the population with this value. They share their ethical weights: the result does not depend on the order of the data. {p_end}
+{p 0 4} {cmdab:ethic}    The households with the same value of the total, which ranks them. By default, they keep the order of the data. With ethic(balanced), they receive the same rank: the share of
+the population with a lower value, plus half of the share of the population with this value. They share their ethical weights: the result does not depend on the order of the data. {p_end}
 
-{p 2 8} {cmd:dgra}   The type of the graph of the decomposition: 1 for a histogram, 2 for squares (the area is the share), 3 for a pie, 4 for a ring. The graph shows the contribution of each variable, or of each category, and the residual. By default, no graph. {p_end}
+{p 2 8} {cmd:dgra}   The type of the graph of the decomposition: 1 for a histogram, 2 for squares (the area is the share), 3 for a pie, 4 for a ring. The graph shows the contribution of each variable,
+or of each category, and the residual. By default, no graph. {p_end}
 
-{p 2 8} {cmd:gval}   Where the shares are written: gval(legend), in the legend; or gval(graph), on the graph. A part that is too small for its number keeps it in the legend. By default, on the graph with the squares, and in the legend with the others. {p_end}
+{p 2 8} {cmd:gval}   Where the shares are written: gval(legend), in the legend; or gval(graph), on the graph. A part that is too small for its number keeps it in the legend. By default, on the graph
+with the squares, and in the legend with the others. {p_end}
 
 {p 2 8} {cmd:sgra}   To save the graph in Stata format (*.gph), indicate the name of the file. {p_end}
 
@@ -90,12 +98,34 @@ The decomposition is performed using the Shapley value or the analytical approac
 {p 2 4} With a graph, the options of {help twoway} are accepted, for example title() or ytitle(). To draw your own results in the same way, see {help decgraph}. {p_end}
 
 {title:Examples}
-sysuse Nigeria_2004I, replace
+
+{p 4 4 2}Each example runs by a click on the blue links under it: in the Command window, or in the dialog box filled with the same options.{p_end}
+
+{p 0 4}{cmd:Example 1:}  The inequality explained by the zone, the sector and the size, with a semi-log model.{p_end}
+
+sysuse Nigeria_2004I, clear
 rbdineq income i.zone i.sector hhsize, model(semilog) hsize(hhsize) noconstant dregres(1)
+
+{txt}      ({stata "dasp_examples ex_rbdineq_01"    :example 1: click to run in command window})
+{txt}      ({stata "dasp_examples ex_rbdineq_db_01" :example 1: click to run in dialog box})
+
+
+{p 0 4}{cmd:Example 2:}  The same with the default model, with a graph.{p_end}
 
 sysuse Nigeria_2004I, clear
 rbdineq income i.zone i.sector hhsize, hsize(hhsize) dgra(1)
+
+{txt}      ({stata "dasp_examples ex_rbdineq_02"    :example 2: click to run in command window})
+{txt}      ({stata "dasp_examples ex_rbdineq_db_02" :example 2: click to run in dialog box})
+
+
+{p 0 4}{cmd:Example 3:}  The same, with the mean as the reference of the categories.{p_end}
+
+sysuse Nigeria_2004I, clear
 rbdineq income i.zone i.sector hhsize, hsize(hhsize) refcat(mean)
+
+{txt}      ({stata "dasp_examples ex_rbdineq_03"    :example 3: click to run in command window})
+{txt}      ({stata "dasp_examples ex_rbdineq_db_03" :example 3: click to run in dialog box})
 
 {title:Reference(s)}
 {p 4 4 2} Abdelkrim Araar and Jean-Yves Duclos (2008), {browse "https://dad.ecn.ulaval.ca/pdf_files/shap_dec_aj.pdf" :An algorithm for computing the Shapley Value}, Mimeo, PEP and CIRPEE, Universite Laval. {p_end} 

@@ -7,17 +7,21 @@ help for {hi:dompov }{right:Dialog box:  {bf:{dialog dompov}}}
 
 {title:Poverty dominance}
 
-{p 8 12}{cmd:dompov}  {it:var1 var2}{cmd:,} [ {cmd:FILE1(}{it:string}{cmd:)} {cmd:FILE2(}{it:string}{cmd:)} {cmd:HSize1(}{it:varname}{cmd:)} {cmd:HSize2(}{it:varname}{cmd:)} {cmd:COND1(}{it:string}{cmd:)} {cmd:COND2(}{it:string}{cmd:)} {cmd:ORDER(}{it:int}{cmd:)} {cmd:ZMIN(}{it:real}{cmd:)} {cmd:ZMAX(}{it:real}{cmd:)} {cmd:DEC(}{it:int}{cmd:)} ] {p_end}
+{p 8 12}{cmd:dompov}  {it:var1 var2}{cmd:,} [ {cmd:FILE1(}{it:string}{cmd:)} {cmd:FILE2(}{it:string}{cmd:)} {cmd:HSize1(}{it:varname}{cmd:)} {cmd:HSize2(}{it:varname}{cmd:)}
+{cmd:COND1(}{it:string}{cmd:)} {cmd:COND2(}{it:string}{cmd:)} {cmd:ORDER(}{it:int}{cmd:)} {cmd:ZMIN(}{it:real}{cmd:)} {cmd:ZMAX(}{it:real}{cmd:)} {cmd:DEC(}{it:int}{cmd:)} ] {p_end}
 
 {title:Version} 15.0 and higher.
 
 {title:Description}
 
-{p}{cmd:dompov} compares the poverty of two distributions for all the poverty lines of a range, and gives the lines at which their ranking changes: the critical poverty lines. {it:var1} is the variable of welfare of the first distribution, {it:var2} that of the second one. {p_end}
+{p}{cmd:dompov} compares the poverty of two distributions for all the poverty lines of a range, and gives the lines at which their ranking changes: the critical poverty lines. {it:var1} is the
+variable of welfare of the first distribution, {it:var2} that of the second one. {p_end}
 
-{p}Distribution 1 dominates distribution 2 at the order s when its poverty index FGT, with alpha = s - 1, is the lower one for all the lines of the range: order 1, the poverty headcount; order 2, the poverty gap; order 3, the squared poverty gap. A dominance at one order is a dominance at the next orders too, for the ranges that start at 0. {p_end}
+{p}Distribution 1 dominates distribution 2 at the order s when its poverty index FGT, with alpha = s - 1, is the lower one for all the lines of the range: order 1, the poverty headcount; order 2, the
+poverty gap; order 3, the squared poverty gap. A dominance at one order is a dominance at the next orders too, for the ranges that start at 0. {p_end}
 
-{p}The table has one row for each range of lines with the same ranking. The critical lines are exact: they are not the points of a grid. They describe the two samples; for a test, draw the difference of the two curves with its confidence interval: see {help dicfgt}. {p_end}
+{p}The table has one row for each range of lines with the same ranking. The critical lines are exact: they are not the points of a grid. They describe the two samples; for a test, draw the difference
+of the two curves with its confidence interval: see {help dicfgt}. {p_end}
 
 {p}The results are kept in r(): r(n_inter), the number of intersections, and r(ranges), the matrix of the ranges (from, to, the distribution with less poverty: 1, 2, or 0 for the same poverty). {p_end}
 
@@ -46,18 +50,45 @@ help for {hi:dompov }{right:Dialog box:  {bf:{dialog dompov}}}
 
 
 {title:Examples}
+
+{p 4 4 2}Each example runs by a click on the blue links under it: in the Command window, or in the dialog box filled with the same options.{p_end}
+
+{p 0 4}{cmd:Example 1:}  Poverty dominance of order 2 between 1994 and 1998.{p_end}
+
 sysuse bkf94I, clear
 save file_1994, replace
 sysuse bkf98I, clear
 save file_1998, replace
 dompov exppc exppcz, file1(file_1994) hsize1(size) file2(file_1998) hsize2(size) order(2)
+
+{txt}      ({stata "dasp_examples ex_dompov_01"    :example 1: click to run in command window})
+{txt}      ({stata "dasp_examples ex_dompov_db_01" :example 1: click to run in dialog box})
+
+
+{p 0 4}{cmd:Example 2:}  The same, for the lines from 0 to 100,000 francs.{p_end}
+
+sysuse bkf94I, clear
+save file_1994, replace
+sysuse bkf98I, clear
+save file_1998, replace
 dompov exppc exppcz, file1(file_1994) hsize1(size) file2(file_1998) hsize2(size) order(2) zmin(0) zmax(100000)
+
+{txt}      ({stata "dasp_examples ex_dompov_02"    :example 2: click to run in command window})
+{txt}      ({stata "dasp_examples ex_dompov_db_02" :example 2: click to run in dialog box})
+
+
+{p 0 4}{cmd:Example 3:}  The towns and the villages of one file.{p_end}
+
 sysuse bkf94I, clear
 dompov exppc exppc, hsize1(size) hsize2(size) cond1(zone==1) cond2(zone==2)
 
+{txt}      ({stata "dasp_examples ex_dompov_03"    :example 3: click to run in command window})
+{txt}      ({stata "dasp_examples ex_dompov_db_03" :example 3: click to run in dialog box})
 
 {title:Reference}
-{p 4 8}Araar, Abdelkrim (2006), {browse "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=938555":Poverty, Inequality and Stochastic Dominance, Theory and Practice: Illustration with Burkina Faso Surveys}, CIRPEE Working Paper 06-34, Universite Laval.{p_end}
+{p 4 8}Araar, Abdelkrim (2006),
+{browse "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=938555":Poverty, Inequality and Stochastic Dominance, Theory and Practice: Illustration with Burkina Faso Surveys}, CIRPEE Working Paper
+06-34, Universite Laval.{p_end}
 
 
 

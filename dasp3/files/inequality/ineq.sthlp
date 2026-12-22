@@ -52,7 +52,8 @@ by default. With {cmd:ineq}, the following inequality indices and their standard
 
 {p 0 4} {cmdab:hsize}   Household size. For example, to compute inequality at the individual level, one will want to weight household-level observations by household size (in addition to sampling weights, best set in survey design). {p_end}
 
-{p 0 4} {cmdab:hgroup}   Variable(s) that capture a socio-demographic group. For example, this variable could equal 1 for rural households and 2 for urban ones. When this option is used, the associated varlist should contain only one variable. 
+{p 0 4} {cmdab:hgroup}   Variable(s) that capture a socio-demographic group. For example, this variable could equal 1 for rural households and 2 for urban ones. When this option is used, the
+associated varlist should contain only one variable. 
                          Note that one can indicate more than one group variable. For instance: hgroup(gse sex zone).  {p_end}
 {p 0 4} {cmdab:level}   To set the confidence level of the confidence interval to be produced. {p_end}
 
@@ -60,7 +61,8 @@ by default. With {cmd:ineq}, the following inequality indices and their standard
 
 {p 0 4} {cmdab:dec}    To set the number of decimals used in the display of results. {p_end}
 
-{p 0 4} {cmdab:ethic}    The households with the same value of the total, which ranks them. By default, they keep the order of the data. With ethic(balanced), they receive the same rank: the share of the population with a lower value, plus half of the share of the population with this value. They share their ethical weights: the result does not depend on the order of the data. {p_end}
+{p 0 4} {cmdab:ethic}    The households with the same value of the total, which ranks them. By default, they keep the order of the data. With ethic(balanced), they receive the same rank: the share of
+the population with a lower value, plus half of the share of the population with this value. They share their ethical weights: the result does not depend on the order of the data. {p_end}
 
 
 {p 0 4} {cmdab:index}  To indicate the desired inequality index (by default, index(gini)): {p_end}
@@ -102,10 +104,12 @@ by default. With {cmd:ineq}, the following inequality indices and their standard
 {p 2 4} {cmdab:rank}       The variable that ranks the households. It is required with index(conc) and index(aconc). With index(gini) or index(agini), concentration indices are estimated instead of Gini indices if it is given. {p_end}
 
 {p 0 4} {cmdab:Atkinson index} {p_end}
-{p 2 4} {cmdab:epsilon}     The aversion to inequality, 0 or more (see the users' manual for more details). By default, this parameter is set to 0.5. With epsilon(1) or more, the index is not defined for an income of 0: these observations are left out, with a warning. {p_end}
+{p 2 4} {cmdab:epsilon}     The aversion to inequality, 0 or more (see the users' manual for more details). By default, this parameter is set to 0.5. With epsilon(1) or more, the index is not defined
+for an income of 0: these observations are left out, with a warning. {p_end}
 
 {p 0 4} {cmdab:Generalised entropy index} {p_end}
-{p 2 4} {cmdab:theta}     The value of the parameter theta (see the users' manual for more details). By default, this parameter is set to 1: the Theil index. theta(0) is the mean logarithmic deviation. With theta(0) or less, the index is not defined for an income of 0: these observations are left out, with a warning. {p_end}
+{p 2 4} {cmdab:theta}     The value of the parameter theta (see the users' manual for more details). By default, this parameter is set to 1: the Theil index. theta(0) is the mean logarithmic
+deviation. With theta(0) or less, the index is not defined for an income of 0: these observations are left out, with a warning. {p_end}
 
 {p 0 4} {cmdab:Quantile ratio index and share ratio index (the percentiles)} {p_end}
 {p 2 4} The meaning of p2() and its default value are not the same in the two indices: {p_end}

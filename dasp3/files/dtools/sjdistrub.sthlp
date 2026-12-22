@@ -7,13 +7,17 @@ help for {hi:sjdistrub }{right:Dialog box:  {bf:{dialog sjdistrub}}}
 
 {title:Joint distribution function}
 
-{p 8 12}{cmd:sjdistrub}  {it:var1 var2}{cmd:,} [ {cmd:HSize(}{it:varname}{cmd:)} {cmd:HGroup(}{it:varname}{cmd:)} {cmd:NGroup(}{it:int}{cmd:)} {cmd:MIN1(}{it:real}{cmd:)} {cmd:MAX1(}{it:real}{cmd:)} {cmd:PAR1(}{it:int}{cmd:)} {cmd:MIN2(}{it:real}{cmd:)} {cmd:MAX2(}{it:real}{cmd:)} {cmd:PAR2(}{it:int}{cmd:)} {cmd:INDEP(}{it:int}{cmd:)} {cmd:TGR(}{it:int}{cmd:)} {cmd:CUT(}{it:real}{cmd:)} {cmd:LAB1(}{it:string}{cmd:)} {cmd:LAB2(}{it:string}{cmd:)} {cmd:TITLE(}{it:string}{cmd:)} {cmd:LRES(}{it:int}{cmd:)} {cmd:DEC(}{it:int}{cmd:)} {cmd:SRES(}{it:string}{cmd:)} {cmd:DGRA(}{it:int}{cmd:)} {cmd:SGRA(}{it:string}{cmd:)} ] {p_end}
+{p 8 12}{cmd:sjdistrub}  {it:var1 var2}{cmd:,} [ {cmd:HSize(}{it:varname}{cmd:)} {cmd:HGroup(}{it:varname}{cmd:)} {cmd:NGroup(}{it:int}{cmd:)} {cmd:MIN1(}{it:real}{cmd:)} {cmd:MAX1(}{it:real}{cmd:)}
+{cmd:PAR1(}{it:int}{cmd:)} {cmd:MIN2(}{it:real}{cmd:)} {cmd:MAX2(}{it:real}{cmd:)} {cmd:PAR2(}{it:int}{cmd:)} {cmd:INDEP(}{it:int}{cmd:)} {cmd:TGR(}{it:int}{cmd:)} {cmd:CUT(}{it:real}{cmd:)}
+{cmd:LAB1(}{it:string}{cmd:)} {cmd:LAB2(}{it:string}{cmd:)} {cmd:TITLE(}{it:string}{cmd:)} {cmd:LRES(}{it:int}{cmd:)} {cmd:DEC(}{it:int}{cmd:)} {cmd:SRES(}{it:string}{cmd:)} {cmd:DGRA(}{it:int}{cmd:)}
+{cmd:SGRA(}{it:string}{cmd:)} ] {p_end}
 
 {title:Version} 15.0 and higher.
 
 {title:Description}
 
-{p}{cmd:sjdistrub} draws the joint distribution function of two variables: F(x,y) is the share of the population with a first variable of x or less, and a second variable of y or less. The figure is a surface, in a page of the web browser that the mouse turns. {p_end}
+{p}{cmd:sjdistrub} draws the joint distribution function of two variables: F(x,y) is the share of the population with a first variable of x or less, and a second variable of y or less. The figure is a
+surface, in a page of the web browser that the mouse turns. {p_end}
 
 
 {title:Options}
@@ -54,10 +58,25 @@ help for {hi:sjdistrub }{right:Dialog box:  {bf:{dialog sjdistrub}}}
 
 
 {title:Examples}
+
+{p 4 4 2}Each example runs by a click on the blue links under it: in the Command window, or in the dialog box filled with the same options.{p_end}
+
+{p 0 4}{cmd:Example 1:}  The joint distribution function of the gross and of the net incomes.{p_end}
+
 sysuse can6, clear
 sjdistrub X N, min1(0) max1(60000) min2(0) max2(60000)
+
+{txt}      ({stata "dasp_examples ex_sjdistrub_01"    :example 1: click to run in command window})
+{txt}      ({stata "dasp_examples ex_sjdistrub_db_01" :example 1: click to run in dialog box})
+
+
+{p 0 4}{cmd:Example 2:}  The same, compared with the one of two independent incomes.{p_end}
+
+sysuse can6, clear
 sjdistrub X N, min1(0) max1(60000) min2(0) max2(60000) indep(1)
 
+{txt}      ({stata "dasp_examples ex_sjdistrub_02"    :example 2: click to run in command window})
+{txt}      ({stata "dasp_examples ex_sjdistrub_db_02" :example 2: click to run in dialog box})
 
 {title:Authors}
 Abdelkrim Araar

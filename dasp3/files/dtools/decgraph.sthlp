@@ -25,7 +25,8 @@ help for {hi:decgraph}
 
 {title:Description}
 
-{p}{cmd:decgraph} draws the numbers that are in the data, as the decompositions of DASP do with the option {cmd:dgra()}. One observation is one part of the graph: one group, one source of income, one dimension. Use {help collapse} first if the data are the households. {p_end}
+{p}{cmd:decgraph} draws the numbers that are in the data, as the decompositions of DASP do with the option {cmd:dgra()}. One observation is one part of the graph: one group, one source of income, one
+dimension. Use {help collapse} first if the data are the households. {p_end}
 
 {p 4 8}{inp:. ring}        a ring. The parts go from the largest to the smallest, with their shares. With more than 10 parts, the smallest ones are joined. Several variables: one ring for each.{p_end}
 {p 4 8}{inp:. pie}         the same, without the hole in the middle.{p_end}
@@ -41,7 +42,8 @@ help for {hi:decgraph}
 
 {p 2 8} {cmd:center}   ring: the text in the middle of the ring, one or two lines between quotes. {p_end}
 
-{p 2 8} {cmd:gval}     ring, pie, square, area: where the shares are written: gval(legend), in the legend; or gval(graph), on the graph. By default, on the graph with square, and in the legend with the others. A part that is too small for its number keeps it in the legend. {p_end}
+{p 2 8} {cmd:gval}     ring, pie, square, area: where the shares are written: gval(legend), in the legend; or gval(graph), on the graph. By default, on the graph with square, and in the legend with
+the others. A part that is too small for its number keeps it in the legend. {p_end}
 
 {p 2 8} {cmd:keeporder}   hist: the parts in the order of the data, for example quintiles. By default, the largest value of the first variable comes first. {p_end}
 
@@ -70,19 +72,32 @@ help for {hi:decgraph}
 {p 2 4} {cmd:r(N)}: the number of parts; {cmd:r(end)}: waterfall, the last total; {cmd:r(mean)}: area, the mean of the population. {p_end}
 
 {title:Examples}
+
+{p 4 4 2}Each example runs by a click on the blue links under it: in the Command window, or in the dialog box filled with the same options.{p_end}
+
+{p 0 4}{cmd:Example 1:}  The expenditures of the socio-economic groups, in a ring.{p_end}
+
 sysuse bkf94I, clear
 collapse (sum) totexp [pw=weight], by(gse)
 decgraph ring totexp, names(gse) center("Expenditures" "Burkina Faso, 1994")
 
+{txt}      ({stata "dasp_examples ex_decgraph_01"    :example 1: click to run in command window})
+
+
+{p 0 4}{cmd:Example 2:}  The changes of a headcount, in a waterfall.{p_end}
+
 clear
-input str12 source change
-"Wages" -15
-"Farming" -9.5
-"Prices" 4
-end
+set obs 3
+gen str12 source = word("Wages Farming Prices", _n)
+matrix C = (-15, -9.5, 4)
+gen change = C[1,_n]
 decgraph waterfall change, names(source) start(60) first("1994") last("1998") ytitle("Headcount (%)")
 
-* two series, side by side
+{txt}      ({stata "dasp_examples ex_decgraph_02"    :example 2: click to run in command window})
+
+
+{p 0 4}{cmd:Example 3:}  Two series, side by side: the shares of the population and of the expenditures.{p_end}
+
 sysuse bkf94I, clear
 gen persons = weight*size
 gen income = persons*exppc
@@ -95,6 +110,7 @@ label var persons "Share of the population"
 label var income "Share of the expenditures"
 decgraph hist persons income, names(gse) xtitle("%")
 
+{txt}      ({stata "dasp_examples ex_decgraph_03"    :example 3: click to run in command window})
 
 {title:Authors}
 Abdelkrim Araar

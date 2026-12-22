@@ -107,11 +107,26 @@ by default. {p_end}
 (see {it:{help title_options}}), options for saving the graph to disk (see 
 {it:{help saving_option}}), and the {opt by()} option (see 
 {it:{help by_option}}).
-{title:Example(s)}
+{title:Examples}
 
-sysuse Nigeria_2004I, replace
+{p 4 4 2}Each example runs by a click on the blue links under it: in the Command window, or in the dialog box filled with the same options.{p_end}
+
+{p 0 4}{cmd:Example 1:}  The impact on the headcount of a transfer proportional to each source.{p_end}
+
+sysuse Nigeria_2004I, clear
 itargetc income, alpha(0) pline(12000) hsize(hhsize) clist(source1 source2 source3) cnor(yes)
+
+{txt}      ({stata "dasp_examples ex_itargetc_01"    :example 1: click to run in command window})
+{txt}      ({stata "dasp_examples ex_itargetc_db_01" :example 1: click to run in dialog box})
+
+
+{p 0 4}{cmd:Example 2:}  The impact at each line, from 0 to 30,000 naira, with confidence intervals.{p_end}
+
+sysuse Nigeria_2004I, clear
 itargetc income, alpha(0) hsize(hhsize) clist(source1 source2 source3) min(0) max(30000) cnor(yes) dci(yes) level(95)
+
+{txt}      ({stata "dasp_examples ex_itargetc_02"    :example 2: click to run in command window})
+{txt}      ({stata "dasp_examples ex_itargetc_db_02" :example 2: click to run in dialog box})
 
 {title:Authors}
 Abdelkrim Araar and Jean-Yves Duclos

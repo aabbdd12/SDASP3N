@@ -7,7 +7,10 @@ help for {hi:gicur }{right:Dialog box:  {bf:{dialog gicur}}}
 
 {title:The growth incidence curve}
 
-{p 8 12}{cmd:gicur}  {it:var1 var2}{cmd:,} [ {cmd:FILE1(}{it:string}{cmd:)} {cmd:FILE2(}{it:string}{cmd:)} {cmd:HSize1(}{it:varname}{cmd:)} {cmd:HSize2(}{it:varname}{cmd:)} {cmd:COND1(}{it:string}{cmd:)} {cmd:COND2(}{it:string}{cmd:)} {cmd:MIN(}{it:real}{cmd:)} {cmd:MAX(}{it:real}{cmd:)} {cmd:PARTition(}{it:string}{cmd:)} {cmd:LEVEL(}{it:real}{cmd:)} {cmd:CONF(}{it:string}{cmd:)} {cmd:LRES(}{it:int}{cmd:)} {cmd:DEC(}{it:int}{cmd:)} {cmd:SRES(}{it:string}{cmd:)} {cmd:DGRA(}{it:int}{cmd:)} {cmd:DHOL(}{it:int}{cmd:)} {cmd:SGRA(}{it:string}{cmd:)} {cmd:EGRA(}{it:string}{cmd:)} ] {p_end}
+{p 8 12}{cmd:gicur}  {it:var1 var2}{cmd:,} [ {cmd:FILE1(}{it:string}{cmd:)} {cmd:FILE2(}{it:string}{cmd:)} {cmd:HSize1(}{it:varname}{cmd:)} {cmd:HSize2(}{it:varname}{cmd:)}
+{cmd:COND1(}{it:string}{cmd:)} {cmd:COND2(}{it:string}{cmd:)} {cmd:MIN(}{it:real}{cmd:)} {cmd:MAX(}{it:real}{cmd:)} {cmd:PARTition(}{it:string}{cmd:)} {cmd:LEVEL(}{it:real}{cmd:)}
+{cmd:CONF(}{it:string}{cmd:)} {cmd:LRES(}{it:int}{cmd:)} {cmd:DEC(}{it:int}{cmd:)} {cmd:SRES(}{it:string}{cmd:)} {cmd:DGRA(}{it:int}{cmd:)} {cmd:DHOL(}{it:int}{cmd:)} {cmd:SGRA(}{it:string}{cmd:)}
+{cmd:EGRA(}{it:string}{cmd:)} ] {p_end}
 
 {syntab :Y-Axis, X-Axis, Title, Caption, Legend, Overall}
 {synopt :{it:{help twoway_options}}}any of the options documented in 
@@ -25,13 +28,17 @@ help for {hi:gicur }{right:Dialog box:  {bf:{dialog gicur}}}
 
 {title:Description}
 
-{p}{cmd:gicur} draws the growth incidence curve of Ravallion and Chen (2003), with its confidence interval: the growth rate of the value of the person at the rank p, between the first distribution (before) and the second one (after). A dashed line shows the growth rate of the mean. {p_end}
+{p}{cmd:gicur} draws the growth incidence curve of Ravallion and Chen (2003), with its confidence interval: the growth rate of the value of the person at the rank p, between the first distribution
+(before) and the second one (after). A dashed line shows the growth rate of the mean. {p_end}
 
 {p 4 8}{inp:GIC(p) = Q2(p)/Q1(p) - 1}{p_end}
 
-{p}Where the curve is above the line of the mean, the persons at this rank gain more than the average: the growth reduces inequality there. The curve is the dual pro-poor curve crv(2) of {help cpropoord}, which gives the other options: nona(), smooth(), band(). At p = 0 the ratio does not exist: it is not drawn. {p_end}
+{p}Where the curve is above the line of the mean, the persons at this rank gain more than the average: the growth reduces inequality there. The curve is the dual pro-poor curve crv(2) of
+{help cpropoord}, which gives the other options: nona(), smooth(), band(). At p = 0 the ratio does not exist: it is not drawn. {p_end}
 
-{p}The two distributions come from one sample (one file, or the data in memory, with cond1() and cond2() for two groups, or two variables of the same households), or from two files. With one sample, the standard errors take the sampling design of {help svyset} and the covariance of the two curves, and the intervals use Student. With two files, the samples are independent: the two variances are added, and the intervals use the normal law. {p_end}
+{p}The two distributions come from one sample (one file, or the data in memory, with cond1() and cond2() for two groups, or two variables of the same households), or from two files. With one sample,
+the standard errors take the sampling design of {help svyset} and the covariance of the two curves, and the intervals use Student. With two files, the samples are independent: the two variances are
+added, and the intervals use the normal law. {p_end}
 
 {p}The results are kept in the file of sres(): the point, the curve, its standard error and the bounds of the confidence interval. {p_end}
 
@@ -76,13 +83,31 @@ help for {hi:gicur }{right:Dialog box:  {bf:{dialog gicur}}}
 
 
 {title:Examples}
+
+{p 4 4 2}Each example runs by a click on the blue links under it: in the Command window, or in the dialog box filled with the same options.{p_end}
+
+{p 0 4}{cmd:Example 1:}  The growth incidence curve between 1994 and 1998.{p_end}
+
 sysuse bkf94I, clear
 save file_1994, replace
 sysuse bkf98I, clear
 save file_1998, replace
 gicur exppc exppc, file1(file_1994) hsize1(size) file2(file_1998) hsize2(size)
+
+{txt}      ({stata "dasp_examples ex_gicur_01"    :example 1: click to run in command window})
+{txt}      ({stata "dasp_examples ex_gicur_db_01" :example 1: click to run in dialog box})
+
+
+{p 0 4}{cmd:Example 2:}  The same, from the percentile 0.05 to 0.95, with a lower bound.{p_end}
+
+sysuse bkf94I, clear
+save file_1994, replace
+sysuse bkf98I, clear
+save file_1998, replace
 gicur exppc exppc, file1(file_1994) hsize1(size) file2(file_1998) hsize2(size) min(0.05) max(0.95) conf(lb)
 
+{txt}      ({stata "dasp_examples ex_gicur_02"    :example 2: click to run in command window})
+{txt}      ({stata "dasp_examples ex_gicur_db_02" :example 2: click to run in dialog box})
 
 {title:Authors}
 Abdelkrim Araar

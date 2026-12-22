@@ -41,9 +41,11 @@ help for {hi:cpoverty}{right:Dialog box:  {bf:{dialog cpoverty}}}
 
 {title:Options}
  
-{p 0 4} {cmdab:hsize}   Household size. For example, to estimate curves for the population of individuals, one will want to weight household-level observations by household size (in addition to sampling weights, best set in survey design). {p_end}
+{p 0 4} {cmdab:hsize}   Household size. For example, to estimate curves for the population of individuals, one will want to weight household-level observations by household size (in addition to
+sampling weights, best set in survey design). {p_end}
   
-{p 0 4} {cmdab:hgroup}   Variable that conditions the analysis on a socio-demographic group. For example, this variable could equal 1 for rural households and 2 for urban ones. When this option is used, the associated varlist should contain only one variable. {p_end}
+{p 0 4} {cmdab:hgroup}   Variable that conditions the analysis on a socio-demographic group. For example, this variable could equal 1 for rural households and 2 for urban ones. When this option is
+used, the associated varlist should contain only one variable. {p_end}
  
 {p 0 4} {cmdab:pline}    The poverty line. This option is required. {p_end} 
  
@@ -57,9 +59,12 @@ help for {hi:cpoverty}{right:Dialog box:  {bf:{dialog cpoverty}}}
  
 {p 0 4} {cmdab:max}    To indicate the maximum value of the range for percentiles (by default, this is equal to 1). {p_end}
 
-{p 0 4} {cmdab:partition}    The points where the curves are computed. By default, partition(100): 100 intervals of the same width, so 101 points between min() and max(). In the dialog box, a range given in the tab X axis goes to the minimum and the maximum of the tab Main. Another number gives another precision. partition(all): every point of the data, so the exact curve; it is for the curves without confidence intervals. {p_end}
+{p 0 4} {cmdab:partition}    The points where the curves are computed. By default, partition(100): 100 intervals of the same width, so 101 points between min() and max(). In the dialog box, a range
+given in the tab X axis goes to the minimum and the maximum of the tab Main. Another number gives another precision. partition(all): every point of the data, so the exact curve; it is for the curves
+without confidence intervals. {p_end}
 
-{p 0 4} {cmdab:gcol}    The colours of the curves: vivid (the default), soft or gray, and an intensity from 1 to 100, for example gcol(gray). The options of Stata lcolor(), lpattern() and lwidth() change the lines one by one, in the order of the legend: lcolor(gs9 navy red). {p_end}
+{p 0 4} {cmdab:gcol}    The colours of the curves: vivid (the default), soft or gray, and an intensity from 1 to 100, for example gcol(gray). The options of Stata lcolor(), lpattern() and lwidth()
+change the lines one by one, in the order of the legend: lcolor(gs9 navy red). {p_end}
 
 {p 0 4} {cmdab:lres}    If option "1" is selected, the points of the curves are shown in a table. Use partition() for a short table, for example partition(10). {p_end}
 
@@ -84,11 +89,34 @@ help for {hi:cpoverty}{right:Dialog box:  {bf:{dialog cpoverty}}}
 {it:{help by_option}}).
 
 {title:Examples}
+
+{p 4 4 2}Each example runs by a click on the blue links under it: in the Command window, or in the dialog box filled with the same options.{p_end}
+
+{p 0 4}{cmd:Example 1:}  The poverty gap curves of the two areas.{p_end}
+
 sysuse bkf94I, clear
 cpoverty exppc, hsize(size) hgroup(zone) pline(41099)
+
+{txt}      ({stata "dasp_examples ex_cpoverty_01"    :example 1: click to run in command window})
+{txt}      ({stata "dasp_examples ex_cpoverty_db_01" :example 1: click to run in dialog box})
+
+
+{p 0 4}{cmd:Example 2:}  The cumulative poverty gap curves, at all the points.{p_end}
+
+sysuse bkf94I, clear
 cpoverty exppc, hsize(size) hgroup(zone) pline(41099) curve(cpg) partition(all)
+
+{txt}      ({stata "dasp_examples ex_cpoverty_02"    :example 2: click to run in command window})
+{txt}      ({stata "dasp_examples ex_cpoverty_db_02" :example 2: click to run in dialog box})
+
+
+{p 0 4}{cmd:Example 3:}  The difference between the cumulative curves of two variables.{p_end}
+
+sysuse bkf94I, clear
 cpoverty exppc expeq, hsize(size) pline(41099) curve(cpg) dif(c1)
 
+{txt}      ({stata "dasp_examples ex_cpoverty_03"    :example 3: click to run in command window})
+{txt}      ({stata "dasp_examples ex_cpoverty_db_03" :example 3: click to run in dialog box})
 
 {title:Authors}
 Abdelkrim Araar

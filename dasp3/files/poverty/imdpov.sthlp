@@ -76,9 +76,11 @@ by default.  {p_end}
 {p 3 4} {cmdab:6: } Union Headcount Multidimensional Poverty Index.{p_end}
 {p 3 4} {cmdab:7: } Bourguignon and Chakravarty (2003) Multidimensional Poverty Index.{p_end}
 {p 3 4} {cmdab:8: } Alkire and Foster (2011) Multidimensional Poverty Index.{p_end} 
-{p 0 4} {cmd:pinfo: } To indicate the form of information about welfare dimensions (name of variables of dimensions on items, their corresponding parameters, etc). When variables are used to initialise the information, the user must add the option pinfo(vars). {p_end}
+{p 0 4} {cmd:pinfo: } To indicate the form of information about welfare dimensions (name of variables of dimensions on items, their corresponding parameters, etc). When variables are used to
+initialise the information, the user must add the option pinfo(vars). {p_end}
 {p 4 4} {cmd:NOTES:}   {p_end}
-{p 6 9} {cmd:1-}    If the option pinfo(vars) is added, the varlist of the command will contain a string variable. The first value of this variable is the varname of the welfare variable of dimension 1, the second is varname of the welfare variable of dimension 2, and so on. {p_end}
+{p 6 9} {cmd:1-}    If the option pinfo(vars) is added, the varlist of the command will contain a string variable. The first value of this variable is the varname of the welfare variable of dimension
+1, the second is varname of the welfare variable of dimension 2, and so on. {p_end}
 {p 6 9} {cmd:2-}   Also, the parameters of dimensions are indicated by variables: {p_end}
 {p 10 4} {cmd:}    - The option plv(varname) instead of pl1() pl2()...pl10(). {p_end}
 {p 10 4} {cmd:}    - The option av(varname) instead of a1() a2()...a10().  {p_end}
@@ -87,7 +89,8 @@ by default.  {p_end}
 {p 6 9} {cmd:}   - The option wv(varname) instead of w1() w2()...w10().  {p_end}
 {p 6 9} {cmd:3-}   With more than 10 dimensions, the option pinfo(vars) must be used. A parameter whose variable is not given has its default value for all the dimensions. {p_end}
 {p 0 4} {cmd:ndims: } With pinfo(vars), the number of dimensions. By default, all the rows that contain the name of a variable, from the first one. {p_end}
-{p 0 4} {cmd:Missing values: } An observation with a missing value in one dimension, or in hsize, is left out; the number of these observations is displayed. The indices 2 and 4 divide the line by the value: an observation with a value of 0 or less is also left out, and counted. {p_end}
+{p 0 4} {cmd:Missing values: } An observation with a missing value in one dimension, or in hsize, is left out; the number of these observations is displayed. The indices 2 and 4 divide the line by the
+value: an observation with a value of 0 or less is also left out, and counted. {p_end}
  
 
 {p 0 4} {cmdab:dec}    To set the number of decimals used in the display of results. {p_end}
@@ -229,9 +232,17 @@ where:
         I(i is poor) = 1 if SUM_j w_j I(z_j > x_i,j)   >= dcut and zero otherwise; dcut refers to a dimensional cutoff. 	   
 	   
 
-{title:Example}
-sysuse targeting.dta, replace
+{title:Examples}
+
+{p 4 4 2}Each example runs by a click on the blue links under it: in the Command window, or in the dialog box filled with the same options.{p_end}
+
+{p 0 4}{cmd:Example 1:}  The poverty of two dimensions: the expenditure and the height of the children.{p_end}
+
+sysuse targeting, clear
 imdpov tot98eq haz, index(8) pl1(1790) pl2(8) dcut(0.5)
+
+{txt}      ({stata "dasp_examples ex_imdpov_01"    :example 1: click to run in command window})
+{txt}      ({stata "dasp_examples ex_imdpov_db_01" :example 1: click to run in dialog box})
 
 {title:Authors}
 Abdelkrim Araar

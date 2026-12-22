@@ -39,7 +39,8 @@ help for {hi:dipola }{right:Dialog box:  {bf:{dialog dipola}}}
 
 
 {title:Remark(s)}
-{p 4 6}{inp:1- Difference between polarization indices}  Users should set their surveys' sampling design before using this module  (and save their data files). If the sampling design is not set, simple random sampling (SRS) will be automatically assigned  by default. {p_end}
+{p 4 6}{inp:1- Difference between polarization indices}  Users should set their surveys' sampling design before using this module  (and save their data files). If the sampling design is not set,
+simple random sampling (SRS) will be automatically assigned  by default. {p_end}
 {p 4 6}{inp:2- For each of the two distributions, users can use the data file currently in memory or a stored data file.} {p_end}
 
 
@@ -49,9 +50,11 @@ help for {hi:dipola }{right:Dialog box:  {bf:{dialog dipola}}}
 
 {p 0 4} {cmdab:file2}    The data of the second distribution: a stored file, or the name of an open frame (Stata 16 or higher). By default, the data in memory are used as they are, with the changes that are not saved. {p_end}
 
-{p 0 4} {cmdab:hsize1}    Household size for the first distribution. For example, to compute polarization at the individual level, one will want to weight household-level observations by household size (in addition to sampling weights, best set in survey design).{p_end}
+{p 0 4} {cmdab:hsize1}    Household size for the first distribution. For example, to compute polarization at the individual level, one will want to weight household-level observations by household
+size (in addition to sampling weights, best set in survey design).{p_end}
 
-{p 0 4} {cmdab:hsize2}    Household size for the second distribution. For example, to compute polarization at the individual level, one will want to weight household-level observations by household size (in addition to sampling weights, best set in survey design). {p_end}
+{p 0 4} {cmdab:hsize2}    Household size for the second distribution. For example, to compute polarization at the individual level, one will want to weight household-level observations by household
+size (in addition to sampling weights, best set in survey design). {p_end}
 
 {p 0 4} {cmdab:cond1}    To set a logical expression that will capture a socio-demographic group for the first distribution (for example, zone==3). See the help for {help operator}. {p_end}
 

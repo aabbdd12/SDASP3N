@@ -58,7 +58,8 @@ by default. {p_end}
 
 {p 0 4} {cmdab:hsize}   Household size. For example, to compute poverty at the individual level, one will want to weight household-level observations by household size (in addition to sampling weights, best set in survey design). {p_end}
   
-{p 0 4} {cmdab:hgroup}   Variable that captures a socio-demographic group. For example, this variable could equal 1 for rural households and 2 for urban ones. When this option is used, the associated varlist should contain only one variable. If the values of variable {it:hgroup} are labelled, the graphs that will be produced will automatically show these labels.  {p_end}
+{p 0 4} {cmdab:hgroup}   Variable that captures a socio-demographic group. For example, this variable could equal 1 for rural households and 2 for urban ones. When this option is used, the associated
+varlist should contain only one variable. If the values of variable {it:hgroup} are labelled, the graphs that will be produced will automatically show these labels.  {p_end}
   
 {p 0 4} {cmdab:alpha}   To set the FGT parameter (alpha). By default, alpha=0. {p_end}
 
@@ -107,13 +108,26 @@ by default. {p_end}
 (see {it:{help title_options}}), options for saving the graph to disk (see 
 {it:{help saving_option}}), and the {opt by()} option (see 
 {it:{help by_option}}).
-{title:Example(s)}
+{title:Examples}
 
-sysuse Nigeria_2004I, replace
+{p 4 4 2}Each example runs by a click on the blue links under it: in the Command window, or in the dialog box filled with the same options.{p_end}
+
+{p 0 4}{cmd:Example 1:}  The impact on the headcount of the same transfer to each sector.{p_end}
+
+sysuse Nigeria_2004I, clear
 itargetg income, alpha(0) pline(12000) hsize(hhsize) hgroup(sector) constam(1) cnor(yes)
-itargetg income, hsize(hhsize)  hgroup(sector) alpha(0) type(prop) min(0) max(30000)
+
+{txt}      ({stata "dasp_examples ex_itargetg_01"    :example 1: click to run in command window})
+{txt}      ({stata "dasp_examples ex_itargetg_db_01" :example 1: click to run in dialog box})
 
 
+{p 0 4}{cmd:Example 2:}  The impact at each line of a transfer proportional to the income.{p_end}
+
+sysuse Nigeria_2004I, clear
+itargetg income, hsize(hhsize) hgroup(sector) alpha(0) type(prop) min(0) max(30000)
+
+{txt}      ({stata "dasp_examples ex_itargetg_02"    :example 2: click to run in command window})
+{txt}      ({stata "dasp_examples ex_itargetg_db_02" :example 2: click to run in dialog box})
 
 {title:Authors}
 Abdelkrim Araar and Jean-Yves Duclos

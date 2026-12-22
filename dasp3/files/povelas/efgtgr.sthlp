@@ -31,11 +31,16 @@ by default.
 
 {title:Options}
 
-{p 0 4} {cmdab:hsize}        Household size. For example, to compute poverty at the individual level, one will want to weight household-level observations by household size (in addition to sampling weights, best set in survey design). {p_end}
+{p 0 4} {cmdab:hsize}        Household size. For example, to compute poverty at the individual level, one will want to weight household-level observations by household size (in addition to sampling
+weights, best set in survey design). {p_end}
 
-{p 0 4} {cmdab:hgroup}       Variable that captures the socio-demographic group to be used in the decomposition. For example, for an urban-rural decomposition of poverty, this variable could equal 1 for rural households and 2 for urban ones. The associated varlist should contain only one variable. The row of a group is the elasticity of total poverty when the incomes grow in this group only: see growth(). {p_end}
+{p 0 4} {cmdab:hgroup}       Variable that captures the socio-demographic group to be used in the decomposition. For example, for an urban-rural decomposition of poverty, this variable could equal 1
+for rural households and 2 for urban ones. The associated varlist should contain only one variable. The row of a group is the elasticity of total poverty when the incomes grow in this group only: see
+growth(). {p_end}
 
-{p 0 4} {cmdab:growth}       With hgroup(), the growth of 1% of the row of a group. By default, growth(group): the incomes of the group grow by 1%. The change of total poverty, in %, is the population share of the group x the estimate. With growth(pop), the average income of the population grows by 1%, and all this growth comes from the group. The estimate is the change of total poverty, in %. It is the first estimate x (average income of the population / average income of the group). Use it to compare the groups: 1% of growth is more money in a rich group. {p_end}
+{p 0 4} {cmdab:growth}       With hgroup(), the growth of 1% of the row of a group. By default, growth(group): the incomes of the group grow by 1%. The change of total poverty, in %, is the population
+share of the group x the estimate. With growth(pop), the average income of the population grows by 1%, and all this growth comes from the group. The estimate is the change of total poverty, in %. It
+is the first estimate x (average income of the population / average income of the group). Use it to compare the groups: 1% of growth is more money in a rich group. {p_end}
 
 {p 0 4} {cmdab:alpha}         To set the FGT parameter (alpha). By default, alpha=0.   {p_end}
 
@@ -59,8 +64,15 @@ by default.
 
 {title:Examples}
 
-sysuse Nigeria_2004I, replace
+{p 4 4 2}Each example runs by a click on the blue links under it: in the Command window, or in the dialog box filled with the same options.{p_end}
+
+{p 0 4}{cmd:Example 1:}  The elasticity of the poverty gap to growth, by sector.{p_end}
+
+sysuse Nigeria_2004I, clear
 efgtgr income, hgroup(sector) hsize(hhsize) alpha(1) pline(10000)
+
+{txt}      ({stata "dasp_examples ex_efgtgr_01"    :example 1: click to run in command window})
+{txt}      ({stata "dasp_examples ex_efgtgr_db_01" :example 1: click to run in dialog box})
 
 {title:Authors}
 Abdelkrim Araar

@@ -47,20 +47,24 @@ help for {hi:dineq }{right:Dialog box:  {bf:{dialog dineq}}}
 {p 4 8}{inp:- Share ratio index.}{p_end}
 
 {title:Remark(s)}
-{p 4 6}{inp:1- Difference between inequality indices}  Users should set their surveys' sampling design before using this module  (and save their data files). If the sampling design is not set, simple random sampling (SRS) will be automatically assigned  by default. {p_end}
+{p 4 6}{inp:1- Difference between inequality indices}  Users should set their surveys' sampling design before using this module  (and save their data files). If the sampling design is not set, simple
+random sampling (SRS) will be automatically assigned  by default. {p_end}
 {p 4 6}{inp:2- For each of the two distributions, users can use the data file currently in memory or a stored data file.} {p_end}
 
 {title:Common options:}
 {p 0 4} {cmdab:file1}    The data of the first distribution: a stored file, or the name of an open frame (Stata 16 or higher). By default, the data in memory are used as they are, with the changes that are not saved. {p_end}
 {p 0 4} {cmdab:file2}    The data of the second distribution: a stored file, or the name of an open frame (Stata 16 or higher). By default, the data in memory are used as they are, with the changes that are not saved. {p_end}
-{p 0 4} {cmdab:hsize1}    Household size for the first distribution. For example, to compute inequality at the individual level, one will want to weight household-level observations by household size (in addition to sampling weights, best set in survey design).{p_end}
+{p 0 4} {cmdab:hsize1}    Household size for the first distribution. For example, to compute inequality at the individual level, one will want to weight household-level observations by household size
+(in addition to sampling weights, best set in survey design).{p_end}
 
-{p 0 4} {cmdab:hsize2}    Household size for the second distribution. For example, to compute inequality at the individual level, one will want to weight household-level observations by household size (in addition to sampling weights, best set in survey design). {p_end}
+{p 0 4} {cmdab:hsize2}    Household size for the second distribution. For example, to compute inequality at the individual level, one will want to weight household-level observations by household size
+(in addition to sampling weights, best set in survey design). {p_end}
 
 {p 0 4} {cmdab:cond1}    To set a logical expression that will capture a socio-demographic group for the first distribution (for example, zone==3). See the help for {help operator}. {p_end}
 {p 0 4} {cmdab:cond2}    To set a logical expression that will capture a socio-demographic group for the second distribution (for example, zone==2 & education==5). See the help for {help operator}.{p_end}
 
-{p 0 4} {cmdab:hgroup}   Variable(s) that capture a socio-demographic group. For example, this variable could equal 1 for rural households and 2 for urban ones. The variable must be in the data of the two distributions, with the same codes. 
+{p 0 4} {cmdab:hgroup}   Variable(s) that capture a socio-demographic group. For example, this variable could equal 1 for rural households and 2 for urban ones. The variable must be in the data of the
+two distributions, with the same codes. 
                          Note that one can indicate more than one group variable. For instance: hgroup(gse sex zone).  {p_end}
 
 {p 0 4} {cmdab:level}     To set the confidence level of the confidence interval to be produced.{p_end}
@@ -68,7 +72,8 @@ help for {hi:dineq }{right:Dialog box:  {bf:{dialog dineq}}}
 {p 0 4} {cmdab:test}   To test if the difference is equal to a given value. For instance, test(0.03). {p_end}
 {p 0 4} {cmdab:dec}   To set the number of decimals used in the display of results. {p_end}
 
-{p 0 4} {cmdab:ethic}    The households with the same value of the total, which ranks them. By default, they keep the order of the data. With ethic(balanced), they receive the same rank: the share of the population with a lower value, plus half of the share of the population with this value. They share their ethical weights: the result does not depend on the order of the data. {p_end}
+{p 0 4} {cmdab:ethic}    The households with the same value of the total, which ranks them. By default, they keep the order of the data. With ethic(balanced), they receive the same rank: the share of
+the population with a lower value, plus half of the share of the population with this value. They share their ethical weights: the result does not depend on the order of the data. {p_end}
 {p 0 4} {cmdab:index}  To indicate the desired inequality index (by default, index(gini)): {p_end}
 {p 3 4}  {cmdab:gini:}  Gini index.{p_end}
 {p 3 4}  {cmdab:agini:}  Absolute Gini index.{p_end}
@@ -84,7 +89,8 @@ help for {hi:dineq }{right:Dialog box:  {bf:{dialog dineq}}}
 
 {title:Options of the graph:}
 
-{p 2 8} {cmd:dgra}   The type of the graph of the differences: 1 for a point and a line, the difference and its confidence interval; 2 for horizontal bars; 3 for vertical bars. With groups, the population is apart. By default, no graph. {p_end}
+{p 2 8} {cmd:dgra}   The type of the graph of the differences: 1 for a point and a line, the difference and its confidence interval; 2 for horizontal bars; 3 for vertical bars. With groups, the
+population is apart. By default, no graph. {p_end}
 
 {p 2 8} {cmd:interval}   With dgra(2) or dgra(3), the confidence intervals are drawn on the bars too. {p_end}
 

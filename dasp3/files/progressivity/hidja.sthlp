@@ -76,13 +76,15 @@ each replication. Use {cmd:seed()} to find the same results again. {p_end}
 
 {p 0 4} {cmdab:rho}    Parameter of aversion to the inequality of ranks, 1 or more. By default, rho = 2. {p_end}
 
-{p 0 4} {cmdab:epsilon}    Parameter of aversion to the inequality of incomes, 0 or more. By default, epsilon = 0.5. With epsilon = 0, horizontal inequity has no cost: H = 0. With epsilon of 1 or more, all the incomes must be positive. {p_end}
+{p 0 4} {cmdab:epsilon}    Parameter of aversion to the inequality of incomes, 0 or more. By default, epsilon = 0.5. With epsilon = 0, horizontal inequity has no cost: H = 0. With epsilon of 1 or
+more, all the incomes must be positive. {p_end}
 
 {p 0 4} {cmdab:bandwidth}    Bandwidth of the regression, as a share of the mean of X. By default, Silverman's rule: 0.9 min(sd, interquartile range/1.34) n^(-1/5). {p_end}
 
 {p 0 4} {cmdab:degree}    Degree of the local polynomial of the expected net income: 0 (local mean), 1, 2 or 3 (the default). {p_end}
 
-{p 0 4} {cmdab:relax}    A share between 0 and 1 (1 not included). With {cmd:relax(}{it:s}{cmd:)}, the share {it:s} of the difference between the net income and the expected net income is seen as legitimate: it is not counted as horizontal inequity. By default, relax = 0: every difference between equals counts. Only V and H change, by the same amount (and V* and H*). {p_end}
+{p 0 4} {cmdab:relax}    A share between 0 and 1 (1 not included). With {cmd:relax(}{it:s}{cmd:)}, the share {it:s} of the difference between the net income and the expected net income is seen as
+legitimate: it is not counted as horizontal inequity. By default, relax = 0: every difference between equals counts. Only V and H change, by the same amount (and V* and H*). {p_end}
 
 {p 0 4} {cmdab:se}    {cmd:boot} (the default) or {cmd:none}, for the estimates only. {p_end}
 
@@ -105,16 +107,33 @@ the standard errors with the prefix se_, for example {cmd:r(se_H)}; {cmd:r(band)
 
 {title:Examples}
 
-{p 4 8}{cmd:. sysuse can6, replace}{p_end}
+{p 4 4 2}Each example runs by a click on the blue links under it: in the Command window, or in the dialog box filled with the same options.{p_end}
 
-{p 4 8}Example 1: the decomposition {p_end}
-{p 4 8}{cmd:. hidja X N, seed(1234)}{p_end}
+{p 0 4}{cmd:Example 1:}  The decomposition of the redistributive effect.{p_end}
 
-{p 4 8}Example 2: more weight to the lowest ranks {p_end}
-{p 4 8}{cmd:. hidja X N, rho(3) seed(1234)}{p_end}
+sysuse can6, clear
+hidja X N, seed(1234)
 
-{p 4 8}Example 3: the estimates only, with another bandwidth {p_end}
-{p 4 8}{cmd:. hidja X N, bandwidth(0.1) se(none)}{p_end}
+{txt}      ({stata "dasp_examples ex_hidja_01"    :example 1: click to run in command window})
+{txt}      ({stata "dasp_examples ex_hidja_db_01" :example 1: click to run in dialog box})
+
+
+{p 0 4}{cmd:Example 2:}  More weight to the lowest ranks.{p_end}
+
+sysuse can6, clear
+hidja X N, rho(3) seed(1234)
+
+{txt}      ({stata "dasp_examples ex_hidja_02"    :example 2: click to run in command window})
+{txt}      ({stata "dasp_examples ex_hidja_db_02" :example 2: click to run in dialog box})
+
+
+{p 0 4}{cmd:Example 3:}  The estimates only, with another bandwidth.{p_end}
+
+sysuse can6, clear
+hidja X N, bandwidth(0.1) se(none)
+
+{txt}      ({stata "dasp_examples ex_hidja_03"    :example 3: click to run in command window})
+{txt}      ({stata "dasp_examples ex_hidja_db_03" :example 3: click to run in dialog box})
 
 {title:References}
 

@@ -7,7 +7,10 @@ help for {hi:cprogtb }{right:Dialog box:  {bf:{dialog cprogtb}}}
 
 {title:Is a transfer more progressive than a tax?}
 
-{p 8 12}{cmd:cprogtb}  {it:transfer tax}{cmd:,} {cmd:RANK(}{it:varname}{cmd:)} [ {cmd:APPR(}{it:string}{cmd:)} {cmd:HSize(}{it:varname}{cmd:)} {cmd:HGroup(}{it:varname}{cmd:)} {cmd:PARTition(}{it:string}{cmd:)} {cmd:DCI(}{it:string}{cmd:)} {cmd:LEVEL(}{it:real}{cmd:)} {cmd:CONF(}{it:string}{cmd:)} {cmd:POP(}{it:string}{cmd:)} {cmd:ETHIC(}{it:string}{cmd:)} {cmd:MIN(}{it:real}{cmd:)} {cmd:MAX(}{it:real}{cmd:)} {cmd:GCOL(}{it:string}{cmd:)} {cmd:LRES(}{it:int}{cmd:)} {cmd:DEC(}{it:int}{cmd:)} {cmd:SRES(}{it:string}{cmd:)} {cmd:DGRA(}{it:int}{cmd:)} {cmd:SGRA(}{it:string}{cmd:)} {cmd:EGRA(}{it:string}{cmd:)} ] {p_end}
+{p 8 12}{cmd:cprogtb}  {it:transfer tax}{cmd:,} {cmd:RANK(}{it:varname}{cmd:)} [ {cmd:APPR(}{it:string}{cmd:)} {cmd:HSize(}{it:varname}{cmd:)} {cmd:HGroup(}{it:varname}{cmd:)}
+{cmd:PARTition(}{it:string}{cmd:)} {cmd:DCI(}{it:string}{cmd:)} {cmd:LEVEL(}{it:real}{cmd:)} {cmd:CONF(}{it:string}{cmd:)} {cmd:POP(}{it:string}{cmd:)} {cmd:ETHIC(}{it:string}{cmd:)}
+{cmd:MIN(}{it:real}{cmd:)} {cmd:MAX(}{it:real}{cmd:)} {cmd:GCOL(}{it:string}{cmd:)} {cmd:LRES(}{it:int}{cmd:)} {cmd:DEC(}{it:int}{cmd:)} {cmd:SRES(}{it:string}{cmd:)} {cmd:DGRA(}{it:int}{cmd:)}
+{cmd:SGRA(}{it:string}{cmd:)} {cmd:EGRA(}{it:string}{cmd:)} ] {p_end}
 
 {syntab :Y-Axis, X-Axis, Title, Caption, Legend, Overall}
 {synopt :{it:{help twoway_options}}}any of the options documented in 
@@ -32,15 +35,18 @@ help for {hi:cprogtb }{right:Dialog box:  {bf:{dialog cprogtb}}}
 
 {p 0 4} {cmdab:rank}    The gross income (X), which ranks the households. This option is required. {p_end}
 
-{p 0 4} {cmdab:appr}    By default, "tr": tax redistribution, the shares of the component are compared with the shares of the gross income. Select "ir" for income redistribution: the shares of the income after the tax or the transfer are compared with the shares of the gross income, so that the size of the component counts too. {p_end}
+{p 0 4} {cmdab:appr}    By default, "tr": tax redistribution, the shares of the component are compared with the shares of the gross income. Select "ir" for income redistribution: the shares of the
+income after the tax or the transfer are compared with the shares of the gross income, so that the size of the component counts too. {p_end}
 
-{p 0 4} {cmdab:hsize}    Household size. For example, to compute inequality at the individual level, one will want to weight household-level observations by household size (in addition to sampling weights, best set in survey design). {p_end}
+{p 0 4} {cmdab:hsize}    Household size. For example, to compute inequality at the individual level, one will want to weight household-level observations by household size (in addition to sampling
+weights, best set in survey design). {p_end}
 
 {p 0 4} {cmdab:hgroup}    A variable of groups: one curve for each group, and the curve of the population, in black. {p_end}
 
 {p 0 4} {cmdab:pop}    With hgroup(), select "no" to leave out the curve of the population. {p_end}
 
-{p 0 4} {cmdab:ethic}    The households with the same value of the ranking variable. By default, they keep the order of the data. With ethic(balanced), they receive the same rank: the share of the population with a lower value, plus half of the share of the population with this value. They share their ethical weights: the result does not depend on the order of the data. {p_end}
+{p 0 4} {cmdab:ethic}    The households with the same value of the ranking variable. By default, they keep the order of the data. With ethic(balanced), they receive the same rank: the share of the
+population with a lower value, plus half of the share of the population with this value. They share their ethical weights: the result does not depend on the order of the data. {p_end}
 
 {p 0 4} {cmdab:dci}    Select "yes" to draw the curves with their confidence intervals. {p_end}
 
@@ -52,9 +58,12 @@ help for {hi:cprogtb }{right:Dialog box:  {bf:{dialog cprogtb}}}
 
 {p 0 4} {cmdab:max}    The highest percentile of the curve, between 0 and 1. By default, 1. {p_end}
 
-{p 0 4} {cmdab:partition}    The points where the curves are computed. By default, partition(100): 100 intervals of the same width, so 101 points between min() and max(). In the dialog box, a range given in the tab X axis goes to the minimum and the maximum of the tab Main. Another number gives another precision. partition(all): every point of the data, so the exact curve; it is for the curves without confidence intervals. {p_end}
+{p 0 4} {cmdab:partition}    The points where the curves are computed. By default, partition(100): 100 intervals of the same width, so 101 points between min() and max(). In the dialog box, a range
+given in the tab X axis goes to the minimum and the maximum of the tab Main. Another number gives another precision. partition(all): every point of the data, so the exact curve; it is for the curves
+without confidence intervals. {p_end}
 
-{p 0 4} {cmdab:gcol}    The colours of the curves: vivid (the default), soft or gray, and an intensity from 1 to 100, for example gcol(gray). The options of Stata lcolor(), lpattern() and lwidth() change the lines one by one, in the order of the legend. {p_end}
+{p 0 4} {cmdab:gcol}    The colours of the curves: vivid (the default), soft or gray, and an intensity from 1 to 100, for example gcol(gray). The options of Stata lcolor(), lpattern() and lwidth()
+change the lines one by one, in the order of the legend. {p_end}
 
 {p 0 4} {cmdab:lres}    If option "1" is selected, the points of the curves are shown in a table. Use partition() for a short table, for example partition(10). {p_end}
 
@@ -70,11 +79,34 @@ help for {hi:cprogtb }{right:Dialog box:  {bf:{dialog cprogtb}}}
 
 
 {title:Examples}
+
+{p 4 4 2}Each example runs by a click on the blue links under it: in the Command window, or in the dialog box filled with the same options.{p_end}
+
+{p 0 4}{cmd:Example 1:}  A transfer against a tax: which one is more progressive?{p_end}
+
 sysuse can6, clear
 cprogtb B1 T, rank(X)
+
+{txt}      ({stata "dasp_examples ex_cprogtb_01"    :example 1: click to run in command window})
+{txt}      ({stata "dasp_examples ex_cprogtb_db_01" :example 1: click to run in dialog box})
+
+
+{p 0 4}{cmd:Example 2:}  The same, with a confidence interval.{p_end}
+
+sysuse can6, clear
 cprogtb B1 T, rank(X) dci(yes)
+
+{txt}      ({stata "dasp_examples ex_cprogtb_02"    :example 2: click to run in command window})
+{txt}      ({stata "dasp_examples ex_cprogtb_db_02" :example 2: click to run in dialog box})
+
+
+{p 0 4}{cmd:Example 3:}  The same, with the approach of the income.{p_end}
+
+sysuse can6, clear
 cprogtb B1 T, rank(X) appr(ir)
 
+{txt}      ({stata "dasp_examples ex_cprogtb_03"    :example 3: click to run in command window})
+{txt}      ({stata "dasp_examples ex_cprogtb_db_03" :example 3: click to run in dialog box})
 
 {title:Authors}
 Abdelkrim Araar

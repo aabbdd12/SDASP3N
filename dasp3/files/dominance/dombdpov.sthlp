@@ -61,7 +61,8 @@ followed by the two variables of interest for the second distribution).  {p_end}
 by default. {p_end}
 {p 4 7} 2- For each of the two distributions, users can use the data file currently in memory or a stored data file. {p_end}
 
-{p 4 7} 3- The command shows how many points of the grid have less poverty in the first distribution, and in the second one, with the number of points where the difference is significant. Distribution 1 dominates when the difference P2 - P1 is never negative. These numbers are kept in r(): n_pos, n_lb, n_neg, n_ub, n_nil and n_grid. {p_end}
+{p 4 7} 3- The command shows how many points of the grid have less poverty in the first distribution, and in the second one, with the number of points where the difference is significant. Distribution
+1 dominates when the difference P2 - P1 is never negative. These numbers are kept in r(): n_pos, n_lb, n_neg, n_ub, n_nil and n_grid. {p_end}
 
 {p 4 7} 4- When the lowest poverty line of a dimension is negative (for example, a height measured in standard deviations), the poverty gap of this dimension is not divided by the line. {p_end}
 
@@ -72,9 +73,11 @@ by default. {p_end}
 
 {p 0 4} {cmdab:file2}    The data of the second distribution: a stored file, or the name of an open frame (Stata 16 or higher). By default, the data in memory are used as they are, with the changes that are not saved. {p_end}
 
-{p 0 4} {cmdab:hsize1}    Household size for the first distribution. For example, to compute poverty at the individual level, one will want to weight household-level observations by household size (in addition to sampling weights, best set in survey design).{p_end}
+{p 0 4} {cmdab:hsize1}    Household size for the first distribution. For example, to compute poverty at the individual level, one will want to weight household-level observations by household size (in
+addition to sampling weights, best set in survey design).{p_end}
 
-{p 0 4} {cmdab:hsize2}    Household size for the second distribution. For example, to compute poverty at the individual level, one will want to weight household-level observations by household size (in addition to sampling weights, best set in survey design). {p_end}
+{p 0 4} {cmdab:hsize2}    Household size for the second distribution. For example, to compute poverty at the individual level, one will want to weight household-level observations by household size
+(in addition to sampling weights, best set in survey design). {p_end}
 
 {p 0 4} {cmdab:cond1}    To set a logical expression that will capture a socio-demographic group for the first distribution (for example, zone==3). See the help for {help operator}. {p_end}
 
@@ -112,13 +115,16 @@ by default. {p_end}
 
 {p 0 4} {cmdab:ub}    Select 1 to plot the surface of the upper bound of the confidence interval.{p_end}
 
-{p 0 4} {cmdab:tgr}      The type of graph: 1 for the surfaces in 3-D (the default), 2 for the maps seen from above, in 2-D: the difference, the lower bound and the upper bound, one after the other, each with its own scale of colours, from red (negative) to blue (positive), grey around zero. {p_end}
+{p 0 4} {cmdab:tgr}      The type of graph: 1 for the surfaces in 3-D (the default), 2 for the maps seen from above, in 2-D: the difference, the lower bound and the upper bound, one after the other,
+each with its own scale of colours, from red (negative) to blue (positive), grey around zero. {p_end}
 
 {p 0 4} {cmdab:wire}     To draw the surface as a wire-frame grid instead of a solid surface. {p_end}
 
 {p 0 4} {cmdab:mesh}     To draw the solid surface with the lines of its mesh. {p_end}
 
-{p 0 4} {cmdab:cut}      To cut the surfaces at a level: a plane at that level and the line where each surface crosses it (in 2-D, that line on each map; where a surface stays exactly at the level over an area, as the difference does where no one is poor in either distribution, the map draws both edges of that area). With the cut, the colours of each surface follow the level: red below it, light grey at it, blue above it. The field of the page is filled with 0, where the difference changes sign; cut(0) shows the cut at once. {p_end}
+{p 0 4} {cmdab:cut}      To cut the surfaces at a level: a plane at that level and the line where each surface crosses it (in 2-D, that line on each map; where a surface stays exactly at the level
+over an area, as the difference does where no one is poor in either distribution, the map draws both edges of that area). With the cut, the colours of each surface follow the level: red below it,
+light grey at it, blue above it. The field of the page is filled with 0, where the difference changes sign; cut(0) shows the cut at once. {p_end}
 
 {p 0 4} {cmdab:dgra}     Set dgra(0) to not display the graph; with sgra(), its page is still saved. {p_end}
 
@@ -148,12 +154,18 @@ for LaTeX, SVG for the web and Inkscape). The file goes to the download folder o
 
 {title:Examples}
 
+{p 4 4 2}Each example runs by a click on the blue links under it: in the Command window, or in the dialog box filled with the same options.{p_end}
 
-sysuse bkf94I,  replace
+{p 0 4}{cmd:Example 1:}  Poverty dominance with two dimensions: Burkina Faso, 1994 and 1998.{p_end}
+
+sysuse bkf94I, clear
 save file_1994, replace
-sysuse bkf98I,  replace
+sysuse bkf98I, clear
 save file_1998, replace
 dombdpov exppc gse exppcz gse, alpha1(0) alpha2(0) max1(100000) max2(4) file1(file_1994.dta) hsize1(size) file2(file_1998.dta) hsize2(size)
+
+{txt}      ({stata "dasp_examples ex_dombdpov_01"    :example 1: click to run in command window})
+{txt}      ({stata "dasp_examples ex_dombdpov_db_01" :example 1: click to run in dialog box})
 
 {title:Authors}
 Abdelkrim Araar

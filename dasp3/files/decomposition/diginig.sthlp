@@ -35,9 +35,11 @@ help for {hi:diginig }{right:Dialog box:  {bf:{dialog diginig}}}
 
 {title:Options}
 
-{p 2 4} {cmdab:hsize}        Household size. For example, to compute inequality at the individual level, one will want to weight household-level observations by household size (in addition to sampling weights, best set in survey design). {p_end}
+{p 2 4} {cmdab:hsize}        Household size. For example, to compute inequality at the individual level, one will want to weight household-level observations by household size (in addition to sampling
+weights, best set in survey design). {p_end}
 
-{p 2 4} {cmdab:hgroup}       Variable that captures the socio-demographic group to be used in the decomposition. For example, for an urban-rural decomposition of poverty, this variable could equal 1 for rural households and 2 for urban ones. The associated varlist should contain only one variable. {p_end}
+{p 2 4} {cmdab:hgroup}       Variable that captures the socio-demographic group to be used in the decomposition. For example, for an urban-rural decomposition of poverty, this variable could equal 1
+for rural households and 2 for urban ones. The associated varlist should contain only one variable. {p_end}
 
 {p 2 4} {cmdab:type}         If "abs" is selected, the decomposed index is the absolute Gini index. {p_end}
 
@@ -54,9 +56,11 @@ help for {hi:diginig }{right:Dialog box:  {bf:{dialog diginig}}}
 {p 2 8} {cmd:modrep}   Add the option modrep(modify) to modify the Excel file instead of replacing it. {p_end}
 
 
-{p 2 8} {cmd:dgra}   The type of the graph of the decomposition: 1 for a histogram, 2 for squares (the area is the share), 3 for a pie, 4 for a ring. The graph shows the contribution of each group, the part between the groups and the overlap; the histogram also gives the share of each group in the population. By default, no graph. {p_end}
+{p 2 8} {cmd:dgra}   The type of the graph of the decomposition: 1 for a histogram, 2 for squares (the area is the share), 3 for a pie, 4 for a ring. The graph shows the contribution of each group,
+the part between the groups and the overlap; the histogram also gives the share of each group in the population. By default, no graph. {p_end}
 
-{p 2 8} {cmd:gval}   Where the shares are written: gval(legend), in the legend; or gval(graph), on the graph. A part that is too small for its number keeps it in the legend. By default, on the graph with the squares, and in the legend with the others. {p_end}
+{p 2 8} {cmd:gval}   Where the shares are written: gval(legend), in the legend; or gval(graph), on the graph. A part that is too small for its number keeps it in the legend. By default, on the graph
+with the squares, and in the legend with the others. {p_end}
 
 {p 2 8} {cmd:sgra}   To save the graph in Stata format (*.gph), indicate the name of the file. {p_end}
 
@@ -67,14 +71,30 @@ help for {hi:diginig }{right:Dialog box:  {bf:{dialog diginig}}}
 {p 2 4} With a graph, the options of {help twoway} are accepted, for example title() or ytitle(). To draw your own results in the same way, see {help decgraph}. {p_end}
 
 {title:Examples}
-sysuse bkf98I, replace
+
+{p 4 4 2}Each example runs by a click on the blue links under it: in the Command window, or in the dialog box filled with the same options.{p_end}
+
+{p 0 4}{cmd:Example 1:}  The Gini index split between the socio-economic groups.{p_end}
+
+sysuse bkf98I, clear
 diginig exppc, hgroup(gse) hsize(size) dec(4)
+
+{txt}      ({stata "dasp_examples ex_diginig_01"    :example 1: click to run in command window})
+{txt}      ({stata "dasp_examples ex_diginig_db_01" :example 1: click to run in dialog box})
+
+
+{p 0 4}{cmd:Example 2:}  The same between the towns and the villages, with a graph.{p_end}
 
 sysuse bkf94I, clear
 diginig exppc, hgroup(zone) hsize(size) dgra(4)
 
+{txt}      ({stata "dasp_examples ex_diginig_02"    :example 2: click to run in command window})
+{txt}      ({stata "dasp_examples ex_diginig_db_02" :example 2: click to run in dialog box})
+
 {title:Reference(s)}
-{p 4 4 2} Araar Abdelkrim (2006). {browse "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=877147":On the Decomposition of the Gini Coefficient: an Exact Approach, with an Illustration Using Cameroonian Data}, Mimeo, CIRPEE and PEP, Universite Laval. {p_end}
+{p 4 4 2} Araar Abdelkrim (2006).
+{browse "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=877147":On the Decomposition of the Gini Coefficient: an Exact Approach, with an Illustration Using Cameroonian Data}, Mimeo, CIRPEE and
+PEP, Universite Laval. {p_end}
 
 {title:Authors}
 Abdelkrim Araar

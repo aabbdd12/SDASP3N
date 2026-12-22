@@ -58,7 +58,8 @@ by default. {p_end}
 
 {p 0 4} {cmdab:hregion}   The spatial unit of analysis. With cross-section data, we estimate the marginal impact based on observed variability of average benefits across the spatial units (Provinces or States).   {p_end}
 
-{p 0 4} {cmdab:appr}   By default, the nonlinear econometric model of Ajwad and Wodon (2002) is used to estimate the marginal benefit for each of the five quintiles. The other proposed approach (appr(dlle)) is the derivative of the locally linear estimator.   {p_end}
+{p 0 4} {cmdab:appr}   By default, the nonlinear econometric model of Ajwad and Wodon (2002) is used to estimate the marginal benefit for each of the five quintiles. The other proposed approach
+(appr(dlle)) is the derivative of the locally linear estimator.   {p_end}
 
 {p 0 4} {cmdab:band}     To indicate the bandwidth of the kernel of appr(dlle) (by default, 0.1). {p_end}
 
@@ -72,7 +73,8 @@ by default. {p_end}
 
 {p 0 4} {cmdab:level}    The confidence level of the intervals of the figure 1 (by default, 95). {p_end}
 
-{p 0 4} {cmdab:dgra}     With appr(aq), the figures to draw: 1, the average and the marginal benefit of the quintiles; 2, the rate of participation of the quintiles 1 and 5 against the one of the other quintiles of their region (a dot by region), with the lines of the model. {p_end}
+{p 0 4} {cmdab:dgra}     With appr(aq), the figures to draw: 1, the average and the marginal benefit of the quintiles; 2, the rate of participation of the quintiles 1 and 5 against the one of the
+other quintiles of their region (a dot by region), with the lines of the model. {p_end}
 
 {p 0 4} {cmdab:dci}      With dci(yes), the figure 1 shows the confidence interval of the marginal benefit. {p_end}
 
@@ -86,14 +88,40 @@ by default. {p_end}
 
 
 {title:Examples}
-sysuse imbi_data, replace
+
+{p 4 4 2}Each example runs by a click on the blue links under it: in the Command window, or in the dialog box filled with the same options.{p_end}
+
+{p 0 4}{cmd:Example 1:}  The marginal benefit of the primary schools, by the approach of Ajwad and Wodon.{p_end}
+
+sysuse imbi_data, clear
 imbi u_pri e_pri, welfare(pcexpdr) hregion(state) appr(aq)
+
+{txt}      ({stata "dasp_examples ex_imbi_01"    :example 1: click to run in command window})
+{txt}      ({stata "dasp_examples ex_imbi_db_01" :example 1: click to run in dialog box})
+
+
+{p 0 4}{cmd:Example 2:}  The same, with the standard errors and the graphs, with confidence intervals.{p_end}
+
+sysuse imbi_data, clear
 imbi u_pri e_pri, welfare(pcexpdr) hregion(state) appr(aq) dste(1) dgra(1 2) dci(yes)
-imbi u_pri e_pri, welfare(pcexpdr) hregion(state) min(0.7) max(0.9) band(0.1) appr(dlle) 
+
+{txt}      ({stata "dasp_examples ex_imbi_02"    :example 2: click to run in command window})
+{txt}      ({stata "dasp_examples ex_imbi_db_02" :example 2: click to run in dialog box})
+
+
+{p 0 4}{cmd:Example 3:}  A local linear estimate between the percentiles 0.7 and 0.9.{p_end}
+
+sysuse imbi_data, clear
+imbi u_pri e_pri, welfare(pcexpdr) hregion(state) min(0.7) max(0.9) band(0.1) appr(dlle)
+
+{txt}      ({stata "dasp_examples ex_imbi_03"    :example 3: click to run in command window})
+{txt}      ({stata "dasp_examples ex_imbi_db_03" :example 3: click to run in dialog box})
 
 {title:Reference(s)}
 
-{p 4 4 2} Ajwad, Mohamed Ishan & Wodon, Quentin (2002), {browse "http://ideas.repec.org/p/pra/mprapa/12309.html":Who Benefits from Increased Access to Public Services at the Local Level? A MBI Analysis for Education and Basic Infrastructure}, MPRA Paper 12309, University Library of Munich, Germany. {p_end} 
+{p 4 4 2} Ajwad, Mohamed Ishan & Wodon, Quentin (2002),
+{browse "http://ideas.repec.org/p/pra/mprapa/12309.html":Who Benefits from Increased Access to Public Services at the Local Level? A MBI Analysis for Education and Basic Infrastructure}, MPRA Paper
+12309, University Library of Munich, Germany. {p_end} 
 
 
 

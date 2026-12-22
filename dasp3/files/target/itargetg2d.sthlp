@@ -60,7 +60,8 @@ by default. {p_end}
 
 {p 0 4} {cmdab:slevel}    Level of the test, in % (5 by default). {p_end}
 
-{p 0 4} {cmdab:so}    Spill-over parameter, in % (0 by default): what one more unit of the first dimension adds to the second one. so(10): 0.10 unit. With type(prop): what an increase of 1% of the first dimension adds to the second one. so(10): 0.10%. {p_end}
+{p 0 4} {cmdab:so}    Spill-over parameter, in % (0 by default): what one more unit of the first dimension adds to the second one. so(10): 0.10 unit. With type(prop): what an increase of 1% of the
+first dimension adds to the second one. so(10): 0.10%. {p_end}
 
 {p 0 4} {cmdab:cnor}    Select the option "yes" to divide the impact by the cost of the transfer, per head of the population. By default, cnor(no). {p_end}
 
@@ -69,10 +70,17 @@ by default. {p_end}
 {p 0 4} {cmdab:dste}    To display the standard errors, between parentheses under the estimates: dste(1), by default. With dste(0), they are not displayed. {p_end}
 
 
-{title:Example}
-sysuse targeting.dta, replace
+{title:Examples}
+
+{p 4 4 2}Each example runs by a click on the blue links under it: in the Command window, or in the dialog box filled with the same options.{p_end}
+
+{p 0 4}{cmd:Example 1:}  Targeting with two dimensions: the expenditure and the height of the children.{p_end}
+
+sysuse targeting, clear
 itargetg2d tot98eq haz, alpha(0) pline1(1790) pline2(8) hgroup(urban92) constam(1) slevel(5) so(10)
 
+{txt}      ({stata "dasp_examples ex_itargetg2d_01"    :example 1: click to run in command window})
+{txt}      ({stata "dasp_examples ex_itargetg2d_db_01" :example 1: click to run in dialog box})
 
 {title:Authors}
 Abdelkrim Araar and Jean-Yves Duclos

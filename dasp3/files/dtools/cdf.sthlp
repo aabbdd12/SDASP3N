@@ -7,7 +7,9 @@ help for {hi:cdf }{right:Dialog box:  {bf:{dialog cdf}}}
 
 {title:Cumulative distribution function}
 
-{p 8 12}{cmd:cdf}  {it:varlist}{cmd:,} [ {cmd:HSize(}{it:varname}{cmd:)} {cmd:HGroup(}{it:varname}{cmd:)} {cmd:MIN(}{it:real}{cmd:)} {cmd:MAX(}{it:real}{cmd:)} {cmd:PARTition(}{it:string}{cmd:)} {cmd:DCI(}{it:string}{cmd:)} {cmd:LEVEL(}{it:real}{cmd:)} {cmd:CONF(}{it:string}{cmd:)} {cmd:DIF(}{it:string}{cmd:)} {cmd:GCOL(}{it:string}{cmd:)} {cmd:LRES(}{it:int}{cmd:)} {cmd:DEC(}{it:int}{cmd:)} {cmd:SRES(}{it:string}{cmd:)} {cmd:DGRA(}{it:int}{cmd:)} {cmd:SGRA(}{it:string}{cmd:)} {cmd:EGRA(}{it:string}{cmd:)} ] {p_end}
+{p 8 12}{cmd:cdf}  {it:varlist}{cmd:,} [ {cmd:HSize(}{it:varname}{cmd:)} {cmd:HGroup(}{it:varname}{cmd:)} {cmd:MIN(}{it:real}{cmd:)} {cmd:MAX(}{it:real}{cmd:)} {cmd:PARTition(}{it:string}{cmd:)}
+{cmd:DCI(}{it:string}{cmd:)} {cmd:LEVEL(}{it:real}{cmd:)} {cmd:CONF(}{it:string}{cmd:)} {cmd:DIF(}{it:string}{cmd:)} {cmd:GCOL(}{it:string}{cmd:)} {cmd:LRES(}{it:int}{cmd:)} {cmd:DEC(}{it:int}{cmd:)}
+{cmd:SRES(}{it:string}{cmd:)} {cmd:DGRA(}{it:int}{cmd:)} {cmd:SGRA(}{it:string}{cmd:)} {cmd:EGRA(}{it:string}{cmd:)} ] {p_end}
 
 {syntab :Y-Axis, X-Axis, Title, Caption, Legend, Overall}
 {synopt :{it:{help twoway_options}}}any of the options documented in 
@@ -33,7 +35,8 @@ help for {hi:cdf }{right:Dialog box:  {bf:{dialog cdf}}}
 
 {p 0 4} {cmdab:max}    The highest value of the horizontal axis: by default, the 95th percentile of the variable, a round number. {p_end}
 
-{p 0 4} {cmdab:partition}    The number of intervals between min() and max(): 100 by default, so 101 points. Write a larger number for more points, for example partition(500), or partition(all): every point of the data. With the confidence intervals, write a number. {p_end}
+{p 0 4} {cmdab:partition}    The number of intervals between min() and max(): 100 by default, so 101 points. Write a larger number for more points, for example partition(500), or partition(all): every
+point of the data. With the confidence intervals, write a number. {p_end}
 
 {p 0 4} {cmdab:dci}    Select "yes" to draw the curves with their confidence intervals. {p_end}
 
@@ -43,7 +46,8 @@ help for {hi:cdf }{right:Dialog box:  {bf:{dialog cdf}}}
 
 {p 0 4} {cmdab:dif}    Select "c1" to draw each curve minus the first one. {p_end}
 
-{p 0 4} {cmdab:gcol}    The colours of the curves: vivid (the default), soft or gray, and an intensity from 1 to 100, for example gcol(gray). The options of Stata lcolor(), lpattern() and lwidth() change the lines one by one, in the order of the legend. {p_end}
+{p 0 4} {cmdab:gcol}    The colours of the curves: vivid (the default), soft or gray, and an intensity from 1 to 100, for example gcol(gray). The options of Stata lcolor(), lpattern() and lwidth()
+change the lines one by one, in the order of the legend. {p_end}
 
 {p 0 4} {cmdab:lres}    If option "1" is selected, the points of the curves are shown in a table. Use partition() for a short table, for example partition(10). {p_end}
 
@@ -59,11 +63,34 @@ help for {hi:cdf }{right:Dialog box:  {bf:{dialog cdf}}}
 
 
 {title:Examples}
+
+{p 4 4 2}Each example runs by a click on the blue links under it: in the Command window, or in the dialog box filled with the same options.{p_end}
+
+{p 0 4}{cmd:Example 1:}  The distribution functions of the expenditure per person and per adult equivalent.{p_end}
+
 sysuse bkf94I, clear
 cdf exppc expeq, hsize(size)
+
+{txt}      ({stata "dasp_examples ex_cdf_01"    :example 1: click to run in command window})
+{txt}      ({stata "dasp_examples ex_cdf_db_01" :example 1: click to run in dialog box})
+
+
+{p 0 4}{cmd:Example 2:}  The distribution functions of the two areas, at all the points.{p_end}
+
+sysuse bkf94I, clear
 cdf exppc, hsize(size) hgroup(zone) max(200000) partition(all)
+
+{txt}      ({stata "dasp_examples ex_cdf_02"    :example 2: click to run in command window})
+{txt}      ({stata "dasp_examples ex_cdf_db_02" :example 2: click to run in dialog box})
+
+
+{p 0 4}{cmd:Example 3:}  The same, with confidence intervals.{p_end}
+
+sysuse bkf94I, clear
 cdf exppc, hsize(size) hgroup(zone) max(200000) dci(yes)
 
+{txt}      ({stata "dasp_examples ex_cdf_03"    :example 3: click to run in command window})
+{txt}      ({stata "dasp_examples ex_cdf_db_03" :example 3: click to run in dialog box})
 
 {title:Authors}
 Abdelkrim Araar

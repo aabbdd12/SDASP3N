@@ -31,9 +31,11 @@ help for {hi:dpolag }{right:Dialog box:  {bf:{dialog dpolag}}}
 
 {title:Options}
 
-{p 0 4} {cmdab:hsize}   Household size. For example, to compute polarization at the individual level, one will want to weight household-level observations by household size (in addition to sampling weights, best set in survey design). {p_end}
+{p 0 4} {cmdab:hsize}   Household size. For example, to compute polarization at the individual level, one will want to weight household-level observations by household size (in addition to sampling
+weights, best set in survey design). {p_end}
 
-{p 0 4} {cmdab:hgroup}   Variable that identifies the socio-demographic groups. For example, this variable could equal 1 for rural households and 2 for urban ones. When this option is used, the associated varlist should contain only one variable. {p_end}
+{p 0 4} {cmdab:hgroup}   Variable that identifies the socio-demographic groups. For example, this variable could equal 1 for rural households and 2 for urban ones. When this option is used, the
+associated varlist should contain only one variable. {p_end}
 
 {p 0 4} {cmdab:alpha}   The parameter alpha (see references). {p_end}
 
@@ -41,9 +43,11 @@ help for {hi:dpolag }{right:Dialog box:  {bf:{dialog dpolag}}}
 
 {p 0 4} {cmdab:dec}    To set the number of decimals used in the display of results. {p_end}
 
-{p 2 8} {cmd:dgra}   The type of the graph of the decomposition: 1 for a histogram, 2 for squares (the area is the share), 3 for a pie, 4 for a ring. The graph shows the contribution of each group and the part between the groups; the histogram also gives the share of each group in the population. By default, no graph. {p_end}
+{p 2 8} {cmd:dgra}   The type of the graph of the decomposition: 1 for a histogram, 2 for squares (the area is the share), 3 for a pie, 4 for a ring. The graph shows the contribution of each group and
+the part between the groups; the histogram also gives the share of each group in the population. By default, no graph. {p_end}
 
-{p 2 8} {cmd:gval}   Where the shares are written: gval(legend), in the legend; or gval(graph), on the graph. A part that is too small for its number keeps it in the legend. By default, on the graph with the squares, and in the legend with the others. {p_end}
+{p 2 8} {cmd:gval}   Where the shares are written: gval(legend), in the legend; or gval(graph), on the graph. A part that is too small for its number keeps it in the legend. By default, on the graph
+with the squares, and in the legend with the others. {p_end}
 
 {p 2 8} {cmd:sgra}   To save the graph in Stata format (*.gph), indicate the name of the file. {p_end}
 
@@ -60,11 +64,25 @@ help for {hi:dpolag }{right:Dialog box:  {bf:{dialog dpolag}}}
 
 
 {title:Examples}
-sysuse bkf98I.dta, replace
+
+{p 4 4 2}Each example runs by a click on the blue links under it: in the Command window, or in the dialog box filled with the same options.{p_end}
+
+{p 0 4}{cmd:Example 1:}  The polarization index split between the socio-economic groups.{p_end}
+
+sysuse bkf98I, clear
 dpolag exppcz, hgroup(gse) hsize(size)
+
+{txt}      ({stata "dasp_examples ex_dpolag_01"    :example 1: click to run in command window})
+{txt}      ({stata "dasp_examples ex_dpolag_db_01" :example 1: click to run in dialog box})
+
+
+{p 0 4}{cmd:Example 2:}  The same, with a graph.{p_end}
+
 sysuse bkf98I, clear
 dpolag exppcz, hgroup(gse) hsize(size) dgra(1)
 
+{txt}      ({stata "dasp_examples ex_dpolag_02"    :example 2: click to run in command window})
+{txt}      ({stata "dasp_examples ex_dpolag_db_02" :example 2: click to run in dialog box})
 
 {title:Authors}
 Abdelkrim Araar

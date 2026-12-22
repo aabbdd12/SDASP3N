@@ -59,9 +59,17 @@ poverty is measured by the headcount (union and intersection headcount indices) 
 M0 index for different levels of the dimensional cut-off.
 {p_end}
 
-{title:Example:}
-sysuse imdi_data, replace
+{title:Examples}
+
+{p 4 4 2}Each example runs by a click on the blue links under it: in the Command window, or in the dialog box filled with the same options.{p_end}
+
+{p 0 4}{cmd:Example 1:}  The overlapping deprivations in housing, education and health.{p_end}
+
+sysuse imdi_data, clear
 imoda nsc_hab nsc_etu nsc_san, hsize(size) pl1(1) pl2(1) pl3(1) sn1(Housing) sn2(Education) sn3(Health)
+
+{txt}      ({stata "dasp_examples ex_imoda_01"    :example 1: click to run in command window})
+{txt}      ({stata "dasp_examples ex_imoda_db_01" :example 1: click to run in dialog box})
 
 {title:Authors}
 

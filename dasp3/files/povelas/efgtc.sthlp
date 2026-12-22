@@ -33,7 +33,8 @@ by default.
 
 {title:Options}
 
-{p 0 4} {cmdab:hsize}        Household size. For example, to compute poverty at the individual level, one will want to weight household-level observations by household size (in addition to sampling weights, best set in survey design). {p_end}
+{p 0 4} {cmdab:hsize}        Household size. For example, to compute poverty at the individual level, one will want to weight household-level observations by household size (in addition to sampling
+weights, best set in survey design). {p_end}
 
 {p 0 4} {cmdab:alpha}        To set the FGT parameter (alpha). By default, alpha=0.   {p_end}
 
@@ -45,7 +46,8 @@ by default.
 
 {p 0 4} {cmdab:dec}          To set the number of decimals used in the display of results. {p_end}
 
-{p 0 4} {cmdab:ethic}    The households with the same value of the total, which ranks them. By default, they keep the order of the data. With ethic(balanced), they receive the same rank: the share of the population with a lower value, plus half of the share of the population with this value. They share their ethical weights: the result does not depend on the order of the data. {p_end}
+{p 0 4} {cmdab:ethic}    The households with the same value of the total, which ranks them. By default, they keep the order of the data. With ethic(balanced), they receive the same rank: the share of
+the population with a lower value, plus half of the share of the population with this value. They share their ethical weights: the result does not depend on the order of the data. {p_end}
 
 {title:Saved results}
 
@@ -56,8 +58,16 @@ by default.
 
 
 {title:Examples}
-sysuse Nigeria_2004I, replace
+
+{p 4 4 2}Each example runs by a click on the blue links under it: in the Command window, or in the dialog box filled with the same options.{p_end}
+
+{p 0 4}{cmd:Example 1:}  The elasticity of the headcount to each source of income.{p_end}
+
+sysuse Nigeria_2004I, clear
 efgtc source1-source6, tot(income) hsize(hhsize) alpha(0) pline(10000) prc(1)
+
+{txt}      ({stata "dasp_examples ex_efgtc_01"    :example 1: click to run in command window})
+{txt}      ({stata "dasp_examples ex_efgtc_db_01" :example 1: click to run in dialog box})
 
 {title:Authors}
 Abdelkrim Araar

@@ -58,9 +58,11 @@ the gap between the mean of order alpha of their relative gaps over the periods 
 difference. The results also give Gamma_1, the mean relative gap, and C_alpha, the chronic part minus Gamma_1: what the
 inequality of the gaps between the persons adds. {p_end}
 
-{p 0 4} {cmdab:cbias}   If option "anal" is chosen, the bias correction is analytical. You can also choose "boot" for a bootstrap correction. The bias shown is the chronic poverty without correction minus the chronic poverty with correction: it is positive when the few periods make chronic poverty look larger. {p_end}
+{p 0 4} {cmdab:cbias}   If option "anal" is chosen, the bias correction is analytical. You can also choose "boot" for a bootstrap correction. The bias shown is the chronic poverty without correction
+minus the chronic poverty with correction: it is positive when the few periods make chronic poverty look larger. {p_end}
 
-{p 0 4} {cmdab:nrep}    The number of draws of each person, with cbias(boot) and more than 8 periods (100 by default). Up to 8 periods, all the possible draws of the periods are used, with their probabilities: nothing is drawn at random, and the results are the same at each run. {p_end}
+{p 0 4} {cmdab:nrep}    The number of draws of each person, with cbias(boot) and more than 8 periods (100 by default). Up to 8 periods, all the possible draws of the periods are used, with their
+probabilities: nothing is drawn at random, and the results are the same at each run. {p_end}
 
 {p 0 4} {cmdab:cens}    With {cmd:cens(yes)}, a living standard above the line is set to the line before the mean of each
 household is computed: a good period above the line no longer makes up for a bad one. All the results change, those
@@ -75,17 +77,42 @@ without the bias correction included. {p_end}
 {cmd:r(ctrfgt)}). With {cmd:approach(dag)}: {cmd:r(gaanal)} (Gamma_1) and {cmd:r(calpha)} (C_alpha). {p_end}
 
 {title:Examples}
-sysuse china_rur, replace
-dtcpov pccon87 pccon89 pccon91 pccon93 , pline(1.0) alpha(2.0) hsize(hs) dec(6)
-dtcpov pccon87 pccon89 pccon91 pccon93 , pline(1.0) alpha(2.0) hsize(hs) dec(6) cbias(anal)
-dtcpov pccon87 pccon89 pccon91 pccon93 , pline(1.0) alpha(2.0) hsize(hs) dec(6) cbias(boot) cens(yes) nrep(100)
+
+{p 4 4 2}Each example runs by a click on the blue links under it: in the Command window, or in the dialog box filled with the same options.{p_end}
+
+{p 0 4}{cmd:Example 1:}  Chronic and transient poverty, four visits: the approach of Jalan and Ravallion.{p_end}
+
+sysuse china_rur, clear
+dtcpov pccon87 pccon89 pccon91 pccon93, pline(1.0) alpha(2.0) hsize(hs) dec(6)
+
+{txt}      ({stata "dasp_examples ex_dtcpov_01"    :example 1: click to run in command window})
+{txt}      ({stata "dasp_examples ex_dtcpov_db_01" :example 1: click to run in dialog box})
+
+
+{p 0 4}{cmd:Example 2:}  The same, with the analytic correction of the bias of a few periods.{p_end}
+
+sysuse china_rur, clear
+dtcpov pccon87 pccon89 pccon91 pccon93, pline(1.0) alpha(2.0) hsize(hs) dec(6) cbias(anal)
+
+{txt}      ({stata "dasp_examples ex_dtcpov_02"    :example 2: click to run in command window})
+{txt}      ({stata "dasp_examples ex_dtcpov_db_02" :example 2: click to run in dialog box})
+
+
+{p 0 4}{cmd:Example 3:}  The same, with censored incomes and the bootstrap correction.{p_end}
+
+sysuse china_rur, clear
+dtcpov pccon87 pccon89 pccon91 pccon93, pline(1.0) alpha(2.0) hsize(hs) dec(6) cbias(boot) cens(yes) nrep(100)
+
+{txt}      ({stata "dasp_examples ex_dtcpov_03"    :example 3: click to run in command window})
+{txt}      ({stata "dasp_examples ex_dtcpov_db_03" :example 3: click to run in dialog box})
 
 {title:Reference(s)}
 {p 4 8} Jalan, Jyotsna, and Martin Ravallion. (1998) "Transient Poverty in Postreform Rural China" Journal of Comparative Economics, 26(2), pp. 338-57{p_end}
 {p 4 8} Jalan, Jyotsna and Martin Ravallion. (2000) "Is Transient Poverty Different? Evidence for Rural China," Journal of Development Studies, Vol. 36(6), August 2000, pp. 82-99{p_end}
 {p 4 8} Duclos, Jean-Yves, Abdelkrim Araar, and John Giles (2010). "Chronic and Transient Poverty: Measurement and Estimation, with
 Evidence from China." Journal of Development Economics, 91(2), 266-277.{p_end}
-{p 4 8} Duclos Jean-Yves, Abdelkrim Araar, and John Giles (2006). {browse "https://ideas.repec.org/p/lvl/lacicr/0611.html":Chronic and Transient Poverty: Measurement and Estimation, with evidence from China}, CIRPEE WP-11-06, Universite Laval.{p_end}
+{p 4 8} Duclos Jean-Yves, Abdelkrim Araar, and John Giles (2006).
+{browse "https://ideas.repec.org/p/lvl/lacicr/0611.html":Chronic and Transient Poverty: Measurement and Estimation, with evidence from China}, CIRPEE WP-11-06, Universite Laval.{p_end}
 
 
 {title:Authors}

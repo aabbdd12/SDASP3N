@@ -61,9 +61,11 @@ by default. {p_end}
 
 {p 0 4} {cmdab:file2}    The data of the second distribution: a stored file, or the name of an open frame (Stata 16 or higher). By default, the data in memory are used as they are, with the changes that are not saved. {p_end}
 
-{p 0 4} {cmdab:hsize1}    Household size for the first distribution. For example, to compute poverty at the individual level, one will want to weight household-level observations by household size (in addition to sampling weights, best set in survey design).{p_end}
+{p 0 4} {cmdab:hsize1}    Household size for the first distribution. For example, to compute poverty at the individual level, one will want to weight household-level observations by household size (in
+addition to sampling weights, best set in survey design).{p_end}
 
-{p 0 4} {cmdab:hsize2}    Household size for the second distribution. For example, to compute poverty at the individual level, one will want to weight household-level observations by household size (in addition to sampling weights, best set in survey design). {p_end}
+{p 0 4} {cmdab:hsize2}    Household size for the second distribution. For example, to compute poverty at the individual level, one will want to weight household-level observations by household size
+(in addition to sampling weights, best set in survey design). {p_end}
 
 {p 0 4} {cmdab:pline1}    To set the poverty line for the first distribution  (value or varname). {p_end}
 
@@ -73,7 +75,8 @@ by default. {p_end}
 
 {p 0 4} {cmdab:cond2}    To set a logical expression that will capture a socio-demographic group for the second distribution (for example, zone==2 & education==5). See the help for {help operator}.{p_end}
 
-{p 0 4} {cmdab:hgroup}   Variable(s) that captures a socio-demographic group. For example, this variable could equal 1 for rural households and 2 for urban ones. The variable must be in the data of the two distributions, with the same codes. 
+{p 0 4} {cmdab:hgroup}   Variable(s) that captures a socio-demographic group. For example, this variable could equal 1 for rural households and 2 for urban ones. The variable must be in the data of
+the two distributions, with the same codes. 
                          Note that one can indicate more than one group variable. For instance: hgroup(gse sex zone).  {p_end}
 						 
 {p 0 4} {cmdab:level}     To set the confidence level of the confidence interval to be produced.{p_end}
@@ -94,7 +97,8 @@ by default. {p_end}
 
 {title:Options of the graph:}
 
-{p 2 8} {cmd:dgra}   The type of the graph of the differences: 1 for a point and a line, the difference and its confidence interval; 2 for horizontal bars; 3 for vertical bars. With groups, the population is apart. By default, no graph. {p_end}
+{p 2 8} {cmd:dgra}   The type of the graph of the differences: 1 for a point and a line, the difference and its confidence interval; 2 for horizontal bars; 3 for vertical bars. With groups, the
+population is apart. By default, no graph. {p_end}
 
 {p 2 8} {cmd:interval}   With dgra(2) or dgra(3), the confidence intervals are drawn on the bars too. {p_end}
 

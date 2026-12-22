@@ -7,13 +7,15 @@ help for {hi:iprop }{right:Dialog box:  {bf:{dialog iprop}}}
 
 {title:Proportion}
 
-{p 8 12}{cmd:iprop}  {it:varlist}{cmd:,} [ {cmd:HSize(}{it:varname}{cmd:)} {cmd:LEVEL(}{it:real}{cmd:)} {cmd:CONF(}{it:string}{cmd:)} {cmd:DEC(}{it:int}{cmd:)} {cmd:DGRA(}{it:int}{cmd:)} {cmd:SGRA(}{it:string}{cmd:)} {cmd:EGRA(}{it:string}{cmd:)} {cmd:SRES(}{it:string}{cmd:)} {cmd:GCOL(}{it:string}{cmd:)} ] {p_end}
+{p 8 12}{cmd:iprop}  {it:varlist}{cmd:,} [ {cmd:HSize(}{it:varname}{cmd:)} {cmd:LEVEL(}{it:real}{cmd:)} {cmd:CONF(}{it:string}{cmd:)} {cmd:DEC(}{it:int}{cmd:)} {cmd:DGRA(}{it:int}{cmd:)}
+{cmd:SGRA(}{it:string}{cmd:)} {cmd:EGRA(}{it:string}{cmd:)} {cmd:SRES(}{it:string}{cmd:)} {cmd:GCOL(}{it:string}{cmd:)} ] {p_end}
 
 {title:Version} 15.0 and higher.
 
 {title:Description}
 
-{p}{cmd:iprop} estimates the share of the population in each category of a variable, for one to five variables. Each share is a ratio of two totals: the weight of the category over the total weight, where the weight is the sampling weight times the size of the household. The variables must be numeric, with value labels for the names of the categories. {p_end}
+{p}{cmd:iprop} estimates the share of the population in each category of a variable, for one to five variables. Each share is a ratio of two totals: the weight of the category over the total weight,
+where the weight is the sampling weight times the size of the household. The variables must be numeric, with value labels for the names of the categories. {p_end}
 
 {p}The results are kept in e(est) and e(std), with one row for each category. {p_end}
 
@@ -28,7 +30,8 @@ help for {hi:iprop }{right:Dialog box:  {bf:{dialog iprop}}}
 
 {p 0 4} {cmdab:dec}    The number of decimals in the table: by default, 4, or 2 for large numbers. {p_end}
 
-{p 0 4} {cmdab:dgra}    The graph of the estimates: 1, points with their confidence intervals; 2, horizontal bars; 3, vertical bars. By default, no graph. The option {cmd:interval} draws the confidence intervals on the bars; {cmd:keeporder} keeps the order of the groups. {p_end}
+{p 0 4} {cmdab:dgra}    The graph of the estimates: 1, points with their confidence intervals; 2, horizontal bars; 3, vertical bars. By default, no graph. The option {cmd:interval} draws the
+confidence intervals on the bars; {cmd:keeporder} keeps the order of the groups. {p_end}
 
 {p 0 4} {cmdab:sgra}    To save the graph in the format of Stata (*.gph), give the name of the file. {p_end}
 
@@ -40,10 +43,25 @@ help for {hi:iprop }{right:Dialog box:  {bf:{dialog iprop}}}
 
 
 {title:Examples}
+
+{p 4 4 2}Each example runs by a click on the blue links under it: in the Command window, or in the dialog box filled with the same options.{p_end}
+
+{p 0 4}{cmd:Example 1:}  The shares of the areas and of the socio-economic groups.{p_end}
+
 sysuse bkf94I, clear
 iprop zone gse, hsize(size)
+
+{txt}      ({stata "dasp_examples ex_iprop_01"    :example 1: click to run in command window})
+{txt}      ({stata "dasp_examples ex_iprop_db_01" :example 1: click to run in dialog box})
+
+
+{p 0 4}{cmd:Example 2:}  The shares of the socio-economic groups, with a graph.{p_end}
+
+sysuse bkf94I, clear
 iprop gse, hsize(size) dgra(2)
 
+{txt}      ({stata "dasp_examples ex_iprop_02"    :example 2: click to run in command window})
+{txt}      ({stata "dasp_examples ex_iprop_db_02" :example 2: click to run in dialog box})
 
 {title:Authors}
 Abdelkrim Araar

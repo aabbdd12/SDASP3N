@@ -38,7 +38,8 @@ help for {hi:ungroup }{right:Dialog box:  {bf:{dialog ungroup}}}
 
 {p 0 4} {cmdab:share}       The second variable gives the share of each class in the total income (2.4, 3.6, ... or 0.024, 0.036, ...), not the cumulated shares: the command adds them up. {p_end}
 
-{p 0 4} {cmdab:mean}        The mean of the generated incomes. By default, it is 1: a Lorenz curve does not give the level of the incomes. With the mean income of another source, the generated incomes are in money, and a poverty line can be used. {p_end}
+{p 0 4} {cmdab:mean}        The mean of the generated incomes. By default, it is 1: a Lorenz curve does not give the level of the incomes. With the mean income of another source, the generated incomes
+are in money, and a poverty line can be used. {p_end}
 
 {p 0 4} {cmdab:dtab}        The table of the Lorenz curve, given and generated, at the percentiles of the classes, is shown by default; dtab(0) hides it. {p_end}
 
@@ -66,30 +67,43 @@ help for {hi:ungroup }{right:Dialog box:  {bf:{dialog ungroup}}}
 
 
 {title:Examples}
-clear all
-set obs 10
-input p lp
- 0.1 0.024152
- 0.2 0.060375
- 0.3 0.104297
- 0.4 0.155698
- 0.5 0.214394
- 0.6 0.282915
- 0.7 0.363893
- 0.8 0.464582
- 0.9 0.603820
- 1.0 1.00000
- ungroup p lp, fname(mydata.dta) lorenz(1)
- gen share = 100*(lp - cond(_n == 1, 0, lp[_n-1]))
- ungroup p share, share mean(41000) dist(gqlc) fname(mydata2.dta)
 
+{p 4 4 2}Each example runs by a click on the blue links under it: in the Command window, or in the dialog box filled with the same options.{p_end}
+
+{p 0 4}{cmd:Example 1:}  A sample from the Lorenz curve at the ten deciles.{p_end}
+
+clear
+set obs 10
+gen p = _n/10
+matrix L = (0.024152, 0.060375, 0.104297, 0.155698, 0.214394, 0.282915, 0.363893, 0.464582, 0.603820, 1)
+gen lp = L[1,_n]
+ungroup p lp, fname(mydata.dta) lorenz(1)
+
+{txt}      ({stata "dasp_examples ex_ungroup_01"    :example 1: click to run in command window})
+{txt}      ({stata "dasp_examples ex_ungroup_db_01" :example 1: click to run in dialog box})
+
+
+{p 0 4}{cmd:Example 2:}  The same from the shares of the deciles, with a mean of 41,000 and the quadratic Lorenz curve.{p_end}
+
+clear
+set obs 10
+gen p = _n/10
+matrix L = (0.024152, 0.060375, 0.104297, 0.155698, 0.214394, 0.282915, 0.363893, 0.464582, 0.603820, 1)
+gen lp = L[1,_n]
+gen share = 100*(lp - cond(_n == 1, 0, lp[_n-1]))
+ungroup p share, share mean(41000) dist(gqlc) fname(mydata2.dta)
+
+{txt}      ({stata "dasp_examples ex_ungroup_02"    :example 2: click to run in command window})
+{txt}      ({stata "dasp_examples ex_ungroup_db_02" :example 2: click to run in dialog box})
 
 {title:Authors}
 Abdelkrim Araar
 Jean-Yves Duclos
 
 {title:Reference(s)}
-{p 4 4 2} Shorrocks, Anthony & Wan, Guanghua (2008), {browse "http://ideas.repec.org/p/unu/wpaper/rp2008-16.html":Ungrouping Income Distributions: Synthesising Samples for Inequality and Poverty Analysis}, Working Papers UNU-WIDER Research Paper, World Institute for Development Economic Research (UNU-WIDER). {p_end} 
+{p 4 4 2} Shorrocks, Anthony & Wan, Guanghua (2008),
+{browse "http://ideas.repec.org/p/unu/wpaper/rp2008-16.html":Ungrouping Income Distributions: Synthesising Samples for Inequality and Poverty Analysis}, Working Papers UNU-WIDER Research Paper, World
+Institute for Development Economic Research (UNU-WIDER). {p_end} 
 {p 4 4 2} Datt, Gaurav, (1998) {browse "http://ideas.repec.org/p/fpr/fcnddp/50.html":Computational tools for poverty measurement and analysis}, FCND discussion paper 50, International Food Policy Research Institute (IFPRI). {p_end} 
 {title:Contact}
 If you note any problems, please contact {bf:Abdelkrim Araar:} {browse "mailto:aabd@ecn.ulaval.ca"}

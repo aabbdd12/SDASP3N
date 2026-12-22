@@ -37,7 +37,8 @@ Without any source, the FGT index is equal to 1. The decomposition is performed 
 
 {title:Options}
 
-{p 2 4} {cmdab:hsize}        Household size. For example, to compute poverty at the individual level, one will want to weight household-level observations by household size (in addition to sampling weights, best set in survey design). {p_end}
+{p 2 4} {cmdab:hsize}        Household size. For example, to compute poverty at the individual level, one will want to weight household-level observations by household size (in addition to sampling
+weights, best set in survey design). {p_end}
 
 {p 2 4} {cmdab:alpha}         To set the FGT parameter (alpha). By default, alpha=0.   {p_end}
 
@@ -55,9 +56,11 @@ Without any source, the FGT index is equal to 1. The decomposition is performed 
 
 {p 2 8} {cmd:modrep}   Add the option modrep(modify) to modify the Excel file instead of replacing it. {p_end}
 
-{p 2 8} {cmd:dgra}   The type of the graph of the decomposition: 1 for a histogram, 2 for squares (the area is the share), 3 for a pie, 4 for a ring, 5 for a waterfall, one bar for each source, from 100% (no income) to the index. By default, no graph. {p_end}
+{p 2 8} {cmd:dgra}   The type of the graph of the decomposition: 1 for a histogram, 2 for squares (the area is the share), 3 for a pie, 4 for a ring, 5 for a waterfall, one bar for each source, from
+100% (no income) to the index. By default, no graph. {p_end}
 
-{p 2 8} {cmd:gval}   Where the shares are written: gval(legend), in the legend; or gval(graph), on the graph. A part that is too small for its number keeps it in the legend. By default, on the graph with the squares, and in the legend with the others. {p_end}
+{p 2 8} {cmd:gval}   Where the shares are written: gval(legend), in the legend; or gval(graph), on the graph. A part that is too small for its number keeps it in the legend. By default, on the graph
+with the squares, and in the legend with the others. {p_end}
 
 {p 2 8} {cmd:sgra}   To save the graph in Stata format (*.gph), indicate the name of the file. {p_end}
 
@@ -68,10 +71,25 @@ Without any source, the FGT index is equal to 1. The decomposition is performed 
 {p 2 4} With a graph, the options of {help twoway} are accepted, for example title() or ytitle(). To draw your own results in the same way, see {help decgraph}. {p_end}
 
 {title:Examples}
-sysuse Nigeria_2004I, replace
+
+{p 4 4 2}Each example runs by a click on the blue links under it: in the Command window, or in the dialog box filled with the same options.{p_end}
+
+{p 0 4}{cmd:Example 1:}  The headcount split between the six sources of income (Shapley).{p_end}
+
+sysuse Nigeria_2004I, clear
 dfgts source1-source6, hsize(hhsize) alpha(0) pline(10000)
+
+{txt}      ({stata "dasp_examples ex_dfgts_01"    :example 1: click to run in command window})
+{txt}      ({stata "dasp_examples ex_dfgts_db_01" :example 1: click to run in dialog box})
+
+
+{p 0 4}{cmd:Example 2:}  The same at a higher line, with a graph.{p_end}
+
+sysuse Nigeria_2004I, clear
 dfgts source1-source6, hsize(hhsize) alpha(0) pline(15000) dgra(5)
 
+{txt}      ({stata "dasp_examples ex_dfgts_02"    :example 2: click to run in command window})
+{txt}      ({stata "dasp_examples ex_dfgts_db_02" :example 2: click to run in dialog box})
 
 {title:Authors}
 Abdelkrim Araar

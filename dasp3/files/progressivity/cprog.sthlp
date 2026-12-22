@@ -7,7 +7,10 @@ help for {hi:cprog }{right:Dialog box:  {bf:{dialog cprog}}}
 
 {title:Progressivity curves of taxes or of transfers}
 
-{p 8 12}{cmd:cprog}  {it:varlist}{cmd:,} {cmd:RANK(}{it:varname}{cmd:)} [ {cmd:TYPE(}{it:string}{cmd:)} {cmd:APPR(}{it:string}{cmd:)} {cmd:HSize(}{it:varname}{cmd:)} {cmd:HGroup(}{it:varname}{cmd:)} {cmd:PARTition(}{it:string}{cmd:)} {cmd:DCI(}{it:string}{cmd:)} {cmd:LEVEL(}{it:real}{cmd:)} {cmd:CONF(}{it:string}{cmd:)} {cmd:POP(}{it:string}{cmd:)} {cmd:ETHIC(}{it:string}{cmd:)} {cmd:MIN(}{it:real}{cmd:)} {cmd:MAX(}{it:real}{cmd:)} {cmd:GCOL(}{it:string}{cmd:)} {cmd:LRES(}{it:int}{cmd:)} {cmd:DEC(}{it:int}{cmd:)} {cmd:SRES(}{it:string}{cmd:)} {cmd:DGRA(}{it:int}{cmd:)} {cmd:SGRA(}{it:string}{cmd:)} {cmd:EGRA(}{it:string}{cmd:)} ] {p_end}
+{p 8 12}{cmd:cprog}  {it:varlist}{cmd:,} {cmd:RANK(}{it:varname}{cmd:)} [ {cmd:TYPE(}{it:string}{cmd:)} {cmd:APPR(}{it:string}{cmd:)} {cmd:HSize(}{it:varname}{cmd:)} {cmd:HGroup(}{it:varname}{cmd:)}
+{cmd:PARTition(}{it:string}{cmd:)} {cmd:DCI(}{it:string}{cmd:)} {cmd:LEVEL(}{it:real}{cmd:)} {cmd:CONF(}{it:string}{cmd:)} {cmd:POP(}{it:string}{cmd:)} {cmd:ETHIC(}{it:string}{cmd:)}
+{cmd:MIN(}{it:real}{cmd:)} {cmd:MAX(}{it:real}{cmd:)} {cmd:GCOL(}{it:string}{cmd:)} {cmd:LRES(}{it:int}{cmd:)} {cmd:DEC(}{it:int}{cmd:)} {cmd:SRES(}{it:string}{cmd:)} {cmd:DGRA(}{it:int}{cmd:)}
+{cmd:SGRA(}{it:string}{cmd:)} {cmd:EGRA(}{it:string}{cmd:)} ] {p_end}
 
 {syntab :Y-Axis, X-Axis, Title, Caption, Legend, Overall}
 {synopt :{it:{help twoway_options}}}any of the options documented in 
@@ -18,7 +21,8 @@ help for {hi:cprog }{right:Dialog box:  {bf:{dialog cprog}}}
 
 {title:Description}
 
-{p}{cmd:cprog} draws the progressivity curves of taxes or of transfers. {it:varlist} is the list of the taxes, or of the transfers. Where the curve is above 0, the component is progressive at this percentile; above 0 for all the percentiles, it is progressive whatever the weights given to the households. {p_end}
+{p}{cmd:cprog} draws the progressivity curves of taxes or of transfers. {it:varlist} is the list of the taxes, or of the transfers. Where the curve is above 0, the component is progressive at this
+percentile; above 0 for all the percentiles, it is progressive whatever the weights given to the households. {p_end}
 
 {p}X is the gross income, L(p) its Lorenz curve and C(p) the concentration curves, with the ranks of X. {p_end}
 
@@ -41,15 +45,18 @@ help for {hi:cprog }{right:Dialog box:  {bf:{dialog cprog}}}
 
 {p 0 4} {cmdab:type}    By default, "t": the components are taxes. Select "b" for transfers (benefits). {p_end}
 
-{p 0 4} {cmdab:appr}    By default, "tr": tax redistribution, the shares of the component are compared with the shares of the gross income. Select "ir" for income redistribution: the shares of the income after the tax or the transfer are compared with the shares of the gross income, so that the size of the component counts too. {p_end}
+{p 0 4} {cmdab:appr}    By default, "tr": tax redistribution, the shares of the component are compared with the shares of the gross income. Select "ir" for income redistribution: the shares of the
+income after the tax or the transfer are compared with the shares of the gross income, so that the size of the component counts too. {p_end}
 
-{p 0 4} {cmdab:hsize}    Household size. For example, to compute inequality at the individual level, one will want to weight household-level observations by household size (in addition to sampling weights, best set in survey design). {p_end}
+{p 0 4} {cmdab:hsize}    Household size. For example, to compute inequality at the individual level, one will want to weight household-level observations by household size (in addition to sampling
+weights, best set in survey design). {p_end}
 
 {p 0 4} {cmdab:hgroup}    A variable of groups: one curve for each group, and the curve of the population, in black. {p_end}
 
 {p 0 4} {cmdab:pop}    With hgroup(), select "no" to leave out the curve of the population. {p_end}
 
-{p 0 4} {cmdab:ethic}    The households with the same value of the ranking variable. By default, they keep the order of the data. With ethic(balanced), they receive the same rank: the share of the population with a lower value, plus half of the share of the population with this value. They share their ethical weights: the result does not depend on the order of the data. {p_end}
+{p 0 4} {cmdab:ethic}    The households with the same value of the ranking variable. By default, they keep the order of the data. With ethic(balanced), they receive the same rank: the share of the
+population with a lower value, plus half of the share of the population with this value. They share their ethical weights: the result does not depend on the order of the data. {p_end}
 
 {p 0 4} {cmdab:dci}    Select "yes" to draw the curves with their confidence intervals. {p_end}
 
@@ -61,9 +68,12 @@ help for {hi:cprog }{right:Dialog box:  {bf:{dialog cprog}}}
 
 {p 0 4} {cmdab:max}    The highest percentile of the curve, between 0 and 1. By default, 1. {p_end}
 
-{p 0 4} {cmdab:partition}    The points where the curves are computed. By default, partition(100): 100 intervals of the same width, so 101 points between min() and max(). In the dialog box, a range given in the tab X axis goes to the minimum and the maximum of the tab Main. Another number gives another precision. partition(all): every point of the data, so the exact curve; it is for the curves without confidence intervals. {p_end}
+{p 0 4} {cmdab:partition}    The points where the curves are computed. By default, partition(100): 100 intervals of the same width, so 101 points between min() and max(). In the dialog box, a range
+given in the tab X axis goes to the minimum and the maximum of the tab Main. Another number gives another precision. partition(all): every point of the data, so the exact curve; it is for the curves
+without confidence intervals. {p_end}
 
-{p 0 4} {cmdab:gcol}    The colours of the curves: vivid (the default), soft or gray, and an intensity from 1 to 100, for example gcol(gray). The options of Stata lcolor(), lpattern() and lwidth() change the lines one by one, in the order of the legend. {p_end}
+{p 0 4} {cmdab:gcol}    The colours of the curves: vivid (the default), soft or gray, and an intensity from 1 to 100, for example gcol(gray). The options of Stata lcolor(), lpattern() and lwidth()
+change the lines one by one, in the order of the legend. {p_end}
 
 {p 0 4} {cmdab:lres}    If option "1" is selected, the points of the curves are shown in a table. Use partition() for a short table, for example partition(10). {p_end}
 
@@ -79,13 +89,52 @@ help for {hi:cprog }{right:Dialog box:  {bf:{dialog cprog}}}
 
 
 {title:Examples}
+
+{p 4 4 2}Each example runs by a click on the blue links under it: in the Command window, or in the dialog box filled with the same options.{p_end}
+
+{p 0 4}{cmd:Example 1:}  The progressivity curve of the tax.{p_end}
+
 sysuse can6, clear
 cprog T, rank(X)
+
+{txt}      ({stata "dasp_examples ex_cprog_01"    :example 1: click to run in command window})
+{txt}      ({stata "dasp_examples ex_cprog_db_01" :example 1: click to run in dialog box})
+
+
+{p 0 4}{cmd:Example 2:}  The same, with a confidence interval.{p_end}
+
+sysuse can6, clear
 cprog T, rank(X) dci(yes)
+
+{txt}      ({stata "dasp_examples ex_cprog_02"    :example 2: click to run in command window})
+{txt}      ({stata "dasp_examples ex_cprog_db_02" :example 2: click to run in dialog box})
+
+
+{p 0 4}{cmd:Example 3:}  The progressivity curves of the three transfers.{p_end}
+
+sysuse can6, clear
 cprog B1 B2 B3, rank(X) type(b)
+
+{txt}      ({stata "dasp_examples ex_cprog_03"    :example 3: click to run in command window})
+{txt}      ({stata "dasp_examples ex_cprog_db_03" :example 3: click to run in dialog box})
+
+
+{p 0 4}{cmd:Example 4:}  The same, with the curves of the approach of the income, at all the points.{p_end}
+
+sysuse can6, clear
 cprog B1 B2 B3, rank(X) type(b) appr(ir) partition(all)
+
+{txt}      ({stata "dasp_examples ex_cprog_04"    :example 4: click to run in command window})
+{txt}      ({stata "dasp_examples ex_cprog_db_04" :example 4: click to run in dialog box})
+
+
+{p 0 4}{cmd:Example 5:}  The points of the curve in a table, without a graph.{p_end}
+
+sysuse can6, clear
 cprog T, rank(X) dgra(0) lres(1) partition(10)
 
+{txt}      ({stata "dasp_examples ex_cprog_05"    :example 5: click to run in command window})
+{txt}      ({stata "dasp_examples ex_cprog_db_05" :example 5: click to run in dialog box})
 
 {title:Authors}
 Abdelkrim Araar

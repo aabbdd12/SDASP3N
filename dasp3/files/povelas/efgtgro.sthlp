@@ -52,9 +52,12 @@ by default.
 
 {title:Options}
 
-{p 0 4} {cmdab:hsize}        Household size. For example, to compute poverty at the individual level, one will want to weight household-level observations by household size (in addition to sampling weights, best set in survey design). {p_end}
+{p 0 4} {cmdab:hsize}        Household size. For example, to compute poverty at the individual level, one will want to weight household-level observations by household size (in addition to sampling
+weights, best set in survey design). {p_end}
 
-{p 0 4} {cmdab:hgroup}       Variable that captures the socio-demographic group to be used in the decomposition. For example, for an urban-rural decomposition of poverty, this variable could equal 1 for rural households and 2 for urban ones. The associated varlist should contain only one variable. With est(elas), when the incomes grow by 1% in one group only, the change of total poverty, in %, is the population share of the group x its estimate. With est(smelas), the row of a group is the change of its own poverty index. {p_end}
+{p 0 4} {cmdab:hgroup}       Variable that captures the socio-demographic group to be used in the decomposition. For example, for an urban-rural decomposition of poverty, this variable could equal 1
+for rural households and 2 for urban ones. The associated varlist should contain only one variable. With est(elas), when the incomes grow by 1% in one group only, the change of total poverty, in %, is
+the population share of the group x its estimate. With est(smelas), the row of a group is the change of its own poverty index. {p_end}
 
 {p 0 4} {cmdab:alpha}         To set the FGT parameter (alpha). By default, alpha=0.   {p_end}
 
@@ -101,8 +104,15 @@ by default.
 
 {title:Examples}
 
-sysuse Nigeria_2004I, replace
-efgtgro income, hgroup(sector) hsize(hhsize) alpha(0) pline(10000) appr(all) est(elas) 
+{p 4 4 2}Each example runs by a click on the blue links under it: in the Command window, or in the dialog box filled with the same options.{p_end}
+
+{p 0 4}{cmd:Example 1:}  The elasticity of the headcount to growth: all the approaches.{p_end}
+
+sysuse Nigeria_2004I, clear
+efgtgro income, hgroup(sector) hsize(hhsize) alpha(0) pline(10000) appr(all) est(elas)
+
+{txt}      ({stata "dasp_examples ex_efgtgro_01"    :example 1: click to run in command window})
+{txt}      ({stata "dasp_examples ex_efgtgro_db_01" :example 1: click to run in dialog box})
 
 {title:Authors}
 Abdelkrim Araar

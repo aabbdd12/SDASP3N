@@ -69,13 +69,18 @@ by default. {p_end}
 {title:Options}
 
 
-{p 0 4} {cmdab:hgroup}   Variable that captures a socio-demographic group. For example, this variable could equal 1 for rural households and 2 for urban ones. The groups are those of the values of this variable; their labels are those of its value labels. {p_end}
+{p 0 4} {cmdab:hgroup}   Variable that captures a socio-demographic group. For example, this variable could equal 1 for rural households and 2 for urban ones. The groups are those of the values of
+this variable; their labels are those of its value labels. {p_end}
 
-{p 0 4} {cmdab:sgroup}   By default, the statistics are computed by quintiles. Select the option "qrt" for quartiles or "dcl" for deciles. Without hgroup() and hsize(), these quantile groups are made, for each sector, with its eligible members (sz#): they are not the quintiles of the whole population. {p_end}
+{p 0 4} {cmdab:sgroup}   By default, the statistics are computed by quintiles. Select the option "qrt" for quartiles or "dcl" for deciles. Without hgroup() and hsize(), these quantile groups are made,
+for each sector, with its eligible members (sz#): they are not the quintiles of the whole population. {p_end}
 
-{p 0 4} {cmdab:hsize}    The size of the household. It serves only to make the quantile groups of the whole population: the persons are ranked by the welfare variable, and all the sectors then have the same groups. The statistics themselves count the users and the eligible members (frq#, sz#), not the persons. With approach(2), it serves also to compute the expenditure of the households (welfare times size) for the figure 4. {p_end}
+{p 0 4} {cmdab:hsize}    The size of the household. It serves only to make the quantile groups of the whole population: the persons are ranked by the welfare variable, and all the sectors then have
+the same groups. The statistics themselves count the users and the eligible members (frq#, sz#), not the persons. With approach(2), it serves also to compute the expenditure of the households (welfare
+times size) for the figure 4. {p_end}
 
-{p 0 4} {cmdab:approach}  By default, the frequency approach is selected (With the frequency approach, we can estimate the participation rates). When information about total public expenditures by public benefit is available, select the option "2" before proceeding to the estimation of the other statistics.  {p_end}
+{p 0 4} {cmdab:approach}  By default, the frequency approach is selected (With the frequency approach, we can estimate the participation rates). When information about total public expenditures by
+public benefit is available, select the option "2" before proceeding to the estimation of the other statistics.  {p_end}
 
 {p 0 4} {cmdab:dec}      To set the number of decimals used in the display of results. {p_end}
 
@@ -97,7 +102,8 @@ by default. {p_end}
 
 {p 0 4} {cmdab:frq"i"}     To indicate the variable of household frequency for the i-th sector (i is between 2 and 6). {p_end}
 
-{p 0 4} {cmdab:sz1}      To indicate the variable for the number of eligible household members for the first sector. This is the number of household members that could benefit from the public service provided by sector 1 (ex. there are 2 children of primary education age ). {p_end}
+{p 0 4} {cmdab:sz1}      To indicate the variable for the number of eligible household members for the first sector. This is the number of household members that could benefit from the public service
+provided by sector 1 (ex. there are 2 children of primary education age ). {p_end}
 
 {p 0 4} {cmdab:sz"i"}     To indicate the variable for the number of eligible household members for the i-th sector (i is between 2 and 6). {p_end}
 
@@ -105,7 +111,8 @@ by default. {p_end}
 
 {p 0 4} {cmdab:lbs"i"}     To label the i-th sector (ex. lbs2("secondary") ). {p_end}
 
-{p 0 4} {cmdab:in1}       To indicate the regional variable for total public expenditures in the first sector. By default, the values of this variable are set to 1; this supposes that information on total expenditure is available only at the national level. {p_end}
+{p 0 4} {cmdab:in1}       To indicate the regional variable for total public expenditures in the first sector. By default, the values of this variable are set to 1; this supposes that information on
+total expenditure is available only at the national level. {p_end}
 
 {p 0 4} {cmdab:in"i"}     To indicate the regional variable for the public total expenditures for the i-th sector. {p_end}
 
@@ -116,7 +123,8 @@ by default. {p_end}
 
 {title:Figures}
 
-{p 0 4} {cmdab:dgra}     The figures to draw, one or several numbers: 1, the share of the users by group; 2, the rate of participation by group; 3, the average benefit by eligible member (approach(2)); 4, the benefits of all the sectors in % of the expenditure of the group (approach(2) and hsize()). A figure has a bar for each group and sector. {p_end}
+{p 0 4} {cmdab:dgra}     The figures to draw, one or several numbers: 1, the share of the users by group; 2, the rate of participation by group; 3, the average benefit by eligible member
+(approach(2)); 4, the benefits of all the sectors in % of the expenditure of the group (approach(2) and hsize()). A figure has a bar for each group and sector. {p_end}
 
 {p 0 4} {cmdab:dci}      With dci(yes), the figures show the confidence interval of each bar. {p_end}
 
@@ -133,14 +141,40 @@ by default. {p_end}
 
 
 {title:Examples}
-sysuse perede94I.dta, replace
+
+{p 4 4 2}Each example runs by a click on the blue links under it: in the Command window, or in the dialog box filled with the same options.{p_end}
+
+{p 0 4}{cmd:Example 1:}  The benefits of the public schools, by quintile: the frequency approach.{p_end}
+
+sysuse perede94I, clear
 bian exppc, mainlab(Public Education) approach(1) frq1(frq_prim) sz1(el_prim) lbs1(Primary) sz2(el_sec) frq2(frq_sec) lbs2(Secondary)
+
+{txt}      ({stata "dasp_examples ex_bian_01"    :example 1: click to run in command window})
+{txt}      ({stata "dasp_examples ex_bian_db_01" :example 1: click to run in dialog box})
+
+
+{p 0 4}{cmd:Example 2:}  The same, with the public spending of each sector: the unit-cost approach.{p_end}
+
+sysuse perede94I, clear
 bian exppc, mainlab(Education) approach(2) frq1(frq_prim) sz1(el_prim) din1(pri_pub_exp) lbs1(Primary) sz2(el_sec) frq2(frq_sec) din2(sec_pub_exp) lbs2(Secondary)
+
+{txt}      ({stata "dasp_examples ex_bian_02"    :example 2: click to run in command window})
+{txt}      ({stata "dasp_examples ex_bian_db_02" :example 2: click to run in dialog box})
+
+
+{p 0 4}{cmd:Example 3:}  The same, with the shares of the benefits.{p_end}
+
+sysuse perede94I, clear
 bian exppc, mainlab(Education) approach(2) frq1(frq_prim) sz1(el_prim) din1(pri_pub_exp) lbs1(Primary) sz2(el_sec) frq2(frq_sec) din2(sec_pub_exp) lbs2(Secondary) hsize(size) dste(1) dgra(1 4) dci(yes)
+
+{txt}      ({stata "dasp_examples ex_bian_03"    :example 3: click to run in command window})
+{txt}      ({stata "dasp_examples ex_bian_db_03" :example 3: click to run in dialog box})
 
 {title:References}
 
-{p 4 4 2}  Davoodi, Hamid R., Erwin R. Tiongson and Sawitree S. Asawanuchit, 2003, {browse "https://ideas.repec.org/p/imf/imfwpa/2003-227.html": How Useful are Benefit Incidence Analyses of Public Education and Health Spending?}, IMF Working Papers 03/227, International Monetary Fund.{p_end}
+{p 4 4 2}  Davoodi, Hamid R., Erwin R. Tiongson and Sawitree S. Asawanuchit, 2003,
+{browse "https://ideas.repec.org/p/imf/imfwpa/2003-227.html": How Useful are Benefit Incidence Analyses of Public Education and Health Spending?}, IMF Working Papers 03/227, International Monetary
+Fund.{p_end}
 {p 4 4 2}  Demery, Lionel, 1997, Benefit Incidence Analysis, mimeo, World Bank, Washington DC.{p_end}
 
 

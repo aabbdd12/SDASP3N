@@ -7,7 +7,10 @@ help for {hi:cpropoord }{right:Dialog box:  {bf:{dialog cpropoord}}}
 
 {title:Pro-poor curves: the dual approach}
 
-{p 8 12}{cmd:cpropoord}  {it:var1 var2}{cmd:,} [ {cmd:FILE1(}{it:string}{cmd:)} {cmd:FILE2(}{it:string}{cmd:)} {cmd:HSize1(}{it:varname}{cmd:)} {cmd:HSize2(}{it:varname}{cmd:)} {cmd:COND1(}{it:string}{cmd:)} {cmd:COND2(}{it:string}{cmd:)} {cmd:CRV(}{it:int}{cmd:)} {cmd:NONA(}{it:string}{cmd:)} {cmd:SMOOTH(}{it:string}{cmd:)} {cmd:BAND(}{it:real}{cmd:)} {cmd:MIN(}{it:real}{cmd:)} {cmd:MAX(}{it:real}{cmd:)} {cmd:PARTition(}{it:string}{cmd:)} {cmd:LEVEL(}{it:real}{cmd:)} {cmd:CONF(}{it:string}{cmd:)} {cmd:LRES(}{it:int}{cmd:)} {cmd:DEC(}{it:int}{cmd:)} {cmd:SRES(}{it:string}{cmd:)} {cmd:DGRA(}{it:int}{cmd:)} {cmd:DHOL(}{it:int}{cmd:)} {cmd:SGRA(}{it:string}{cmd:)} {cmd:EGRA(}{it:string}{cmd:)} ] {p_end}
+{p 8 12}{cmd:cpropoord}  {it:var1 var2}{cmd:,} [ {cmd:FILE1(}{it:string}{cmd:)} {cmd:FILE2(}{it:string}{cmd:)} {cmd:HSize1(}{it:varname}{cmd:)} {cmd:HSize2(}{it:varname}{cmd:)}
+{cmd:COND1(}{it:string}{cmd:)} {cmd:COND2(}{it:string}{cmd:)} {cmd:CRV(}{it:int}{cmd:)} {cmd:NONA(}{it:string}{cmd:)} {cmd:SMOOTH(}{it:string}{cmd:)} {cmd:BAND(}{it:real}{cmd:)}
+{cmd:MIN(}{it:real}{cmd:)} {cmd:MAX(}{it:real}{cmd:)} {cmd:PARTition(}{it:string}{cmd:)} {cmd:LEVEL(}{it:real}{cmd:)} {cmd:CONF(}{it:string}{cmd:)} {cmd:LRES(}{it:int}{cmd:)} {cmd:DEC(}{it:int}{cmd:)}
+{cmd:SRES(}{it:string}{cmd:)} {cmd:DGRA(}{it:int}{cmd:)} {cmd:DHOL(}{it:int}{cmd:)} {cmd:SGRA(}{it:string}{cmd:)} {cmd:EGRA(}{it:string}{cmd:)} ] {p_end}
 
 {syntab :Y-Axis, X-Axis, Title, Caption, Legend, Overall}
 {synopt :{it:{help twoway_options}}}any of the options documented in 
@@ -25,7 +28,8 @@ help for {hi:cpropoord }{right:Dialog box:  {bf:{dialog cpropoord}}}
 
 {title:Description}
 
-{p}{cmd:cpropoord} draws a dual pro-poor curve, with its confidence interval: at each percentile p, it compares the quantile Q(p) (order 1) or the generalised Lorenz curve GL(p) (order 2) of the two distributions. {it:var1} is the variable of welfare of the first distribution (before the growth), {it:var2} that of the second one (after). {p_end}
+{p}{cmd:cpropoord} draws a dual pro-poor curve, with its confidence interval: at each percentile p, it compares the quantile Q(p) (order 1) or the generalised Lorenz curve GL(p) (order 2) of the two
+distributions. {it:var1} is the variable of welfare of the first distribution (before the growth), {it:var2} that of the second one (after). {p_end}
 
 {p 4 8}{inp:crv(1):   Q2(p) - Q1(p)}{p_end}
 {p 4 8}{inp:crv(2):   Q2(p)/Q1(p) - 1         the growth incidence curve}{p_end}
@@ -34,13 +38,20 @@ help for {hi:cpropoord }{right:Dialog box:  {bf:{dialog cpropoord}}}
 {p 4 8}{inp:crv(5):   GL2(p)/GL1(p) - 1}{p_end}
 {p 4 8}{inp:crv(6):   GL2(p)/GL1(p) - mu2/mu1}{p_end}
 
-{p}Q(p) is the value of the person at the rank p; GL(p) is the sum of the values of the persons up to the rank p, divided by the population. The growth is absolutely pro-poor at the order 1 when crv(1) is above 0 for all the percentiles up to the highest that we accept, and relatively pro-poor when crv(3) is above 0; crv(4) and crv(6) give the order 2. At p = 0, a difference is 0 and a ratio does not exist: it is not drawn. {p_end}
+{p}Q(p) is the value of the person at the rank p; GL(p) is the sum of the values of the persons up to the rank p, divided by the population. The growth is absolutely pro-poor at the order 1 when
+crv(1) is above 0 for all the percentiles up to the highest that we accept, and relatively pro-poor when crv(3) is above 0; crv(4) and crv(6) give the order 2. At p = 0, a difference is 0 and a ratio
+does not exist: it is not drawn. {p_end}
 
-{p}Anonymous curves (the default) rank each distribution by its own welfare. With panel data (two variables of the same households, one file), nona(initial) ranks the two distributions by the first variable, and nona(final) by the second one: the curve follows the same households. With smooth(yes), the other variable is replaced by its expected value given the variable of the ranks, a local regression of degree 2. {p_end}
+{p}Anonymous curves (the default) rank each distribution by its own welfare. With panel data (two variables of the same households, one file), nona(initial) ranks the two distributions by the first
+variable, and nona(final) by the second one: the curve follows the same households. With smooth(yes), the other variable is replaced by its expected value given the variable of the ranks, a local
+regression of degree 2. {p_end}
 
-{p}The standard errors of the non-anonymous curves take into account the estimation of the rank, of the local regression at this rank (as {help cnpe}) and of the means, with the sampling design; the bandwidth is taken as known. At the order 1 without smooth, the curve at a rank is the value of one household: it has no confidence interval. {p_end}
+{p}The standard errors of the non-anonymous curves take into account the estimation of the rank, of the local regression at this rank (as {help cnpe}) and of the means, with the sampling design; the
+bandwidth is taken as known. At the order 1 without smooth, the curve at a rank is the value of one household: it has no confidence interval. {p_end}
 
-{p}The two distributions come from one sample (one file, or the data in memory, with cond1() and cond2() for two groups, or two variables of the same households), or from two files. With one sample, the standard errors take the sampling design of {help svyset} and the covariance of the two curves, and the intervals use Student. With two files, the samples are independent: the two variances are added, and the intervals use the normal law. {p_end}
+{p}The two distributions come from one sample (one file, or the data in memory, with cond1() and cond2() for two groups, or two variables of the same households), or from two files. With one sample,
+the standard errors take the sampling design of {help svyset} and the covariance of the two curves, and the intervals use Student. With two files, the samples are independent: the two variances are
+added, and the intervals use the normal law. {p_end}
 
 {p}The results are kept in the file of sres(): the point, the curve, its standard error and the bounds of the confidence interval. {p_end}
 
@@ -93,16 +104,52 @@ help for {hi:cpropoord }{right:Dialog box:  {bf:{dialog cpropoord}}}
 
 
 {title:Examples}
+
+{p 4 4 2}Each example runs by a click on the blue links under it: in the Command window, or in the dialog box filled with the same options.{p_end}
+
+{p 0 4}{cmd:Example 1:}  The dual pro-poor curve of order 1, up to the percentile 0.9.{p_end}
+
 sysuse bkf94I, clear
 save file_1994, replace
 sysuse bkf98I, clear
 save file_1998, replace
 cpropoord exppc exppc, file1(file_1994) hsize1(size) file2(file_1998) hsize2(size) crv(1) max(0.9)
+
+{txt}      ({stata "dasp_examples ex_cpropoord_01"    :example 1: click to run in command window})
+{txt}      ({stata "dasp_examples ex_cpropoord_db_01" :example 1: click to run in dialog box})
+
+
+{p 0 4}{cmd:Example 2:}  The relative curve of order 1.{p_end}
+
+sysuse bkf94I, clear
+save file_1994, replace
+sysuse bkf98I, clear
+save file_1998, replace
 cpropoord exppc exppc, file1(file_1994) hsize1(size) file2(file_1998) hsize2(size) crv(3)
+
+{txt}      ({stata "dasp_examples ex_cpropoord_02"    :example 2: click to run in command window})
+{txt}      ({stata "dasp_examples ex_cpropoord_db_02" :example 2: click to run in dialog box})
+
+
+{p 0 4}{cmd:Example 3:}  The relative curve of order 2, with a lower bound.{p_end}
+
+sysuse bkf94I, clear
+save file_1994, replace
+sysuse bkf98I, clear
+save file_1998, replace
 cpropoord exppc exppc, file1(file_1994) hsize1(size) file2(file_1998) hsize2(size) crv(6) conf(lb)
+
+{txt}      ({stata "dasp_examples ex_cpropoord_03"    :example 3: click to run in command window})
+{txt}      ({stata "dasp_examples ex_cpropoord_db_03" :example 3: click to run in dialog box})
+
+
+{p 0 4}{cmd:Example 4:}  The non-anonymous curve of one file: the same households.{p_end}
+
 sysuse bkf98I, clear
 cpropoord exppc exppcz, hsize1(size) hsize2(size) crv(2) nona(initial)
 
+{txt}      ({stata "dasp_examples ex_cpropoord_04"    :example 4: click to run in command window})
+{txt}      ({stata "dasp_examples ex_cpropoord_db_04" :example 4: click to run in dialog box})
 
 {title:Authors}
 Abdelkrim Araar

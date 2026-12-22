@@ -7,7 +7,9 @@ help for {hi:quinsh }{right:Dialog box:  {bf:{dialog quinsh}}}
 
 {title:Shares of the quantile groups}
 
-{p 8 12}{cmd:quinsh}  {it:varlist}{cmd:,} [ {cmd:HSize(}{it:varname}{cmd:)} {cmd:RANK(}{it:varname}{cmd:)} {cmd:PARtition(}{it:int}{cmd:)} {cmd:TYPE(}{it:string}{cmd:)} {cmd:VNAME(}{it:string}{cmd:)} {cmd:LEVEL(}{it:real}{cmd:)} {cmd:CONF(}{it:string}{cmd:)} {cmd:DEC(}{it:int}{cmd:)} {cmd:DGRA(}{it:int}{cmd:)} {cmd:SGRA(}{it:string}{cmd:)} {cmd:EGRA(}{it:string}{cmd:)} {cmd:SRES(}{it:string}{cmd:)} {cmd:GCOL(}{it:string}{cmd:)} ] {p_end}
+{p 8 12}{cmd:quinsh}  {it:varlist}{cmd:,} [ {cmd:HSize(}{it:varname}{cmd:)} {cmd:RANK(}{it:varname}{cmd:)} {cmd:PARtition(}{it:int}{cmd:)} {cmd:TYPE(}{it:string}{cmd:)} {cmd:VNAME(}{it:string}{cmd:)}
+{cmd:LEVEL(}{it:real}{cmd:)} {cmd:CONF(}{it:string}{cmd:)} {cmd:DEC(}{it:int}{cmd:)} {cmd:DGRA(}{it:int}{cmd:)} {cmd:SGRA(}{it:string}{cmd:)} {cmd:EGRA(}{it:string}{cmd:)}
+{cmd:SRES(}{it:string}{cmd:)} {cmd:GCOL(}{it:string}{cmd:)} ] {p_end}
 
 {title:Version} 15.0 and higher.
 
@@ -38,7 +40,8 @@ help for {hi:quinsh }{right:Dialog box:  {bf:{dialog quinsh}}}
 
 {p 0 4} {cmdab:dec}    The number of decimals in the table: by default, 4, or 2 for large numbers. {p_end}
 
-{p 0 4} {cmdab:dgra}    The graph of the estimates: 1, points with their confidence intervals; 2, horizontal bars; 3, vertical bars. By default, no graph. The option {cmd:interval} draws the confidence intervals on the bars; {cmd:keeporder} keeps the order of the groups. {p_end}
+{p 0 4} {cmdab:dgra}    The graph of the estimates: 1, points with their confidence intervals; 2, horizontal bars; 3, vertical bars. By default, no graph. The option {cmd:interval} draws the
+confidence intervals on the bars; {cmd:keeporder} keeps the order of the groups. {p_end}
 
 {p 0 4} {cmdab:sgra}    To save the graph in the format of Stata (*.gph), give the name of the file. {p_end}
 
@@ -50,12 +53,34 @@ help for {hi:quinsh }{right:Dialog box:  {bf:{dialog quinsh}}}
 
 
 {title:Examples}
+
+{p 4 4 2}Each example runs by a click on the blue links under it: in the Command window, or in the dialog box filled with the same options.{p_end}
+
+{p 0 4}{cmd:Example 1:}  The shares of the total expenditure of the five quintiles.{p_end}
+
 sysuse bkf94I, clear
 quinsh exppc, hsize(size) partition(5)
+
+{txt}      ({stata "dasp_examples ex_quinsh_01"    :example 1: click to run in command window})
+{txt}      ({stata "dasp_examples ex_quinsh_db_01" :example 1: click to run in dialog box})
+
+
+{p 0 4}{cmd:Example 2:}  The cumulative shares of the ten deciles.{p_end}
+
+sysuse bkf94I, clear
 quinsh exppc, hsize(size) partition(10) type(cum)
+
+{txt}      ({stata "dasp_examples ex_quinsh_02"    :example 2: click to run in command window})
+{txt}      ({stata "dasp_examples ex_quinsh_db_02" :example 2: click to run in dialog box})
+
+
+{p 0 4}{cmd:Example 3:}  The shares of the gross income, of the tax and of the transfers, with a graph.{p_end}
+
 sysuse can6, clear
 quinsh X T B, rank(X) partition(5) dgra(3)
 
+{txt}      ({stata "dasp_examples ex_quinsh_03"    :example 3: click to run in command window})
+{txt}      ({stata "dasp_examples ex_quinsh_db_03" :example 3: click to run in dialog box})
 
 {title:Authors}
 Abdelkrim Araar

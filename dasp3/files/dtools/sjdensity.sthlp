@@ -7,7 +7,10 @@ help for {hi:sjdensity }{right:Dialog box:  {bf:{dialog sjdensity}}}
 
 {title:Joint density}
 
-{p 8 12}{cmd:sjdensity}  {it:var1 var2}{cmd:,} [ {cmd:HSize(}{it:varname}{cmd:)} {cmd:HGroup(}{it:varname}{cmd:)} {cmd:NGroup(}{it:int}{cmd:)} {cmd:MIN1(}{it:real}{cmd:)} {cmd:MAX1(}{it:real}{cmd:)} {cmd:PAR1(}{it:int}{cmd:)} {cmd:MIN2(}{it:real}{cmd:)} {cmd:MAX2(}{it:real}{cmd:)} {cmd:PAR2(}{it:int}{cmd:)} {cmd:BAND1(}{it:real}{cmd:)} {cmd:BAND2(}{it:real}{cmd:)} {cmd:TGR(}{it:int}{cmd:)} {cmd:CUT(}{it:real}{cmd:)} {cmd:LAB1(}{it:string}{cmd:)} {cmd:LAB2(}{it:string}{cmd:)} {cmd:TITLE(}{it:string}{cmd:)} {cmd:LRES(}{it:int}{cmd:)} {cmd:DEC(}{it:int}{cmd:)} {cmd:SRES(}{it:string}{cmd:)} {cmd:DGRA(}{it:int}{cmd:)} {cmd:SGRA(}{it:string}{cmd:)} ] {p_end}
+{p 8 12}{cmd:sjdensity}  {it:var1 var2}{cmd:,} [ {cmd:HSize(}{it:varname}{cmd:)} {cmd:HGroup(}{it:varname}{cmd:)} {cmd:NGroup(}{it:int}{cmd:)} {cmd:MIN1(}{it:real}{cmd:)} {cmd:MAX1(}{it:real}{cmd:)}
+{cmd:PAR1(}{it:int}{cmd:)} {cmd:MIN2(}{it:real}{cmd:)} {cmd:MAX2(}{it:real}{cmd:)} {cmd:PAR2(}{it:int}{cmd:)} {cmd:BAND1(}{it:real}{cmd:)} {cmd:BAND2(}{it:real}{cmd:)} {cmd:TGR(}{it:int}{cmd:)}
+{cmd:CUT(}{it:real}{cmd:)} {cmd:LAB1(}{it:string}{cmd:)} {cmd:LAB2(}{it:string}{cmd:)} {cmd:TITLE(}{it:string}{cmd:)} {cmd:LRES(}{it:int}{cmd:)} {cmd:DEC(}{it:int}{cmd:)} {cmd:SRES(}{it:string}{cmd:)}
+{cmd:DGRA(}{it:int}{cmd:)} {cmd:SGRA(}{it:string}{cmd:)} ] {p_end}
 
 {title:Version} 15.0 and higher.
 
@@ -58,10 +61,25 @@ help for {hi:sjdensity }{right:Dialog box:  {bf:{dialog sjdensity}}}
 
 
 {title:Examples}
+
+{p 4 4 2}Each example runs by a click on the blue links under it: in the Command window, or in the dialog box filled with the same options.{p_end}
+
+{p 0 4}{cmd:Example 1:}  The joint density of the gross and of the net incomes.{p_end}
+
 sysuse can6, clear
 sjdensity X N, min1(0) max1(60000) min2(0) max2(60000)
+
+{txt}      ({stata "dasp_examples ex_sjdensity_01"    :example 1: click to run in command window})
+{txt}      ({stata "dasp_examples ex_sjdensity_db_01" :example 1: click to run in dialog box})
+
+
+{p 0 4}{cmd:Example 2:}  The same, as a map of levels.{p_end}
+
+sysuse can6, clear
 sjdensity X N, min1(0) max1(60000) min2(0) max2(60000) tgr(2)
 
+{txt}      ({stata "dasp_examples ex_sjdensity_02"    :example 2: click to run in command window})
+{txt}      ({stata "dasp_examples ex_sjdensity_db_02" :example 2: click to run in dialog box})
 
 {title:Authors}
 Abdelkrim Araar

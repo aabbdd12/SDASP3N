@@ -55,12 +55,14 @@ by default. With {cmd:ipov}, the following poverty indices and their standard er
 
 {p 0 4} {cmdab:hsize}    Household size. For example, to compute poverty at the individual level, one will want to weight household-level observations by household size (in addition to sampling weights, best set in survey design). {p_end}
 
-{p 0 4} {cmdab:hgroup}   Variable(s) that captures a socio-demographic group. For example, this variable could equal 1 for rural households and 2 for urban ones. When this option is used, the associated varlist should contain only one variable. 
+{p 0 4} {cmdab:hgroup}   Variable(s) that captures a socio-demographic group. For example, this variable could equal 1 for rural households and 2 for urban ones. When this option is used, the
+associated varlist should contain only one variable. 
                          Note that one can indicate more than one group variable. For instance: hgroup(gse sex zone).  {p_end}
 
 {p 0 4} {cmdab:alpha}    To set the FGT parameter (alpha). By default, alpha=0.   {p_end}
 
-{p 0 4} {cmdab:pline}    To set the poverty line: a value, or a variable when the line is not the same for everyone (one line for each region, for example). With a variable, each gap is divided by the line of its own household, and the column P.Line shows the mean line of the group. {p_end}
+{p 0 4} {cmdab:pline}    To set the poverty line: a value, or a variable when the line is not the same for everyone (one line for each region, for example). With a variable, each gap is divided by the
+line of its own household, and the column P.Line shows the mean line of the group. {p_end}
 
 {p 0 4} {cmdab:level}   To set the confidence level of the confidence interval to be produced. {p_end}
 
@@ -68,7 +70,8 @@ by default. With {cmd:ipov}, the following poverty indices and their standard er
 
 {p 0 4} {cmdab:dec}    To set the number of decimals used in the display of results (4 by default); dec1() is for the estimates and their confidence intervals, dec2() for the standard errors. {p_end}
 
-{p 0 4} {cmdab:xfil}    To save the table in this Excel file (*.xlsx); xshe() gives the name of the sheet (Table 01 by default), and modrep(modify) adds a sheet to an existing file, when modrep(replace), the default, writes a new file. {p_end}
+{p 0 4} {cmdab:xfil}    To save the table in this Excel file (*.xlsx); xshe() gives the name of the sheet (Table 01 by default), and modrep(modify) adds a sheet to an existing file, when
+modrep(replace), the default, writes a new file. {p_end}
 
 {p 0 4} {cmdab:inisave} To save the information of the dialog box in this file. In another session, open the dialog box and use its button Load to find the information again. {p_end}
 
