@@ -744,6 +744,10 @@ DIALOG res,  tabtitle("Results")
        
     CHECKBOX  chk_ge      20    +25    200      .,                  ///                                         
                  default(0) option(bgen)    label("Generate benefit variable(s):") 
+    TEXT      tx_hs       20    +25    120      .,                  ///
+                 label("Household size:")
+    VARNAME   vn_hs      140    @     150      .,                  ///
+                 option(hsize)
                  
                  
      GROUPBOX gb2     10     180    300  140,                      ///
@@ -755,7 +759,31 @@ DIALOG res,  tabtitle("Results")
     CHECKBOX  chk_tab2      20    +25    200      .,                  ///                                         
                  default(1) option(dtab2)    label("Average benefits.") 
     CHECKBOX  chk_tab3      20    +25    200      .,                  ///                                         
-                 default(0) option(dtab3)    label("Proportion of benefits.")              
+                 default(1) option(dtab3)    label("Proportion of benefits.")              
+
+    GROUPBOX gb3     320     10    560  160,                      ///
+             label("Standard errors: ")
+    CHECKBOX  chk_ste     330    +25    300      .,                  ///
+                 default(0) option(dste)    label("Display the standard errors")
+    TEXT      tx_lev      330    +25    150      .,                  ///
+                 label("Confidence level (%):")
+    SPINNER   sp_lev      480    @       60      .,                  ///
+                 min(10) default(95) max(99) option(level)
+
+    GROUPBOX gb4     320    180    560  140,                      ///
+             label("Figures: ")
+    CHECKBOX  ck_g1       330    +25    250      .,                  ///
+                 default(0)  label("1: Share of the users")
+    CHECKBOX  ck_g2       330    +25    250      .,                  ///
+                 default(0)  label("2: Rate of participation")
+    CHECKBOX  ck_dci      330    +25    250      .,                  ///
+                 default(0)  label("Confidence intervals")
+    CHECKBOX  ck_g3       600    205    270      .,                  ///
+                 default(0)  label("3: Average benefit (approach 2)")
+    CHECKBOX  ck_g4       600    +25    270      .,                  ///
+                 default(0)  label("4: Benefits in % of expenditure")
+    TEXT      tx_g4       620    +20    250      .,                  ///
+                 label("(approach 2 and household size)")
                                  
 END
 
@@ -779,12 +807,14 @@ SCRIPT rb_1
 BEGIN
 res.cb_gr.enable
 res.vn_hg.disable
+res.vn_hs.enable
 END
 
 SCRIPT rb_2
 BEGIN
 res.cb_gr.disable
 res.vn_hg.enable
+res.vn_hs.disable
 END
 
 HELP hlp1,   view("help bian")
@@ -830,6 +860,32 @@ BEGIN
 	if !res.chk_tab3.isdefault()     {
 					  optionarg res.chk_tab3
 	                                 }
+	optionarg res.vn_hs
+	if !res.chk_ste.isdefault()     {
+					  optionarg res.chk_ste
+	                                 }
+	if !res.sp_lev.isdefault()     {
+					  optionarg res.sp_lev
+	                                 }
+	if res.ck_g1 | res.ck_g2 | res.ck_g3 | res.ck_g4 {
+	  put " dgra("
+	  if res.ck_g1 {
+	    put "1 "
+	  }
+	  if res.ck_g2 {
+	    put "2 "
+	  }
+	  if res.ck_g3 {
+	    put "3 "
+	  }
+	  if res.ck_g4 {
+	    put "4"
+	  }
+	  put ") "
+	  if res.ck_dci {
+	    put "dci(yes) "
+	  }
+	}
 	                                 
 	                                 
         put " " /program sector1_output

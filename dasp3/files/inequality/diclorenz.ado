@@ -59,7 +59,7 @@ qui gen double `fw'=`hs';
 if (`"`hweight'"'~="") qui replace `fw'=`fw'*`hweight';
 /* the share, the ordinate and its variance */
 mata: _dk_svlor("`1'", "`hs'", "`fw'", "`rank'", "", "", "", "", `min', `max', "`type'", 0, "_res", `np');
-mata: st_matrix("_res", (st_matrix("_res")[., (1, 2)], st_matrix("_res")[., 3] :^ 2));
+mata: _dk_keep("_res", (_dk_kept("_res")[., (1, 2)], _dk_kept("_res")[., 3] :^ 2));
 restore;
 end;
 
@@ -146,8 +146,7 @@ if ( "`r(settings)'"==", clear") qui svyset _n, vce(linearized);
 
 cilorenz2d `1' `2' ,  hs1(_ths1) hs2(_ths2) rank1(`rank1') rank2(`rank2')   min(`min') max(`max') type(`type')  level(`level') conf(`conf') np(`np');
 
-svmat double _res;
-cap matrix drop _res;
+mata: _dk_tosv("_res", "_res");
 rename _res1 _corx;
 rename _res2 _dif;
 rename _res3 _std;
@@ -182,9 +181,9 @@ if ( "`r(settings)'"==", clear") qui svyset _n, vce(linearized);
 
 cilorenz2 `1' ,  hs(_ths1 ) rank(`rank1') min(`min') max(`max') type(`type') np(`np');
 
-matrix _res_a=_res;
+mata: _dk_keep("_res_a", _dk_kept("_res"));
 qui _dasp_df; local _dfa = r(N_units) - r(N_strata);
-matrix drop _res;
+mata: _dk_dropk("_res");
 
 
 if ("`file2'" !="") _dasp_use `"`file2'"';
@@ -205,14 +204,12 @@ exit 2000;
 _dasp_wvar;
 if ( "`r(settings)'"==", clear") qui svyset _n, vce(linearized);
 cilorenz2 `2' ,  hs(_ths2 ) rank(`rank2')  min(`min') max(`max') type(`type') np(`np');
-matrix _res_b=_res;
+mata: _dk_keep("_res_b", _dk_kept("_res"));
 qui _dasp_df; local _dfb = r(N_units) - r(N_strata);
-matrix   drop _res;
+mata: _dk_dropk("_res");
 
-svmat double _res_a;
-matrix drop _res_a;
-svmat double _res_b;
-matrix drop _res_b;
+mata: _dk_tosv("_res_a", "_res_a");
+mata: _dk_tosv("_res_b", "_res_b");
 rename _res_a1 _corx;
 qui gen double _dif= _res_b2-_res_a2;
 qui gen double _std= (_res_a3+_res_b3)^0.5;

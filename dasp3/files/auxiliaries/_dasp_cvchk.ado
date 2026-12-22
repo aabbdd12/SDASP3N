@@ -36,10 +36,6 @@ if ("`dci'" == "yes") {
 		di as err "partition(all) is for the curves alone; with the confidence intervals, write the number of intervals"
 		exit 198
 	}
-	if (`part' > c(max_matdim) - 1) {
-		di as err "partition() must not be greater than `=c(max_matdim) - 1' with the confidence intervals"
-		exit 198
-	}
 }
 foreach o in min max {
 	if ("``o''" != "") {

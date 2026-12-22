@@ -41,7 +41,7 @@ tokenize `varlist';
 local nor = ("`type'"=="nor");
 /* the line, the estimate and its variance */
 mata: _dk_svfgt("`1'", "`hsize'", "", "", `min', `max', `al', `nor', 0, "_res", `np');
-mata: st_matrix("_res", (st_matrix("_res")[., (1, 2)], st_matrix("_res")[., 3] :^ 2));
+mata: _dk_keep("_res", (_dk_kept("_res")[., (1, 2)], _dk_kept("_res")[., 3] :^ 2));
 end;
 
 capture program drop dicfgt;
@@ -132,8 +132,7 @@ if ( "`r(settings)'"==", clear") qui svyset _n, vce(linearized);
 cifgt2d `1' `2' ,  hsize1(_ths1) hsize2(_ths2) min(`min') max(`max')
 al(`alpha') type(`type')  level(`level') conf(`conf') np(`np');
 
-svmat double _res;
-cap matrix drop _res;
+mata: _dk_tosv("_res", "_res");
 rename _res1 _pline;
 rename _res2 _dif;
 rename _res3 _std;
@@ -168,9 +167,9 @@ if ( "`r(settings)'"==", clear") qui svyset _n, vce(linearized);
 
 cifgt2 `1' ,  hsize(_ths1 ) min(`min') max(`max') al(`alpha') type(`type') np(`np');
 
-matrix _res_a=_res;
+mata: _dk_keep("_res_a", _dk_kept("_res"));
 qui _dasp_df; local _dfa = r(N_units) - r(N_strata);
-matrix drop _res;
+mata: _dk_dropk("_res");
 
 
 if ("`file2'" !="") _dasp_use `"`file2'"';
@@ -191,14 +190,12 @@ exit 2000;
 _dasp_wvar;
 if ( "`r(settings)'"==", clear") qui svyset _n, vce(linearized);
 cifgt2 `2' ,  hsize(_ths2 )  min(`min') max(`max') al(`alpha') type(`type') np(`np');
-matrix _res_b=_res;
+mata: _dk_keep("_res_b", _dk_kept("_res"));
 qui _dasp_df; local _dfb = r(N_units) - r(N_strata);
-matrix drop _res;
+mata: _dk_dropk("_res");
 
-svmat double _res_a;
-matrix drop _res_a;
-svmat double _res_b;
-matrix drop _res_b;
+mata: _dk_tosv("_res_a", "_res_a");
+mata: _dk_tosv("_res_b", "_res_b");
 rename _res_a1 _pline;
 qui gen double _dif= _res_b2-_res_a2;
 qui gen double _std= (_res_a3+_res_b3)^0.5;

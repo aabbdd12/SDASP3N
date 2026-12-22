@@ -48,7 +48,7 @@ BEGIN
   option(hregion)
   
    GROUPBOX intvar2 450     10    430   180,                      ///
-             label("Decomposition approach")
+             label("Approach")
 
    TEXT    tx_index      460    +35    150      .,                 ///
            label("Approach:") 
@@ -195,11 +195,25 @@ SPINNER  sp_dec    10       25      50	  .,		        /*
    		*/ min(0) default(6) max(12)				/*
   		*/ option(dec)
 
-TEXT     sp_txt  70      25      100	  .,		                /*
+TEXT     sp_txt  70      25      150	  .,		                /*
    		*/ label("Number of decimals")	
    		
-CHECKBOX   chk_opd     200    @    150    .,                   ///
-             label("Display regression results") option(drr) default(1)
+CHECKBOX   chk_opd     240    @    250    .,                   ///
+             label("Display regression results") option(drr) default(0)
+CHECKBOX   chk_ste     10    +35    300    .,                   ///
+             label("Display the standard errors") option(dste) default(0)
+TEXT       tx_lev      10    +30    150    .,                   ///
+             label("Confidence level (%):")
+SPINNER    sp_lev      170    @      60    .,                   ///
+             min(10) default(95) max(99) option(level)
+GROUPBOX   gb_fig      10    +40    450   120,                  ///
+             label("Figures (parametric approach): ")
+CHECKBOX   ck_g1       20    +25    420    .,                   ///
+             label("1: Average and marginal benefit of the quintiles") default(0)
+CHECKBOX   ck_g2       20    +25    420    .,                   ///
+             label("2: Rates of participation of the regions (quintiles 1 and 5)") default(0)
+CHECKBOX   ck_dci      20    +25    420    .,                   ///
+             label("Confidence intervals (figure 1)") default(0)
 
   
 
@@ -304,6 +318,25 @@ BEGIN
 					
 			if !resop.sp_dec.isdefault() {
 			optionarg resop.sp_dec
+			}
+			if !resop.chk_ste.isdefault() {
+			optionarg resop.chk_ste
+			}
+			if !resop.sp_lev.isdefault() {
+			optionarg resop.sp_lev
+			}
+			if resop.ck_g1 | resop.ck_g2 {
+			  put " dgra("
+			  if resop.ck_g1 {
+			    put "1 "
+			  }
+			  if resop.ck_g2 {
+			    put "2"
+			  }
+			  put ") "
+			  if resop.ck_dci {
+			    put "dci(yes) "
+			  }
 			}
 
 			

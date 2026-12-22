@@ -200,7 +200,7 @@ quietly {
 		set obs `=`part' + 1'
 		gen double _corx = `min' + (_n - 1)*((`max' - `min')/`part')
 		forvalues k = 1/`K' {
-			svmat double `M`k'', names(_z)
+			mata: _dk_tosv("`M`k''", "_z")
 			rename _z2 _cory`k'
 			if ("`cmd'" == "cdf") {
 				* a share is between 0 and 1

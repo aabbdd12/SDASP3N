@@ -75,7 +75,7 @@ else {
 	}
 }
 restore
-matrix _pp = `S'
+mata: _dk_keep("_pp", _dk_kept("`S'")); _dk_dropk("`S'"); _dk_dropk("`S1'")
 if ("`what'" == "dual") return scalar gr = `gr'
 end
 

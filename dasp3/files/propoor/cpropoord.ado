@@ -45,8 +45,7 @@ return scalar gr = `gr'
 preserve
 quietly {
 	drop _all
-	svmat double _pp
-	matrix drop _pp
+	mata: _dk_tosv("_pp", "_pp")
 	rename (_pp1 _pp2 _pp3 _pp4 _pp5) (_corx _dif _std _lb _ub)
 }
 local mylist "_corx _dif _std `=cond("`conf'"=="ub", "", "_lb")' `=cond("`conf'"=="lb", "", "_ub")'"

@@ -489,7 +489,7 @@ void _dk_svfgt(string scalar y1, string scalar h1, string scalar y2, string scal
 		_dk_ratio(D, N1, H1, N2, H2, what, 1, e, s)
 		EST[|a \ b|] = e; SE[|a \ b|] = s
 	}
-	st_matrix(mat, (Z', EST', SE', (EST - tt :* SE)', (EST + tt :* SE)'))
+	_dk_keep(mat, (Z', EST', SE', (EST - tt :* SE)', (EST + tt :* SE)'))
 }
 
 /* ---- the marginal impacts along the lines (cdomc, cdomc2d, itargetg, itargetc) ---- */
@@ -512,7 +512,7 @@ real matrix _dk_fder(real colvector Y, real colvector H, real rowvector Z, real 
 void _dk_svcd(string scalar y, string scalar h1, string scalar m1, string scalar x1, real scalar hh1,
 	string scalar h2, string scalar m2, string scalar x2, real scalar hh2, string scalar what, real scalar sgn,
 	real scalar byz, real scalar mn, real scalar mx, real scalar al, real scalar nor, real scalar ci,
-	real scalar tt, string scalar mat, | real scalar np)
+	real scalar tt, string scalar mat, | real scalar np, real scalar keep)
 {
 	struct _dk_des scalar D
 	real colvector Y, H1, X1, H2, X2, M1, M2
@@ -539,6 +539,13 @@ void _dk_svcd(string scalar y, string scalar h1, string scalar m1, string scalar
 		if (what != "one") N2 = _dk_fder(Y, H2 :* M2, Z[|a \ b|], al, nor, hh2)
 		_dk_ratio(D, N1, X1, N2, X2, what, ci, e, s)
 		EST[|a \ b|] = e; SE[|a \ b|] = s
+	}
+	/* keep (cdomc): the points stay in Mata, written in variables by _dk_tosv; else a Stata matrix (itargetg, itargetc: 101 rows at most) */
+	if (args() > 20) {
+		if (keep) {
+			_dk_keep(mat, (EST', SE', (EST - tt :* SE)', (EST + tt :* SE)'))
+			return
+		}
 	}
 	st_matrix(mat, (EST', SE', (EST - tt :* SE)', (EST + tt :* SE)'))
 }
@@ -636,7 +643,7 @@ void _dk_svlor(string scalar y1, string scalar h1, string scalar f1, string scal
 	}
 	/* at p = 1 a normalised curve is 1 whatever the sample */
 	if (type == "nor" & mx == 1) { SE[np] = 0; L[np] = (two ? 0 : 1); }
-	st_matrix(mat, (P, L, SE', L - tt :* SE', L + tt :* SE'))
+	_dk_keep(mat, (P, L, SE', L - tt :* SE', L + tt :* SE'))
 }
 
 /* ==== the sampling design: the number of strata and of primary sampling units (_dasp_df) ==== */
@@ -2191,7 +2198,7 @@ void _dk_svprog(string rowvector zs, real matrix M, string scalar h, string scal
 	for (j = 1; j <= np; j = j + np - 1) {
 		if (P[j] == 0 | P[j] == 1) { SE[j] = 0; L[j] = 0; }
 	}
-	st_matrix(mat, (P, L, SE', L - tt :* SE', L + tt :* SE'))
+	_dk_keep(mat, (P, L, SE', L - tt :* SE', L + tt :* SE'))
 }
 end
 mata:
@@ -2836,7 +2843,7 @@ void _dk_svtool(string scalar cmd, string scalar y, string scalar h, string scal
 		_dk_ratio(D, N, H, J(0, 0, .), J(0, 1, .), "one", 1, e, z)
 		SE[|a \ b|] = z
 	}
-	st_matrix(mat, (P, L, SE', L - tt :* SE', L + tt :* SE'))
+	_dk_keep(mat, (P, L, SE', L - tt :* SE', L + tt :* SE'))
 }
 
 /* the shares of the quantile groups: y, its total by group of r (the variable that ranks); the groups: the households whose cumulated weight is in
@@ -3037,7 +3044,7 @@ void _dk_ppprim(real scalar stage, string scalar y1, string scalar h1, string sc
 		mub = quadsum(D.W :* H2 :* Y2) / quadsum(D.W :* H2)
 		Ub = D.W :* H2 :* (Y2 :- mub) / quadsum(D.W :* H2)
 		if (stage == 2) {
-			S = st_matrix(s1); mua = S[1, 5]
+			S = _dk_kept(s1); mua = S[1, 5]
 		}
 		if (rel) {
 			Z2 = Z :* (mub / mua)
@@ -3087,7 +3094,7 @@ void _dk_ppprim(real scalar stage, string scalar y1, string scalar h1, string sc
 		}
 	}
 	if (stage == 1) {
-		st_matrix(mat, (P1, va, cm, vm, J(cols(Z), 1, mua)))
+		_dk_keep(mat, (P1, va, cm, vm, J(cols(Z), 1, mua)))
 		return
 	}
 	if (stage == 2) {
@@ -3095,7 +3102,7 @@ void _dk_ppprim(real scalar stage, string scalar y1, string scalar h1, string sc
 		se = se + S[., 2] - 2 :* pa' :* S[., 3] + (pa' :^ 2) :* S[., 4]
 	}
 	se = sqrt(se); s = P2 - P1
-	st_matrix(mat, (Z', s, se, s - crit :* se, s + crit :* se))
+	_dk_keep(mat, (Z', s, se, s - crit :* se, s + crit :* se))
 }
 
 /* ---- the dual curves: at each percentile p, the quantile Q(p) (order 1) or the generalised Lorenz ordinate GL(p) (order 2)
@@ -3241,12 +3248,12 @@ void _dk_ppdual(real scalar stage, string scalar y1, string scalar h1, string sc
 			V = _dk_dcov(D, A1[., (1, 2, j + 2)])
 			S[j, .] = (E1[j], es1, em1, V[1, 1], V[1, 2], V[1, 3], V[2, 2], V[2, 3], V[3, 3], Q1[j])
 		}
-		st_matrix(mat, S)
+		_dk_keep(mat, S)
 		return
 	}
 	_dk_ppd1(v2, r2, H2, F2, D.W, P, order, D.sel, Q2, E2, A2, es2, em2)
 	if (stage == 2) {
-		S = st_matrix(s1); E1 = S[., 1]; es1 = S[1, 2]; em1 = S[1, 3]
+		S = _dk_kept(s1); E1 = S[., 1]; es1 = S[1, 2]; em1 = S[1, 3]
 	}
 	est = se = J(rows(P), 1, .)
 	gr = (em2 / es2) / (em1 / es1) - 1
@@ -3272,7 +3279,186 @@ void _dk_ppdual(real scalar stage, string scalar y1, string scalar h1, string sc
 			se[j] = sqrt(g6[|4 \ 6|]' * V * g6[|4 \ 6|] + g6[|1 \ 3|]' * (S[j, 4], S[j, 5], S[j, 6] \ S[j, 5], S[j, 7], S[j, 8] \ S[j, 6], S[j, 8], S[j, 9]) * g6[|1 \ 3|])
 		}
 	}
-	st_matrix(mat, (P, est, se, est - crit :* se, est + crit :* se))
+	_dk_keep(mat, (P, est, se, est - crit :* se, est + crit :* se))
 	st_local("gr", strofreal(gr, "%21.0g"))
+}
+end
+
+/* ==== the points of the curves, kept in Mata (DASP 3.10, lot 61). A Stata matrix has at most 800 rows in Stata BE: the points of a
+   curve with its confidence interval are kept in an associative array (_dk_K), then written in variables, as svmat would do. */
+mata:
+pointer(transmorphic) scalar _dk_kp()
+{
+	pointer(transmorphic) scalar p
+	if ((p = findexternal("_dk_K")) == NULL) {
+		p = crexternal("_dk_K")
+		*p = asarray_create()
+	}
+	return(p)
+}
+void _dk_keep(string scalar n, real matrix X)
+{
+	asarray(*_dk_kp(), n, X)
+}
+real matrix _dk_kept(string scalar n)
+{
+	pointer(transmorphic) scalar p
+	p = _dk_kp()
+	if (!asarray_contains(*p, n)) {
+		errprintf("the points %s are not found\n", n)
+		exit(3498)
+	}
+	return(asarray(*p, n))
+}
+void _dk_dropk(string scalar n)
+{
+	pointer(transmorphic) scalar p
+	p = _dk_kp()
+	if (asarray_contains(*p, n)) asarray_remove(*p, n)
+}
+/* the columns of the points n in the variables stub1, stub2...: more observations if needed; the points are then removed */
+void _dk_tosv(string scalar n, string scalar stub)
+{
+	real matrix X
+	string rowvector v
+	X = _dk_kept(n)
+	v = stub :+ strofreal(1..cols(X))
+	if (rows(X) > st_nobs()) st_addobs(rows(X) - st_nobs())
+	(void) st_addvar("double", v)
+	st_store((1::rows(X)), v, X)
+	_dk_dropk(n)
+}
+end
+/* ---- benefit incidence: bian (DASP 3.10) ----
+   For the sector s and the household i: f_i its users of the service, e_i its eligible members, g_i its group (1..Q), r_i its area and x_i
+   the public expenditure of this area (approach 2). With the weight w_i: F = sum of w f (the users), E = sum of w e (the eligible members),
+   F_r = the users of the area r; the unit cost of the area r is x/F_r and the household receives b_i = f_i x_i / F_r. In the group k:
+   share = F_k/F, rate = F_k/E_k, abe = B_k/E_k (benefit by eligible member), abu = B_k/F_k (benefit by user), pb = B_k/T (part of all the
+   expenditures T of the sectors), with B_k = sum of w b in the group k. Each one is a ratio of totals: its standard error comes from the
+   contributions of the households (the derivative of the ratio), with the sampling design (_dk_dcov); the groups are taken as given.     */
+mata:
+/* the sums of the columns of v by code c (codes 1..K; a code without observation gives 0) */
+real matrix _dk_bisum(real matrix v, real colvector c, real scalar K)
+{
+	real colvector o, cs
+	real matrix out, ps
+	out = J(K, cols(v), 0)
+	if (rows(v) == 0) return(out)
+	o = order(c, 1); cs = c[o]
+	ps = panelsetup(cs, 1)
+	out[cs[ps[., 1]], .] = panelsum(v[o, .], ps)
+	return(out)
+}
+
+/* codes 1..K of the values of a column vector */
+real colvector _dk_bidense(real colvector v)
+{
+	real colvector o, c, out
+	real scalar n
+	n = rows(v)
+	if (n == 0) return(v)
+	o = order(v, 1)
+	c = (n > 1 ? runningsum(1 \ (v[o[|2 \ n|]] :!= v[o[|1 \ n-1|]])) : 1)
+	out = J(n, 1, .); out[o] = c
+	return(out)
+}
+
+/* fv, ev, gv, rv, xv: the variables of each sector (rv, xv may be ""); Q groups; approach 1 or 2; common = 1 when all the sectors have the
+   same groups (a column for all the sectors in pb); gen = 1: the benefits in _B_Sec_# (household), _UB_Sec_# (unit cost) and _B_All;
+   yv: the expenditure of the household (with common groups): _bi_be = the benefits of all the sectors over this expenditure.
+   Out (Stata matrices, rows 1..Q and Q+1 = all, one column by sector): _bi_sh _bi_cr _bi_abe _bi_abu _bi_pb and their standard errors
+   _bi_ssh _bi_scr _bi_sabe _bi_sabu _bi_spb.                                                                                              */
+void _dk_bian(string rowvector fv, string rowvector ev, string rowvector gv, string rowvector rv, string rowvector xv,
+	real scalar Q, real scalar approach, real scalar common, string scalar touse, real scalar gen, string scalar yv)
+{
+	struct _dk_des scalar D
+	real colvector w, f, e, g, r, x, wf, we, wb, Fr, Nr, ind, Ak, SDt, bt, uc, iF, y, BE, sBE
+	real matrix SH, CR, ABE, ABU, PB, sSH, sCR, sABE, sABU, sPB, AB, ASH, ACR, AABE, AABU, APB, ABsum, N, Fg, Eg, Bg
+	real rowvector Fk, Ek, Bk, Yk
+	real scalar S, s, k, n, F, E, R, Dt
+	pointer(real colvector) rowvector Pr
+	S = cols(fv)
+	D = _dk_desget(st_data(., touse) :!= 0, 1)
+	n = rows(D.sel); w = D.W
+	SH = CR = ABE = ABU = sSH = sCR = sABE = sABU = J(Q + 1, S, .)
+	PB = sPB = J(Q + 1, S + common, .)
+	/* pass 1: the total T of the benefits of all the sectors and its contributions */
+	Dt = 0; SDt = J(n, 1, 0); Pr = J(1, S, NULL)
+	if (approach == 2) {
+		for (s = 1; s <= S; s++) {
+			Pr[s] = &(rv[s] != "" ? _dk_bidense(st_data(D.sel, rv[s])) : J(n, 1, 1))
+			r = *Pr[s]; R = max(r)
+			wf = w :* st_data(D.sel, fv[s]); x = st_data(D.sel, xv[s])
+			Fr = _dk_bisum(wf, r, R); Nr = _dk_bisum(wf :* x, r, R)
+			uc = editmissing(x :/ Fr[r, 1], 0)
+			Dt = Dt + quadsum(wf :* uc)
+			SDt = SDt + wf :* (uc - editmissing(Nr[r, 1] :/ Fr[r, 1] :^ 2, 0))
+		}
+	}
+	ABsum = J(n, Q + 1, 0); bt = J(n, 1, 0)
+	for (s = 1; s <= S; s++) {
+		f = st_data(D.sel, fv[s]); e = st_data(D.sel, ev[s]); g = st_data(D.sel, gv[s])
+		wf = w :* f; we = w :* e
+		F = quadsum(wf); E = quadsum(we)
+		Fg = _dk_bisum((wf, we), g, Q); Fk = (Fg[., 1]', F); Ek = (Fg[., 2]', E)
+		ASH = ACR = J(n, Q + 1, 0)
+		for (k = 1; k <= Q + 1; k++) {
+			ind = (k <= Q ? (g :== k) : J(n, 1, 1))
+			SH[k, s] = Fk[k] / F; CR[k, s] = Fk[k] / Ek[k]
+			ASH[., k] = wf :* (ind :- SH[k, s]) / F
+			ACR[., k] = w :* ind :* (f - CR[k, s] * e) / Ek[k]
+		}
+		sSH[., s] = sqrt(diagonal(_dk_dcov(D, ASH)))
+		sCR[., s] = sqrt(diagonal(_dk_dcov(D, ACR)))
+		if (approach != 2) continue
+		r = *Pr[s]; R = max(r); x = st_data(D.sel, xv[s])
+		Fr = _dk_bisum(wf, r, R); Nr = _dk_bisum(wf :* x, r, R)
+		uc = editmissing(x :/ Fr[r, 1], 0); iF = editmissing(1 :/ Fr[r, 1], 0)
+		wb = wf :* uc
+		if (gen) {
+			st_store(D.sel, "_B_Sec_" + strofreal(s), f :* uc)
+			st_store(D.sel, "_UB_Sec_" + strofreal(s), uc)
+			bt = bt + f :* uc
+		}
+		Bg = _dk_bisum(wb, g, Q); Bk = (Bg', quadsum(wb))
+		N = _dk_bisum(wf :* x, (g :- 1) * R + r, Q * R)
+		AB = AABE = AABU = APB = J(n, Q + 1, 0)
+		for (k = 1; k <= Q + 1; k++) {
+			ind = (k <= Q ? (g :== k) : J(n, 1, 1))
+			if (k <= Q) Ak = wf :* (uc :* ind - N[(k - 1) * R :+ r, 1] :* iF :^ 2)
+			else Ak = wf :* (uc - Nr[r, 1] :* iF :^ 2)
+			AB[., k] = Ak
+			ABE[k, s] = Bk[k] / Ek[k]; ABU[k, s] = Bk[k] / Fk[k]; PB[k, s] = Bk[k] / Dt
+			AABE[., k] = (Ak - ABE[k, s] * we :* ind) / Ek[k]
+			AABU[., k] = (Ak - ABU[k, s] * wf :* ind) / Fk[k]
+			APB[., k] = (Ak - PB[k, s] * SDt) / Dt
+		}
+		ABsum = ABsum + AB
+		sABE[., s] = sqrt(diagonal(_dk_dcov(D, AABE)))
+		sABU[., s] = sqrt(diagonal(_dk_dcov(D, AABU)))
+		sPB[., s] = sqrt(diagonal(_dk_dcov(D, APB)))
+	}
+	if (approach == 2) {
+		if (gen) st_store(D.sel, "_B_All", bt)
+		if (common) {
+			for (k = 1; k <= Q + 1; k++) PB[k, S + 1] = sum(PB[|k, 1 \ k, S|])
+			APB = (ABsum - SDt * PB[., S + 1]') / Dt
+			sPB[., S + 1] = sqrt(diagonal(_dk_dcov(D, APB)))
+			if (yv != "") {
+				y = w :* st_data(D.sel, yv); g = st_data(D.sel, gv[1])
+				Yk = (_dk_bisum(y, g, Q)', quadsum(y))
+				BE = (PB[., S + 1] * Dt) :/ Yk'
+				APB = J(n, Q + 1, 0)
+				for (k = 1; k <= Q + 1; k++) APB[., k] = (ABsum[., k] - BE[k] * y :* (k <= Q ? (g :== k) : J(n, 1, 1))) / Yk[k]
+				sBE = sqrt(diagonal(_dk_dcov(D, APB)))
+				st_matrix("_bi_be", BE); st_matrix("_bi_sbe", sBE)
+			}
+		}
+	}
+	st_matrix("_bi_sh", SH); st_matrix("_bi_cr", CR); st_matrix("_bi_ssh", sSH); st_matrix("_bi_scr", sCR)
+	if (approach == 2) {
+		st_matrix("_bi_abe", ABE); st_matrix("_bi_abu", ABU); st_matrix("_bi_pb", PB)
+		st_matrix("_bi_sabe", sABE); st_matrix("_bi_sabu", sABU); st_matrix("_bi_spb", sPB)
+	}
 }
 end

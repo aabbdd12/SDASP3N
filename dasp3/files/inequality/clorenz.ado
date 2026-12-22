@@ -124,8 +124,7 @@ quietly {
 		gen double _corx = `min' + (_n - 1)*((`max' - `min')/`part')
 		forvalues k = 1/`K' {
 			tempname Z
-			matrix `Z' = `M`k''
-			svmat double `Z', names(_z)
+			mata: _dk_tosv("`M`k''", "_z")
 			rename _z2 _cory`k'
 			if ("`conf'" != "ub") rename _z4 _coryl`k'
 			if ("`conf'" != "lb") rename _z5 _coryu`k'

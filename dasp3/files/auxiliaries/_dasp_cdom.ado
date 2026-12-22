@@ -121,8 +121,9 @@ quietly {
 		}
 		tempname M`k'
 		mata: _dk_svcd("`inc'", "`h'", "`a'", "`x1'", `bw', "`=cond(`two', "`h'", "")'", "`=cond(`two', "`2'", "")'", "`=cond(`two', "`x2'", "")'", `bw', ///
-			"`=cond(`two', "`est'", "one")'", 1, 0, `=cond(`curve', "`min'", "`pline'")', `=cond(`curve', "`max'", "`pline'")', `al', `nor', `ci', `tt', "`M`k''", `=cond(`curve', `part' + 1, 1)')
-		matrix `M`k'' = `M`k''*`fac'
+			"`=cond(`two', "`est'", "one")'", 1, 0, `=cond(`curve', "`min'", "`pline'")', `=cond(`curve', "`max'", "`pline'")', `al', `nor', `ci', `tt', "`M`k''", `=cond(`curve', `part' + 1, 1)', `curve')
+		if (`curve') mata: _dk_keep("`M`k''", _dk_kept("`M`k''") :* `fac')
+		else matrix `M`k'' = `M`k''*`fac'
 		* the groups: the share of the population and the index of poverty, with their standard errors
 		if (`grp' & !`curve' & !`two') {
 			svy: ratio `h'/`hs'
@@ -213,8 +214,7 @@ quietly {
 	gen double _corx = `min' + (_n - 1)*((`max' - `min')/`part')
 	forvalues k = `=1 - `withp''/`K' {
 		tempname Z
-		matrix `Z' = `M`k''
-		svmat double `Z', names(_z)
+		mata: _dk_tosv("`M`k''", "_z")
 		local y = cond(`k' == 0, "pop", "`k'")
 		rename _z1 _cory`y'
 		label variable _cory`y' `"`n`k''"'
