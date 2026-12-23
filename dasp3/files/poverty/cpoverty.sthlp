@@ -28,6 +28,7 @@ help for {hi:cpoverty}{right:Dialog box: {bf:{dialog cpoverty}}}
 {p2coldent:* {opt pl:ine(#)}}the poverty line{p_end}
 {synopt:{opt curve(pg|cpg)}}the poverty gap at each percentile, the default, or the cumulative gaps{p_end}
 {synopt:{opt type(nor|not)}}the gaps divided by the line, the default, or not{p_end}
+{synopt:{opt approx(0|1)}}the quantiles between two values of the data: a straight line (1), the default, or the exact definition (0){p_end}
 {synopt:{opt min(#)}}the lowest percentile, between 0 and 1; default {cmd:min(0)}{p_end}
 {synopt:{opt max(#)}}the highest percentile; default {cmd:max(1)}{p_end}
 {synopt:{opt part:ition(#|all)}}the points where the curves are computed; default {cmd:partition(100)}{p_end}
@@ -105,6 +106,13 @@ TIP curve.{p_end}
 {opt type(nor|not)}: with {cmd:nor}, the default, the gaps are divided by the line; with {cmd:not}, they are not.{p_end}
 
 {phang}
+{opt approx(0|1)} says what the curve does between two values of the data. With {cmd:approx(1)}, the default, it follows a straight
+line. With {cmd:approx(0)}, there is no approximation: Q(p) is the lowest value y with F(y) >= p, so it is always a value of the data, and the
+curve goes down by steps. This is the median of {help ipov} with {cmd:opl(median)}, and the quantiles of {help ineq} with {cmd:index(qr)}. In a large survey, the two curves are almost the
+same; with few observations, they are different. It is for {cmd:curve(pg)}: the cumulative curve is exact in the two cases. With {cmd:approx(0)}, the curve starts at the gap of the poorest person, not
+at the line. In the dialog box: Between two values.{p_end}
+
+{phang}
 {opt min(#)} and {opt max(#)} are the lowest and the highest percentiles of the curves, between 0 and 1: 0 and 1 by
 default.{p_end}
 
@@ -131,7 +139,8 @@ curve is exact.{p_end}
 
 {phang}
 {opt xval(numlist)} gives the curves at these values of p, between 0 and 1, for example {cmd:xval(0.2 0.5)}: one table for each value, with the estimate, its standard error, t, P>|t| and the
-confidence interval of {cmd:level()} and {cmd:conf()}. No graph is drawn. With {cmd:hgroup()} and {cmd:pop(yes)}, the last row of each table is the population, as the curve of the population. The options of the curves, {cmd:lres()}, {cmd:sres()}, {cmd:sgra()} and {cmd:egra()}, are not possible with {cmd:xval()}. Not with {cmd:dif()}. In the
+confidence interval of {cmd:level()} and {cmd:conf()}. No graph is drawn. With {cmd:hgroup()} and {cmd:pop(yes)}, the last row of each table is the population, as the curve of the population. The
+options of the curves, {cmd:lres()}, {cmd:sres()}, {cmd:sgra()} and {cmd:egra()}, are not possible with {cmd:xval()}. Not with {cmd:dif()}. In the
 dialog box: Estimates, Values at given points (a table).{p_end}
 
 {dlgtab:Results}
@@ -208,7 +217,9 @@ observations left out.{p_end}
 {synopt:{cmd:r(xval)}}with {cmd:xval()}: the values{p_end}
 
 {pstd}
-With {cmd:xval()} and the standard errors, {cmd:cpoverty} also stores the estimates of its table in {cmd:e()}, as the indices do: {cmd:e(b)}, {cmd:e(se)} and {cmd:e(table)} (the rows b, se, t, pvalue, ll, ul, df and crit), one column for each curve and each value; with several values, each value is an equation, named by the value (p = 0.5 gives p_0_5:). Also {cmd:e(xval)}, the values, and {cmd:e(df_r)}, {cmd:e(level)}, {cmd:e(conf)}, {cmd:e(cmd)}, {cmd:e(title)}. Without {cmd:xval()}, {cmd:cpoverty} leaves {cmd:e()} as it was: the estimates of a regression, for example, stay.{p_end}
+With {cmd:xval()} and the standard errors, {cmd:cpoverty} also stores the estimates of its table in {cmd:e()}, as the indices do: {cmd:e(b)}, {cmd:e(se)} and {cmd:e(table)} (the rows b, se, t, pvalue,
+ll, ul, df and crit), one column for each curve and each value; with several values, each value is an equation, named by the value (p = 0.5 gives p_0_5:). Also {cmd:e(xval)}, the values, and
+{cmd:e(df_r)}, {cmd:e(level)}, {cmd:e(conf)}, {cmd:e(cmd)}, {cmd:e(title)}. Without {cmd:xval()}, {cmd:cpoverty} leaves {cmd:e()} as it was: the estimates of a regression, for example, stay.{p_end}
 
 
 {marker examples}{...}

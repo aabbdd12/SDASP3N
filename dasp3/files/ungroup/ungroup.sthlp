@@ -58,7 +58,7 @@ with {cmd:adjust(1)}, the incomes of each class are adjusted, so that the Lorenz
 the table.{p_end}
 
 {pstd}
-Section 16.1 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=361":DASP 3.10 manual} gives the method and the examples.{p_end}
+Section 16.1 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=362":DASP 3.10 manual} gives the method and the examples.{p_end}
 
 {marker options}{...}
 {title:Options}

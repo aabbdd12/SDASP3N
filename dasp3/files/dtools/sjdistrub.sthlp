@@ -62,7 +62,7 @@ Suppose that the two variables are not linked. Then the share for the two condit
 what {cmd:indep(1)} gives, the product of the two distribution functions of {help cdf}.{p_end}
 
 {pstd}
-Section 13.11 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=317":DASP 3.10 manual} gives the method and the examples.{p_end}
+Section 13.11 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=318":DASP 3.10 manual} gives the method and the examples.{p_end}
 
 {marker options}{...}
 {title:Options}

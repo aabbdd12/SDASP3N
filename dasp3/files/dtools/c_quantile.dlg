@@ -23,7 +23,7 @@ BEGIN
   SPINNER  sp_level  660    @     210    .,  min(10) default(95) max(99) option(level)
   TEXT     tx_l29    460    +30   190    .,  label("Type of interval:")
   COMBOBOX cb_ci     660    @     210    .,  dropdownlist contents(cb_ci) values(cb_ci_val) default(ts) option(conf) 
-  GROUPBOX gb3       450    130   430    180,  label("Parameters: ")
+  GROUPBOX gb3       450    130   430    210,  label("Parameters: ")
   TEXT     tx_l30    660    +25   100    .,  label("Minimum:")
   TEXT     tx_l31    770    @     100    .,  label("Maximum:")
   TEXT     tx_l32    460    +20   190    .,  label("Range of percentiles (p):")
@@ -35,6 +35,8 @@ BEGIN
   EDIT     ed_part   660    @     210    .,  option(partition) default(100)
   TEXT     tx_l33    460    +30   190    .,  label("Type of curve(s):")
   COMBOBOX cb_type   660    @     210    .,  dropdownlist contents(cb_type) values(cb_type_val) default(not) option(type) 
+  TEXT     tx_apx    460    +30   190    .,  label("Between two values of the data:")
+  COMBOBOX cb_apx    660    @     210    .,  dropdownlist contents(cb_apx) values(cb_apx_val) default(1) option(approx)
   TEXT     tx_l34    460    +30   190    .,  label("Difference:")
   COMBOBOX cb_dif    660    @     210    .,  dropdownlist contents(cb_dif) values(cb_dif_val) default(no) option(dif) 
 END
@@ -64,6 +66,18 @@ LIST cb_dif_val
 BEGIN
   no
   c1
+END
+
+LIST cb_apx
+BEGIN
+  Straight line (approximation)
+  Steps (the exact definition)
+END
+
+LIST cb_apx_val
+BEGIN
+  1
+  0
 END
 
 LIST cb_type
@@ -176,6 +190,9 @@ BEGIN
 		}
 		if !main.cb_type.isdefault() {
 			optionarg main.cb_type
+		}
+		if !main.cb_apx.isdefault() {
+			optionarg main.cb_apx
 		}
 		if !main.cb_dif.isdefault() & main.cb_dif.isvisible() & main.cb_dif.isenabled() {
 			if !main.cb_gt.iseq("xv") {

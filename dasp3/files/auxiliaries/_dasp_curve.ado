@@ -3,7 +3,7 @@
 *!   ref(var)               the line of reference, thin and gray: the plot number 1 (its label: the text of the legend)
 *!   low(vars) upp(vars)    the bounds of the confidence intervals: a band in the colour of the line; conf(lb) or conf(ub): the bound alone, dashed
 *!   pop                    the first line is that of the population: black
-*!   stair                  steps (the headcount at every point of the data)
+*!   stair                  steps (the headcount at every point of the data; the quantiles with approx(0)), the confidence interval too
 *!   opts()                 the options of the user: those of twoway, and lcolor() lpattern() lwidth() with one value for each line; gcol(vivid|soft|gray [#])
 *! _dasp_curve dif, x(var) dif ...                                                       a difference of two curves: the band, the line, the horizontal line
 capture program drop _dasp_curve
@@ -15,6 +15,21 @@ syntax varlist(numeric), X(varname) TITle(string asis) YTITle(string asis) XTITl
 local ylist `varlist'
 local K : word count `ylist'
 if ("`conf'" == "") local conf ts
+* steps with a confidence interval: between two points, the values of the second one; each point is doubled, at the point before
+if ("`stair'" != "" & "`low'`upp'" != "") {
+	preserve
+	qui {
+		tempvar o c
+		local n0 = _N
+		gen long `o' = _n
+		expand 2
+		gen byte `c' = _n > `n0'
+		sort `o' `c'
+		replace `x' = `x'[_n-1] if `c' == 0 & `o' > 1
+		drop if `c' == 0 & `o' == 1
+	}
+	local stair ""
+}
 if ("`level'" == "") local level 95
 * the options of the user: those of the lines are read one by one, the others go to the graph
 local 0 `", `opts'"'

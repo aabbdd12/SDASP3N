@@ -1840,6 +1840,25 @@ db c_quantile
 .c_quantile_dlg.main.cb_gt.setvalue yes
 end
 
+cap program drop ex_c_quantile_04
+program ex_c_quantile_04
+sysuse bkf94I, clear
+c_quantile exppc, hsize(size) hgroup(zone) xval(0.5) approx(0)
+end
+
+cap program drop ex_c_quantile_db_04
+program ex_c_quantile_db_04
+sysuse bkf94I, clear
+discard
+db c_quantile
+.c_quantile_dlg.main.vl_var.setvalue exppc
+.c_quantile_dlg.main.vn_hhs.setvalue size
+.c_quantile_dlg.main.vn_hhg.setvalue zone
+.c_quantile_dlg.main.cb_gt.setvalue xv
+.c_quantile_dlg.main.ed_val.setvalue 0.5
+.c_quantile_dlg.main.cb_apx.setvalue 0
+end
+
 
 /* EXAMPLES OF CDENSITY */
 

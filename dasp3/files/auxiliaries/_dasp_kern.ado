@@ -6,7 +6,7 @@ program define _dasp_kern
 	* the kernel in memory, and its stamp: read the file again if it is another one (after an update of DASP)
 	local s ""
 	capture mata: st_local("s", _dk_stamp())
-	if ("`s'" != "27d5e5886ee5") {
+	if ("`s'" != "a084028d9919") {
 		capture mata: mata drop _dk_*()
 		quietly findfile _dasp_kern.mata
 		quietly run `"`r(fn)'"'

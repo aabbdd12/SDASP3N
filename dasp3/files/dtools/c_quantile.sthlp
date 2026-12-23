@@ -32,6 +32,7 @@ only.{p_end}
 {synopt:{opt min(#)} {opt max(#)}}the range of the percentiles, between 0 and 1; default 0 and 1{p_end}
 {synopt:{opt part:ition(#|all)}}the points where the curves are computed{p_end}
 {synopt:{opt type(nor|abs)}}the quantiles divided by the mean, or minus the mean{p_end}
+{synopt:{opt approx(0|1)}}between two values of the data: a straight line (1), the default, or the exact definition (0){p_end}
 {synopt:{opt dif(c1)}}each curve minus the first one{p_end}
 
 {syntab:Confidence interval}
@@ -106,6 +107,12 @@ exact. {cmd:partition(all)} is for the curves without confidence intervals.{p_en
 {cmd:abs}. By default, the quantiles.{p_end}
 
 {phang}
+{opt approx(0|1)} says what the curve does between two values of the data. With {cmd:approx(1)}, the default, it follows a straight
+line. With {cmd:approx(0)}, there is no approximation: Q(p) is the lowest value y with F(y) >= p, so it is always a value of the data, and the
+curve goes up by steps. This is the median of {help ipov} with {cmd:opl(median)}, and the quantiles of {help ineq} with {cmd:index(qr)}. In a large survey, the two curves are almost the
+same; with few observations, they are different. In the dialog box: Between two values of the data.{p_end}
+
+{phang}
 {opt dif(c1)} draws each curve minus the first one or, with {cmd:pop(yes)}, minus the population. It is for the curves
 without confidence intervals.{p_end}
 
@@ -124,7 +131,8 @@ without confidence intervals.{p_end}
 
 {phang}
 {opt xval(numlist)} gives the curves at these values of p, between 0 and 1, for example {cmd:xval(0.1 0.5 0.9)}: one table for each value, with the estimate, its standard error, t, P>|t| and the
-confidence interval of {cmd:level()} and {cmd:conf()}. No graph is drawn. With {cmd:hgroup()} and {cmd:pop(yes)}, the last row of each table is the population, as the curve of the population. The options of the curves, {cmd:lres()}, {cmd:sres()}, {cmd:sgra()} and {cmd:egra()}, are not possible with {cmd:xval()}. Not with {cmd:dif()}. In the
+confidence interval of {cmd:level()} and {cmd:conf()}. No graph is drawn. With {cmd:hgroup()} and {cmd:pop(yes)}, the last row of each table is the population, as the curve of the population. The
+options of the curves, {cmd:lres()}, {cmd:sres()}, {cmd:sgra()} and {cmd:egra()}, are not possible with {cmd:xval()}. Not with {cmd:dif()}. In the
 dialog box: Estimates, Values at given points (a table).{p_end}
 
 {dlgtab:Results}
@@ -165,8 +173,10 @@ one by one, in the order of the legend: {cmd:lcolor(gs9 navy red)}.{p_end}
 {title:How it is calculated}
 
 {pstd}
-The quantile is the inverse of the distribution function: Q(p) is the income y with F(y) = p. Between two values of the data,
-the command follows a straight line. The standard error of a quantile is that of the share below it, divided by the density at
+The quantile is the inverse of the distribution function: Q(p) is the income y with F(y) = p. In the data, F goes up by jumps, and most often no
+income has exactly F(y) = p. By default, the command follows a straight line between the income just below and the one just above. With {cmd:approx(0)}, it takes the one just above. For example, the
+incomes 1, 2, 3 and 10 have the shares 0.25, 0.5, 0.75 and 1. The quantile Q(0.6) is 2 + 0.4 x (3 - 2) = 2.4 by default, and 3 with {cmd:approx(0)}. The standard error of a quantile is that of the
+share below it, divided by the density at
 this income:{p_end}
 
 {p 8 8 2}SE(Q(p)) = SE(F(Q(p))) / f(Q(p)){p_end}
@@ -217,6 +227,14 @@ c_quantile exppc, hsize(size) hgroup(zone) max(0.95) dci(yes)
 {txt}      (Example 3: {stata "dasp_examples ex_c_quantile_03":Run in Command Window} || {stata "dasp_examples ex_c_quantile_db_03":Run in Dialog Box})
 
 
+{p 0 4}{cmd:Example 4:}  The median of each area by its definition, a value of the data, with its standard error.{p_end}
+
+sysuse bkf94I, clear
+c_quantile exppc, hsize(size) hgroup(zone) xval(0.5) approx(0)
+
+{txt}      (Example 4: {stata "dasp_examples ex_c_quantile_04":Run in Command Window} || {stata "dasp_examples ex_c_quantile_db_04":Run in Dialog Box})
+
+
 {marker results}{...}
 {title:Stored results}
 
@@ -238,7 +256,9 @@ c_quantile exppc, hsize(size) hgroup(zone) max(0.95) dci(yes)
 {synopt:{cmd:r(xval)}}with {cmd:xval()}: the values{p_end}
 
 {pstd}
-With {cmd:xval()} and the standard errors, {cmd:c_quantile} also stores the estimates of its table in {cmd:e()}, as the indices do: {cmd:e(b)}, {cmd:e(se)} and {cmd:e(table)} (the rows b, se, t, pvalue, ll, ul, df and crit), one column for each curve and each value; with several values, each value is an equation, named by the value (p = 0.5 gives p_0_5:). Also {cmd:e(xval)}, the values, and {cmd:e(df_r)}, {cmd:e(level)}, {cmd:e(conf)}, {cmd:e(cmd)}, {cmd:e(title)}. Without {cmd:xval()}, {cmd:c_quantile} leaves {cmd:e()} as it was: the estimates of a regression, for example, stay.{p_end}
+With {cmd:xval()} and the standard errors, {cmd:c_quantile} also stores the estimates of its table in {cmd:e()}, as the indices do: {cmd:e(b)}, {cmd:e(se)} and {cmd:e(table)} (the rows b, se, t,
+pvalue, ll, ul, df and crit), one column for each curve and each value; with several values, each value is an equation, named by the value (p = 0.5 gives p_0_5:). Also {cmd:e(xval)}, the values, and
+{cmd:e(df_r)}, {cmd:e(level)}, {cmd:e(conf)}, {cmd:e(cmd)}, {cmd:e(title)}. Without {cmd:xval()}, {cmd:c_quantile} leaves {cmd:e()} as it was: the estimates of a regression, for example, stay.{p_end}
 
 
 {marker references}{...}

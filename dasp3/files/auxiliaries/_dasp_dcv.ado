@@ -5,7 +5,7 @@ program define _dasp_dcv, rclass
 version 15
 gettoken cmd 0 : 0
 syntax varlist(min=1 numeric) [, HSize(varname numeric) HGroup(varname) TYPE(string) DIF(string) POP(string) DCI(string) CONF(string) LEVEL(real 95) ///
-	MIN(string) MAX(string) PARTition(string) BAND(real 0) ADAPT(string) FAST(string) BCOR(string) BORDER(int 1) POPB(int 1) XVAL(string) ///
+	MIN(string) MAX(string) PARTition(string) BAND(real 0) ADAPT(string) FAST(string) BCOR(string) BORDER(int 1) POPB(int 1) XVAL(string) APPROX(string) ///
 	LRES(int 0) DEC(string) SRES(string) DGRA(int 1) SGRA(string) EGRA(string) *]
 /* the observations with a missing value are left out, with a warning; the command then runs on the others */
 qui _dasp_left `varlist' `hsize' `hgroup', count
@@ -36,6 +36,16 @@ if ("`dci'" == "yes" & "`dif'" != "") {
 	di as err "dif() is for the curves without confidence intervals"
 	exit 198
 }
+* approx(): between two values of the data, a straight line (1) or the definition of the quantile (0)
+if (!inlist("`approx'", "", "0", "1")) {
+	di as err "approx() must be 1 (between two values of the data, a straight line) or 0 (the definition of the quantile: the lowest value y with F(y) >= p)"
+	exit 198
+}
+if ("`approx'" != "" & "`cmd'" != "c_quantile") {
+	di as err "approx() is for c_quantile"
+	exit 198
+}
+local step = ("`approx'" == "0")
 if ("`cmd'" != "cdensity") local adapt 0
 if ("`cmd'" == "cdensity") {
 	if ("`bcor'" == "") local bcor no
@@ -204,7 +214,7 @@ if (`point') {
 			gen double `y' = `1'
 			if (`withp') {
 				tempname Mpop
-				mata: _dk_svtool("`what'", "`y'", "`h'", "`f'", "`type'", `min', `max', `tt', "`Mpop'", `nv', st_matrix("`AT'"))
+				mata: _dk_svtool("`what'", "`y'", "`h'", "`f'", "`type'", `min', `max', `tt', "`Mpop'", `nv', st_matrix("`AT'"), `step')
 				local ms `Mpop'
 			}
 			forvalues k = 1/`K' {
@@ -214,7 +224,7 @@ if (`point') {
 				}
 				else replace `y' = ``k''
 				tempname M`k'
-				mata: _dk_svtool("`what'", "`y'", "`h'", "`f'", "`type'", `min', `max', `tt', "`M`k''", `nv', st_matrix("`AT'"))
+				mata: _dk_svtool("`what'", "`y'", "`h'", "`f'", "`type'", `min', `max', `tt', "`M`k''", `nv', st_matrix("`AT'"), `step')
 				local ms `ms' `M`k''
 			}
 		}
@@ -225,7 +235,7 @@ if (`point') {
 	if ("`hgroup'" == "" & `K' == 1) local nms `"`"`1'"'"'
 	_dasp_xvtab `ms', cmd(`cmd') names(`nms') values(`xval') xname(`xn') what(`ew') title(`et') group(`hgroup') `=cond(`withp', "pop", "")' hsize(`hsize') ///
 		level(`level') conf(`conf') dec(`dec') `=cond("`cmd'" == "cdensity", "band(`H')", "")' `=cond("`cmd'" == "cdf", "share", "")' ///
-		`=cond(`adapt' > 0, "notel(Bandwidth) notev(adaptive, sensitivity `=string(`adapt')')", "")'
+		`=cond(`step', "notel(Quantile) notev(the lowest value y with F(y) >= p)", "")' `=cond(`adapt' > 0, "notel(Bandwidth) notev(adaptive, sensitivity `=string(`adapt')')", "")'
 	return add
 	if ("`cmd'" == "cdensity") return matrix band = `H'
 	exit
@@ -239,7 +249,7 @@ quietly {
 	local low ""
 	local upp ""
 	if ("`dci'" != "yes") {
-		mata: _dk_cvtool("`what'", tokens("`varlist'"), "`fw'", "`hgroup'", "`type'", `min', `max', `part', `band', "`bcor'", `border', `popb', "`H'", `adapt', `withp')
+		mata: _dk_cvtool("`what'", tokens("`varlist'"), "`fw'", "`hgroup'", "`type'", `min', `max', `part', `band', "`bcor'", `border', `popb', "`H'", `adapt', `withp', J(0, 1, .), `step')
 		drop _all
 		mata: _dk_tovars(tokens("_corx `ys'"))
 	}
@@ -300,7 +310,7 @@ quietly {
 		gen double `y' = `1'
 		if (`withp') {
 			tempname Mpop
-			mata: _dk_svtool("`what'", "`y'", "`h'", "`f'", "`type'", `min', `max', `tt', "`Mpop'", `=`part' + 1')
+			mata: _dk_svtool("`what'", "`y'", "`h'", "`f'", "`type'", `min', `max', `tt', "`Mpop'", `=`part' + 1', J(0, 1, .), `step')
 			if ("`conf'" != "ub") local low _corylpop
 			if ("`conf'" != "lb") local upp _coryupop
 		}
@@ -311,7 +321,7 @@ quietly {
 			}
 			else replace `y' = ``k''
 			tempname M`k'
-			mata: _dk_svtool("`what'", "`y'", "`h'", "`f'", "`type'", `min', `max', `tt', "`M`k''", `=`part' + 1')
+			mata: _dk_svtool("`what'", "`y'", "`h'", "`f'", "`type'", `min', `max', `tt', "`M`k''", `=`part' + 1', J(0, 1, .), `step')
 			if ("`conf'" != "ub") local low `low' _coryl`k'
 			if ("`conf'" != "lb") local upp `upp' _coryu`k'
 		}
@@ -397,7 +407,7 @@ if (`dgra' != 0 | `"`sgra'`egra'"' != "") {
 	local fr = cond("`cmd'" == "cdensity", "", "frame")
 	local js = cond("`cmd'" == "cdf" & `part' == 0, "connect(J)", "")
 	_dasp_curve `lines', x(_corx) title("`t'") `sub' ytitle("`yn'") xtitle("`xt'") min(`min') max(`max') `ref' ///
-		low(`low') upp(`upp') conf(`conf') level(`level') `=cond(`withp' & "`dif'" == "", "pop", "")' `fr' `=cond(`nomax' | ("`cmd'" == "c_quantile" & "`min'`max'" != "01"), "xlab(#6)", "")' sgra(`"`sgra'"') egra(`"`egra'"') opts(`js' `options')
+		low(`low') upp(`upp') conf(`conf') level(`level') `=cond(`withp' & "`dif'" == "", "pop", "")' `=cond(`step', "stair", "")' `fr' `=cond(`nomax' | ("`cmd'" == "c_quantile" & "`min'`max'" != "01"), "xlab(#6)", "")' sgra(`"`sgra'"') egra(`"`egra'"') opts(`js' `options')
 }
 return scalar points = _N
 return scalar min = `min'

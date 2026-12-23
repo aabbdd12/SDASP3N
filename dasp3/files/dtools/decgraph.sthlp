@@ -51,7 +51,7 @@ The decompositions of DASP draw their results with the option {cmd:dgra()}. {cmd
 of seven groups, a budget, the results of another command, or numbers that you type. You can use it in your own programs.{p_end}
 
 {pstd}
-Section 13.13 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=321":DASP 3.10 manual} gives the examples.{p_end}
+Section 13.13 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=322":DASP 3.10 manual} gives the examples.{p_end}
 
 {marker options}{...}
 {title:Options}

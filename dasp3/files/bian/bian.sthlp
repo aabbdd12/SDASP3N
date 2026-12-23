@@ -73,7 +73,7 @@ Xᵣ/Fᵣ, and a household receives the benefit f Xᵣ/Fᵣ. The command then gi
 benefits.{p_end}
 
 {pstd}
-Section 15.1 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=346":DASP 3.10 manual} gives the method and the examples.{p_end}
+Section 15.1 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=347":DASP 3.10 manual} gives the method and the examples.{p_end}
 
 {marker options}{...}
 {title:Options}

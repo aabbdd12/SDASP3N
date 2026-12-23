@@ -52,7 +52,7 @@ probability: the estimate is not greater than #, it is equal to #, it is not low
 lower than the level of significance.{p_end}
 
 {pstd}
-Section 13.12 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=319":DASP 3.10 manual} gives the method and the examples.{p_end}
+Section 13.12 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=320":DASP 3.10 manual} gives the method and the examples.{p_end}
 
 {marker options}{...}
 {title:Options}

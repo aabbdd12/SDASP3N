@@ -9,7 +9,7 @@ tempname _ue
 _estimates hold `_ue', restore nullok
 global dasp_hold "`_ue'"
 syntax varlist(min=1) [, HSize(varname) PLine(string) HGroup(varname) MIN(real 0) MAX(real 1) CURVE(string) TYPE(string) DIF(string) POP(string) ///
-	PARTition(string) LRES(int 0) DEC(string) SRES(string) DGRA(int 1) SGRA(string) EGRA(string) CONF(string) LEVEL(real 95) DCI(string) XVAL(string) *]
+	PARTition(string) LRES(int 0) DEC(string) SRES(string) DGRA(int 1) SGRA(string) EGRA(string) CONF(string) LEVEL(real 95) DCI(string) XVAL(string) APPROX(string) *]
 /* the observations with a missing value are left out, with a warning; the command then runs on the others */
 qui _dasp_left `varlist' `hsize' `hgroup', count
 if (r(N) > 0) {
@@ -26,6 +26,16 @@ if ("`curve'" == "") local curve pg
 if ("`dif'" == "no") local dif ""
 if (!inlist("`curve'", "pg", "cpg")) {
 	di as err "curve(`curve') is not possible: write pg (poverty gap) or cpg (cumulative poverty gap)"
+	exit 198
+}
+* approx(): between two values of the data, a straight line (1) or the definition of the quantile (0)
+if (!inlist("`approx'", "", "0", "1")) {
+	di as err "approx() must be 1 (between two values of the data, a straight line) or 0 (the definition of the quantile: the lowest value y with F(y) >= p)"
+	exit 198
+}
+local step = ("`approx'" == "0")
+if (`step' & "`curve'" == "cpg") {
+	di as err "approx(0) is for the poverty gap curve, curve(pg); the cumulative curve is exact, with or without it"
 	exit 198
 }
 if ("`dci'" == "yes" & "`dif'" != "") {
@@ -113,7 +123,7 @@ quietly {
 		_dasp_df
 		local tt = invttail(r(N_units) - r(N_strata), (100 - `level')/100/cond("`conf'" == "ts", 2, 1))
 		local npts = `part' + 1
-		local atarg ""
+		local atarg ", J(0, 1, .)"
 		if (`xv') {
 			tempname AT
 			matrix `AT' = (`=subinstr("`xval'", " ", "\", .)')
@@ -128,7 +138,7 @@ quietly {
 		local ys ""
 		if (`withp') {
 			tempname Mpop
-			mata: _dk_svpov("`y'", "`h'", "`f'", `pline', "`curve'", `nor', `min', `max', `tt', "`Mpop'", `npts'`atarg')
+			mata: _dk_svpov("`y'", "`h'", "`f'", `pline', "`curve'", `nor', `min', `max', `tt', "`Mpop'", `npts'`atarg', `step')
 			local ys _corypop
 			if ("`conf'" != "ub") local low _corylpop
 			if ("`conf'" != "lb") local upp _coryupop
@@ -140,7 +150,7 @@ quietly {
 			}
 			else replace `y' = ``k''
 			tempname M`k'
-			mata: _dk_svpov("`y'", "`h'", "`f'", `pline', "`curve'", `nor', `min', `max', `tt', "`M`k''", `npts'`atarg')
+			mata: _dk_svpov("`y'", "`h'", "`f'", `pline', "`curve'", `nor', `min', `max', `tt', "`M`k''", `npts'`atarg', `step')
 			local ys `ys' _cory`k'
 			if ("`conf'" != "ub") local low `low' _coryl`k'
 			if ("`conf'" != "lb") local upp `upp' _coryu`k'
@@ -157,7 +167,7 @@ quietly {
 				local nms `"`"Population"' `nms'"'
 			}
 			noi _dasp_xvtab `ms', cmd(cpoverty) names(`nms') values(`xval') xname(p) what(`ytitle') title(`title' (z = `pline')) group(`hgroup') ///
-				`=cond(`withp', "pop", "")' hsize(`hsize') level(`level') conf(`conf') dec(`dec')
+				`=cond(`withp', "pop", "")' hsize(`hsize') level(`level') conf(`conf') dec(`dec') `=cond(`step', "notel(Quantile) notev(the lowest value y with F(y) >= p)", "")'
 			return add
 			return scalar pline = `pline'
 			exit
@@ -186,7 +196,7 @@ quietly {
 	forvalues k = 1/`K' {
 		local ys `ys' _cory`k'
 	}
-	mata: _dk_cvpov(tokens("`varlist'"), "`fw'", "`hgroup'", `pline', "`curve'", `=("`type'" == "nor")', `min', `max', `part', `withp')
+	mata: _dk_cvpov(tokens("`varlist'"), "`fw'", "`hgroup'", `pline', "`curve'", `=("`type'" == "nor")', `min', `max', `part', `withp', `step')
 	drop _all
 	mata: _dk_tovars(tokens("_perc `ys'"))
 	}
@@ -225,7 +235,7 @@ if ("`dif'" == "c1") {
 if (`lres' == 1) _dasp_cvlist `lines', x(_perc) low(`low') upp(`upp') level(`level') dec(`dec')
 if (`dgra' != 0 | `"`sgra'`egra'"' != "") {
 	_dasp_curve `lines', x(_perc) title("`title'") `sub' ytitle("`ytitle'") xtitle("Percentiles (p)") min(`min') max(`max') `ref' ///
-		low(`low') upp(`upp') conf(`conf') level(`level') `=cond(`withp' & "`dif'" == "", "pop", "")' sgra(`"`sgra'"') egra(`"`egra'"') opts(`options')
+		low(`low') upp(`upp') conf(`conf') level(`level') `=cond(`withp' & "`dif'" == "", "pop", "")' `=cond(`step', "stair", "")' sgra(`"`sgra'"') egra(`"`egra'"') opts(`options')
 }
 return scalar points = _N
 return scalar min = `min'

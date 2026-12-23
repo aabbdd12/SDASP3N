@@ -59,6 +59,30 @@ real colvector _dk_qgrid(real colvector X, real colvector W, real colvector P, r
 }
 
 /* the weighted quantile of X at one share v (rtype(prc), one point) */
+/* approx(0): the quantiles by their definition, at the shares P: the lowest value of X whose cumulated share of the weight is P or more
+   (1e-12: the rounding of the shares); at P = 0, the lowest value with a weight */
+real colvector _dk_qstep(real colvector X, real colvector W, real colvector P)
+{
+	real colvector s, o, xs, c, out
+	real scalar n, i, j
+	s = selectindex(W :> 0)
+	if (rows(s) == 0) return(J(rows(P), 1, .))
+	o = order(X[s], 1); s = s[o]
+	xs = X[s]; c = quadrunningsum(W[s]); n = rows(xs); c = c :/ c[n]
+	out = J(rows(P), 1, .); i = 1
+	for (j = 1; j <= rows(P); j++) {
+		if (j > 1) {
+			if (P[j] < P[j-1]) i = 1
+		}
+		while (i < n) {
+			if (c[i] >= P[j] - 1e-12) break
+			i++
+		}
+		out[j] = xs[i]
+	}
+	return(out)
+}
+
 real scalar _dk_qpoint(real colvector X, real colvector W, real scalar v)
 {
 	real colvector o, xs, pc
@@ -2026,13 +2050,14 @@ void _dk_cvlor(string rowvector ys, string scalar r, string scalar w, string sca
 
 /* curve pg: max(0, pl - Q(p)), over pl if nor = 1; cpg: the same gaps, cumulated */
 void _dk_cvpov(string rowvector ys, string scalar w, string scalar g, real scalar pl, string scalar curve, real scalar nor,
-	real scalar mn, real scalar mx, real scalar part, | real scalar pop)
+	real scalar mn, real scalar mx, real scalar part, | real scalar pop, real scalar step)
 {
 	external real matrix _dk_C
 	struct _dk_cv scalar S
 	real colvector Y, W, R, P, q
 	real scalar k
 	if (args() < 10) pop = 0
+	if (args() < 11) step = 0
 	S = _dk_cvget(ys, "", w, g, pop)
 	P = _dk_points((part ? J(0, 1, .) : _dk_shares(S)), mn, mx, part)
 	_dk_C = P, J(rows(P), S.K, .)
@@ -2040,7 +2065,7 @@ void _dk_cvpov(string rowvector ys, string scalar w, string scalar g, real scala
 		_dk_cvone(S, k, Y, W, R)
 		if (rows(Y) == 0) continue
 		if (curve == "pg") {
-			q = pl :- _dk_qgrid(Y, W, P, mn)
+			q = pl :- (step ? _dk_qstep(Y, W, P) : _dk_qgrid(Y, W, P, mn))
 			q = (q :> 0) :* q
 		}
 		else q = _dk_lgrid((Y :< pl) :* (pl :- Y), Y, W, "gen", P)
@@ -2053,7 +2078,7 @@ void _dk_cvpov(string rowvector ys, string scalar w, string scalar g, real scala
    cpg: the generalised concentration curve of the gap max(0, pl - Y), ranked by Y; E[gap | Y = Q(p)] = max(0, pl - Q(p)) exactly.
    nor = 1: over pl. The ordinates come from the observations with a weight (the group), the standard errors from the whole design */
 void _dk_svpov(string scalar y, string scalar h, string scalar f, real scalar pl, string scalar curve, real scalar nor,
-	real scalar mn, real scalar mx, real scalar tt, string scalar mat, real scalar np, | real colvector at)
+	real scalar mn, real scalar mx, real scalar tt, string scalar mat, real scalar np, | real colvector at, real scalar step)
 {
 	struct _dk_des scalar D
 	real colvector Y, H, W, P, Q, G, L, V, F, s
@@ -2061,10 +2086,11 @@ void _dk_svpov(string scalar y, string scalar h, string scalar f, real scalar pl
 	real matrix N
 	real scalar a, b, B
 	if (args() < 12) at = J(0, 1, .)
+	if (args() < 13) step = 0
 	D = _dk_desget(_dk_known((y, h, f)), 1)
 	Y = st_data(D.sel, y); H = st_data(D.sel, h); W = st_data(D.sel, f); s = selectindex(W :> 0)
 	P = _dk_grid(mn, mx, np, at)
-	Q = _dk_qgrid(Y[s], W[s], P, mn)
+	Q = (step ? _dk_qstep(Y[s], W[s], P) : _dk_qgrid(Y[s], W[s], P, mn))
 	V = pl :- Q; V = (V :> 0) :* V
 	if (curve == "pg") {
 		L = V
@@ -2832,7 +2858,7 @@ real scalar _dk_silvar(string scalar x, string scalar y, string scalar w, real s
    popb = 2: the density of a group over the whole population */
 void _dk_cvtool(string scalar cmd, string rowvector ys, string scalar w, string scalar g, string scalar type, real scalar mn, real scalar mx,
 	real scalar part, real scalar band, string scalar bcor, real scalar border, real scalar popb, string scalar hs, | real scalar adapt,
-	real scalar pop, real colvector at)
+	real scalar pop, real colvector at, real scalar step)
 {
 	external real matrix _dk_C
 	struct _dk_cv scalar S
@@ -2840,6 +2866,7 @@ void _dk_cvtool(string scalar cmd, string rowvector ys, string scalar w, string 
 	real scalar k, m
 	real rowvector H
 	if (args() < 15) pop = 0
+	if (args() < 17) step = 0
 	S = _dk_cvget(ys, "", w, g, pop)
 	P = (cmd == "quantile" ? _dk_points((part ? J(0, 1, .) : _dk_shares(S)), mn, mx, part) : _dk_gpts(S, mn, mx, part))
 	if (args() > 15) {
@@ -2852,7 +2879,7 @@ void _dk_cvtool(string scalar cmd, string rowvector ys, string scalar w, string 
 		if (cmd == "cdf") _dk_C[., k + 1] = _dk_cdfz(Y, W, P)
 		else if (cmd == "quantile") {
 			m = quadsum(W :* Y) / quadsum(W)
-			R = _dk_qgrid(Y, W, P, mn)
+			R = (step ? _dk_qstep(Y, W, P) : _dk_qgrid(Y, W, P, mn))
 			_dk_C[., k + 1] = (type == "nor" ? R :/ m : (type == "abs" ? R :- m : R))
 		}
 		else {
@@ -2961,7 +2988,7 @@ void _dk_npgen(string scalar y, string scalar x, string scalar w, real scalar h,
    cdf: H (Y <= z) over H. quantile: Q(p), with the scores (p - (Y <= q)) H / f(q), f the density of the group at q;
    nor: Q(p)/mean, abs: Q(p) - mean, the mean being estimated too */
 void _dk_svtool(string scalar cmd, string scalar y, string scalar h, string scalar f, string scalar type, real scalar mn, real scalar mx,
-	real scalar tt, string scalar mat, real scalar np, | real colvector at)
+	real scalar tt, string scalar mat, real scalar np, | real colvector at, real scalar step)
 {
 	struct _dk_des scalar D
 	real colvector Y, H, W, P, Q, F, s, L
@@ -2971,11 +2998,12 @@ void _dk_svtool(string scalar cmd, string scalar y, string scalar h, string scal
 	D = _dk_desget(_dk_known((y, h, f)), 1)
 	Y = st_data(D.sel, y); H = st_data(D.sel, h); W = st_data(D.sel, f); s = selectindex(W :> 0)
 	if (args() < 11) at = J(0, 1, .)
+	if (args() < 12) step = 0
 	P = _dk_grid(mn, mx, np, at)
 	SE = J(1, np, .); e = .; z = .; B = _dk_block(rows(Y))
 	if (cmd == "cdf") L = _dk_cdfz(Y[s], W[s], P)
 	else {
-		Q = _dk_qgrid(Y[s], W[s], P, mn); m = quadsum(W[s] :* Y[s]) / quadsum(W[s])
+		Q = (step ? _dk_qstep(Y[s], W[s], P) : _dk_qgrid(Y[s], W[s], P, mn)); m = quadsum(W[s] :* Y[s]) / quadsum(W[s])
 		F = _dk_dens(Y[s], W[s], Q, _dk_silv(Y[s], W[s], .9, -1/5), "den", "no", 1, quadsum(W[s]))
 		L = (type == "nor" ? Q :/ m : (type == "abs" ? Q :- m : Q))
 	}
@@ -3610,5 +3638,5 @@ void _dk_bian(string rowvector fv, string rowvector ev, string rowvector gv, str
 	}
 }
 /* the stamp of this kernel: _dasp_kern reads the file again when the kernel in memory has another one */
-string scalar _dk_stamp() return("27d5e5886ee5")
+string scalar _dk_stamp() return("a084028d9919")
 end

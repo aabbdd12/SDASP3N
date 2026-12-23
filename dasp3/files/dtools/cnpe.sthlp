@@ -81,7 +81,7 @@ of X on the mean of Y, for example a marginal rate of tax.{p_end}
 The curve shows a mean at each level of X. It does not say that X is the cause.{p_end}
 
 {pstd}
-Section 13.9 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=308":DASP 3.10 manual} gives the method
+Section 13.9 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=309":DASP 3.10 manual} gives the method
 and the examples.{p_end}
 
 

@@ -26,7 +26,7 @@ DIALOG main, label("DASP 3.10 | Poverty gap and cumulative poverty gap curves --
 
 BEGIN
   
- GROUPBOX intvar       10     10    430  320,                      ///
+ GROUPBOX intvar       10     10    430  345,                      ///
            label("Variables of interest: ")
            
   
@@ -49,7 +49,7 @@ BEGIN
 
 		   
   
-  GROUPBOX percentile   450    10  430 320,                         ///
+  GROUPBOX percentile   450    10  430 345,                         ///
            label("Type of curve(s)")
   TEXT     txt0     460    +25    120      .,                 ///
            label("Estimates:")
@@ -68,7 +68,12 @@ BEGIN
            label("Curve(s):   ")                              ///
            onclickon(program refresh) onclickoff(program refresh)
   COMBOBOX cb_type  +140   @      240      .,                 ///
-           dropdownlist contents(cb_type) values(cb_type_val) option(curve)
+           dropdownlist contents(cb_type) values(cb_type_val) option(curve) onselchange(program refresh)
+  TEXT     tx_apx   460    +25    120      .,                 ///
+           label("Between two values:")
+  COMBOBOX cb_apx   +140   @      240      .,                 ///
+           dropdownlist contents(cb_apx) values(cb_apx_val)   ///
+           default(1) option(approx)
   CHECKBOX chk_nor  460    +25    140      .,                 ///
            label("Type:  ")                                   ///
            onclickon(program refresh) onclickoff(program refresh)
@@ -279,6 +284,18 @@ END
 
 
 
+LIST cb_apx
+BEGIN
+  Straight line (approximation)
+  Steps (the exact definition)
+END
+
+LIST cb_apx_val
+BEGIN
+  1
+  0
+END
+
 LIST cb_nor
 BEGIN
   Normalized
@@ -335,6 +352,9 @@ BEGIN
 				}
 			}
 		    optionarg main.ed_pline
+			if !main.cb_apx.isdefault() & main.cb_apx.isvisible() & main.cb_apx.isenabled() {
+				optionarg main.cb_apx
+			}
 			if !main.cb_gt.iseq("xv") {
 				if main.ed_min.isvisible() & main.ed_min.isenabled() {
 					optionarg /hidedefault main.ed_min
@@ -500,6 +520,14 @@ BEGIN
 	}
 	else {
 		call main.cb_type.disable
+	}
+	if (!main.chk_var1 | main.cb_type.iseq("pg")) {
+		call main.tx_apx.enable
+		call main.cb_apx.enable
+	}
+	else {
+		call main.tx_apx.disable
+		call main.cb_apx.disable
 	}
 	if main.chk_nor {
 		call main.cb_nor.enable

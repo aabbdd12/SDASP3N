@@ -77,7 +77,7 @@ The height of the curve is not a share; the area under the curve is. The whole a
 group with {cmd:popb(2)}.{p_end}
 
 {pstd}
-Section 13.8 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=302":DASP 3.10 manual} gives the method
+Section 13.8 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=303":DASP 3.10 manual} gives the method
 and the examples.{p_end}
 
 
