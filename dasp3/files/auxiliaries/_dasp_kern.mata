@@ -476,7 +476,8 @@ real scalar _dk_band(string scalar x, string scalar fw, real scalar n)
 	stata("qui su " + x + " [aw=" + fw + "], detail")
 	a = (st_numscalar("r(p75)") - st_numscalar("r(p25)")) / 1.34
 	s = st_numscalar("r(sd)")
-	return(0.9 * (a < s ? a : s) * n^(-1/5))
+	stata("qui count if " + fw + " > 0 & " + fw + " < .")   /* a group: its observations only */
+	return(0.9 * (a < s ? a : s) * st_numscalar("r(N)")^(-1/5))
 }
 
 /* ---- the curves of the FGT indices (cfgt with dci, dicfgt) ---- */
@@ -3176,7 +3177,7 @@ real matrix _dk_dcov(struct _dk_des scalar D, real matrix A)
 	return(V)
 }
 
-/* the bandwidth of the density of v with the weights f: 0.9 min(sd, iqr/1.34) N^(-1/5), N the observations in memory (as summarize, detail) */
+/* the bandwidth of the density of v with the weights f: 0.9 min(sd, iqr/1.34) N^(-1/5), N the observations with a weight above 0 */
 real scalar _dk_pph(real colvector v, real colvector f, real colvector sel)
 {
 	string rowvector t
@@ -3184,7 +3185,7 @@ real scalar _dk_pph(real colvector v, real colvector f, real colvector sel)
 	t = st_tempname(2); (void) st_addvar("double", t)
 	st_store(sel, t, (v, f))
 	stata("quietly summarize " + t[1] + " [aw = " + t[2] + "], detail")
-	h = .9 * min((st_numscalar("r(sd)"), (st_numscalar("r(p75)") - st_numscalar("r(p25)")) / 1.34)) * st_nobs()^(-1/5)
+	h = .9 * min((st_numscalar("r(sd)"), (st_numscalar("r(p75)") - st_numscalar("r(p25)")) / 1.34)) * sum(f :> 0 :& f :< .)^(-1/5)
 	st_dropvar(t)
 	return(h)
 }
@@ -3638,5 +3639,5 @@ void _dk_bian(string rowvector fv, string rowvector ev, string rowvector gv, str
 	}
 }
 /* the stamp of this kernel: _dasp_kern reads the file again when the kernel in memory has another one */
-string scalar _dk_stamp() return("a084028d9919")
+string scalar _dk_stamp() return("6960e34f58a5")
 end

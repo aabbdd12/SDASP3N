@@ -120,9 +120,8 @@ of the group, fₖ(z) its density at the line z and Pₖ its FGT index, the effe
                           μₖ
 
 {pstd}
-For the headcount, the elasticity of a group can differ a little from the one of {help efgtineq}: the two commands do not use
-the same bandwidth for the density of a group. It depends on a number of observations: the one of the file here, and the one of
-the group in {help efgtineq}.{p_end}
+The elasticity of a group is the one of {help efgtineq}. A small difference can remain when many households have exactly the
+same income: the two commands do not put them in the same order.{p_end}
 
 
 {marker remarks}{...}
