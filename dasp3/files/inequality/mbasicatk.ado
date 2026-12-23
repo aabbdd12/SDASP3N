@@ -48,6 +48,7 @@ qui gen double `vec_b' = `hsize';
 qui gen double `vec_c' = `hsize'*`1';  
 };
 
+if (`epsilon' >= 1) qui replace `vec_a' = . if `1' <= 0;
 _dasp_ineqchk undefined `vec_a' `vec_b' `vec_c' `hsize' `1' quiet;
 qui levelsof `hgroup', local(vgr);
 local zz = wordcount("`vgr'");
@@ -81,6 +82,7 @@ if ( `epsilon' ==  1) qui replace `vec_a' = `hsize'*log(``i'');
 qui gen double `vec_b' = `hsize';           
 qui gen double `vec_c' = `hsize'*``i'';   
 
+if (`epsilon' >= 1) qui replace `vec_a' = . if ``i'' <= 0;
 _dasp_ineqchk undefined `vec_a' `vec_b' `vec_c' `hsize' ``i'';
 qui svy: mean `vec_a' `vec_b' `vec_c'  ;
 if ( `epsilon' != 1.0)   qui nlcom  1 - _b[`vec_a'] ^(1/(1-`epsilon'))*_b[`vec_b']^(1+(1/(`epsilon'-1)))/_b[`vec_c'] , iterate(50000);

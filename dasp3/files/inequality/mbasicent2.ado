@@ -42,6 +42,10 @@ qui gen double `vec_f' = `hsize2'*`2';
 };
 
 local quiet = cond("`hgroup'" == "", "", "quiet");
+if (`theta' <= 0) {;
+qui replace `vec_a' = . if `1' <= 0;
+qui replace `vec_d' = . if `2' <= 0;
+};
 _dasp_ineqchk undefined `vec_a' `vec_b' `vec_c' `hsize1' `1' `quiet';
 _dasp_ineqchk undefined `vec_d' `vec_e' `vec_f' `hsize2' `2' `quiet';
 if ("`hgroup'" =="") {;

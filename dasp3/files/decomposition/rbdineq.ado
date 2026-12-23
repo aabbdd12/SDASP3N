@@ -151,7 +151,7 @@ local ineq=log(`ws3'/`ws2')-`ws1'/`ws2';
 
 
 if ( `theta' ==  1) {;
-qui gen   `vec_a' = `fw'*`1'*log(`1');    
+qui gen   `vec_a' = cond(`1'==0, 0, `fw'*`1'*log(`1'));    
 qui sum  `vec_a', meanonly; local  ws1 = `r(mean)';              
 local ineq=(`ws1'/`ws3')-log(`ws3'/`ws2');
 };

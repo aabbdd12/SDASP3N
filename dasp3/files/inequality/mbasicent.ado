@@ -39,6 +39,7 @@ qui gen double `vec_c' = `hsize'*`1';
 };
 
 
+if (`theta' <= 0) qui replace `vec_a' = . if `1' <= 0;
 _dasp_ineqchk undefined `vec_a' `vec_b' `vec_c' `hsize' `1' quiet;
 if ("`hgroup'" ~="") {;
 qui levelsof `hgroup', local(vgr);
@@ -89,6 +90,7 @@ qui gen double `vec_a' = `hsize'*cond(``i''==0, 0, ``i''*log(``i''));
 qui gen double `vec_b' = `hsize';           
 qui gen double `vec_c' = `hsize'*``i'';  
 };
+if (`theta' <= 0) qui replace `vec_a' = . if ``i'' <= 0;
 _dasp_ineqchk undefined `vec_a' `vec_b' `vec_c' `hsize' ``i'';
 qui svy: mean `vec_a' `vec_b' `vec_c'  ;
 if ( `theta' !=  0  & `theta' != 1 )  qui nlcom   ( 1/(`theta'*(`theta'-1) ) )*((_b[`vec_a']/_b[`vec_b'])/((_b[`vec_c']/_b[`vec_b'])^`theta') - 1) , iterate(50000);

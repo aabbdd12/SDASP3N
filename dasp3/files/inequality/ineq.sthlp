@@ -125,12 +125,12 @@ and the result does not depend on the order of the data. By default, they keep t
 {phang}
 {opt epsilon(#)} is the aversion to inequality of the index of Atkinson, 0 or more: 0.5 by default. The higher it is, the more
 the lowest incomes count; with 0, inequality does not matter, and the index is 0. With {cmd:epsilon(1)} or more, the index is
-not defined for an income of 0: these observations are left out, with a warning.{p_end}
+not defined for an income of 0 or less: these observations are left out, with a warning.{p_end}
 
 {phang}
 {opt theta(#)} is the parameter of the generalised entropy: 1 by default, the index of Theil; {cmd:theta(0)} is the mean
 logarithmic deviation. With a small theta, the index looks at the poorest; with a large theta, at the richest. With
-{cmd:theta(0)} or less, the index is not defined for an income of 0: these observations are left out, with a warning.{p_end}
+{cmd:theta(0)} or less, the index is not defined for an income of 0 or less: these observations are left out, with a warning.{p_end}
 
 {phang}
 {opt p1(#)}, {opt p2(#)}, {opt p3(#)} and {opt p4(#)} are the percentiles of the ratios. The meaning of {cmd:p2()} and its

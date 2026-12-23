@@ -92,7 +92,7 @@ local std= el(_zz,1,1)^0.5;
 
 if ( `theta' ==  1) {;
 tempvar vec_a vec_b vec_c;
-gen   `vec_a' = `hs'*`1'*log(`1');    
+gen   `vec_a' = cond(`1'==0, 0, `hs'*`1'*log(`1'));    
 gen   `vec_b' = `hs';           
 gen   `vec_c' = `hs'*`1';     
 qui svy: mean `vec_a' `vec_b' `vec_c';
