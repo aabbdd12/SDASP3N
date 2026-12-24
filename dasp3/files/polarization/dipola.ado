@@ -4,6 +4,7 @@
 capture program drop dipola;
 program define dipola, eclass;
 version 9.2;
+_dasp_h1 `0';
 syntax  namelist(min=2 max=2) [, FILE1(string) FILE2(string) 
 HSize1(string) HSize2(string)
 COND1(string)  COND2(string)  

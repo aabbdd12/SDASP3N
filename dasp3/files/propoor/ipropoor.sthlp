@@ -51,7 +51,7 @@ standard errors: the growth rate of the poor of Ravallion and Chen, the index of
 growth rate (PEGR) of Kakwani, Khandker and Son. Each one compares the gain of the poor with the growth rate of the mean.{p_end}
 
 {pstd}
-Section 14.1 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=330":DASP 3.10 manual} gives the method and the examples.{p_end}
+Section 14.1 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=331":DASP 3.10 manual} gives the method and the examples.{p_end}
 
 {marker options}{...}
 {title:Options}

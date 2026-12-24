@@ -60,7 +60,7 @@ When the rate of participation of a region is higher, is the rate of the poor hi
 benefit of each quintile.{p_end}
 
 {pstd}
-Section 15.2 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=356":DASP 3.10 manual} gives the method and the examples.{p_end}
+Section 15.2 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=357":DASP 3.10 manual} gives the method and the examples.{p_end}
 
 {marker options}{...}
 {title:Options}

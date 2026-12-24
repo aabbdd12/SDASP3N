@@ -123,17 +123,17 @@ Chapter 1, {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.p
 {p2col:{helpb decgraph}}the parts of a total, in a graph{p_end}
 {p2col:{helpb indgraph}}an index across groups, in a graph{p_end}
 
-{p 4 4 2}{bf:14. Pro-poor growth}  {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=330":(manual, page 330)}{p_end}
+{p 4 4 2}{bf:14. Pro-poor growth}  {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=331":(manual, page 331)}{p_end}
 {p2col:{helpb ipropoor}}pro-poor indices{p_end}
 {p2col:{helpb gicur}}the growth incidence curve{p_end}
 {p2col:{helpb cpropoorp}}primal pro-poor curves{p_end}
 {p2col:{helpb cpropoord}}dual pro-poor curves{p_end}
 
-{p 4 4 2}{bf:15. Benefit incidence}  {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=347":(manual, page 347)}{p_end}
+{p 4 4 2}{bf:15. Benefit incidence}  {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=348":(manual, page 348)}{p_end}
 {p2col:{helpb bian}}benefit incidence analysis{p_end}
 {p2col:{helpb imbi}}marginal benefit incidence{p_end}
 
-{p 4 4 2}{bf:16. Grouped data}  {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=362":(manual, page 362)}{p_end}
+{p 4 4 2}{bf:16. Grouped data}  {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=363":(manual, page 363)}{p_end}
 {p2col:{helpb ungroup}}from a table of shares, such as deciles, to a sample{p_end}
 {p2colreset}{...}
 
@@ -143,7 +143,7 @@ Chapter 1, {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.p
 
 {pstd}
 The examples of the help files and of the manual use data files of DASP: {cmd:sysuse} opens them, for example
-{cmd:sysuse bkf94I, clear}. Appendix A of the manual, {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=371":The data files of the examples}, describes
+{cmd:sysuse bkf94I, clear}. Appendix A of the manual, {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=372":The data files of the examples}, describes
 each of them.{p_end}
 
 

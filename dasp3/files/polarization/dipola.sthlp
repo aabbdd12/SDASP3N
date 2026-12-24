@@ -40,7 +40,8 @@ help for {hi:dipola}{right:Dialog box: {bf:{dialog dipola}}}
 {syntab:The confidence interval and the test}
 {synopt:{opt level(#)}}the confidence level, in %; default {cmd:level(95)}{p_end}
 {synopt:{opt conf(ts|lb|ub)}}two-sided, the default, lower bound only, or upper bound only{p_end}
-{synopt:{opt test(#)}}test that the difference is equal to this value{p_end}
+{synopt:{opt test(#)}}test the difference against this value{p_end}
+{synopt:{opt h1(!=|>|<)}}what the test must show, H1: a difference, higher, or lower; the same choice as {cmd:conf()}{p_end}
 
 {syntab:The results}
 {synopt:{opt dec(#)}}the number of decimals; default 6{p_end}
@@ -112,8 +113,22 @@ default, the rule that Duclos, Esteban and Ray (2004) propose for their index.{p
 only.{p_end}
 
 {phang}
-{opt test(#)} tests that the difference is equal to this value, for example {cmd:test(0)}: the statistic and its
-probability are shown under the table.{p_end}
+{opt test(#)} tests the difference, for example {cmd:test(0)}. The difference is distribution 2 minus distribution 1. {bf:H1} is what you
+want to show, and {opt conf()} or {opt h1()} chooses it:{p_end}
+
+{col 9}{bf:You want to show (H1)}{col 43}{bf:You write}{col 66}{bf:Test}{col 81}{bf:Interval}
+{col 9}{hline 84}
+{col 9}the difference is not #{col 43}nothing, or conf(ts){col 66}Two-tailed{col 81}two-sided
+{col 9}the difference is greater than #{col 43}conf(lb), or h1(>){col 66}Right-tailed{col 81}lower bound
+{col 9}the difference is lower than #{col 43}conf(ub), or h1(<){col 66}Left-tailed{col 81}upper bound
+{col 9}{hline 84}
+
+{pmore}
+Three tests are shown under the table. Yours is in blue, with its conclusion below: {bf:Reject H0}, and we keep H1, or {bf:Do not reject H0},
+there is not enough evidence to keep H1. The help of {help datest##test:datest} explains it.{p_end}
+
+{phang}
+{opt h1(!=|>|<)} is the same choice as {opt conf()}, written with H1.{p_end}
 
 {dlgtab:The results}
 

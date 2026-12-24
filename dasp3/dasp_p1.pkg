@@ -121,3 +121,5 @@ f files/auxiliaries/_dasp_xvtab.ado
 f files/auxiliaries/_dasp_qmax.ado
 f files/auxiliaries/dasp_gr_res_pop.idlg
 f files/auxiliaries/_dasp_epost.ado
+f files/auxiliaries/_dasp_test.ado
+f files/auxiliaries/_dasp_h1.ado

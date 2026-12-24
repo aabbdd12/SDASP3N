@@ -1,6 +1,7 @@
 #delimit ;
 capture program drop dineq;
 program define dineq, eclass;
+_dasp_h1 `0';
 _dasp_gpick `0';
 syntax  namelist(min=2 max=2) [, ETHIC(string) FILE1(string) FILE2(string) 
 RANK1(string)  RANK2(string)

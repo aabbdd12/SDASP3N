@@ -57,60 +57,9 @@ return scalar pv = tprob(`df', `dif'/`sdif');
 
 if ("`test'" ~= "") {;
 
-/* Compute statistics. */
-
-        local t  = (`dif'-`test')/`sdif';
-        local se = `sdif';
-
-        local p = tprob(`df',`t');
-        if `t' < 0 { ;
-                local pl = `p'/2;
-                local pr = 1 - `pl';
-        };
-        else {;
-                local pr = `p'/2;
-                local pl = 1 - `pr';
-        };
-        return scalar pvl = `pl';
-        return scalar pvu = `pr';
-
-
-
-
-        
-        di as txt _col(6) "estimate(diff) = estimate(" as res /// 
-                abbrev(`"`name2'"',16) as txt ///
-                " - " as res abbrev(`"`name1'"',16) as txt ")" ///
-                as txt _col(67) "t = " as res %8.4f `t' ;
-
-
-
-/* Display Ho. */
-
-
-        di as txt " Ho: estimate(diff) = `test'" _col(50) as txt ///
-                "degrees of freedom = " as res %8.0f `df' ;
-
-    di;
-
-/* Display Ha. */
-
-        local tt : di %8.4f `t';
-        local p1 : di %6.4f `pl';
-        local p2 : di %6.4f `p';
-        local p3 : di %6.4f `pr';
-
-        
-        _ttest center2 " Ha: est.(diff) < `test'"  /*
-        */             " Ha: est.(diff) != `test'" /*
-        */             " Ha: est.(diff)  > `test'";
-
-
-        _ttest center2 "Pr(T < t) = @`p1'@"   /*
-        */             "Pr(|T| > |t|) = @`p2'@" /*
-        */             "Pr(T > t) = @`p3'@";
-
- di in smcl in gr "{hline 9}{hline 69}";
- };
-
+/* the test of the difference, by _dasp_test */
+_dasp_test, est(`dif') se(`sdif') value(`test') df(`df') slevel(`=100-`level'') conf(`conf') what(`"diff = `name2' - `name1'"');
+return scalar pvl = r(p_l);
+return scalar pvu = r(p_u);
+};
 end;

@@ -63,7 +63,7 @@ line, or at a line higher by an amount m in the second distribution ({cmd:cons()
 the line of the second distribution with the mean.{p_end}
 
 {pstd}
-Section 14.3 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=336":DASP 3.10 manual} gives the method and the examples.{p_end}
+Section 14.3 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=337":DASP 3.10 manual} gives the method and the examples.{p_end}
 
 {marker options}{...}
 {title:Options}

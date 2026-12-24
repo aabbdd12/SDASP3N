@@ -14,7 +14,7 @@ BEGIN
   EDIT     ed_est    240    @     190    .,  option(est)
   TEXT     tx_l88    20     +30   190    .,  label("Standard error:")
   EDIT     ed_ste    240    @     190    .,  option(ste)
-  TEXT     tx_l89    20     +30   190    .,  label("Value to test:")
+  TEXT     tx_l89    20     +30   190    .,  label("Value tested:")
   EDIT     ed_test   240    @     190    .,  label("Value")
   GROUPBOX gb2       450    10    430    130,  label("Parameters: ")
   TEXT     tx_l90    460    35    190    .,  label("Level of significance in (%):")
@@ -23,10 +23,10 @@ BEGIN
   COMBOBOX cb_dist   660    @     210    .,  dropdownlist contents(cb_dist) values(cb_dist_val) default(norm) option(dist) onselchange(program main_df)
   TEXT     tx_l92    460    +30   190    .,  label("Degrees of freedom:")
   EDIT     ed_df     660    @     210    .,  numonly option(df) default(100)
-  GROUPBOX gb3       10     150   870    100,  label("Confidence interval and graph: ")
-  TEXT     tx_l93    20     175   190    .,  label("Confidence interval:")
-  COMBOBOX cb_ci     240    @     190    .,  dropdownlist contents(cb_ci) values(cb_ci_val) default(ts) option(conf) 
-  CHECKBOX ck_gr     460    @     400    .,  label("Display the graph") default(0)
+  GROUPBOX gb3       10     150   870    100,  label("Test, confidence interval and graph: ")
+  TEXT     tx_l93    20     175   190    .,  label("H1, and its interval:")
+  COMBOBOX cb_ci     240    @     290    .,  dropdownlist contents(cb_ci) values(cb_ci_val) default(ts) option(conf) 
+  CHECKBOX ck_gr     560    @     300    .,  label("Display the graph") default(0)
   TEXT     tx_l94    20     +30   190    .,  label("Export the graph:")
   FILE     fnamege   240    @     630    .,  label("Browse...") save option(egra) filter("PNG (*.png)|*.png|PDF (*.pdf)|*.pdf|EPS (*.eps)|*.eps|Enhanced MetaFile (*.emf)|*.emf")
 END
@@ -45,9 +45,9 @@ END
 
 LIST cb_ci
 BEGIN
-  Two-sided
-  Lower-bounded
-  Upper-bounded
+  true value != value tested (two-sided)
+  true value > value tested (lower bound)
+  true value < value tested (upper bound)
 END
 
 LIST cb_ci_val

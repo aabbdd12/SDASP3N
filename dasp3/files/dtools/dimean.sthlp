@@ -31,7 +31,8 @@ help for {hi:dimean}{right:Dialog box: {bf:{dialog dimean}}}
 
 {syntab:The comparison}
 {synopt:{opth hg:roup(varlist)}}one difference for each group{p_end}
-{synopt:{opt test(#)}}is the difference equal to this value?{p_end}
+{synopt:{opt test(#)}}test the difference against this value{p_end}
+{synopt:{opt h1(!=|>|<)}}what the test must show, H1: a difference, higher, or lower; the same choice as {cmd:conf()}{p_end}
 {synopt:{opt level(#)}}the level of confidence; default 95{p_end}
 {synopt:{opt conf(ts|lb|ub)}}a two-sided interval, or one bound; default {cmd:ts}{p_end}
 {synopt:{opt dec(#)}}the number of decimals; default: automatic{p_end}
@@ -85,7 +86,22 @@ households.{p_end}
 the two distributions.{p_end}
 
 {phang}
-{opt test(#)} tests that the difference is equal to this value.{p_end}
+{opt test(#)} tests the difference, for example {cmd:test(0)}. The difference is distribution 2 minus distribution 1. {bf:H1} is what you
+want to show, and {opt conf()} or {opt h1()} chooses it:{p_end}
+
+{col 9}{bf:You want to show (H1)}{col 43}{bf:You write}{col 66}{bf:Test}{col 81}{bf:Interval}
+{col 9}{hline 84}
+{col 9}the difference is not #{col 43}nothing, or conf(ts){col 66}Two-tailed{col 81}two-sided
+{col 9}the difference is greater than #{col 43}conf(lb), or h1(>){col 66}Right-tailed{col 81}lower bound
+{col 9}the difference is lower than #{col 43}conf(ub), or h1(<){col 66}Left-tailed{col 81}upper bound
+{col 9}{hline 84}
+
+{pmore}
+Three tests are shown under the table. Yours is in blue, with its conclusion below: {bf:Reject H0}, and we keep H1, or {bf:Do not reject H0},
+there is not enough evidence to keep H1. The help of {help datest##test:datest} explains it.{p_end}
+
+{phang}
+{opt h1(!=|>|<)} is the same choice as {opt conf()}, written with H1.{p_end}
 
 {phang}
 {opt level(#)} is the level of confidence, 95 by default, and {opt conf(ts|lb|ub)} the interval: two-sided, the default,

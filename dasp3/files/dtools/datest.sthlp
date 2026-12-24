@@ -32,7 +32,8 @@ help for {hi:datest}{right:Dialog box: {bf:{dialog datest}}}
 {synopt:{opt slevel(#)}}the level of significance, in percent; default 5{p_end}
 {synopt:{opt df(#)}}the degrees of freedom: the distribution of Student{p_end}
 {synopt:{opt dist(norm|tstud)}}the normal distribution, the default, or Student{p_end}
-{synopt:{opt conf(ts|lb|ub)}}a two-sided confidence interval, or one bound; default {cmd:ts}{p_end}
+{synopt:{opt conf(ts|lb|ub)}}H1 and its interval: different, two-sided, the default; greater, lower bound; lower, upper bound{p_end}
+{synopt:{opt h1(!=|>|<)}}the same choice, written with H1{p_end}
 
 {syntab:The graph}
 {synopt:{opt dgra(1)}}the graph{p_end}
@@ -47,9 +48,33 @@ help for {hi:datest}{right:Dialog box: {bf:{dialog datest}}}
 
 {pstd}
 A report gives an estimate and its standard error. Is the true value different from a target? {cmd:datest} needs only these two
-numbers: the data are not necessary. The statistic is (estimate − #)/standard error. The three tests are shown, each one with its
-probability: the estimate is not greater than #, it is equal to #, it is not lower than #. H0 is rejected when the probability is
-lower than the level of significance.{p_end}
+numbers: the data are not necessary. The statistic is (estimate − #)/standard error.{p_end}
+
+{pstd}
+{bf:H1} is what you want to show. {bf:H0} is its contrary, and it is the one that is tested: if we reject H0, we keep H1. One option
+chooses H1, and the interval that goes with it:{p_end}
+
+{col 9}{bf:You want to show (H1)}{col 40}{bf:You write}{col 63}{bf:Test}{col 78}{bf:Interval}
+{col 9}{hline 84}
+{col 9}true value differs from #{col 40}nothing, or conf(ts){col 63}Two-tailed{col 78}two-sided
+{col 9}true value is greater than #{col 40}conf(lb), or h1(>){col 63}Right-tailed{col 78}lower bound
+{col 9}true value is lower than #{col 40}conf(ub), or h1(<){col 63}Left-tailed{col 78}upper bound
+{col 9}{hline 84}
+
+{pstd}
+{bf:Why a lower bound to show that the true value is greater?} The lower bound is the smallest value that the true value can
+reasonably have. If this bound is greater than #, we reject H0, and we keep H1. Example 3: the bound is 0.418, greater than 0.40.{p_end}
+
+{marker test}{...}
+{pstd}
+{bf:The result.} The three tests are shown. Yours is in blue, with its conclusion below:{p_end}
+
+{phang2}{bf:Reject H0}: the p-value is lower than the level of significance, or equal to it. We keep H1.{p_end}
+{phang2}{bf:Do not reject H0}: there is not enough evidence to keep H1. This does not mean that H0 is true.{p_end}
+
+{pstd}
+Choose H1 before you look at the results. A test has the name of the tail of the distribution where its p-value is read; some books
+say left-sided, two-sided and right-sided.{p_end}
 
 {pstd}
 Section 13.12 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=320":DASP 3.10 manual} gives the method and the examples.{p_end}
@@ -73,12 +98,19 @@ units minus the number of strata. {opt dist(tstud)} chooses Student too, with 10
 default, the normal distribution.{p_end}
 
 {phang}
-{opt conf(ts|lb|ub)}: a two-sided confidence interval, the default, or one bound only.{p_end}
+{opt conf(ts|lb|ub)} chooses H1, and the confidence interval that goes with it: {cmd:ts}, the default, the true value is different from
+#, two-sided interval; {cmd:lb}, it is greater than #, lower bound only; {cmd:ub}, it is lower than #, upper bound only.{p_end}
+
+{phang}
+{opt h1(!=|>|<)} is the same choice, written with H1. If you give the two options, {cmd:h1()} chooses the test, and {cmd:conf()} the
+interval of the table.{p_end}
 
 {dlgtab:The graph}
 
 {phang}
-{opt dgra(1)} draws the distribution of the estimate, the part outside the confidence interval, and the value tested.{p_end}
+{opt dgra(1)} draws the distribution of the estimate and its confidence interval. With a value to test, it is the interval of your H1:
+the arrow shows it, and what is outside is in light blue. We reject H0 when the line of the value tested is outside the interval. The area beyond this line is the p-value; with the
+two-tailed test, it is half of it.{p_end}
 
 {phang}
 {opt sgra(filename)} saves the graph in the format of Stata (*.gph); {opt egra(filename)} exports it, for example fig.png,
@@ -105,7 +137,7 @@ the statistic {cmd:r(z)}, or {cmd:r(t)} with Student, and the probabilities {cmd
 
 {p 4 4 2}Each example runs by a click on the blue links under it: in the Command window, or in the dialog box filled with the same options.{p_end}
 
-{p 0 4}{cmd:Example 1:}  Is the headcount equal to 0.40? A test from an estimate and its standard error.{p_end}
+{p 0 4}{cmd:Example 1:}  Is the headcount different from 0.40? A test from an estimate and its standard error.{p_end}
 
 datest 0.40, est(0.4446) ste(0.0161)
 
@@ -117,6 +149,13 @@ datest 0.40, est(0.4446) ste(0.0161)
 datest 0.40, est(0.4446) ste(0.0161) df(429) dgra(1)
 
 {txt}      (Example 2: {stata "dasp_examples ex_datest_02":Run in Command Window} || {stata "dasp_examples ex_datest_db_02":Run in Dialog Box})
+
+
+{p 0 4}{cmd:Example 3:}  Is the headcount greater than 0.40? H1: true value > 0.40, with a graph.{p_end}
+
+datest 0.40, est(0.4446) ste(0.0161) conf(lb) dgra(1)
+
+{txt}      (Example 3: {stata "dasp_examples ex_datest_03":Run in Command Window} || {stata "dasp_examples ex_datest_db_03":Run in Dialog Box})
 
 
 {marker authors}{...}

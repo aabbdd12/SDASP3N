@@ -2134,6 +2134,22 @@ db datest
 .datest_dlg.main.ck_gr.seton
 end
 
+cap program drop ex_datest_03
+program ex_datest_03
+datest 0.40, est(0.4446) ste(0.0161) conf(lb) dgra(1)
+end
+
+cap program drop ex_datest_db_03
+program ex_datest_db_03
+discard
+db datest
+.datest_dlg.main.ed_test.setvalue 0.40
+.datest_dlg.main.ed_est.setvalue 0.4446
+.datest_dlg.main.ed_ste.setvalue 0.0161
+.datest_dlg.main.cb_ci.setvalue lb
+.datest_dlg.main.ck_gr.seton
+end
+
 
 /* EXAMPLES OF DECGRAPH */
 

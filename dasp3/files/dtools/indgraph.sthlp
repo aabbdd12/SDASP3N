@@ -68,7 +68,7 @@ This is not a box plot. The graph shows one number for each group, the index, an
 not mean that the group is unequal: it means that the sample says little about this group.{p_end}
 
 {pstd}
-Section 13.14 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=325":DASP 3.10 manual} gives the examples.{p_end}
+Section 13.14 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=326":DASP 3.10 manual} gives the examples.{p_end}
 
 {marker options}{...}
 {title:Options}

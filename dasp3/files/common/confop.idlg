@@ -43,9 +43,9 @@ END
 
 LIST cb_ci
 BEGIN
-  Two-sided
-  Lower-bounded
-  Upper-bounded
+  Two-sided (H1: diff != value)
+  Lower bound (H1: diff > value)
+  Upper bound (H1: diff < value)
 END
 
 

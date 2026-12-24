@@ -59,7 +59,7 @@ These values say little about the population: draw the curve between the 5th and
 {cmd:max(0.95)}. The curve is the curve {cmd:crv(2)} of {help cpropoord}, which also gives the non-anonymous curve.{p_end}
 
 {pstd}
-Section 14.2 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=333":DASP 3.10 manual} gives the method and the examples.{p_end}
+Section 14.2 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=334":DASP 3.10 manual} gives the method and the examples.{p_end}
 
 {marker options}{...}
 {title:Options}

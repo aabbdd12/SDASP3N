@@ -70,7 +70,7 @@ The anonymous curves compare the person at the rank p in each year: these are no
 households are observed two times: {cmd:nona()} follows them.{p_end}
 
 {pstd}
-Section 14.4 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=340":DASP 3.10 manual} gives the method and the examples.{p_end}
+Section 14.4 of the {browse "https://aabbdd12.github.io/SDASP3N/manual/DASP_MANUAL_V310.pdf#page=341":DASP 3.10 manual} gives the method and the examples.{p_end}
 
 {marker options}{...}
 {title:Options}

@@ -2,6 +2,7 @@
 capture program drop dipov;
 program define dipov, eclass;
 version 9.2;
+_dasp_h1 `0';
 _dasp_gpick `0';
 syntax  namelist(min=2 max=2) [, FILE1(string) FILE2(string) HSize1(string) HSize2(string)
 ALpha(real 0)  COND1(string) COND2(string) HGroup(string)
