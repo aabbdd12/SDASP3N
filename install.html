@@ -30,10 +30,20 @@ net install dasp_p3, force
 net install dasp_p4, force
 net install dasp_p5, force
 net install dasp_p6, force
-cap adddmenu profile.do _daspmenu
-cap add_data_examples</pre></div>
-  <p>The same lines update an earlier version of DASP 3: the option <code>force</code> replaces the files already installed. The last line copies the data used in the examples of the help files.</p>
-  <p>Close Stata and open it again: the DASP menu is in the menu <b>User</b>.</p>
+dasp_menu
+add_data_examples</pre></div>
+  <p>The same lines update an earlier version of DASP 3: the option <code>force</code> replaces the files already installed. The line <code>dasp_menu</code> puts the menu of DASP in Stata, now and each time Stata is opened. The last line copies the data used in the examples of the help files.</p>
+  <h2>The menu of DASP</h2>
+  <p>Close Stata and open it again: the menu of DASP is in the menu <b>User</b>. On a Mac, this menu is in the bar at the top of the screen.</p>
+  <img class="graph" src="images/dasp310_menu.png" alt="Stata with the menu User, DASP, Poverty open" width="1482" height="800">
+  <h3>If the menu is not there</h3>
+  <ul>
+    <li>Type <code>_daspmenu</code>: the menu comes at once, for this session.</li>
+    <li>Type <code>dasp_menu</code>, once: the menu comes back each time Stata is opened.</li>
+    <li>If Stata answers that <code>dasp_menu</code> is unrecognized, your version of DASP is an earlier one: copy all the lines above again.</li>
+  </ul>
+  <h3>How it works</h3>
+  <p>Stata keeps no menu when it is closed. When it opens, it reads a file named <code>sysprofile.do</code>; <code>dasp_menu</code> writes one line in this file, in the folder where DASP is installed. The line is never written twice, even if you install DASP again. You do not need to copy or change your own <code>profile.do</code>; if an earlier version of DASP wrote its line there, <code>dasp_menu</code> removes it and keeps a copy of your file. To remove the menu, type <code>dasp_menu, off</code>.</p>
   <h2>Without an internet connection in Stata</h2>
   <p>Download <a href="dasp31.rar">dasp31.rar</a> and unzip it in a folder such as <code>c:/temp</code>; this gives the folder <code>c:/temp/dasp31</code>. Then execute:</p>
   <div class="copy"><pre>set more off
@@ -44,7 +54,7 @@ net install dasp_p3, force
 net install dasp_p4, force
 net install dasp_p5, force
 net install dasp_p6, force
-cap adddmenu profile.do _daspmenu</pre></div>
+dasp_menu</pre></div>
   <p>The data of the examples are in the folder <code>c:/temp/dasp31/examples/data</code>.</p>
   <h2>DASP 2.3, for Stata 10 or higher</h2>
   <div class="copy"><pre>set more off

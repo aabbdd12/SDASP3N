@@ -34,6 +34,10 @@ cap program drop  adddmenu
 program adddmenu
 version 11.0
 args nfile lcom
+if "`lcom'" == "_daspmenu" {
+    dasp_menu
+    exit
+}
 local mydir `c(pwd)'
 local fl `nfile'
 cap findfile `fl' 

@@ -14,7 +14,7 @@ net install dasp_p3, force
 net install dasp_p4, force
 net install dasp_p5, force
 net install dasp_p6, force
-cap adddmenu profile.do _daspmenu
+dasp_menu
 cap add_data_examples
 
 
