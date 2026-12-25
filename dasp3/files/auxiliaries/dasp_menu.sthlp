@@ -29,6 +29,9 @@ folder {bf:PLUS}, where DASP is installed ({help sysdir} shows this folder). You
 wrote in {bf:profile.do} are removed; a copy of the file, {bf:profile_before_dasp.do}, is kept beside it. The lines of the other
 packages do not change.{p_end}
 
+{p 4 4 2}{bf:Windows, Mac and Linux.} The command finds the folders of Stata on the three systems. If the folder {bf:PERSONAL} of Stata
+does not exist yet, as on a new computer, it is created.{p_end}
+
 {p 4 4 2}{bf:If the menu is not there}, type {cmd:_daspmenu}: it comes at once, for this session. The dialog boxes also open
 without the menu, for example {cmd:db ipov}.{p_end}
 

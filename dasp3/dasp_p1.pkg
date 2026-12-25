@@ -77,7 +77,7 @@ f files/common/tabstr.ado
 f files/common/_dis_dasp_table.ado
 f files/common/_dis_dasp_table_2d.ado
 f files/common/_dis_dasp_table_pl.ado
-f files/common/DASP.sthlp
+f files/common/dasp.sthlp
 f files/common/add_data_examples.ado
 f files/auxiliaries/_dasp_hgnum.ado
 f files/auxiliaries/_dasp_files.ado

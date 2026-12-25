@@ -10,23 +10,16 @@ program define dasp_menu, rclass
 version 11.0
 syntax [, OFF]
 
-* the folders where Stata looks for these files, in its order
-local home : environment USERPROFILE
-if "`c(os)'" != "Windows" {
-    local h : environment HOME
-    local home `"`h'/Documents/Stata"'
-}
+* the folders where Stata looks for sysprofile.do and profile.do, in its order; PERSONAL is created if it is missing
+_dasp_personal
+local plus `"`r(plus)'"'
 local n = 0
-foreach d in `"`c(sysdir_stata)'"' `"`home'"' `"`c(sysdir_site)'"' `"`c(sysdir_personal)'"' `"`c(sysdir_plus)'"' `"`c(sysdir_oldplace)'"' {
-    local d = subinstr(`"`d'"', "\", "/", .)
-    if substr(`"`d'"', -1, 1) == "/" local d = substr(`"`d'"', 1, length(`"`d'"') - 1)
-    if `"`d'"' != "" {
+foreach w in stata start site personal plus oldplace {
+    if `"`r(`w')'"' != "" {
         local ++n
-        local dir`n' `"`d'"'
+        local dir`n' `"`r(`w')'"'
     }
 }
-local plus = subinstr(`"`c(sysdir_plus)'"', "\", "/", .)
-if substr(`"`plus'"', -1, 1) == "/" local plus = substr(`"`plus'"', 1, length(`"`plus'"') - 1)
 
 * the file that receives the line: a sysprofile.do that already exists hides the later ones, so the line goes there
 local file `"`plus'/sysprofile.do"'
